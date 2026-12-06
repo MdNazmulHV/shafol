@@ -1,0 +1,124 @@
+import SectionHeading from '@/components/SectionHeading';
+import Reveal from '@/components/Reveal';
+import { MessageCircle } from 'lucide-react';
+import { waLink, WHATSAPP_DISPLAY, FOUNDER_NAME } from '@/constants';
+
+const SECTIONS = [
+  {
+    title: 'ভূমিকা',
+    body: [
+      'শফল ("আমরা", "আমাদের") টাঙ্গাইলের দোকান-ব্যবসায়ীদের ওয়েবসাইট তৈরির সেবা দেয়। আপনার ব্যক্তিগত তথ্যের গোপনীয়তা আমাদের কাছে গুরুত্বপূর্ণ। এই পলিসিতে বলা হয়েছে আমরা কী তথ্য নিই, কীভাবে ব্যবহার করি এবং কীভাবে সুরক্ষা দিই।',
+      'এই ওয়েবসাইট ব্যবহার করলে বা ফর্ম পূরণ করলে আপনি এই পলিসিতে সম্মতি দিচ্ছেন।',
+    ],
+  },
+  {
+    title: 'আমরা কী তথ্য নিই',
+    body: [
+      'ফ্রি ডেমোর ফর্মে: দোকানের নাম, আপনার নাম, ফোন/WhatsApp নম্বর, দোকানের ধরন এবং আপনি কী বিক্রি করেন — এগুলো লিখলে তা সংরক্ষিত হয়।',
+      'যোগাযোগ ফর্মে: আপনার নাম, ফোন নম্বর এবং মেসেজ।',
+      'আমরা কোনো পাসওয়ার্ড, ব্যাংক কার্ডের নম্বর বা জাতীয় পরিচয়পত্রের তথ্য চাই না ও রাখি না।',
+    ],
+  },
+  {
+    title: 'তথ্য কীভাবে ব্যবহার করি',
+    body: [
+      'আপনার তথ্য শুধু এই কাজগুলোর জন্য ব্যবহার হয়: (১) আপনার দোকানের ফ্রি ডেমো বানিয়ে WhatsApp-এ পাঠানো, (২) আপনার মেসেজের উত্তর দেওয়া, (৩) ওয়েবসাইট বানানোর সময় দোকানের নাম, ঠিকানা ও পণ্যের তথ্য সাজানো।',
+      'আমরা আপনার ফোন নম্বর কাউকে বিক্রি করি না, ভাড়া দিই না, বিজ্ঞাপনদাতাকে দিই না।',
+    ],
+  },
+  {
+    title: 'তথ্য কোথায় ও কতদিন থাকে',
+    body: [
+      'ফর্মের তথ্য একটি নিরাপদ ডেটাবেজে সংরক্ষিত থাকে, যেখানে প্রবেশাধিকার শুধু শফলের দায়িত্বে থাকা ব্যক্তিদের।',
+      'আপনি চাইলে আমরা আপনার তথ্য যেকোনো সময় মুছে দেব। ফোন বা WhatsApp-এ বললেই ৭ দিনের মধ্যে মুছে ফেলা হবে।',
+    ],
+  },
+  {
+    title: 'কোন তথ্য প্রকাশ্যে থাকে',
+    body: [
+      'ওয়েবসাইট বানানোর পর আপনার দোকানের নাম, ঠিকানা, ফোন নম্বর ও পণ্যের তথ্য ওয়েবসাইটে প্রকাশ্যে থাকবে — কারণ এটাই ওয়েবসাইটের উদ্দেশ্য: কাস্টমার যেন আপনাকে খুঁজে পায়।',
+      'কোনো তথ্য প্রকাশ না করতে চাইলে ওয়েবসাইট বানানোর আগেই আমাদের বলবেন — আমরা সেভাবেই সাজাব।',
+    ],
+  },
+  {
+    title: 'কুকি ও বিশ্লেষণ',
+    body: [
+      'এই ওয়েবসাইটে ব্যবহারকারীকে চিনতে পারে এমন কোনো বিজ্ঞাপনী কুকি ব্যবহার করা হয় না। ওয়েবসাইট কতবার দেখা হয় তার সাধারণ পরিসংখ্যান (যেমন: কতজন ভিজিটর এলো) দেখা হতে পারে, তবে তাতে কোনো ব্যক্তির নাম বা নম্বর থাকে না।',
+    ],
+  },
+  {
+    title: 'বাচ্চাদের তথ্য',
+    body: [
+      'আমাদের সেবা প্রাপ্তবয়স্ক দোকান মালিকদের জন্য। আমরা ইচ্ছাকৃতভাবে ১৮ বছরের কম বয়সীদের থেকে কোনো তথ্য সংগ্রহ করি না।',
+    ],
+  },
+  {
+    title: 'পলিসি পরিবর্তন',
+    body: [
+      'প্রয়োজনে এই পলিসি হালনাগাদ করা হতে পারে। বড় কোনো পরিবর্তন হলে এই পেজে তা লেখা হবে। পরিবর্তনের পরেও ওয়েবসাইট ব্যবহার করলে নতুন পলিসিতে সম্মতি ধরা হবে।',
+    ],
+  },
+  {
+    title: 'যোগাযোগ',
+    body: [
+      `প্রাইভেসি সম্পর্কিত যেকোনো প্রশ্ন বা অনুরোধের জন্য WhatsApp করুন: ${WHATSAPP_DISPLAY} — মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: প্রতিদিন সকাল ৯টা - রাত ৯টা।`,
+    ],
+  },
+];
+
+export default function Privacy() {
+  return (
+    <section className="relative overflow-hidden pb-24 pt-36">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.15), transparent 70%)',
+        }}
+      />
+      <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
+        <SectionHeading
+          badge="প্রাইভেসি পলিসি"
+          title="আপনার তথ্যের গোপনীয়তা"
+          subtitle="সহজ বাংলায় লেখা — আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।"
+        />
+
+        <div className="mt-14 space-y-4">
+          {SECTIONS.map((s, i) => (
+            <Reveal key={s.title} delay={i * 50} clip={i % 2 === 0}>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-7">
+                <h2 className="flex items-center gap-3 text-xl font-bold text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-400/15 text-sm font-bold text-aqua-300">
+                    {i + 1}
+                  </span>
+                  {s.title}
+                </h2>
+                <div className="mt-4 space-y-3 pl-11">
+                  {s.body.map((p, pi) => (
+                    <p key={pi} className="text-[15.5px] leading-relaxed text-white/65">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={200}>
+          <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/8 p-8 text-center">
+            <p className="text-lg font-semibold">প্রাইভেসি নিয়ে প্রশ্ন আছে?</p>
+            <a
+              href={waLink('আমার প্রাইভেসি সম্পর্কে একটি প্রশ্ন আছে।')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-white transition-transform hover:scale-[1.03]"
+            >
+              <MessageCircle size={20} />
+              WhatsApp-এ জিজ্ঞেস করুন
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

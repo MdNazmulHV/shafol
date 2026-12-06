@@ -1,0 +1,25 @@
+export const WHATSAPP_NUMBER = '8801521749687';
+export const WHATSAPP_DISPLAY = '01521-749687';
+export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+export function waLink(message?: string): string {
+  if (!message) return WHATSAPP_LINK;
+  return `${WHATSAPP_LINK}?text=${encodeURIComponent(message)}`;
+}
+
+export const FOUNDER_NAME = 'মোঃ নাজমুল হাসান ভূঁইয়া';
+export const FOUNDER_NAME_EN = 'Md. Nazmul Hasan Bhuiyan';
+export const ADDRESS = 'টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ';
+export const HOURS = 'প্রতিদিন সকাল ৯টা - রাত ৯টা';
+
+export const STAT_TOTAL = 300;
+export const STAT_NO_SITE = 249;
+
+export function toBn(n: number | string): string {
+  const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  return String(n).replace(/\d/g, (d) => map[Number(d)]);
+}
+
+export function formatBnPrice(n: number): string {
+  return `৳${toBn(n.toLocaleString('en-US'))}`;
+}

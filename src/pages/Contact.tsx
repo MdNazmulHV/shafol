@@ -1,0 +1,229 @@
+import { FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2 } from 'lucide-react';
+import SectionHeading from '@/components/SectionHeading';
+import Reveal from '@/components/Reveal';
+import TiltCard from '@/components/TiltCard';
+import supabase from '@/lib/supabase';
+import { waLink, WHATSAPP_DISPLAY } from '@/constants';
+
+type Status = 'idle' | 'sending' | 'done' | 'error';
+
+export default function Contact() {
+  const [status, setStatus] = useState<Status>('idle');
+  const [form, setForm] = useState({ name: '', phone: '', message: '' });
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setStatus('sending');
+    const { error } = await supabase.from('contact_messages').insert({
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      message: form.message.trim(),
+    });
+    setStatus(error ? 'error' : 'done');
+  };
+
+  return (
+    <>
+      <section className="relative overflow-hidden pb-24 pt-36">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.18), transparent 70%)',
+          }}
+        />
+        <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
+          <SectionHeading
+            badge="যোগাযোগ"
+            title="কথা বলতে চান? আমরা পাশেই আছি"
+            subtitle="সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন — আমরাই আপনাকে খুঁজে নেব।"
+          />
+
+          <div className="mt-14 grid gap-8 lg:grid-cols-5">
+            {/* Contact info cards */}
+            <div className="space-y-5 lg:col-span-2">
+              <Reveal clip>
+                <a
+                  href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-hover block rounded-3xl border border-[#25D366]/40 bg-gradient-to-br from-[#25D366]/15 to-transparent p-7"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366]/20 text-[#25D366]">
+                      <MessageCircle size={28} />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#25D366]">
+                        সবচেয়ে দ্রুত
+                      </p>
+                      <p className="text-2xl font-bold text-white">WhatsApp</p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl font-bold text-[#25D366]">{WHATSAPP_DISPLAY}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/55">
+                    সাধারণত ৫ মিনিটে উত্তর দিই। দোকানের নাম বললেই আমরা বাকিটা বুঝে নেব।
+                  </p>
+                </a>
+              </Reveal>
+
+              <Reveal delay={120}>
+                <TiltCard maxTilt={6} className="rounded-3xl">
+                  <div className="rounded-3xl border border-aqua-400/20 bg-white/[0.03] p-7">
+                    <div className="flex items-start gap-4">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-400/12 text-aqua-300">
+                        <MapPin size={24} />
+                      </span>
+                      <div>
+                        <p className="font-bold text-white">ঠিকানা</p>
+                        <p className="mt-1 leading-relaxed text-white/60">
+                          টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-5 flex items-start gap-4 border-t border-white/8 pt-5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-400/12 text-aqua-300">
+                        <Clock size={24} />
+                      </span>
+                      <div>
+                        <p className="font-bold text-white">সময়</p>
+                        <p className="mt-1 leading-relaxed text-white/60">
+                          প্রতিদিন সকাল ৯টা - রাত ৯টা
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-5 flex items-start gap-4 border-t border-white/8 pt-5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-400/12 text-aqua-300">
+                        <Phone size={24} />
+                      </span>
+                      <div>
+                        <p className="font-bold text-white">ফোন / WhatsApp</p>
+                        <p className="mt-1 text-white/60">{WHATSAPP_DISPLAY}</p>
+                      </div>
+                    </div>
+                  </div>
+                </TiltCard>
+              </Reveal>
+
+              <Reveal delay={200}>
+                <div className="rounded-3xl border border-aqua-400/20 bg-aqua-400/[0.06] p-7 text-center">
+                  <p className="text-lg font-semibold text-white">দোকানের ওয়েবসাইট চান?</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-white/60">
+                    ফর্ম পূরণ না করেও সরাসরি ফ্রি ডেমো নিতে পারেন।
+                  </p>
+                  <Link
+                    to="/free-demo"
+                    className="btn-aqua mt-5 inline-block rounded-2xl px-7 py-3.5 text-lg font-bold"
+                  >
+                    ফ্রি ডেমো নিন
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Contact form */}
+            <div className="lg:col-span-3">
+              {status === 'done' ? (
+                <Reveal clip className="h-full">
+                  <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-[#25D366]/40 bg-[#25D366]/8 p-10 text-center">
+                    <CheckCircle2 size={64} className="text-[#25D366]" />
+                    <h3 className="mt-5 text-2xl font-bold">ধন্যবাদ!</h3>
+                    <p className="mt-3 text-lg leading-relaxed text-white/75">
+                      আপনার মেসেজ পেয়ে গেছি। আমরা দ্রুত যোগাযোগ করব — সাধারণত ১ ঘণ্টার মধ্যে।
+                    </p>
+                    <a
+                      href={waLink('আসসালামু আলাইকুম, আমি যোগাযোগ ফর্ম পূরণ করেছি।')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 text-lg font-bold text-white transition-transform hover:scale-[1.03]"
+                    >
+                      <MessageCircle size={22} />
+                      তাড়াতাড়ি দরকার? WhatsApp করুন
+                    </a>
+                  </div>
+                </Reveal>
+              ) : (
+                <Reveal delay={150} clip className="h-full">
+                  <form
+                    onSubmit={handleSubmit}
+                    className="flex h-full flex-col rounded-3xl border border-aqua-400/20 bg-white/[0.03] p-8 md:p-10"
+                  >
+                    <h3 className="text-2xl font-bold">মেসেজ পাঠান</h3>
+                    <p className="mt-2 text-[15px] text-white/55">
+                      নাম, ফোন আর কথাটা লিখুন — বাকিটা আমরা।
+                    </p>
+                    <div className="mt-8 space-y-5">
+                      <label className="block">
+                        <span className="mb-1.5 block text-sm font-semibold text-white/70">
+                          আপনার নাম <span className="text-aqua-400">*</span>
+                        </span>
+                        <input
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                          placeholder="যেমন: মোঃ করিম মিয়া"
+                          className="w-full rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1.5 block text-sm font-semibold text-white/70">
+                          ফোন / WhatsApp নম্বর <span className="text-aqua-400">*</span>
+                        </span>
+                        <input
+                          required
+                          type="tel"
+                          value={form.phone}
+                          onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                          placeholder="01XXXXXXXXX"
+                          className="w-full rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1.5 block text-sm font-semibold text-white/70">
+                          আপনার কথা <span className="text-aqua-400">*</span>
+                        </span>
+                        <textarea
+                          required
+                          rows={5}
+                          value={form.message}
+                          onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                          placeholder="যেমন: আমার ফ্যাশন হাউসের জন্য ওয়েবসাইট চাই। কত টাকা লাগবে?"
+                          className="w-full resize-none rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                        />
+                      </label>
+                    </div>
+
+                    {status === 'error' && (
+                      <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-300">
+                        সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={status === 'sending'}
+                      className="btn-aqua mt-auto flex items-center justify-center gap-2.5 rounded-2xl px-6 py-4 pt-4 text-lg font-bold disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {status === 'sending' ? (
+                        <>
+                          <Loader2 size={22} className="animate-spin" />
+                          পাঠানো হচ্ছে...
+                        </>
+                      ) : (
+                        <>
+                          <Send size={20} />
+                          মেসেজ পাঠান
+                        </>
+                      )}
+                    </button>
+                  </form>
+                </Reveal>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
