@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { waLink } from '@/constants';
 
 export default function NotFound() {
   return (
@@ -18,12 +19,14 @@ export default function NotFound() {
           >
             হোমে ফিরুন
           </Link>
-          <Link
-            to="/free-demo"
+          <a
+            href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-outline rounded-2xl px-8 py-4 text-lg font-bold"
           >
-            ফ্রি ডেমো নিন
-          </Link>
+            WhatsApp-এ মেসেজ করুন
+          </a>
         </div>
       </div>
     </section>

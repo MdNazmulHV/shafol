@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { MessageCircle, Facebook } from 'lucide-react';
 import Reveal from './Reveal';
 import { waLink, FACEBOOK_URL } from '@/constants';
@@ -26,9 +25,15 @@ export default function BigCTA({
           </Reveal>
           <Reveal delay={300}>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link to="/free-demo" className="btn-aqua rounded-2xl px-8 py-4 text-lg font-bold">
-                ফ্রি ডেমো নিন
-              </Link>
+              <a
+                href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-aqua flex items-center gap-2 rounded-2xl px-8 py-4 text-lg font-bold"
+              >
+                <MessageCircle size={20} />
+                WhatsApp-এ মেসেজ করুন
+              </a>
               <a
                 href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
                 target="_blank"

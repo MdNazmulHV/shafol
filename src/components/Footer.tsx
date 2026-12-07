@@ -7,7 +7,7 @@ const LINKS = [
   { to: '/', label: 'হোম' },
   { to: '/services', label: 'সেবা' },
   { to: '/pricing', label: 'প্যাকেজ ও দাম' },
-  { to: '/free-demo', label: 'ফ্রি ডেমো' },
+  { to: '/enquiry', label: 'ওয়েবসাইট বানাতে চান?' },
   { to: '/work', label: 'কাজের নমুনা' },
   { to: '/about', label: 'আমাদের কথা' },
   { to: '/faq', label: 'প্রশ্নোত্তর' },

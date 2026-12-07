@@ -71,12 +71,14 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <LampToggle />
-          <Link
-            to="/free-demo"
+          <a
+            href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-aqua hidden rounded-xl px-5 py-2.5 text-[15px] font-semibold md:inline-flex"
           >
-            ফ্রি ডেমো নিন
-          </Link>
+            মেসেজ করুন
+          </a>
           <a
             href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
             target="_blank"
@@ -123,12 +125,14 @@ export default function Header() {
             </NavLink>
           ))}
           <div className="mt-auto flex flex-col gap-3 pb-8">
-            <Link
-              to="/free-demo"
+            <a
+              href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-aqua rounded-2xl px-5 py-4 text-center text-lg font-bold"
             >
-              ফ্রি ডেমো নিন
-            </Link>
+              মেসেজ করুন
+            </a>
             <a
               href={waLink()}
               target="_blank"

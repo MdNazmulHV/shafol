@@ -1,12 +1,12 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import ScrollToTop from '@/components/ScrollToTop';
 import Home from '@/pages/Home';
 
 const Services = lazy(() => import('@/pages/Services'));
 const Pricing = lazy(() => import('@/pages/Pricing'));
-const FreeDemo = lazy(() => import('@/pages/FreeDemo'));
+const Enquiry = lazy(() => import('@/pages/Enquiry'));
 const Work = lazy(() => import('@/pages/Work'));
 const About = lazy(() => import('@/pages/About'));
 const Faq = lazy(() => import('@/pages/Faq'));
@@ -29,7 +29,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
             <Route path="/pricing" element={<Pricing />} />
-            <Route path="/free-demo" element={<FreeDemo />} />
+            <Route path="/enquiry" element={<Enquiry />} />
+            <Route path="/free-demo" element={<Navigate to="/enquiry" replace />} />
             <Route path="/work" element={<Work />} />
             <Route path="/about" element={<About />} />
             <Route path="/faq" element={<Faq />} />
