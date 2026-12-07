@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, BadgeCheck, Smartphone, ArrowRight } from 'lucide-react';
 import CountUp from '@/components/CountUp';
@@ -37,21 +37,59 @@ export default function Home() {
   const { t, num, price } = useLanguage();
   const [shopName, setShopName] = useState('');
   const previewName = shopName.trim() || 'English Language Society';
+  // Video plays only when motion is allowed and the connection is not slow.
+  // Otherwise the bright poster stays. A video error falls back to the poster too.
+  const [showVideo, setShowVideo] = useState(false);
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
+    const slow = conn ? ['slow-2g', '2g'].includes(conn.effectiveType ?? '') : false;
+    if (!reduced && !slow) setShowVideo(true);
+  }, []);
 
   return (
     <>
       {/* ================= HERO ================= */}
-      {/* ELS standard: one big relevant photo behind the hero, headline over it. */}
-      <section className="relative overflow-hidden pb-20 pt-32 md:pt-36">
+      {/* Video hero: tunnel video bg + poster fallback + bottom scrim. Motto is the biggest message. */}
+      <section
+        className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-20 pt-32 md:pt-36"
+        style={{ minHeight: '100svh' }}
+      >
         <img
-          src="/hero-bg.jpg"
+          src="/hero-video-poster.jpg"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-navy-950/75" aria-hidden="true" />
+        {showVideo && (
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            src="/hero-video.mp4"
+            poster="/hero-video-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            ref={(el) => {
+              if (el) el.muted = true;
+            }}
+            onError={() => setShowVideo(false)}
+          />
+        )}
+        <div className="absolute inset-0 bg-navy-950/15" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/30 to-transparent"
+          aria-hidden="true"
+        />
         <div className="relative mx-auto max-w-4xl px-5 text-center lg:px-8">
-          <h1 className="text-4xl font-bold leading-[1.2] text-white md:text-[3.4rem] md:leading-[1.2]">
+          <p className="text-4xl font-bold leading-[1.25] md:text-6xl md:leading-[1.2]">
+            <span className="inline-block rounded-2xl bg-aqua-400 px-5 py-3 text-navy-950 shadow-[0_16px_40px_rgba(0,0,0,0.3)]">
+              {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
+            </span>
+          </p>
+          <h1 className="mt-8 text-[1.75rem] font-bold leading-[1.2] text-white md:text-4xl md:leading-[1.2]">
             {t('অদৃশ্য দোকান, এবার ', 'Invisible shops, now ')}
             <span className="text-aqua-400">{t('অনলাইনে।', 'online.')}</span>
           </h1>
