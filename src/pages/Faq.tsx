@@ -75,8 +75,8 @@ export default function Faq() {
                   <div
                     className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                       isOpen
-                        ? 'border-aqua-400 bg-aqua-50 shadow-[0_8px_24px_rgba(10,25,47,0.08)]'
-                        : 'border-slate-200 bg-white hover:border-aqua-300'
+                        ? 'border-aqua-400 bg-aqua-50 shadow-[0_8px_24px_rgba(10,25,47,0.08)] dark:border-aqua-400/40 dark:bg-aqua-400/10'
+                        : 'border-slate-200 bg-white hover:border-aqua-300 dark:border-white/10 dark:bg-navy-900 dark:hover:border-aqua-400/50'
                     }`}
                   >
                     <button
@@ -84,15 +84,15 @@ export default function Faq() {
                       className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                       aria-expanded={isOpen}
                     >
-                      <span className="flex items-start gap-3 text-[17px] font-semibold text-navy-900">
-                        <span className={`mt-0.5 font-inter text-sm font-bold ${isOpen ? 'text-aqua-700' : 'text-navy-900/35'}`}>
+                      <span className="flex items-start gap-3 text-[17px] font-semibold text-navy-900 dark:text-white">
+                        <span className={`mt-0.5 font-inter text-sm font-bold ${isOpen ? 'text-aqua-700 dark:text-aqua-300' : 'text-navy-900/35 dark:text-slate-500'}`}>
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         {f.q}
                       </span>
                       <ChevronDown
                         size={22}
-                        className={`shrink-0 text-aqua-600 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                        className={`shrink-0 text-aqua-600 transition-transform duration-300 dark:text-aqua-300 ${isOpen ? 'rotate-180' : ''}`}
                       />
                     </button>
                     <div
@@ -100,7 +100,7 @@ export default function Faq() {
                       style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                     >
                       <div className="overflow-hidden">
-                        <p className="px-6 pb-6 pl-[3.75rem] text-[15.5px] leading-relaxed text-navy-900/70">
+                        <p className="px-6 pb-6 pl-[3.75rem] text-[15.5px] leading-relaxed text-navy-900/70 dark:text-slate-300">
                           {f.a}
                         </p>
                       </div>
@@ -113,8 +113,8 @@ export default function Faq() {
 
           <Reveal delay={200}>
             <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/8 p-8 text-center">
-              <p className="text-lg font-semibold">আরও প্রশ্ন আছে?</p>
-              <p className="mt-2 text-navy-900/60">সরাসরি মেসেজ করুন — সাধারণত ৫ মিনিটে উত্তর দিই।</p>
+              <p className="text-lg font-semibold dark:text-white">আরও প্রশ্ন আছে?</p>
+              <p className="mt-2 text-navy-900/60 dark:text-slate-300">সরাসরি মেসেজ করুন — সাধারণত ৫ মিনিটে উত্তর দিই।</p>
               <a
                 href={waLink('আসসালামু আলাইকুম, আমার কিছু প্রশ্ন আছে।')}
                 target="_blank"
