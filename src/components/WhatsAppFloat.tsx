@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { waLink } from '@/constants';
 
@@ -16,12 +17,21 @@ function WhatsAppIcon({ size = 28 }: { size?: number }) {
   );
 }
 
-const CHAT_LINK = waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।');
+const PAGE_MESSAGES: Record<string, string> = {
+  '/pricing': 'আসসালামু আলাইকুম, প্যাকেজের দাম সম্পর্কে জানতে চাই।',
+  '/work': 'আসসালামু আলাইকুম, নমুনার মতো ডেমো চাই।',
+  '/services': 'আসসালামু আলাইকুম, সেবা সম্পর্কে জানতে চাই।',
+};
 
 export default function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const [greeted, setGreeted] = useState(false);
+  const { pathname } = useLocation();
+
+  const chatLink = waLink(
+    PAGE_MESSAGES[pathname] ?? 'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।'
+  );
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 300);
@@ -56,7 +66,7 @@ export default function WhatsAppFloat() {
             />
             <div className="min-w-0 flex-1 leading-tight">
               <p className="font-bold">সফল Shafol</p>
-              <p className="text-xs text-white/80">সাধারণত কয়েক মিনিটে উত্তর দেয়</p>
+              <p className="text-xs text-white/80">একজন মানুষ এই নম্বর থেকে উত্তর দেবে</p>
             </div>
             <button
               type="button"
@@ -77,7 +87,7 @@ export default function WhatsAppFloat() {
           </div>
           <div className="p-3">
             <a
-              href={CHAT_LINK}
+              href={chatLink}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-colors hover:bg-[#1eb856]"
