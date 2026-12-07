@@ -52,6 +52,39 @@ section {
   scroll-margin-top: 90px;
 }
 
+/* Gentle scroll reveals (used by Reveal.tsx). The animation only ever
+   runs after the element is seen; without it content stays visible. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .btn-aqua {
   background: #00b4d8;
   color: #fff;
