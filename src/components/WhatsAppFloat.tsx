@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
+import { useLanguage } from '@/hooks/useLanguage';
 import { waLink } from '@/constants';
 
 function WhatsAppIcon({ size = 28 }: { size?: number }) {
@@ -17,10 +18,10 @@ function WhatsAppIcon({ size = 28 }: { size?: number }) {
   );
 }
 
-const PAGE_MESSAGES: Record<string, string> = {
-  '/pricing': 'আসসালামু আলাইকুম, প্যাকেজের দাম সম্পর্কে জানতে চাই।',
-  '/work': 'আসসালামু আলাইকুম, নমুনার মতো ওয়েবসাইট চাই।',
-  '/services': 'আসসালামু আলাইকুম, সেবা সম্পর্কে জানতে চাই।',
+const PAGE_MESSAGES: Record<string, { bn: string; en: string }> = {
+  '/pricing': { bn: 'আসসালামু আলাইকুম, প্যাকেজের দাম সম্পর্কে জানতে চাই।', en: 'Hello, I want to know about the package prices.' },
+  '/work': { bn: 'আসসালামু আলাইকুম, নমুনার মতো ওয়েবসাইট চাই।', en: 'Hello, I want a website like the samples.' },
+  '/services': { bn: 'আসসালামু আলাইকুম, সেবা সম্পর্কে জানতে চাই।', en: 'Hello, I want to know about the services.' },
 };
 
 export default function WhatsAppFloat() {
@@ -30,9 +31,11 @@ export default function WhatsAppFloat() {
   const [autoOpened, setAutoOpened] = useState(false);
   const interactedRef = useRef(false);
   const { pathname } = useLocation();
+  const { t, lang } = useLanguage();
 
+  const pageMsg = PAGE_MESSAGES[pathname];
   const chatLink = waLink(
-    PAGE_MESSAGES[pathname] ?? 'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।'
+    pageMsg ? t(pageMsg.bn, pageMsg.en) : t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'),
   );
 
   useEffect(() => {
@@ -91,12 +94,12 @@ export default function WhatsAppFloat() {
             />
             <div className="min-w-0 flex-1 leading-tight">
               <p className="font-bold">সফল Shafol</p>
-              <p className="text-xs text-white/80">একজন মানুষ এই নম্বর থেকে উত্তর দেবে</p>
+              <p className="text-xs text-white/80">{t('একজন মানুষ এই নম্বর থেকে উত্তর দেবে', 'A person will reply from this number')}</p>
             </div>
             <button
               type="button"
               onClick={closePopup}
-              aria-label="বন্ধ করুন"
+              aria-label={t('বন্ধ করুন', 'Close')}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/15"
             >
               <X size={18} />
@@ -104,10 +107,10 @@ export default function WhatsAppFloat() {
           </div>
           <div className="bg-[#ECE5DD] px-4 py-4 dark:bg-navy-950">
             <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
-              আসসালামু আলাইকুম! আপনার দোকানের নামটা লিখে পাঠান।
+              {t('আসসালামু আলাইকুম! আপনার দোকানের নামটা লিখে পাঠান।', 'Hello! Send us your shop name.')}
             </div>
             <p className="mt-2 text-right text-xs text-navy-900/40 dark:text-slate-500">
-              {new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })}
+              {new Date().toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-BD', { hour: '2-digit', minute: '2-digit' })}
             </p>
           </div>
           <div className="p-3">
@@ -118,7 +121,7 @@ export default function WhatsAppFloat() {
               className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-colors hover:bg-[#1eb856]"
             >
               <WhatsAppIcon size={22} />
-              WhatsApp-এ চ্যাট শুরু করুন
+              {t('WhatsApp-এ চ্যাট শুরু করুন', 'Start a WhatsApp chat')}
             </a>
           </div>
         </div>
@@ -134,7 +137,7 @@ export default function WhatsAppFloat() {
             setOpen(true);
           }
         }}
-        aria-label="WhatsApp-এ মেসেজ করুন"
+        aria-label={t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
         className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.45)] transition-transform hover:scale-105 active:scale-95"
       >
         {open ? <X size={26} /> : <WhatsAppIcon size={30} />}

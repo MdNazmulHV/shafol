@@ -1,4 +1,5 @@
 import { CSSProperties } from 'react';
+import { useLanguage } from '@/hooks/useLanguage';
 
 export type ScreenId = 'home' | 'products' | 'whatsapp' | 'map' | 'payment' | 'order';
 export type ShopKind = 'fashion' | 'pharmacy' | 'bakery' | 'electronics' | 'grocery';
@@ -11,7 +12,33 @@ type ShopConfig = {
   categories: string[];
   products: { name: string; price: string; emoji: string }[];
   mapAddress: string;
+  en: {
+    name: string;
+    tagline: string;
+    categories: string[];
+    products: { name: string; price: string; emoji: string }[];
+    mapAddress: string;
+  };
 };
+
+/** Resolve a shop config to the current language (same shape either way). */
+type ResolvedShop = Omit<ShopConfig, 'en'>;
+
+function resolveShop(cfg: ShopConfig, lang: 'bn' | 'en'): ResolvedShop {
+  if (lang === 'bn') {
+    const { en: _en, ...rest } = cfg;
+    return rest;
+  }
+  return {
+    name: cfg.en.name,
+    accent: cfg.accent,
+    accentSoft: cfg.accentSoft,
+    tagline: cfg.en.tagline,
+    categories: cfg.en.categories,
+    products: cfg.en.products,
+    mapAddress: cfg.en.mapAddress,
+  };
+}
 
 const SHOPS: Record<ShopKind, ShopConfig> = {
   fashion: {
@@ -27,6 +54,18 @@ const SHOPS: Record<ShopKind, ShopConfig> = {
       { name: 'থ্রি-পিস সেট', price: '৳৩,৮০০', emoji: '👗' },
     ],
     mapAddress: 'টাঙ্গাইল সদর, মেইন রোড',
+    en: {
+      name: 'Rupsha Fashion House',
+      tagline: 'A new you in new clothes',
+      categories: ['Panjabi', 'Saree', 'Three-piece', 'Shirt', 'T-shirt'],
+      products: [
+        { name: 'Cotton Panjabi', price: 'Tk 1,250', emoji: '👔' },
+        { name: 'Silk Saree', price: 'Tk 2,400', emoji: '🥻' },
+        { name: 'Semi-formal Shirt', price: 'Tk 1,100', emoji: '👕' },
+        { name: 'Three-piece Set', price: 'Tk 3,800', emoji: '👗' },
+      ],
+      mapAddress: 'Tangail Sadar, Main Road',
+    },
   },
   pharmacy: {
     name: 'জীবনদায়ী ফার্মেসি',
@@ -41,6 +80,18 @@ const SHOPS: Record<ShopKind, ShopConfig> = {
       { name: 'গ্লুকোমিটার কিট', price: '৳১,৬০০', emoji: '🩸' },
     ],
     mapAddress: 'টাঙ্গাইল সদর, হাসপাতাল রোড',
+    en: {
+      name: 'Jibondayi Pharmacy',
+      tagline: 'Your healthcare is nearby',
+      categories: ['Tablets', 'Syrups', 'Diapers', 'Health products', 'Baby products'],
+      products: [
+        { name: 'Vitamin-C Tablets', price: 'Tk 80', emoji: '💊' },
+        { name: 'Baby Diapers (Pack)', price: 'Tk 450', emoji: '🍼' },
+        { name: 'Sanitizer 500 ml', price: 'Tk 150', emoji: '🧴' },
+        { name: 'Glucometer Kit', price: 'Tk 1,600', emoji: '🩸' },
+      ],
+      mapAddress: 'Tangail Sadar, Hospital Road',
+    },
   },
   bakery: {
     name: 'মিষ্টি ঘর বেকারি',
@@ -55,6 +106,18 @@ const SHOPS: Record<ShopKind, ShopConfig> = {
       { name: 'মালাই চাপ রুটি', price: '৳৬০', emoji: '🥖' },
     ],
     mapAddress: 'টাঙ্গাইল সদর, বাস স্ট্যান্ড সংলগ্ন',
+    en: {
+      name: 'Mishti Ghor Bakery',
+      tagline: 'Always fresh, always sweet',
+      categories: ['Cake', 'Pitha', 'Bread', 'Cookies', 'Chutney'],
+      products: [
+        { name: 'Chocolate Cake (1 pound)', price: 'Tk 650', emoji: '🎂' },
+        { name: 'Sugar Pitha (4 pcs)', price: 'Tk 120', emoji: '🥮' },
+        { name: 'Butter Cookies (packet)', price: 'Tk 180', emoji: '🍪' },
+        { name: 'Malai Chap Bread', price: 'Tk 60', emoji: '🥖' },
+      ],
+      mapAddress: 'Tangail Sadar, near Bus Stand',
+    },
   },
   electronics: {
     name: 'ডিজিটাল ওয়ার্ল্ড',
@@ -69,6 +132,18 @@ const SHOPS: Record<ShopKind, ShopConfig> = {
       { name: 'টাইপ-সি ক্যাবল', price: '৳২৫০', emoji: '🔗' },
     ],
     mapAddress: 'টাঙ্গাইল সদর, নিউ মার্কেট রোড',
+    en: {
+      name: 'Digital World',
+      tagline: 'Genuine products, genuine warranty',
+      categories: ['Mobile', 'Charger', 'Earphones', 'Power bank', 'Accessories'],
+      products: [
+        { name: 'Wireless Earbuds', price: 'Tk 1,800', emoji: '🎧' },
+        { name: 'Fast Charger 33W', price: 'Tk 950', emoji: '🔌' },
+        { name: 'Power Bank 10000mAh', price: 'Tk 1,500', emoji: '🔋' },
+        { name: 'Type-C Cable', price: 'Tk 250', emoji: '🔗' },
+      ],
+      mapAddress: 'Tangail Sadar, New Market Road',
+    },
   },
   grocery: {
     name: 'সবুজ মুদি দোকান',
@@ -83,6 +158,18 @@ const SHOPS: Record<ShopKind, ShopConfig> = {
       { name: 'লাল মসুর ১ কেজি', price: '৳১৩৫', emoji: '🫘' },
     ],
     mapAddress: 'টাঙ্গাইল সদর, কাঁচাবাজার রোড',
+    en: {
+      name: 'Sobuj Grocery Store',
+      tagline: 'Everything for home in one shop',
+      categories: ['Rice & lentils', 'Oil & ghee', 'Spices', 'Soap', 'Biscuits'],
+      products: [
+        { name: 'Mustard Oil 1 litre', price: 'Tk 220', emoji: '🫒' },
+        { name: 'Flour 2 kg', price: 'Tk 110', emoji: '🌾' },
+        { name: 'Mixed Spices 500 g', price: 'Tk 160', emoji: '🧂' },
+        { name: 'Red Lentils 1 kg', price: 'Tk 135', emoji: '🫘' },
+      ],
+      mapAddress: 'Tangail Sadar, Kachabazar Road',
+    },
   },
 };
 
@@ -94,9 +181,10 @@ type Props = {
 };
 
 function StatusBar({ accent }: { accent: string }) {
+  const { t } = useLanguage();
   return (
     <div className="flex items-center justify-between px-5 pt-3 pb-1 text-[10px] font-semibold" style={{ color: accent }}>
-      <span>৯:৪১</span>
+      <span>{t('৯:৪১', '9:41')}</span>
       <div className="flex items-center gap-1">
         <div className="flex h-2 items-end gap-[1.5px]">
           <div className="w-[2.5px] h-[4px] rounded-sm" style={{ background: accent }} />
@@ -111,7 +199,7 @@ function StatusBar({ accent }: { accent: string }) {
   );
 }
 
-function Header({ shop }: { shop: ShopConfig }) {
+function Header({ shop }: { shop: ResolvedShop }) {
   return (
     <div className="flex items-center gap-2.5 px-4 pt-2 pb-3">
       <div
@@ -128,7 +216,8 @@ function Header({ shop }: { shop: ShopConfig }) {
   );
 }
 
-function ProductCard({ shop, p }: { shop: ShopConfig; p: { name: string; price: string; emoji: string } }) {
+function ProductCard({ shop, p }: { shop: ResolvedShop; p: { name: string; price: string; emoji: string } }) {
+  const { t } = useLanguage();
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-2">
       <div
@@ -146,14 +235,15 @@ function ProductCard({ shop, p }: { shop: ShopConfig; p: { name: string; price: 
           className="rounded-md px-1.5 py-0.5 text-[7.5px] font-bold"
           style={{ background: shop.accent, color: '#06263d' }}
         >
-          অর্ডার
+          {t('অর্ডার', 'Order')}
         </span>
       </div>
     </div>
   );
 }
 
-function HomeScreen({ shop }: { shop: ShopConfig }) {
+function HomeScreen({ shop }: { shop: ResolvedShop }) {
+  const { t } = useLanguage();
   return (
     <>
       <Header shop={shop} />
@@ -162,12 +252,12 @@ function HomeScreen({ shop }: { shop: ShopConfig }) {
           className="rounded-2xl p-3.5"
           style={{ background: `linear-gradient(135deg, ${shop.accent}26, ${shop.accent}0d)`, border: `1px solid ${shop.accent}40` }}
         >
-          <p className="text-[12px] font-bold text-navy-900">স্বাগতম! 🎉</p>
+          <p className="text-[12px] font-bold text-navy-900">{t('স্বাগতম! 🎉', 'Welcome! 🎉')}</p>
           <p className="mt-0.5 text-[9px] leading-relaxed text-navy-900/60">
-            অনলাইনে দেখে নিন, ডোরস্টেপে বুক করুন। ফ্রি হোম ডেলিভারি টাঙ্গাইল শহরে।
+            {t('অনলাইনে দেখে নিন, ডোরস্টেপে বুক করুন। ফ্রি হোম ডেলিভারি টাঙ্গাইল শহরে।', 'Look online, book at your doorstep. Free home delivery in Tangail town.')}
           </p>
         </div>
-        <p className="mt-3 text-[10px] font-bold text-navy-900/70">ক্যাটাগরি</p>
+        <p className="mt-3 text-[10px] font-bold text-navy-900/70">{t('ক্যাটাগরি', 'Categories')}</p>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
           {shop.categories.map((c) => (
             <span
@@ -178,7 +268,7 @@ function HomeScreen({ shop }: { shop: ShopConfig }) {
             </span>
           ))}
         </div>
-        <p className="mt-3 text-[10px] font-bold text-navy-900/70">জনপ্রিয় পণ্য</p>
+        <p className="mt-3 text-[10px] font-bold text-navy-900/70">{t('জনপ্রিয় পণ্য', 'Popular products')}</p>
         <div className="mt-1.5 grid grid-cols-2 gap-2">
           {shop.products.slice(0, 2).map((p) => (
             <ProductCard key={p.name} shop={shop} p={p} />
@@ -189,14 +279,15 @@ function HomeScreen({ shop }: { shop: ShopConfig }) {
   );
 }
 
-function ProductsScreen({ shop }: { shop: ShopConfig }) {
+function ProductsScreen({ shop }: { shop: ResolvedShop }) {
+  const { t } = useLanguage();
   return (
     <>
       <Header shop={shop} />
       <div className="px-4">
         <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
           <span className="text-[10px]">🔍</span>
-          <span className="text-[9px] text-navy-900/40">পণ্য খুঁজুন...</span>
+          <span className="text-[9px] text-navy-900/40">{t('পণ্য খুঁজুন...', 'Search products...')}</span>
         </div>
         <div className="mt-2 flex gap-1.5 overflow-hidden">
           {shop.categories.slice(0, 3).map((c, i) => (
@@ -223,7 +314,8 @@ function ProductsScreen({ shop }: { shop: ShopConfig }) {
   );
 }
 
-function WhatsAppScreen({ shop }: { shop: ShopConfig }) {
+function WhatsAppScreen({ shop }: { shop: ResolvedShop }) {
+  const { t } = useLanguage();
   return (
     <>
       <div
@@ -233,36 +325,37 @@ function WhatsAppScreen({ shop }: { shop: ShopConfig }) {
         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/20 text-sm">🏪</div>
         <div>
           <p className="text-[11px] font-bold text-navy-900">{shop.name}</p>
-          <p className="text-[8px] text-[#25D366]">অনলাইন</p>
+          <p className="text-[8px] text-[#25D366]">{t('অনলাইন', 'Online')}</p>
         </div>
         <span className="ml-auto text-[10px]">📞</span>
       </div>
       <div className="space-y-2 px-3 pt-2">
         <div className="max-w-[80%] rounded-xl rounded-tl-sm bg-slate-100 p-2.5">
           <p className="text-[9px] leading-relaxed text-navy-900/85">
-            আসসালামু আলাইকুম। আপনার দোকানের {shop.products[0].name} আছে কি?
+            {t(`আসসালামু আলাইকুম। আপনার দোকানের ${shop.products[0].name} আছে কি?`, `Hello. Do you have ${shop.products[0].name} in your shop?`)}
           </p>
-          <p className="mt-0.5 text-right text-[7px] text-navy-900/35">৯:৩২ এ.এম.</p>
+          <p className="mt-0.5 text-right text-[7px] text-navy-900/35">{t('৯:৩২ এ.এম.', '9:32 AM')}</p>
         </div>
         <div className="ml-auto max-w-[80%] rounded-xl rounded-tr-sm bg-[#DCF8C6] p-2.5">
           <p className="text-[9px] leading-relaxed text-navy-900/90">
-            ওয়ালাইকুম সালাম। জি আছে! আজকেই পাঠিয়ে দেব। মোট: {shop.products[0].price}
+            {t(`ওয়ালাইকুম সালাম। জি আছে! আজকেই পাঠিয়ে দেব। মোট: ${shop.products[0].price}`, `Hello. Yes, we do! We will send it today. Total: ${shop.products[0].price}`)}
           </p>
-          <p className="mt-0.5 text-right text-[7px] text-navy-900/40">৯:৩৪ এ.এম.</p>
+          <p className="mt-0.5 text-right text-[7px] text-navy-900/40">{t('৯:৩৪ এ.এম.', '9:34 AM')}</p>
         </div>
         <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-slate-100 p-2.5">
-          <p className="text-[9px] leading-relaxed text-navy-900/85">ঠিক আছে, অর্ডার কনফার্ম! 🎉</p>
-          <p className="mt-0.5 text-right text-[7px] text-navy-900/35">৯:৩৫ এ.এম.</p>
+          <p className="text-[9px] leading-relaxed text-navy-900/85">{t('ঠিক আছে, অর্ডার কনফার্ম! 🎉', 'OK, order confirmed! 🎉')}</p>
+          <p className="mt-0.5 text-right text-[7px] text-navy-900/35">{t('৯:৩৫ এ.এম.', '9:35 AM')}</p>
         </div>
         <div className="rounded-full border border-slate-300 bg-slate-50 px-3 py-2">
-          <p className="text-[8.5px] text-navy-900/40">মেসেজ লিখুন...</p>
+          <p className="text-[8.5px] text-navy-900/40">{t('মেসেজ লিখুন...', 'Type a message...')}</p>
         </div>
       </div>
     </>
   );
 }
 
-function MapScreen({ shop }: { shop: ShopConfig }) {
+function MapScreen({ shop }: { shop: ResolvedShop }) {
+  const { t } = useLanguage();
   return (
     <>
       <Header shop={shop} />
@@ -299,7 +392,7 @@ function MapScreen({ shop }: { shop: ShopConfig }) {
             </div>
           </div>
           <div className="absolute bottom-2 left-2 rounded-lg bg-white/90 px-2 py-1 text-[8px] text-navy-900/80">
-            🕐 প্রতিদিন সকাল ৯টা - রাত ৯টা
+            {t('🕐 প্রতিদিন সকাল ৯টা - রাত ৯টা', '🕐 Every day 9am - 9pm')}
           </div>
         </div>
         <div className="mt-2.5 rounded-xl border border-slate-200 bg-white p-3">
@@ -310,10 +403,10 @@ function MapScreen({ shop }: { shop: ShopConfig }) {
               className="flex-1 rounded-lg py-1.5 text-center text-[8.5px] font-bold"
               style={{ background: shop.accent, color: '#06263d' }}
             >
-              🧭 রাস্তা দেখুন
+              {t('🧭 রাস্তা দেখুন', '🧭 Directions')}
             </span>
             <span className="flex-1 rounded-lg border border-slate-300 py-1.5 text-center text-[8.5px] text-navy-900/75">
-              📞 কল করুন
+              {t('📞 কল করুন', '📞 Call')}
             </span>
           </div>
         </div>
@@ -322,7 +415,8 @@ function MapScreen({ shop }: { shop: ShopConfig }) {
   );
 }
 
-function PaymentScreen({ shop }: { shop: ShopConfig }) {
+function PaymentScreen({ shop }: { shop: ResolvedShop }) {
+  const { t } = useLanguage();
   return (
     <>
       <Header shop={shop} />
@@ -331,7 +425,7 @@ function PaymentScreen({ shop }: { shop: ShopConfig }) {
           className="rounded-2xl p-3"
           style={{ background: `linear-gradient(135deg, ${shop.accent}26, ${shop.accent}0d)`, border: `1px solid ${shop.accent}40` }}
         >
-          <p className="text-[9px] text-navy-900/60">অর্ডার সামারি</p>
+          <p className="text-[9px] text-navy-900/60">{t('অর্ডার সামারি', 'Order summary')}</p>
           <div className="mt-1.5 space-y-1">
             {shop.products.slice(0, 3).map((p) => (
               <div key={p.name} className="flex justify-between text-[8.5px]">
@@ -341,16 +435,16 @@ function PaymentScreen({ shop }: { shop: ShopConfig }) {
             ))}
           </div>
           <div className="mt-2 flex justify-between border-t border-slate-300 pt-1.5 text-[10px] font-bold">
-            <span>সর্বমোট</span>
-            <span style={{ color: shop.accent }}>৳২,০৩০</span>
+            <span>{t('সর্বমোট', 'Total')}</span>
+            <span style={{ color: shop.accent }}>{t('৳২,০৩০', 'Tk 2,030')}</span>
           </div>
         </div>
-        <p className="mt-3 text-[10px] font-bold text-navy-900/70">পেমেন্ট মাধ্যম</p>
+        <p className="mt-3 text-[10px] font-bold text-navy-900/70">{t('পেমেন্ট মাধ্যম', 'Payment method')}</p>
         <div className="mt-1.5 space-y-1.5">
           {[
-            { name: 'বিকাশ', color: '#E2136E', emoji: '📱' },
-            { name: 'নগদ', color: '#F6921E', emoji: '💳' },
-            { name: 'ক্যাশ অন ডেলিভারি', color: '#6BCB77', emoji: '💵' },
+            { name: t('বিকাশ', 'bKash'), color: '#E2136E', emoji: '📱' },
+            { name: t('নগদ', 'Nagad'), color: '#F6921E', emoji: '💳' },
+            { name: t('ক্যাশ অন ডেলিভারি', 'Cash on delivery'), color: '#6BCB77', emoji: '💵' },
           ].map((m, i) => (
             <div
               key={m.name}
@@ -375,14 +469,15 @@ function PaymentScreen({ shop }: { shop: ShopConfig }) {
           className="mt-3 w-full rounded-xl py-2.5 text-center text-[10px] font-bold"
           style={{ background: shop.accent, color: '#06263d' }}
         >
-          অর্ডার কনফার্ম করুন
+          {t('অর্ডার কনফার্ম করুন', 'Confirm order')}
         </button>
       </div>
     </>
   );
 }
 
-function OrderScreen({ shop }: { shop: ShopConfig }) {
+function OrderScreen({ shop }: { shop: ResolvedShop }) {
+  const { t } = useLanguage();
   return (
     <>
       <Header shop={shop} />
@@ -394,17 +489,17 @@ function OrderScreen({ shop }: { shop: ShopConfig }) {
           >
             ✅
           </div>
-          <p className="mt-2 text-[12px] font-bold text-navy-900">অর্ডার সফল হয়েছে!</p>
-          <p className="mt-0.5 text-[8.5px] text-navy-900/55">অর্ডার নম্বর: #{shop.name.length}৪২৯</p>
+          <p className="mt-2 text-[12px] font-bold text-navy-900">{t('অর্ডার সফল হয়েছে!', 'Order placed!')}</p>
+          <p className="mt-0.5 text-[8.5px] text-navy-900/55">{t('অর্ডার নম্বর', 'Order no.')}: #{shop.name.length}{t('৪২৯', '429')}</p>
         </div>
         <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3">
-          <p className="text-[9px] font-bold text-navy-900/80">অর্ডার স্ট্যাটাস</p>
+          <p className="text-[9px] font-bold text-navy-900/80">{t('অর্ডার স্ট্যাটাস', 'Order status')}</p>
           <div className="mt-2 space-y-2">
             {[
-              { label: 'অর্ডার প্লেস হয়েছে', done: true },
-              { label: 'দোকানে প্রস্তুত হচ্ছে', done: true },
-              { label: 'ডেলিভারিতে আসছে', done: false },
-              { label: 'ডেলিভারি সম্পন্ন', done: false },
+              { label: t('অর্ডার প্লেস হয়েছে', 'Order placed'), done: true },
+              { label: t('দোকানে প্রস্তুত হচ্ছে', 'Being prepared at the shop'), done: true },
+              { label: t('ডেলিভারিতে আসছে', 'Out for delivery'), done: false },
+              { label: t('ডেলিভারি সম্পন্ন', 'Delivered'), done: false },
             ].map((s, i) => (
               <div key={s.label} className="flex items-center gap-2">
                 <div
@@ -421,7 +516,7 @@ function OrderScreen({ shop }: { shop: ShopConfig }) {
         </div>
         <div className="mt-3 rounded-xl p-3" style={{ background: 'rgba(37,211,102,0.1)', border: '1px solid rgba(37,211,102,0.3)' }}>
           <p className="text-[8.5px] leading-relaxed text-navy-900/75">
-            ডেলিভারি আপডেট পেতে WhatsApp-এ মেসেজ করুন।
+            {t('ডেলিভারি আপডেট পেতে WhatsApp-এ মেসেজ করুন।', 'Message on WhatsApp for delivery updates.')}
           </p>
         </div>
       </div>
@@ -430,7 +525,8 @@ function OrderScreen({ shop }: { shop: ShopConfig }) {
 }
 
 export default function PhoneMockup({ screen, shop = 'fashion', className = '', style }: Props) {
-  const cfg = SHOPS[shop];
+  const { lang } = useLanguage();
+  const cfg = resolveShop(SHOPS[shop], lang);
   return (
     <div
       className={`relative rounded-[2.2rem] border-[3px] border-slate-300 bg-gradient-to-b from-navy-800 to-navy-950 p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55),0_0_60px_rgba(0,180,216,0.12)] ${className}`}

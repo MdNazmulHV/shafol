@@ -13,7 +13,9 @@ export function waLink(message?: string): string {
 export const FOUNDER_NAME = 'মোঃ নাজমুল হাসান ভূঁইয়া';
 export const FOUNDER_NAME_EN = 'Md. Nazmul Hasan Bhuiyan';
 export const ADDRESS = 'টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ';
+export const ADDRESS_EN = 'Tangail Sadar, Tangail, Bangladesh';
 export const HOURS = 'প্রতিদিন সকাল ৯টা - রাত ৯টা';
+export const HOURS_EN = 'Every day 9am - 9pm';
 
 export const STAT_TOTAL = 300;
 export const STAT_NO_SITE = 249;
