@@ -99,16 +99,16 @@ export default function Terms() {
         <div className="mt-14 space-y-4">
           {SECTIONS.map((s, i) => (
             <Reveal key={s.title} delay={i * 50} clip={i % 2 === 0}>
-              <div className="rounded-2xl border border-slate-200 bg-white p-7">
-                <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-100 text-sm font-bold text-aqua-700">
+              <div className="rounded-2xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900">
+                <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900 dark:text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-100 text-sm font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300">
                     {i + 1}
                   </span>
                   {s.title}
                 </h2>
                 <div className="mt-4 space-y-3 pl-11">
                   {s.body.map((p, pi) => (
-                    <p key={pi} className="text-[15.5px] leading-relaxed text-navy-900/65">
+                    <p key={pi} className="text-[15.5px] leading-relaxed text-navy-900/65 dark:text-slate-300">
                       {p}
                     </p>
                   ))}
@@ -120,7 +120,7 @@ export default function Terms() {
 
         <Reveal delay={200}>
           <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/8 p-8 text-center">
-            <p className="text-lg font-semibold">শর্ত নিয়ে প্রশ্ন আছে?</p>
+            <p className="text-lg font-semibold dark:text-white">শর্ত নিয়ে প্রশ্ন আছে?</p>
             <a
               href={waLink('আমার শর্তাবলি সম্পর্কে একটি প্রশ্ন আছে।')}
               target="_blank"
