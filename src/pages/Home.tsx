@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { MessageCircle, ShieldCheck, Clock, BadgeCheck, Smartphone } from 'lucide-react';
+import { MessageCircle, BadgeCheck, Smartphone, ArrowRight } from 'lucide-react';
 import CountUp from '@/components/CountUp';
 import PhoneMockup from '@/components/PhoneMockup';
 import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
-import { waLink, toBn, formatBnPrice } from '@/constants';
+import { waLink, formatBnPrice } from '@/constants';
 
 const STEPS = [
   {
@@ -40,24 +40,22 @@ export default function Home() {
       <section className="bg-white pb-16 pt-32 md:pt-36">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-aqua-200 bg-aqua-50 px-4 py-1.5 text-sm font-semibold text-aqua-700">
-                টাঙ্গাইলের দোকানের জন্য ওয়েবসাইট
-              </span>
-            </Reveal>
-            <h1 className="mt-6 text-4xl font-bold leading-[1.25] text-navy-900 md:text-[3.4rem] md:leading-[1.2]">
-              আগে <span className="text-aqua-600">ফ্রি ডেমো</span> দেখুন, পছন্দ হলে তবেই টাকা দিন।
+            <h1 className="text-4xl font-bold leading-[1.25] text-navy-900 md:text-[3.4rem] md:leading-[1.2]">
+              আপনার দোকানের <span className="text-aqua-600">সুন্দর</span> ওয়েবসাইট বানাই।
             </h1>
             <Reveal delay={240}>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-900/65 md:text-xl">
-                আপনার দোকানের নাম বলুন, ৪৮ ঘণ্টার মধ্যে আসল দোকানের মতো একটি ওয়েবসাইট ডেমো বানিয়ে
-                WhatsApp-এ পাঠাব। পছন্দ হলে তবেই টাকা দিবেন — না হলে দিতে হবে না।
+                আমরা ওয়েবসাইট বানাই। আমাদের করা ওয়েবসাইটগুলো নিচে দেখুন।
               </p>
             </Reveal>
             <Reveal delay={360}>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-                <Link to="/free-demo" className="btn-aqua rounded-2xl px-8 py-4 text-center text-lg font-bold">
-                  ফ্রি ডেমো নিন
+                <Link
+                  to="/work"
+                  className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-lg font-bold"
+                >
+                  আমাদের কাজ দেখুন
+                  <ArrowRight size={22} />
                 </Link>
                 <a
                   href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
@@ -70,32 +68,11 @@ export default function Home() {
                 </a>
               </div>
             </Reveal>
-            <Reveal delay={480}>
-              <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-navy-900/55">
-                <span className="flex items-center gap-2">
-                  <ShieldCheck size={18} className="text-aqua-600" /> কোনো অগ্রিম টাকা নেই
-                </span>
-                <span className="flex items-center gap-2">
-                  <Clock size={18} className="text-aqua-600" /> ৪৮ ঘণ্টায় ডেমো
-                </span>
-                <span className="flex items-center gap-2">
-                  <BadgeCheck size={18} className="text-aqua-600" /> বিকাশ / নগদ / ক্যাশ
-                </span>
-              </div>
-            </Reveal>
           </div>
 
           <Reveal delay={300} direction="none">
             <div className="relative mx-auto w-fit">
               <PhoneMockup screen="home" shop="fashion" className="w-[280px] md:w-[320px]" />
-              <div className="absolute -left-8 top-16 hidden rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm md:block">
-                <p className="text-xs text-navy-900/50">আজকের অর্ডার</p>
-                <p className="text-xl font-bold text-aqua-600">{toBn(12)} টি</p>
-              </div>
-              <div className="absolute -right-6 bottom-24 hidden rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm md:block">
-                <p className="text-xs text-navy-900/50">WhatsApp উত্তর</p>
-                <p className="text-xl font-bold text-[#25D366]">{toBn(5)} মিনিটে</p>
-              </div>
             </div>
           </Reveal>
         </div>
