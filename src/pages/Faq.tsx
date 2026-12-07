@@ -40,8 +40,8 @@ const FAQS = [
     en: { q: 'What if I do not have product photos?', a: 'No problem. Send us photos taken on your phone and we will clean them up and arrange them. In the Premium package we come to your shop and take professional photos. You can also start with just names and prices, and add photos later.' },
   },
   {
-    bn: { q: 'WhatsApp-এ অর্ডার মানে কী? কীভাবে কাজ করে?', a: 'কাস্টমার আপনার ওয়েবসাইটে পণ্য দেখে "অর্ডার করুন" বাটনে চাপলে আপনার WhatsApp-এ সরাসরি মেসেজ আসবে — কোন পণ্য চায় তা লেখা অবস্থায়। আপনি উত্তর দিয়ে অর্ডার কনফার্ম করবেন। কোনো মাঝখানের অ্যাপ বা কমিশন নেই।' },
-    en: { q: 'What does WhatsApp order mean? How does it work?', a: 'When a customer sees a product on your website and taps the "Order" button, a message comes straight to your WhatsApp — with which product they want. You reply and confirm the order. There is no middleman app and no commission.' },
+    bn: { q: 'WhatsApp-এ অর্ডার মানে কী? কীভাবে কাজ করে?', a: 'কাস্টমার আপনার ওয়েবসাইটে পণ্য দেখে "অর্ডার করুন" বাটনে চাপলে আপনার WhatsApp-এ সরাসরি মেসেজ আসবে — কোন পণ্য চায় তা লেখা অবস্থায়। আপনি মেসেজে উত্তর দেবেন। কোনো মাঝখানের অ্যাপ বা কমিশন নেই।' },
+    en: { q: 'What does WhatsApp order mean? How does it work?', a: 'When a customer sees a product on your website and taps the "Order" button, a message comes straight to your WhatsApp — with which product they want. You reply to the message. There is no middleman app and no commission.' },
   },
   {
     bn: { q: 'স্মার্টফোন বা কম্পিউটার না থাকলে কি করব?', a: 'স্মার্টফোন থাকলেই যথেষ্ট — বেশিরভাগ কাজ আমরাই করব। ওয়েবসাইট কাস্টমার মোবাইলেই দেখবে। কম্পিউটার লাগবেই না। আপনাকে শুধু WhatsApp-এ ছবি-তথ্য পাঠাতে হবে, বাকি সব আমরা সামলাব।' },
