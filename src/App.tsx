@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import ScrollToTop from '@/components/ScrollToTop';
+import { useLanguage } from '@/hooks/useLanguage';
 import Home from '@/pages/Home';
 
 const Services = lazy(() => import('@/pages/Services'));
@@ -20,9 +21,13 @@ function PageFallback() {
 }
 
 export default function App() {
+  const { lang } = useLanguage();
   return (
-    <div className="font-bengali bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900">
-      <ScrollToTop />
+    <div
+      className={`${
+        lang === 'en' ? 'font-inter' : 'font-bengali'
+      } bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900`}
+    >      <ScrollToTop />
       <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route element={<Layout />}>

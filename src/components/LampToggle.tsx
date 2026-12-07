@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from '@/hooks/useTheme';
+import { useLanguage } from '@/hooks/useLanguage';
 
 /**
  * Hanging lamp theme toggle with real pendulum physics.
@@ -13,6 +14,7 @@ import { useTheme } from '@/hooks/useTheme';
  */
 export default function LampToggle() {
   const { dark, toggle } = useTheme();
+  const { t } = useLanguage();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const physRef = useRef({ angle: 0, velocity: 0, last: 0 });
   const reducedRef = useRef(false);
@@ -53,7 +55,7 @@ export default function LampToggle() {
     <button
       type="button"
       onClick={pull}
-      aria-label={dark ? 'লাইট মোড চালু করুন' : 'ডার্ক মোড চালু করুন'}
+      aria-label={dark ? t('লাইট মোড চালু করুন', 'Switch to light mode') : t('ডার্ক মোড চালু করুন', 'Switch to dark mode')}
       title={dark ? 'লাইট মোড' : 'ডার্ক মোড'}
       className="relative flex h-16 w-12 shrink-0 items-start justify-center rounded-xl transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-aqua-500 dark:hover:bg-white/10"
     >

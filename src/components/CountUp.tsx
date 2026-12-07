@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { toBn } from '@/constants';
+import { useLanguage } from '@/hooks/useLanguage';
 
 type CountUpProps = {
   end: number;
@@ -7,7 +8,6 @@ type CountUpProps = {
   className?: string;
   prefix?: string;
   suffix?: string;
-  useBnDigits?: boolean;
 };
 
 export default function CountUp({
@@ -16,11 +16,11 @@ export default function CountUp({
   className = '',
   prefix = '',
   suffix = '',
-  useBnDigits = true,
 }: CountUpProps) {
   const [value, setValue] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
+  const { lang } = useLanguage();
 
   useEffect(() => {
     const start = performance.now();
@@ -34,7 +34,7 @@ export default function CountUp({
     return () => cancelAnimationFrame(raf);
   }, [end, duration]);
 
-  const display = useBnDigits ? toBn(value) : String(value);
+  const display = lang === 'bn' ? toBn(value) : String(value);
 
   return (
     <span ref={ref} className={className}>
