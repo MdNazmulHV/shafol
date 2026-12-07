@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, BadgeCheck, Smartphone, ArrowRight } from 'lucide-react';
 import CountUp from '@/components/CountUp';
-import PhoneMockup from '@/components/PhoneMockup';
+import BrowserMockup from '@/components/BrowserMockup';
+import { ELS_URL } from '@/components/ElsShowcase';
 import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
 import Reveal from '@/components/Reveal';
@@ -35,6 +37,8 @@ const STATS = [
 
 export default function Home() {
   const { t, num, price } = useLanguage();
+  const [shopName, setShopName] = useState('');
+  const previewName = shopName.trim() || 'English Language Society';
 
   return (
     <>
@@ -42,15 +46,30 @@ export default function Home() {
       <section className="bg-white pb-16 pt-32 transition-colors dark:bg-navy-950 md:pt-36">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>
-            <h1 className="text-4xl font-bold leading-[1.25] text-navy-900 dark:text-white md:text-[3.4rem] md:leading-[1.2]">
-              {t('আপনার দোকানের ', 'We build a ')}
-              <span className="text-aqua-600">{t('সুন্দর', 'beautiful')}</span>
-              {t(' ওয়েবসাইট বানাই।', ' website for your shop.')}
+            <h1 className="text-4xl font-bold leading-[1.2] text-navy-900 dark:text-white md:text-[3.4rem] md:leading-[1.2]">
+              {t('অদৃশ্য দোকান, এবার ', 'Invisible shops, now ')}
+              <span className="text-aqua-600">{t('অনলাইনে।', 'online.')}</span>
             </h1>
             <Reveal delay={240}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-900/65 dark:text-slate-300 md:text-xl">
-                {t('আমরা ওয়েবসাইট বানাই। আমাদের করা ওয়েবসাইটগুলো নিচে দেখুন।', 'We build websites. See the websites we have made below.')}
+              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-navy-900/55 dark:text-slate-400">
+                {t('১টি আসল ওয়েবসাইট বানানো হয়েছে: ELS, elsmbstu.qzz.io', '1 real website built: ELS, elsmbstu.qzz.io')}
               </p>
+            </Reveal>
+            <Reveal delay={300}>
+              <div className="mt-6 max-w-md">
+                <label htmlFor="shop-name" className="sr-only">
+                  {t('আপনার দোকানের নাম', 'Your shop name')}
+                </label>
+                <input
+                  id="shop-name"
+                  type="text"
+                  value={shopName}
+                  maxLength={40}
+                  onChange={(e) => setShopName(e.target.value)}
+                  placeholder={t('আপনার দোকানের নাম লিখুন', 'Type your shop name')}
+                  className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-navy-900 outline-none transition placeholder:text-navy-900/40 focus:border-aqua-500 focus:ring-2 focus:ring-aqua-500/20 dark:border-white/15 dark:bg-navy-900 dark:text-white dark:placeholder:text-slate-500"
+                />
+              </div>
             </Reveal>
             <Reveal delay={360}>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
@@ -75,8 +94,41 @@ export default function Home() {
           </div>
 
           <Reveal delay={300} direction="none">
-            <div className="relative mx-auto w-fit">
-              <PhoneMockup screen="home" shop="fashion" className="w-[280px] md:w-[320px]" />
+            <div className="relative mx-auto w-full max-w-[640px]">
+              <BrowserMockup
+                url="elsmbstu.qzz.io"
+                href={ELS_URL}
+                siteName={previewName}
+                linkLabel={t('ELS-এর লাইভ ওয়েবসাইট খুলুন', 'Open the live ELS website')}
+              >
+                <div className="bg-gradient-to-br from-navy-900 via-navy-800 to-[#0E4A5E] px-6 py-10 text-center md:py-12">
+                  <p className="text-xl font-bold leading-snug text-white md:text-2xl">
+                    Learn English, <span className="text-aqua-300">Access the World.</span>
+                  </p>
+                  <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-slate-300">
+                    {t('এমবিএসটিইউর ইংলিশ ক্লাব, সবার জন্য ফ্রি।', 'The English club of MBSTU, free for everyone.')}
+                  </p>
+                  <div className="mt-6 flex items-center justify-center gap-6 text-center">
+                    <div>
+                      <p className="text-lg font-bold text-white">{num(2018)}</p>
+                      <p className="text-[11px] text-slate-400">{t('সালে প্রতিষ্ঠিত', 'Founded')}</p>
+                    </div>
+                    <div className="h-8 w-px bg-white/15" />
+                    <div>
+                      <p className="text-lg font-bold text-white">{num(14)}</p>
+                      <p className="text-[11px] text-slate-400">{t('ফ্রি লেসন', 'Free lessons')}</p>
+                    </div>
+                    <div className="h-8 w-px bg-white/15" />
+                    <div>
+                      <p className="text-lg font-bold text-white">{num(30)}</p>
+                      <p className="text-[11px] text-slate-400">{t('ইভেন্ট', 'Events')}</p>
+                    </div>
+                  </div>
+                </div>
+              </BrowserMockup>
+              <p className="mt-4 text-center text-sm text-navy-900/50 dark:text-slate-400">
+                {t('English Language Society, MBSTU: আমাদের বানানো ওয়েবসাইট। লাইভ দেখুন।', 'English Language Society, MBSTU: a website we built. See it live.')}
+              </p>
             </div>
           </Reveal>
         </div>
