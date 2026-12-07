@@ -79,7 +79,7 @@ export default function Header() {
             href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-11 w-11 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366] transition-all hover:bg-[#25D366]/20 md:flex"
+            className="hidden h-12 w-12 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366] transition-all hover:bg-[#25D366]/20 md:flex"
             aria-label="WhatsApp-এ মেসেজ করুন"
           >
             <MessageCircle size={22} />
@@ -87,7 +87,7 @@ export default function Header() {
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 lg:hidden"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 lg:hidden"
             aria-label={open ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
             aria-expanded={open}
           >

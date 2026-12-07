@@ -34,7 +34,7 @@ export default function Footer() {
               href={waLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 px-4 py-2.5 font-semibold text-[#25D366] transition-colors hover:bg-[#25D366]/20"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 px-4 py-3.5 font-semibold text-[#25D366] transition-colors hover:bg-[#25D366]/20"
             >
               <MessageCircle size={18} />
               {WHATSAPP_DISPLAY}
@@ -43,7 +43,7 @@ export default function Footer() {
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/10 px-4 py-2.5 font-semibold text-[#1877F2] transition-colors hover:bg-[#1877F2]/20"
+              className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/10 px-4 py-3.5 font-semibold text-[#1877F2] transition-colors hover:bg-[#1877F2]/20"
             >
               <Facebook size={18} />
               ফেসবুক পেজ

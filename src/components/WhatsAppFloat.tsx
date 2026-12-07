@@ -72,7 +72,7 @@ export default function WhatsAppFloat() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="বন্ধ করুন"
-              className="rounded-full p-1 transition-colors hover:bg-white/15"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/15"
             >
               <X size={18} />
             </button>
