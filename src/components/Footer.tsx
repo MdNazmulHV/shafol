@@ -23,7 +23,7 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-slate-200 bg-slate-50">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-aqua-400/60 to-transparent" />
-      <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-28 pt-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo size={46} />
