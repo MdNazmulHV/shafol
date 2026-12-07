@@ -16,7 +16,7 @@ const Terms = lazy(() => import('@/pages/Terms'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
 function PageFallback() {
-  return <div className="min-h-[70vh] bg-white" />;
+  return <div className="min-h-[70vh] bg-white dark:bg-navy-950" />;
 }
 
 export default function App() {
