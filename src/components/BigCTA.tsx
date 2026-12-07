@@ -11,7 +11,7 @@ type Props = {
 
 export default function BigCTA({
   title = 'আপনার দোকানের ওয়েবসাইট আজই শুরু করুন',
-  subtitle = 'আগে ফ্রি ডেমো দেখুন। পছন্দ হলে তবেই টাকা দিন — কোনো ঝুঁকি নেই।',
+  subtitle = 'আমাদের করা ওয়েবসাইটগুলো দেখুন।',
   showFacebook = false,
 }: Props) {
   return (

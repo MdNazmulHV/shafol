@@ -107,7 +107,7 @@ export default function Footer() {
             </ul>
             <div className="mt-6 rounded-2xl border border-aqua-200 bg-aqua-50 p-4 dark:border-aqua-400/25 dark:bg-aqua-400/10">
               <p className="text-sm leading-relaxed text-navy-900/65 dark:text-slate-300">
-                পছন্দ না হলে টাকা দিতে হবে না। প্রথমে ফ্রি ডেমো দেখুন।
+                আমরা ওয়েবসাইট বানাই। আমাদের করা কাজগুলো দেখুন।
               </p>
             </div>
           </div>

@@ -79,7 +79,7 @@ export default function WhatsAppFloat() {
           </div>
           <div className="bg-[#ECE5DD] px-4 py-4 dark:bg-navy-950">
             <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
-              আসসালামু আলাইকুম! আপনার দোকানের নামটা লিখে পাঠান — ৪৮ ঘণ্টায় ফ্রি ডেমো বানিয়ে দেবো।
+              আসসালামু আলাইকুম! আপনার দোকানের নামটা লিখে পাঠান।
             </div>
             <p className="mt-2 text-right text-xs text-navy-900/40 dark:text-slate-500">
               {new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })}
