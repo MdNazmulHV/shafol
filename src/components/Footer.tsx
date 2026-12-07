@@ -28,7 +28,7 @@ export default function Footer() {
           <div>
             <Logo size={46} />
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-navy-900/60">
-              টাঙ্গাইলের দোকান-বাজারকে অনলাইনে আনাই আমাদের কাজ। আগে ফ্রি ডেমো দেখুন, পছন্দ হলে তবেই টাকা দিন।
+              আমরা ওয়েবসাইট বানাই। আমাদের করা ওয়েবসাইটগুলো দেখুন।
             </p>
             <a
               href={waLink()}
