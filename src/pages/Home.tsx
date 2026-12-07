@@ -132,6 +132,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ================= MOTTO STRIP ================= */}
+      <section className="bg-aqua-400 px-5 py-6 text-center md:py-8">
+        <p className="text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
+          {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
+        </p>
+      </section>
+
       {/* ================= STATS STRIP ================= */}
       <section className="border-y border-slate-200 bg-slate-50 py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 text-center lg:grid-cols-3 lg:px-8">
