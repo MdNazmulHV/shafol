@@ -55,11 +55,6 @@ export default function Home() {
             {t('অদৃশ্য দোকান, এবার ', 'Invisible shops, now ')}
             <span className="text-aqua-400">{t('অনলাইনে।', 'online.')}</span>
           </h1>
-          <Reveal delay={240}>
-            <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/70">
-              {t('১টি আসল ওয়েবসাইট বানানো হয়েছে: ELS, elsmbstu.qzz.io', '1 real website built: ELS, elsmbstu.qzz.io')}
-            </p>
-          </Reveal>
           <Reveal delay={300}>
             <div className="mx-auto mt-6 max-w-md">
               <label htmlFor="shop-name" className="sr-only">
