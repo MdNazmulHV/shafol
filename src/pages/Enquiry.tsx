@@ -1,7 +1,8 @@
 import { FormEvent, useState } from 'react';
 import { MessageCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
-import PhoneMockup from '@/components/PhoneMockup';
+import BrowserMockup from '@/components/BrowserMockup';
+import { ELS_URL } from '@/components/ElsShowcase';
 import Reveal from '@/components/Reveal';
 import supabase from '@/lib/supabase';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -61,11 +62,22 @@ export default function Enquiry() {
             subtitle={t('আপনার দোকানের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।', 'Write about your shop, and we will talk on WhatsApp.')}
           />
 
-          {/* Sample shop phone */}
+          {/* Real website preview (v2: browser frame, real ELS site) */}
           <Reveal delay={200} direction="none">
-            <div className="mt-14 flex flex-col items-center">
-              <PhoneMockup screen="products" shop="fashion" className="w-[300px]" />
-              <p className="mt-4 text-sm font-semibold text-navy-900/50">{t('এমন দেখতে হবে আপনার দোকানের ওয়েবসাইট', 'Your shop website will look like this')}</p>
+            <div className="mx-auto mt-14 w-full max-w-[640px]">
+              <BrowserMockup
+                url="elsmbstu.qzz.io"
+                href={ELS_URL}
+                siteName="English Language Society"
+                linkLabel={t('ELS-এর লাইভ ওয়েবসাইট খুলুন', 'Open the live ELS website')}
+              >
+                <img
+                  src="/els-homepage.jpg"
+                  alt={t('English Language Society-র ওয়েবসাইটের হোমপেজ', 'Homepage of the English Language Society website')}
+                  className="block h-auto w-full"
+                />
+              </BrowserMockup>
+              <p className="mt-4 text-center text-sm font-semibold text-navy-900/50">{t('এমন দেখতে হবে আপনার দোকানের ওয়েবসাইট', 'Your shop website will look like this')}</p>
             </div>
           </Reveal>
 
@@ -113,7 +125,7 @@ export default function Enquiry() {
                         required
                         value={form.shop_name}
                         onChange={set('shop_name')}
-                        placeholder={t('যেমন: রূপসা ফ্যাশন হাউস', 'e.g. Rupsha Fashion House')}
+                        placeholder={t('আপনার দোকানের নাম', 'Your shop name')}
                         className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                       />
                     </label>
