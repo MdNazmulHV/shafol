@@ -52,7 +52,7 @@ export default function DemoSamples({ heading = 'আমাদের ডেমো
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed text-navy-900/60 dark:text-slate-300">{s.detail}</p>
                 <p className="mt-3 text-sm font-semibold text-navy-900/55 dark:text-slate-400">শুরু মাত্র {s.price}</p>
                 <a
-                  href={waLink(`আমি ${s.title} ডেমো দেখে আমার দোকানের জন্য ওয়েবসাইট চাই।`)}
+                  href={waLink(`আমি ${s.title} নমুনা দেখে আমার দোকানের জন্য ওয়েবসাইট চাই।`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-transform hover:scale-[1.02]"
