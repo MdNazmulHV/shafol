@@ -12,7 +12,7 @@ export const ELS_URL = 'https://elsmbstu.qzz.io';
  * link lets visitors see the real site.
  */
 export default function ElsShowcase() {
-  const { t, num } = useLanguage();
+  const { t } = useLanguage();
   return (
     <Reveal delay={100}>
       <div className="card-hover overflow-hidden rounded-[2rem] border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
@@ -31,30 +31,11 @@ export default function ElsShowcase() {
                 elsmbstu.qzz.io
               </span>
             </div>
-            <div className="bg-gradient-to-br from-navy-900 via-navy-800 to-[#0E4A5E] px-6 py-10 text-center md:py-12">
-              <p className="text-xl font-bold leading-snug text-white md:text-2xl">
-                Learn English, <span className="text-aqua-300">Access the World.</span>
-              </p>
-              <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-slate-300">
-                {t('এমবিএসটিইউর ইংলিশ ক্লাব — সবার জন্য ফ্রি।', 'The English club of MBSTU — free for everyone.')}
-              </p>
-              <div className="mt-6 flex items-center justify-center gap-6 text-center">
-                <div>
-                  <p className="text-lg font-bold text-white">{num(2018)}</p>
-                  <p className="text-[11px] text-slate-400">{t('সালে প্রতিষ্ঠিত', 'Founded')}</p>
-                </div>
-                <div className="h-8 w-px bg-white/15" />
-                <div>
-                  <p className="text-lg font-bold text-white">{num(14)}</p>
-                  <p className="text-[11px] text-slate-400">{t('ফ্রি লেসন', 'Free lessons')}</p>
-                </div>
-                <div className="h-8 w-px bg-white/15" />
-                <div>
-                  <p className="text-lg font-bold text-white">{num(30)}</p>
-                  <p className="text-[11px] text-slate-400">{t('ইভেন্ট', 'Events')}</p>
-                </div>
-              </div>
-            </div>
+            <img
+              src="/els-homepage.jpg"
+              alt={t('English Language Society-র ওয়েবসাইটের হোমপেজ', 'Homepage of the English Language Society website')}
+              className="block h-auto w-full"
+            />
           </div>
 
           {/* Text */}
