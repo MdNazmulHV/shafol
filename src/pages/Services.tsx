@@ -52,7 +52,7 @@ const SERVICES = [
 export default function Services() {
   return (
     <>
-      <section className="bg-white pb-20 pt-36">
+      <section className="bg-white pb-20 pt-36 dark:bg-navy-950">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             badge="আমাদের সেবা"
@@ -62,14 +62,14 @@ export default function Services() {
           <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s, i) => (
               <Reveal key={s.title} delay={(i % 3) * 120}>
-                <div className="card-hover flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-8">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600">
+                <div className="card-hover flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
                     <s.icon size={32} />
                   </div>
-                  <h3 className="mt-6 text-2xl font-bold text-navy-900">{s.title}</h3>
-                  <p className="mt-2 text-navy-900/60">{s.short}</p>
-                  <p className="mt-4 flex-1 text-[15px] leading-relaxed text-navy-900/65">{s.detail}</p>
-                  <p className="mt-5 text-sm font-semibold text-aqua-600">{s.price}</p>
+                  <h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{s.title}</h3>
+                  <p className="mt-2 text-navy-900/60 dark:text-slate-300">{s.short}</p>
+                  <p className="mt-4 flex-1 text-[15px] leading-relaxed text-navy-900/65 dark:text-slate-300">{s.detail}</p>
+                  <p className="mt-5 text-sm font-semibold text-aqua-600 dark:text-aqua-300">{s.price}</p>
                   <a
                     href={waLink(`আমি "${s.title}" সেবা সম্পর্কে জানতে চাই।`)}
                     target="_blank"
