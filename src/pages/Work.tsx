@@ -3,6 +3,7 @@ import SectionHeading from '@/components/SectionHeading';
 import PhoneMockup from '@/components/PhoneMockup';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
+import ElsShowcase from '@/components/ElsShowcase';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink } from '@/constants';
 import { ScreenId } from '@/components/PhoneMockup';
@@ -129,9 +130,13 @@ export default function Work() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             badge={t('কাজের নমুনা', 'Work Samples')}
-            title={t('টাঙ্গাইলের দোকানের জন্য বানানো ডেমোগুলো', 'Demos made for Tangail shops')}
-            subtitle={t('প্রতিটির মধ্যে আসল দাম আর WhatsApp অর্ডার বাটন আছে।', 'Each one has real prices and a WhatsApp order button.')}
+            title={t('আমাদের বানানো কাজ আর ডেমো নমুনা', 'Our built work and demo samples')}
+            subtitle={t('উপরে আমাদের বানানো আসল ওয়েবসাইট, নিচে দোকানের ডেমো নমুনা।', 'Our real built website above, shop demo samples below.')}
           />
+
+          <div className="mt-14">
+            <ElsShowcase />
+          </div>
 
           <div className="mt-14 grid gap-10 sm:grid-cols-2">
             {WORKS.map((w, i) => (

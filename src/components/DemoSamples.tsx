@@ -3,6 +3,7 @@ import { MessageCircle } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
 import PhoneMockup from './PhoneMockup';
+import ElsShowcase from './ElsShowcase';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink } from '@/constants';
 
@@ -40,6 +41,9 @@ export default function DemoSamples({ heading, showAllLink = true }: { heading?:
           title={shownHeading}
           subtitle={t('প্রতিটি নমুনা আসল দোকানের মতো করে বানানো।', 'Each sample is built like a real shop.')}
         />
+        <div className="mt-12">
+          <ElsShowcase />
+        </div>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {SAMPLES.map((s, i) => (
             <Reveal key={s.bn.title} delay={i * 100}>
