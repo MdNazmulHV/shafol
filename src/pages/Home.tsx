@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, BadgeCheck, Smartphone, ArrowRight } from 'lucide-react';
 import CountUp from '@/components/CountUp';
-import BrowserMockup from '@/components/BrowserMockup';
-import { ELS_URL } from '@/components/ElsShowcase';
 import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
 import Reveal from '@/components/Reveal';
@@ -43,73 +41,59 @@ export default function Home() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="bg-white pb-16 pt-32 transition-colors dark:bg-navy-950 md:pt-36">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
-          <div>
-            <h1 className="text-4xl font-bold leading-[1.2] text-navy-900 dark:text-white md:text-[3.4rem] md:leading-[1.2]">
-              {t('অদৃশ্য দোকান, এবার ', 'Invisible shops, now ')}
-              <span className="text-aqua-600">{t('অনলাইনে।', 'online.')}</span>
-            </h1>
-            <Reveal delay={240}>
-              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-navy-900/55 dark:text-slate-400">
-                {t('১টি আসল ওয়েবসাইট বানানো হয়েছে: ELS, elsmbstu.qzz.io', '1 real website built: ELS, elsmbstu.qzz.io')}
-              </p>
-            </Reveal>
-            <Reveal delay={300}>
-              <div className="mt-6 max-w-md">
-                <label htmlFor="shop-name" className="sr-only">
-                  {t('আপনার দোকানের নাম', 'Your shop name')}
-                </label>
-                <input
-                  id="shop-name"
-                  type="text"
-                  value={shopName}
-                  maxLength={40}
-                  onChange={(e) => setShopName(e.target.value)}
-                  placeholder={t('আপনার দোকানের নাম লিখুন', 'Type your shop name')}
-                  className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-navy-900 outline-none transition placeholder:text-navy-900/40 focus:border-aqua-500 focus:ring-2 focus:ring-aqua-500/20 dark:border-white/15 dark:bg-navy-900 dark:text-white dark:placeholder:text-slate-500"
-                />
-              </div>
-            </Reveal>
-            <Reveal delay={360}>
-              <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-                <Link
-                  to="/work"
-                  className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-lg font-bold"
-                >
-                  {t('আমাদের কাজ দেখুন', 'See Our Work')}
-                  <ArrowRight size={22} />
-                </Link>
-                <a
-                  href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline flex items-center justify-center gap-2.5 rounded-2xl px-8 py-4 text-lg font-bold"
-                >
-                  <MessageCircle size={22} className="text-[#25D366]" />
-                  {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
-                </a>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal delay={300} direction="none">
-            <div className="relative mx-auto w-full max-w-[640px]">
-              <BrowserMockup
-                url="elsmbstu.qzz.io"
-                href={ELS_URL}
-                siteName={previewName}
-                linkLabel={t('ELS-এর লাইভ ওয়েবসাইট খুলুন', 'Open the live ELS website')}
+      {/* ELS standard: one big relevant photo behind the hero, headline over it. */}
+      <section className="relative overflow-hidden pb-20 pt-32 md:pt-36">
+        <img
+          src="/hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-navy-950/75" aria-hidden="true" />
+        <div className="relative mx-auto max-w-4xl px-5 text-center lg:px-8">
+          <h1 className="text-4xl font-bold leading-[1.2] text-white md:text-[3.4rem] md:leading-[1.2]">
+            {t('অদৃশ্য দোকান, এবার ', 'Invisible shops, now ')}
+            <span className="text-aqua-400">{t('অনলাইনে।', 'online.')}</span>
+          </h1>
+          <Reveal delay={240}>
+            <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/70">
+              {t('১টি আসল ওয়েবসাইট বানানো হয়েছে: ELS, elsmbstu.qzz.io', '1 real website built: ELS, elsmbstu.qzz.io')}
+            </p>
+          </Reveal>
+          <Reveal delay={300}>
+            <div className="mx-auto mt-6 max-w-md">
+              <label htmlFor="shop-name" className="sr-only">
+                {t('আপনার দোকানের নাম', 'Your shop name')}
+              </label>
+              <input
+                id="shop-name"
+                type="text"
+                value={shopName}
+                maxLength={40}
+                onChange={(e) => setShopName(e.target.value)}
+                placeholder={t('আপনার দোকানের নাম লিখুন', 'Type your shop name')}
+                className="h-12 w-full rounded-xl border border-white/25 bg-white/10 px-4 text-base text-white outline-none backdrop-blur-sm transition placeholder:text-white/50 focus:border-aqua-400 focus:ring-2 focus:ring-aqua-400/30"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={360}>
+            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+              <Link
+                to="/work"
+                className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-lg font-bold"
               >
-                <img
-                  src="/els-homepage.jpg"
-                  alt={t('English Language Society-র ওয়েবসাইটের হোমপেজ', 'Homepage of the English Language Society website')}
-                  className="block h-auto w-full"
-                />
-              </BrowserMockup>
-              <p className="mt-4 text-center text-sm text-navy-900/50 dark:text-slate-400">
-                {t('English Language Society, MBSTU: আমাদের বানানো ওয়েবসাইট। লাইভ দেখুন।', 'English Language Society, MBSTU: a website we built. See it live.')}
-              </p>
+                {t('আমাদের কাজ দেখুন', 'See Our Work')}
+                <ArrowRight size={22} />
+              </Link>
+              <a
+                href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2.5 rounded-2xl border-2 border-white/70 px-8 py-4 text-lg font-bold text-white transition hover:bg-white/10 active:scale-[0.97]"
+              >
+                <MessageCircle size={22} className="text-[#25D366]" />
+                {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
+              </a>
             </div>
           </Reveal>
         </div>
@@ -195,7 +179,7 @@ export default function Home() {
       </section>
 
       {/* ================= ০৩ · DEMO SAMPLES ================= */}
-      <DemoSamples />
+      <DemoSamples siteName={previewName} />
 
       {/* ================= ০৪ · PRICING TEASER ================= */}
       <section className="bg-white py-20 transition-colors dark:bg-navy-950">

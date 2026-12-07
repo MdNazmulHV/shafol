@@ -20,3 +20,14 @@ Notes:
 - The logo swap (113 KB to 10.6 KB) saved about 102 KB on every page.
 - Fonts are the biggest remaining weight and still load from Google at runtime. Phase 2 self-hosts Hind Siliguri + Poppins with only the weights used.
 - First content under 2 seconds on Slow 4G: NOT measured yet. Needs a browser check (Chrome DevTools, Network tab, Slow 4G throttle) on the homepage and /free-demo.
+
+## 2026-12-07 21:47 — homepage, hero v3 (full-bleed photo, ELS standard)
+
+| Asset | Transfer size |
+|---|---|
+| /hero-bg.jpg (1920x1080 JPEG) | 305,827 B |
+
+Notes:
+- Hero v3 adds /hero-bg.jpg (305,827 B) to the homepage. Previous estimate was about 250-350 KB total; with the hero photo the homepage total is now roughly 550-650 KB, over the 500 KB budget in Part 9. Flagged for the parent; no decision taken.
+- Largest-image budget is 150 KB per image; hero-bg.jpg is above it at 306 KB.
+- First content under 2 seconds on Slow 4G: still NOT measured. Needs a browser check (Chrome DevTools, Network tab, Slow 4G throttle) on the homepage.

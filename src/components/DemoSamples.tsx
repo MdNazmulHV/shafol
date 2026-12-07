@@ -9,7 +9,7 @@ import { useLanguage } from '@/hooks/useLanguage';
  * with live links. The four invented shops are gone (v2 Fix set 3 item 13).
  * ELS is the one real site live so far; the five demo sites join once hosted.
  */
-export default function DemoSamples({ heading, showAllLink = true }: { heading?: string; showAllLink?: boolean }) {
+export default function DemoSamples({ heading, showAllLink = true, siteName }: { heading?: string; showAllLink?: boolean; siteName?: string }) {
   const { t } = useLanguage();
   const shownHeading = heading ?? t('আমাদের বানানো কাজ', 'Our built work');
   return (
@@ -21,7 +21,7 @@ export default function DemoSamples({ heading, showAllLink = true }: { heading?:
           subtitle={t('আসল ওয়েবসাইট। লাইভ দেখুন।', 'A real website. See it live.')}
         />
         <div className="mt-12">
-          <ElsShowcase />
+          <ElsShowcase siteName={siteName} />
         </div>
         {showAllLink && (
           <Reveal delay={200}>

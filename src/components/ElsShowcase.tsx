@@ -7,12 +7,13 @@ export const ELS_URL = 'https://elsmbstu.qzz.io';
 
 /**
  * The one real built website we show: the English Language Society of MBSTU
- * site (elsmbstu.qzz.io). A stylised browser frame, not a screenshot: the
- * frame carries the site's real tagline and verified facts, and the live
- * link lets visitors see the real site.
+ * site (elsmbstu.qzz.io). A browser frame with the real homepage screenshot
+ * inside, and a mini site header strip that shows the typed shop name when
+ * a siteName is passed (hero shop-name preview).
  */
-export default function ElsShowcase() {
+export default function ElsShowcase({ siteName }: { siteName?: string }) {
   const { t } = useLanguage();
+  const shownName = siteName ?? 'English Language Society';
   return (
     <Reveal delay={100}>
       <div className="card-hover overflow-hidden rounded-[2rem] border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
@@ -30,6 +31,10 @@ export default function ElsShowcase() {
                 </svg>
                 elsmbstu.qzz.io
               </span>
+            </div>
+            <div className="flex items-center gap-2 border-b border-slate-100 bg-white px-5 py-3 dark:border-white/5 dark:bg-navy-900">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-aqua-500" aria-hidden="true" />
+              <span className="truncate text-[15px] font-bold text-navy-900 dark:text-white">{shownName}</span>
             </div>
             <img
               src="/els-homepage.jpg"
