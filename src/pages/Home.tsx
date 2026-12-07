@@ -6,33 +6,36 @@ import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
-import { waLink, toBn, formatBnPrice } from '@/constants';
+import { waLink } from '@/constants';
+import { useLanguage } from '@/hooks/useLanguage';
 
 const STEPS = [
   {
     icon: MessageCircle,
-    title: 'WhatsApp-এ জানান',
-    desc: 'আপনার দোকানের নাম আর কী বিক্রি করেন — শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।',
+    bn: { title: 'WhatsApp-এ জানান', desc: 'আপনার দোকানের নাম আর কী বিক্রি করেন — শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।' },
+    en: { title: 'Tell us on WhatsApp', desc: 'Just message your shop name and what you sell, to 01521-749687.' },
   },
   {
     icon: Smartphone,
-    title: 'কথা বলে ডিজাইন ঠিক করি',
-    desc: 'দোকানের নাম, পণ্য আর পছন্দের রং জানান — আমরা একসাথে ডিজাইন ঠিক করব।',
+    bn: { title: 'কথা বলে ডিজাইন ঠিক করি', desc: 'দোকানের নাম, পণ্য আর পছন্দের রং জানান — আমরা একসাথে ডিজাইন ঠিক করব।' },
+    en: { title: 'We agree the design together', desc: 'Tell us the shop name, products and your favourite colours, and we will settle the design together.' },
   },
   {
     icon: BadgeCheck,
-    title: 'ওয়েবসাইট বানিয়ে দিই',
-    desc: 'প্যাকেজ বেছে নিলেই কাজ শুরু। দাম আগেই জানিয়ে দেওয়া হবে, পরে কোনো লুকানো খরচ নেই।',
+    bn: { title: 'ওয়েবসাইট বানিয়ে দিই', desc: 'প্যাকেজ বেছে নিলেই কাজ শুরু। দাম আগেই জানিয়ে দেওয়া হবে, পরে কোনো লুকানো খরচ নেই।' },
+    en: { title: 'We build the website', desc: 'Work starts once you pick a package. The price is told upfront, with no hidden cost later.' },
   },
 ];
 
 const STATS = [
-  { value: '১,৩১৬', label: 'ব্যবসা যাচাই করেছি' },
-  { value: '২৪৯', label: 'টির কোনো ওয়েবসাইট নেই' },
-  { value: '৫', label: 'টি লাইভ ডেমো তৈরি' },
+  { value: 1316, bn: 'ব্যবসা যাচাই করেছি', en: 'Businesses checked' },
+  { value: 249, bn: 'টির কোনো ওয়েবসাইট নেই', en: 'have no website' },
+  { value: 5, bn: 'টি লাইভ ডেমো তৈরি', en: 'live demos made' },
 ];
 
 export default function Home() {
+  const { t, num, price } = useLanguage();
+
   return (
     <>
       {/* ================= HERO ================= */}
@@ -40,11 +43,13 @@ export default function Home() {
         <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>
             <h1 className="text-4xl font-bold leading-[1.25] text-navy-900 dark:text-white md:text-[3.4rem] md:leading-[1.2]">
-              আপনার দোকানের <span className="text-aqua-600">সুন্দর</span> ওয়েবসাইট বানাই।
+              {t('আপনার দোকানের ', 'We build a ')}
+              <span className="text-aqua-600">{t('সুন্দর', 'beautiful')}</span>
+              {t(' ওয়েবসাইট বানাই।', ' website for your shop.')}
             </h1>
             <Reveal delay={240}>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-900/65 dark:text-slate-300 md:text-xl">
-                আমরা ওয়েবসাইট বানাই। আমাদের করা ওয়েবসাইটগুলো নিচে দেখুন।
+                {t('আমরা ওয়েবসাইট বানাই। আমাদের করা ওয়েবসাইটগুলো নিচে দেখুন।', 'We build websites. See the websites we have made below.')}
               </p>
             </Reveal>
             <Reveal delay={360}>
@@ -53,17 +58,17 @@ export default function Home() {
                   to="/work"
                   className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-lg font-bold"
                 >
-                  আমাদের কাজ দেখুন
+                  {t('আমাদের কাজ দেখুন', 'See Our Work')}
                   <ArrowRight size={22} />
                 </Link>
                 <a
-                  href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
+                  href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-outline flex items-center justify-center gap-2.5 rounded-2xl px-8 py-4 text-lg font-bold"
                 >
                   <MessageCircle size={22} className="text-[#25D366]" />
-                  WhatsApp-এ মেসেজ করুন
+                  {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
                 </a>
               </div>
             </Reveal>
@@ -81,9 +86,9 @@ export default function Home() {
       <section className="border-y border-slate-200 bg-slate-50 py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 text-center lg:grid-cols-3 lg:px-8">
           {STATS.map((s) => (
-            <div key={s.label}>
-              <p className="text-4xl font-bold text-navy-900 md:text-5xl">{s.value}</p>
-              <p className="mt-2 text-sm text-navy-900/55">{s.label}</p>
+            <div key={s.bn}>
+              <p className="text-4xl font-bold text-navy-900 md:text-5xl">{num(s.value)}</p>
+              <p className="mt-2 text-sm text-navy-900/55">{t(s.bn, s.en)}</p>
             </div>
           ))}
         </div>
@@ -93,9 +98,9 @@ export default function Home() {
       <section className="bg-white py-24 transition-colors dark:bg-navy-950">
         <div className="mx-auto max-w-4xl px-5 text-center">
           <SectionHeading
-            badge="০১ · আসল সমস্যাটা"
-            title="আমরা যাচাই করা ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই"
-            subtitle="টাঙ্গাইলের দোকানগুলো ভালো চলে — কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর দোকানে যায়।"
+            badge={t('০১ · আসল সমস্যাটা', '01 · The Real Problem')}
+            title={t('আমরা যাচাই করা ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই', 'Of the 300 businesses we checked, 249 have no website at all')}
+            subtitle={t('টাঙ্গাইলের দোকানগুলো ভালো চলে — কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর দোকানে যায়।', "Tangail's shops do good business, but you cannot find them on Google. Today customers look online first, then visit the shop.")}
           />
           <Reveal delay={250}>
             <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
@@ -103,14 +108,14 @@ export default function Home() {
                 <div className="text-6xl font-bold text-aqua-600 md:text-8xl">
                   <CountUp end={249} />
                 </div>
-                <p className="mt-2 text-sm text-navy-900/50 dark:text-slate-400">ওয়েবসাইট নেই</p>
+                <p className="mt-2 text-sm text-navy-900/50 dark:text-slate-400">{t('ওয়েবসাইট নেই', 'No website')}</p>
               </div>
               <div className="pb-8 text-4xl font-bold text-navy-900/25 dark:text-white/25 md:text-6xl">/</div>
               <div>
                 <div className="text-6xl font-bold text-navy-900/70 dark:text-white/70 md:text-8xl">
                   <CountUp end={300} />
                 </div>
-                <p className="mt-2 text-sm text-navy-900/50 dark:text-slate-400">ব্যবসা যাচাই করেছি</p>
+                <p className="mt-2 text-sm text-navy-900/50 dark:text-slate-400">{t('ব্যবসা যাচাই করেছি', 'Businesses checked')}</p>
               </div>
             </div>
           </Reveal>
@@ -122,7 +127,7 @@ export default function Home() {
               />
             </div>
             <p className="mt-3 text-sm text-navy-900/50 dark:text-slate-400">
-              অর্থাৎ প্রতি {toBn(100)}টি দোকানের মধ্যে {toBn(83)}টি অনলাইনে খুঁজে পাওয়া যায় না
+              {t(`অর্থাৎ প্রতি ${num(100)}টি দোকানের মধ্যে ${num(83)}টি অনলাইনে খুঁজে পাওয়া যায় না`, `That means ${num(83)} out of every ${num(100)} shops cannot be found online`)}
             </p>
           </Reveal>
         </div>
@@ -132,23 +137,23 @@ export default function Home() {
       <section className="bg-slate-50 py-24">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <SectionHeading
-            badge="০২ · কীভাবে কাজ হয়"
-            title="মাত্র ৩টি ধাপ — সহজ কথায়"
-            subtitle="কোনো ঝামেলা নেই, কোনো টেকনিক্যাল কথা নেই। আমরা সব কাজ করব, আপনি শুধু দেখে বলবেন।"
+            badge={t('০২ · কীভাবে কাজ হয়', '02 · How It Works')}
+            title={t('মাত্র ৩টি ধাপ — সহজ কথায়', 'Just 3 steps, in simple words')}
+            subtitle={t('কোনো ঝামেলা নেই, কোনো টেকনিক্যাল কথা নেই। আমরা সব কাজ করব, আপনি শুধু দেখে বলবেন।', 'No hassle, no technical talk. We do all the work, you just look and tell us.')}
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
-              <Reveal key={s.title} delay={i * 150}>
+              <Reveal key={s.bn.title} delay={i * 150}>
                 <div className="card-hover relative h-full rounded-3xl border border-slate-200 bg-white p-8">
                   <span className="absolute right-6 top-4 text-6xl font-bold text-aqua-400/20">
-                    {toBn(i + 1)}
+                    {num(i + 1)}
                   </span>
                   <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600">
                     <s.icon size={28} />
                   </div>
-                  <p className="text-xs font-bold tracking-widest text-aqua-600">ধাপ {toBn(i + 1)}</p>
-                  <h3 className="mt-1.5 text-xl font-bold text-navy-900">{s.title}</h3>
-                  <p className="mt-3 leading-relaxed text-navy-900/60">{s.desc}</p>
+                  <p className="text-xs font-bold tracking-widest text-aqua-600">{t('ধাপ', 'Step')} {num(i + 1)}</p>
+                  <h3 className="mt-1.5 text-xl font-bold text-navy-900">{t(s.bn.title, s.en.title)}</h3>
+                  <p className="mt-3 leading-relaxed text-navy-900/60">{t(s.bn.desc, s.en.desc)}</p>
                 </div>
               </Reveal>
             ))}
@@ -163,15 +168,15 @@ export default function Home() {
       <section className="bg-white py-20 transition-colors dark:bg-navy-950">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
-            badge="০৪ · দাম কত?"
-            title="সবচেয়ে সাশ্রয়ী প্যাকেজ থেকে শুরু"
-            subtitle="একবারের খরচ, সারা বছরের সুবিধা। বিস্তারিত প্যাকেজ পেজে আছে।"
+            badge={t('০৪ · দাম কত?', '04 · How Much?')}
+            title={t('সবচেয়ে সাশ্রয়ী প্যাকেজ থেকে শুরু', 'Starting from the most affordable package')}
+            subtitle={t('একবারের খরচ, সারা বছরের সুবিধা। বিস্তারিত প্যাকেজ পেজে আছে।', 'A one-time cost, with benefits all year. Full details are on the Pricing page.')}
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-3">
             {[
-              { name: 'শুরু', price: 3999, popular: false },
-              { name: 'জনপ্রিয়', price: 6999, popular: true },
-              { name: 'প্রিমিয়াম', price: 9999, popular: false },
+              { name: t('শুরু', 'Starter'), price: 3999, popular: false },
+              { name: t('জনপ্রিয়', 'Popular'), price: 6999, popular: true },
+              { name: t('প্রিমিয়াম', 'Premium'), price: 9999, popular: false },
             ].map((p, i) => (
               <Reveal key={p.name} delay={i * 120}>
                 <div
@@ -183,12 +188,12 @@ export default function Home() {
                 >
                   {p.popular && (
                     <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-aqua-400 px-4 py-1 text-xs font-bold text-white">
-                      সবচেয়ে জনপ্রিয়
+                      {t('সবচেয়ে জনপ্রিয়', 'Most popular')}
                     </span>
                   )}
                   <p className="text-lg font-semibold text-navy-900/80 dark:text-slate-200">{p.name}</p>
-                  <p className="mt-3 text-4xl font-bold text-aqua-600">{formatBnPrice(p.price)}</p>
-                  <p className="mt-1 text-sm text-navy-900/45 dark:text-slate-400">একবারের খরচ</p>
+                  <p className="mt-3 text-4xl font-bold text-aqua-600">{price(p.price)}</p>
+                  <p className="mt-1 text-sm text-navy-900/45 dark:text-slate-400">{t('একবারের খরচ', 'One-time cost')}</p>
                 </div>
               </Reveal>
             ))}
@@ -196,7 +201,7 @@ export default function Home() {
           <Reveal delay={200}>
             <div className="mt-10 text-center">
               <Link to="/pricing" className="btn-outline inline-block rounded-2xl px-8 py-3.5 text-lg font-semibold">
-                সব প্যাকেজের বিস্তারিত দেখুন →
+                {t('সব প্যাকেজের বিস্তারিত দেখুন →', 'See all package details →')}
               </Link>
             </div>
           </Reveal>
