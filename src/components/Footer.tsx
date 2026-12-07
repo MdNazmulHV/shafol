@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { MessageCircle, MapPin, Clock, Phone } from 'lucide-react';
+import { MessageCircle, MapPin, Clock, Phone, Facebook } from 'lucide-react';
 import Logo from './Logo';
-import { waLink, WHATSAPP_DISPLAY, ADDRESS, HOURS } from '@/constants';
+import { waLink, WHATSAPP_DISPLAY, ADDRESS, HOURS, FACEBOOK_URL } from '@/constants';
 
 const LINKS = [
   { to: '/', label: 'হোম' },
@@ -38,6 +38,15 @@ export default function Footer() {
             >
               <MessageCircle size={18} />
               {WHATSAPP_DISPLAY}
+            </a>
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/10 px-4 py-2.5 font-semibold text-[#1877F2] transition-colors hover:bg-[#1877F2]/20"
+            >
+              <Facebook size={18} />
+              ফেসবুক পেজ
             </a>
           </div>
 
@@ -106,7 +115,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 md:flex-row">
           <p className="text-sm text-navy-900/45">
-            © {new Date().getFullYear()} শফল Shafol — টাঙ্গাইল, বাংলাদেশ
+            © {new Date().getFullYear()} সফল Shafol — টাঙ্গাইল, বাংলাদেশ
           </p>
           <p className="text-sm text-navy-900/45">
             প্রতিষ্ঠাতা: মোঃ নাজমুল হাসান ভূঁইয়া

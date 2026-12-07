@@ -31,14 +31,14 @@ export default function About() {
             </Reveal>
             <Reveal delay={240}>
               <p className="mt-6 text-lg leading-relaxed text-navy-900/65">
-                আমি <strong className="text-navy-900">মোঃ নাজমুল হাসান ভূঁইয়া</strong>, শফলের প্রতিষ্ঠাতা।
+                আমি <strong className="text-navy-900">মোঃ নাজমুল হাসান ভূঁইয়া</strong>, সফলের প্রতিষ্ঠাতা।
                 টাঙ্গাইলের রাস্তায় রাস্তায় ঘুরে আমি দেখেছি — আমাদের দোকানি ভাইয়েরা সকাল থেকে রাত পর্যন্ত
                 কষ্ট করেন, কিন্তু কাস্টমার তাদের খুঁজে পায় না। কারণ একটাই — অনলাইনে তাদের কোনো অস্তিত্ব নেই।
               </p>
             </Reveal>
             <Reveal delay={360}>
               <p className="mt-4 text-lg leading-relaxed text-navy-900/65">
-                বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে — এটা দোকানির দোষ না। তাই শফল বানিয়েছি:
+                বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে — এটা দোকানির দোষ না। তাই সফল বানিয়েছি:
                 সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা — <strong className="text-aqua-700">আগে ফ্রি ডেমো দেখুন, পছন্দ হলে তবেই টাকা দিন।</strong>
               </p>
             </Reveal>
@@ -73,7 +73,7 @@ export default function About() {
                 Md. Nazmul Hasan Bhuiyan
               </p>
               <p className="mt-3 rounded-full border border-aqua-200 bg-aqua-50 px-4 py-1 text-sm font-semibold text-aqua-700">
-                প্রতিষ্ঠাতা, শফল
+                প্রতিষ্ঠাতা, সফল
               </p>
               <p className="mt-5 max-w-xs text-center text-sm leading-relaxed text-navy-900/50">
                 "প্রযুক্তি শুধু বড় শহরের জন্য না — টাঙ্গাইলের প্রতিটি দোকানেরও অধিকার।"
@@ -88,7 +88,7 @@ export default function About() {
         <div className="mx-auto max-w-4xl px-5">
           <SectionHeading
             badge="গল্পটা কী"
-            title="২৪৯/৩০০ — এই সংখ্যাটাই শফল শুরু করার কারণ"
+            title="২৪৯/৩০০ — এই সংখ্যাটাই সফল শুরু করার কারণ"
           />
           <Reveal delay={200} clip>
             <div className="mt-12 rounded-3xl border border-aqua-200 bg-white p-8 md:p-12">
@@ -119,7 +119,7 @@ export default function About() {
                   যায় অনলাইনে আছে এমন বড় দোকানের কাছে।
                 </p>
                 <p className="font-semibold text-navy-900">
-                  শফলের লক্ষ্য: এই {toBn(249)}টি দোকানকে অনলাইনে আনা — একটা একটা করে, সহজ বাংলায়, সাধ্যের
+                  সফলের লক্ষ্য: এই {toBn(249)}টি দোকানকে অনলাইনে আনা — একটা একটা করে, সহজ বাংলায়, সাধ্যের
                   দামে।
                 </p>
               </div>

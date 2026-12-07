@@ -46,7 +46,7 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
-        <Link to="/" aria-label="শফল হোম">
+        <Link to="/" aria-label="সফল হোম">
           <Logo size={42} />
         </Link>
 

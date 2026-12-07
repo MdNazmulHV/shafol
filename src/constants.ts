@@ -1,3 +1,6 @@
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61596330643656';
+export const FACEBOOK_PAGE_NAME = 'সফল Shafol';
+
 export const WHATSAPP_NUMBER = '8801521749687';
 export const WHATSAPP_DISPLAY = '01521-749687';
 export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
