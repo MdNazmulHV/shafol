@@ -3,9 +3,11 @@ import SectionHeading from '@/components/SectionHeading';
 import CountUp from '@/components/CountUp';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
-import { waLink, toBn, FACEBOOK_URL } from '@/constants';
+import { useLanguage } from '@/hooks/useLanguage';
+import { waLink, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
 
 export default function About() {
+  const { t, num } = useLanguage();
   return (
     <>
       {/* Founder hero */}
@@ -20,35 +22,36 @@ export default function About() {
           <div>
             <Reveal>
               <span className="inline-block rounded-full border border-aqua-300 bg-aqua-50 px-4 py-1.5 text-sm font-semibold text-aqua-700 dark:border-aqua-400/40 dark:bg-aqua-400/10 dark:text-aqua-300">
-                আমাদের কথা
+                {t('আমাদের কথা', 'About Us')}
               </span>
             </Reveal>
             <Reveal delay={120} clip>
               <h1 className="mt-6 text-4xl font-bold leading-snug dark:text-white md:text-5xl">
-                টাঙ্গাইলের প্রতিটি দোকান <span className="text-aqua-700 dark:text-aqua-300">অনলাইনে</span> পাওয়া যাক —
-                এটাই আমাদের স্বপ্ন
+                {t('টাঙ্গাইলের প্রতিটি দোকান ', 'Every shop in Tangail should be found ')}
+                <span className="text-aqua-700 dark:text-aqua-300">{t('অনলাইনে', 'online')}</span>
+                {t(' পাওয়া যাক — এটাই আমাদের স্বপ্ন', ' — that is our dream')}
               </h1>
             </Reveal>
             <Reveal delay={240}>
               <p className="mt-6 text-lg leading-relaxed text-navy-900/65 dark:text-slate-300">
-                আমি <strong className="text-navy-900 dark:text-white">মোঃ নাজমুল হাসান ভূঁইয়া</strong>, সফলের প্রতিষ্ঠাতা।
-                টাঙ্গাইলের রাস্তায় রাস্তায় ঘুরে আমি দেখেছি — আমাদের দোকানি ভাইয়েরা সকাল থেকে রাত পর্যন্ত
-                কষ্ট করেন, কিন্তু কাস্টমার তাদের খুঁজে পায় না। কারণ একটাই — অনলাইনে তাদের কোনো অস্তিত্ব নেই।
+                {t('আমি ', 'I am ')}
+                <strong className="text-navy-900 dark:text-white">{t('মোঃ নাজমুল হাসান ভূঁইয়া', 'Md. Nazmul Hasan Bhuiyan')}</strong>
+                {t(', সফলের প্রতিষ্ঠাতা। টাঙ্গাইলের রাস্তায় রাস্তায় ঘুরে আমি দেখেছি — আমাদের দোকানি ভাইয়েরা সকাল থেকে রাত পর্যন্ত কষ্ট করেন, কিন্তু কাস্টমার তাদের খুঁজে পায় না। কারণ একটাই — অনলাইনে তাদের কোনো অস্তিত্ব নেই।', ', the founder of Shafol. Walking the streets of Tangail, I saw it — our shopkeepers work from morning to night, but customers cannot find them. For one reason only: they do not exist online.')}
               </p>
             </Reveal>
             <Reveal delay={360}>
               <p className="mt-4 text-lg leading-relaxed text-navy-900/65 dark:text-slate-300">
-                বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে — এটা দোকানির দোষ না। তাই সফল বানিয়েছি:
-                সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা — <strong className="text-aqua-700 dark:text-aqua-300">WhatsApp-এ কথা বলে শুরু করা যায়।</strong>
+                {t('বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে — এটা দোকানির দোষ না। তাই সফল বানিয়েছি: সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা — ', 'A big agency charges lakhs of taka for a website — that is not the shopkeeper\'s fault. So I built Shafol: in simple Bengali, at a price you can afford, and best of all — ')}
+                <strong className="text-aqua-700 dark:text-aqua-300">{t('WhatsApp-এ কথা বলে শুরু করা যায়।', 'you can start just by talking on WhatsApp.')}</strong>
               </p>
             </Reveal>
             <Reveal delay={480}>
               <div className="mt-8 flex flex-col gap-3 text-[15px] text-navy-900/60 dark:text-slate-300">
                 <span className="flex items-center gap-2.5">
-                  <MapPin size={18} className="text-aqua-600 dark:text-aqua-300" /> টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ
+                  <MapPin size={18} className="text-aqua-600 dark:text-aqua-300" /> {t(ADDRESS, ADDRESS_EN)}
                 </span>
                 <span className="flex items-center gap-2.5">
-                  <Clock size={18} className="text-aqua-600 dark:text-aqua-300" /> প্রতিদিন সকাল ৯টা - রাত ৯টা
+                  <Clock size={18} className="text-aqua-600 dark:text-aqua-300" /> {t(HOURS, HOURS_EN)}
                 </span>
                 <a
                   href={waLink()}
@@ -64,7 +67,7 @@ export default function About() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2.5 transition-colors hover:text-aqua-700 dark:hover:text-aqua-300"
                 >
-                  <Facebook size={18} className="text-[#1877F2]" /> ফেসবুক পেজ: সফল Shafol
+                  <Facebook size={18} className="text-[#1877F2]" /> {t('ফেসবুক পেজ: সফল Shafol', 'Facebook Page: Shafol')}
                 </a>
               </div>
             </Reveal>
@@ -76,15 +79,15 @@ export default function About() {
               <div className="flex h-32 w-32 items-center justify-center rounded-full border-4 border-aqua-200 bg-aqua-50 text-aqua-600 dark:border-aqua-400/30 dark:bg-aqua-400/10 dark:text-aqua-300">
                 <User size={64} />
               </div>
-              <h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">মোঃ নাজমুল হাসান ভূঁইয়া</h3>
+              <h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{t('মোঃ নাজমুল হাসান ভূঁইয়া', 'Md. Nazmul Hasan Bhuiyan')}</h3>
               <p className="font-inter mt-1 text-sm tracking-widest text-aqua-600 dark:text-aqua-300">
                 Md. Nazmul Hasan Bhuiyan
               </p>
               <p className="mt-3 rounded-full border border-aqua-200 bg-aqua-50 px-4 py-1 text-sm font-semibold text-aqua-700 dark:border-aqua-400/30 dark:bg-aqua-400/10 dark:text-aqua-300">
-                প্রতিষ্ঠাতা, সফল
+                {t('প্রতিষ্ঠাতা, সফল', 'Founder, Shafol')}
               </p>
               <p className="mt-5 max-w-xs text-center text-sm leading-relaxed text-navy-900/50 dark:text-slate-400">
-                "প্রযুক্তি শুধু বড় শহরের জন্য না — টাঙ্গাইলের প্রতিটি দোকানেরও অধিকার।"
+                {t('"প্রযুক্তি শুধু বড় শহরের জন্য না — টাঙ্গাইলের প্রতিটি দোকানেরও অধিকার।"', '"Technology is not only for big cities — every shop in Tangail has a right to it too."')}
               </p>
             </div>
           </Reveal>
@@ -95,8 +98,8 @@ export default function About() {
       <section className="py-20">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHeading
-            badge="গল্পটা কী"
-            title="২৪৯/৩০০ — এই সংখ্যাটাই সফল শুরু করার কারণ"
+            badge={t('গল্পটা কী', 'What is the story')}
+            title={t('২৪৯/৩০০ — এই সংখ্যাটাই সফল শুরু করার কারণ', '249/300 — this number is why Shafol began')}
           />
           <Reveal delay={200} clip>
             <div className="mt-12 rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-12">
@@ -105,30 +108,27 @@ export default function About() {
                   <span className="text-6xl font-bold text-aqua-700 dark:text-aqua-300">
                     <CountUp end={249} />
                   </span>
-                  <p className="mt-1 text-sm text-navy-900/50 dark:text-slate-400">দোকানে ওয়েবসাইট নেই</p>
+                  <p className="mt-1 text-sm text-navy-900/50 dark:text-slate-400">{t('দোকানে ওয়েবসাইট নেই', 'Shops have no website')}</p>
                 </div>
                 <span className="text-4xl text-navy-900/25 dark:text-slate-600">/</span>
                 <div>
                   <span className="text-6xl font-bold text-navy-900/70 dark:text-slate-300">
                     <CountUp end={300} />
                   </span>
-                  <p className="mt-1 text-sm text-navy-900/50 dark:text-slate-400">দোকান যাচাই করেছি</p>
+                  <p className="mt-1 text-sm text-navy-900/50 dark:text-slate-400">{t('দোকান যাচাই করেছি', 'Shops checked')}</p>
                 </div>
               </div>
               <div className="mt-10 space-y-5 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
                 <p>
-                  ২০২৫ সালে আমরা টাঙ্গাইল শহর ও টাঙ্গাইল সদরের {toBn(300)}টি দোকান হাঁটতে হাঁটতে দেখেছি —
-                  ফ্যাশন হাউস, ফার্মেসি, বেকারি, ইলেকট্রনিক্স, মুদি দোকান। তার মধ্যে মাত্র{' '}
-                  {toBn(300 - 249)}টি দোকানের কোনো না কোনো অনলাইন উপস্থিতি ছিল।
+                  {t(`২০২৫ সালে আমরা টাঙ্গাইল শহর ও টাঙ্গাইল সদরের ${num(300)}টি দোকান হাঁটতে হাঁটতে দেখেছি — ফ্যাশন হাউস, ফার্মেসি, বেকারি, ইলেকট্রনিক্স, মুদি দোকান। তার মধ্যে মাত্র ${num(51)}টি দোকানের কোনো না কোনো অনলাইন উপস্থিতি ছিল।`, `In 2025 we walked around Tangail town and Tangail Sadar and checked ${num(300)} shops — fashion houses, pharmacies, bakeries, electronics, grocery stores. Only ${num(51)} of them had any online presence at all.`)}
                 </p>
                 <p>
-                  বাকি <strong className="text-aqua-700 dark:text-aqua-300">{toBn(249)}টি দোকান</strong> গুগলে খুঁজলে পাওয়াই
-                  যায় না। কাস্টমার জানেই না দোকানটা কোথায়, কী বিক্রি হয়, কখন খোলে। ফলে সেই কাস্টমার চলে
-                  যায় অনলাইনে আছে এমন বড় দোকানের কাছে।
+                  {t('বাকি ', 'The remaining ')}
+                  <strong className="text-aqua-700 dark:text-aqua-300">{t(`${num(249)}টি দোকান`, `${num(249)} shops`)}</strong>
+                  {t(' গুগলে খুঁজলে পাওয়াই যায় না। কাস্টমার জানেই না দোকানটা কোথায়, কী বিক্রি হয়, কখন খোলে। ফলে সেই কাস্টমার চলে যায় অনলাইনে আছে এমন বড় দোকানের কাছে।', ' cannot be found on Google at all. Customers do not know where the shop is, what it sells, or when it opens. So those customers go to the big shops that are online.')}
                 </p>
                 <p className="font-semibold text-navy-900 dark:text-white">
-                  সফলের লক্ষ্য: এই {toBn(249)}টি দোকানকে অনলাইনে আনা — একটা একটা করে, সহজ বাংলায়, সাধ্যের
-                  দামে।
+                  {t(`সফলের লক্ষ্য: এই ${num(249)}টি দোকানকে অনলাইনে আনা — একটা একটা করে, সহজ বাংলায়, সাধ্যের দামে।`, `Shafol's goal: bring these ${num(249)} shops online — one by one, in simple Bengali, at a price they can afford.`)}
                 </p>
               </div>
             </div>
@@ -139,32 +139,32 @@ export default function About() {
       {/* Mission */}
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <SectionHeading badge="আমাদের মিশন" title="তিনটি প্রতিশ্রুতি" />
+          <SectionHeading badge={t('আমাদের মিশন', 'Our Mission')} title={t('তিনটি প্রতিশ্রুতি', 'Three promises')} />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               {
                 icon: Target,
-                title: 'সহজ বাংলায় কথা',
-                desc: 'কোনো ইংরেজি টেকনিক্যাল শব্দ না। দোকানি ভাই যেভাবে বোঝেন, সেভাবেই সব ব্যাখ্যা করি।',
+                bn: { title: 'সহজ বাংলায় কথা', desc: 'কোনো ইংরেজি টেকনিক্যাল শব্দ না। দোকানি ভাই যেভাবে বোঝেন, সেভাবেই সব ব্যাখ্যা করি।' },
+                en: { title: 'Plain Bengali talk', desc: 'No English technical words. We explain everything the way shopkeepers understand it.' },
               },
               {
                 icon: HeartHandshake,
-                title: 'আগে কথা, তারপর কাজ',
-                desc: 'দাম আর ডিজাইন আগে ঠিক করি, তারপর কাজ শুরু করি। মাঝপথে কোনো চমক নেই।',
+                bn: { title: 'আগে কথা, তারপর কাজ', desc: 'দাম আর ডিজাইন আগে ঠিক করি, তারপর কাজ শুরু করি। মাঝপথে কোনো চমক নেই।' },
+                en: { title: 'Talk first, then work', desc: 'We fix the price and the design first, then start the work. No surprises halfway.' },
               },
               {
                 icon: Eye,
-                title: 'লুকানো কিছু নেই',
-                desc: 'দাম আগে থেকেই স্পষ্ট। পরে কোনো লুকানো বিল না। যা বলি, তাই হয়।',
+                bn: { title: 'লুকানো কিছু নেই', desc: 'দাম আগে থেকেই স্পষ্ট। পরে কোনো লুকানো বিল না। যা বলি, তাই হয়।' },
+                en: { title: 'Nothing hidden', desc: 'The price is clear from the start. No hidden bill later. What we say is what happens.' },
               },
             ].map((m, i) => (
-              <Reveal key={m.title} delay={i * 150} clip={i === 1}>
+              <Reveal key={m.bn.title} delay={i * 150} clip={i === 1}>
                 <div className="card-hover h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
                     <m.icon size={28} />
                   </div>
-                  <h3 className="mt-5 text-xl font-bold dark:text-white">{m.title}</h3>
-                  <p className="mt-3 leading-relaxed text-navy-900/60 dark:text-slate-300">{m.desc}</p>
+                  <h3 className="mt-5 text-xl font-bold dark:text-white">{t(m.bn.title, m.en.title)}</h3>
+                  <p className="mt-3 leading-relaxed text-navy-900/60 dark:text-slate-300">{t(m.bn.desc, m.en.desc)}</p>
                 </div>
               </Reveal>
             ))}
@@ -173,8 +173,8 @@ export default function About() {
       </section>
 
       <BigCTA
-        title="চলুন, আপনার দোকানের গল্পটাও অনলাইনে পৌঁছে দিই"
-        subtitle="WhatsApp-এ মেসেজ করুন বা ফর্মটি পূরণ করুন।"
+        title={t('চলুন, আপনার দোকানের গল্পটাও অনলাইনে পৌঁছে দিই', "Come, let us take your shop's story online too")}
+        subtitle={t('WhatsApp-এ মেসেজ করুন বা ফর্মটি পূরণ করুন।', 'Message us on WhatsApp or fill in the form.')}
       />
     </>
   );
