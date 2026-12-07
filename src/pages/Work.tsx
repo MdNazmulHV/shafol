@@ -74,7 +74,7 @@ const WORKS: WorkItem[] = [
 export default function Work() {
   return (
     <>
-      <section className="bg-white pb-20 pt-36">
+      <section className="bg-white pb-20 pt-36 dark:bg-navy-950">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             badge="কাজের নমুনা"
@@ -85,25 +85,25 @@ export default function Work() {
           <div className="mt-14 grid gap-10 sm:grid-cols-2">
             {WORKS.map((w, i) => (
               <Reveal key={w.title} delay={(i % 2) * 150}>
-                <div className="card-hover flex h-full flex-col rounded-[2rem] border border-slate-200 bg-white p-6 md:p-8">
-                  <div className="flex justify-center rounded-[1.5rem] bg-slate-50 px-4 py-6">
+                <div className="card-hover flex h-full flex-col rounded-[2rem] border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900 md:p-8">
+                  <div className="flex justify-center rounded-[1.5rem] bg-slate-50 px-4 py-6 dark:bg-navy-950">
                     <PhoneMockup screen={w.screen} shop={w.shop} className="w-[240px]" />
                   </div>
-                  <h3 className="mt-6 text-2xl font-bold text-navy-900">{w.title}</h3>
-                  <p className="mt-1 text-[15px] font-semibold text-aqua-600">{w.frontPrice}</p>
+                  <h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{w.title}</h3>
+                  <p className="mt-1 text-[15px] font-semibold text-aqua-600 dark:text-aqua-300">{w.frontPrice}</p>
                   <div className="mt-5 space-y-2.5">
                     {w.items.map((it) => (
                       <div
                         key={it.name}
-                        className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5"
+                        className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-white/10 dark:bg-navy-950"
                       >
-                        <span className="text-[15px] text-navy-900/80">{it.name}</span>
-                        <span className="font-bold text-aqua-600">{it.price}</span>
+                        <span className="text-[15px] text-navy-900/80 dark:text-slate-200">{it.name}</span>
+                        <span className="font-bold text-aqua-600 dark:text-aqua-300">{it.price}</span>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-5 flex-1 text-[15px] leading-relaxed text-navy-900/65">{w.detail}</p>
-                  <p className="mt-3 text-sm text-navy-900/50">{w.pages}</p>
+                  <p className="mt-5 flex-1 text-[15px] leading-relaxed text-navy-900/65 dark:text-slate-300">{w.detail}</p>
+                  <p className="mt-3 text-sm text-navy-900/50 dark:text-slate-400">{w.pages}</p>
                   <a
                     href={waLink(`আমি "${w.title}" এর মতো ওয়েবসাইট আমার দোকানের জন্য চাই।`)}
                     target="_blank"
