@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
-import TiltCard from '@/components/TiltCard';
 import supabase from '@/lib/supabase';
 import { waLink, WHATSAPP_DISPLAY } from '@/constants';
 
@@ -48,7 +47,7 @@ export default function Contact() {
                   href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="card-hover block rounded-3xl border border-[#25D366]/40 bg-gradient-to-br from-[#25D366]/15 to-transparent p-7"
+                  className="card-hover block rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-7"
                 >
                   <div className="flex items-center gap-4">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366]/20 text-[#25D366]">
@@ -58,58 +57,56 @@ export default function Contact() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#25D366]">
                         সবচেয়ে দ্রুত
                       </p>
-                      <p className="text-2xl font-bold text-white">WhatsApp</p>
+                      <p className="text-2xl font-bold text-navy-900">WhatsApp</p>
                     </div>
                   </div>
                   <p className="mt-4 text-xl font-bold text-[#25D366]">{WHATSAPP_DISPLAY}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-white/55">
+                  <p className="mt-1.5 text-sm leading-relaxed text-navy-900/55">
                     সাধারণত ৫ মিনিটে উত্তর দিই। দোকানের নাম বললেই আমরা বাকিটা বুঝে নেব।
                   </p>
                 </a>
               </Reveal>
 
               <Reveal delay={120}>
-                <TiltCard maxTilt={6} className="rounded-3xl">
-                  <div className="rounded-3xl border border-aqua-400/20 bg-white/[0.03] p-7">
+                  <div className="rounded-3xl border border-aqua-200 bg-white p-7">
                     <div className="flex items-start gap-4">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-400/12 text-aqua-300">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700">
                         <MapPin size={24} />
                       </span>
                       <div>
-                        <p className="font-bold text-white">ঠিকানা</p>
-                        <p className="mt-1 leading-relaxed text-white/60">
+                        <p className="font-bold text-navy-900">ঠিকানা</p>
+                        <p className="mt-1 leading-relaxed text-navy-900/60">
                           টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ
                         </p>
                       </div>
                     </div>
-                    <div className="mt-5 flex items-start gap-4 border-t border-white/8 pt-5">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-400/12 text-aqua-300">
+                    <div className="mt-5 flex items-start gap-4 border-t border-slate-200 pt-5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700">
                         <Clock size={24} />
                       </span>
                       <div>
-                        <p className="font-bold text-white">সময়</p>
-                        <p className="mt-1 leading-relaxed text-white/60">
+                        <p className="font-bold text-navy-900">সময়</p>
+                        <p className="mt-1 leading-relaxed text-navy-900/60">
                           প্রতিদিন সকাল ৯টা - রাত ৯টা
                         </p>
                       </div>
                     </div>
-                    <div className="mt-5 flex items-start gap-4 border-t border-white/8 pt-5">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-400/12 text-aqua-300">
+                    <div className="mt-5 flex items-start gap-4 border-t border-slate-200 pt-5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700">
                         <Phone size={24} />
                       </span>
                       <div>
-                        <p className="font-bold text-white">ফোন / WhatsApp</p>
-                        <p className="mt-1 text-white/60">{WHATSAPP_DISPLAY}</p>
+                        <p className="font-bold text-navy-900">ফোন / WhatsApp</p>
+                        <p className="mt-1 text-navy-900/60">{WHATSAPP_DISPLAY}</p>
                       </div>
                     </div>
                   </div>
-                </TiltCard>
               </Reveal>
 
               <Reveal delay={200}>
-                <div className="rounded-3xl border border-aqua-400/20 bg-aqua-400/[0.06] p-7 text-center">
-                  <p className="text-lg font-semibold text-white">দোকানের ওয়েবসাইট চান?</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-white/60">
+                <div className="rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center">
+                  <p className="text-lg font-semibold text-navy-900">দোকানের ওয়েবসাইট চান?</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-navy-900/60">
                     ফর্ম পূরণ না করেও সরাসরি ফ্রি ডেমো নিতে পারেন।
                   </p>
                   <Link
@@ -129,7 +126,7 @@ export default function Contact() {
                   <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-[#25D366]/40 bg-[#25D366]/8 p-10 text-center">
                     <CheckCircle2 size={64} className="text-[#25D366]" />
                     <h3 className="mt-5 text-2xl font-bold">ধন্যবাদ!</h3>
-                    <p className="mt-3 text-lg leading-relaxed text-white/75">
+                    <p className="mt-3 text-lg leading-relaxed text-navy-900/75">
                       আপনার মেসেজ পেয়ে গেছি। আমরা দ্রুত যোগাযোগ করব — সাধারণত ১ ঘণ্টার মধ্যে।
                     </p>
                     <a
@@ -147,28 +144,28 @@ export default function Contact() {
                 <Reveal delay={150} clip className="h-full">
                   <form
                     onSubmit={handleSubmit}
-                    className="flex h-full flex-col rounded-3xl border border-aqua-400/20 bg-white/[0.03] p-8 md:p-10"
+                    className="flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 md:p-10"
                   >
                     <h3 className="text-2xl font-bold">মেসেজ পাঠান</h3>
-                    <p className="mt-2 text-[15px] text-white/55">
+                    <p className="mt-2 text-[15px] text-navy-900/55">
                       নাম, ফোন আর কথাটা লিখুন — বাকিটা আমরা।
                     </p>
                     <div className="mt-8 space-y-5">
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-semibold text-white/70">
-                          আপনার নাম <span className="text-aqua-400">*</span>
+                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                          আপনার নাম <span className="text-aqua-600">*</span>
                         </span>
                         <input
                           required
                           value={form.name}
                           onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                           placeholder="যেমন: মোঃ করিম মিয়া"
-                          className="w-full rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                         />
                       </label>
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-semibold text-white/70">
-                          ফোন / WhatsApp নম্বর <span className="text-aqua-400">*</span>
+                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                          ফোন / WhatsApp নম্বর <span className="text-aqua-600">*</span>
                         </span>
                         <input
                           required
@@ -176,12 +173,12 @@ export default function Contact() {
                           value={form.phone}
                           onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                           placeholder="01XXXXXXXXX"
-                          className="w-full rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                         />
                       </label>
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-semibold text-white/70">
-                          আপনার কথা <span className="text-aqua-400">*</span>
+                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                          আপনার কথা <span className="text-aqua-600">*</span>
                         </span>
                         <textarea
                           required
@@ -189,13 +186,13 @@ export default function Contact() {
                           value={form.message}
                           onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                           placeholder="যেমন: আমার ফ্যাশন হাউসের জন্য ওয়েবসাইট চাই। কত টাকা লাগবে?"
-                          className="w-full resize-none rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                          className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                         />
                       </label>
                     </div>
 
                     {status === 'error' && (
-                      <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-300">
+                      <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-600">
                         সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।
                       </p>
                     )}

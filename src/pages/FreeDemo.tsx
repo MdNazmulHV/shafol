@@ -2,7 +2,6 @@ import { FormEvent, useState } from 'react';
 import { MessageCircle, CheckCircle2, Clock, Loader2 } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import PhoneMockup from '@/components/PhoneMockup';
-import TiltCard from '@/components/TiltCard';
 import Reveal from '@/components/Reveal';
 import supabase from '@/lib/supabase';
 import { waLink, WHATSAPP_DISPLAY } from '@/constants';
@@ -55,25 +54,15 @@ export default function FreeDemo() {
 
           {/* Sample demo phone */}
           <Reveal delay={200} direction="none">
-            <div className="mt-14 flex justify-center">
-              <TiltCard maxTilt={8}>
-                <div className="relative">
-                  <div
-                    className="pointer-events-none absolute -inset-10 rounded-full"
-                    style={{ background: 'radial-gradient(circle, rgba(0,180,216,0.22), transparent 70%)' }}
-                  />
-                  <PhoneMockup screen="products" shop="fashion" className="animate-floaty w-[300px]" />
-                  <span className="glass-strong absolute -right-10 top-10 hidden rounded-2xl px-4 py-2.5 text-sm font-semibold text-aqua-300 md:block">
-                    ← এটি একটি নমুনা ডেমো
-                  </span>
-                </div>
-              </TiltCard>
+            <div className="mt-14 flex flex-col items-center">
+              <PhoneMockup screen="products" shop="fashion" className="w-[300px]" />
+              <p className="mt-4 text-sm font-semibold text-navy-900/50">এটি একটি নমুনা ডেমো</p>
             </div>
           </Reveal>
 
           <Reveal delay={250}>
             <div className="mx-auto mt-8 max-w-2xl text-center">
-              <p className="inline-flex items-center gap-2 rounded-full border border-aqua-400/30 bg-aqua-400/10 px-5 py-2.5 text-base font-semibold text-aqua-300">
+              <p className="inline-flex items-center gap-2 rounded-full border border-aqua-300 bg-aqua-50 px-5 py-2.5 text-base font-semibold text-aqua-700">
                 <Clock size={18} />
                 ডেমো পাবেন ৪৮ ঘণ্টার মধ্যে
               </p>
@@ -87,10 +76,10 @@ export default function FreeDemo() {
                 <div className="rounded-3xl border border-[#25D366]/40 bg-[#25D366]/8 p-10 text-center">
                   <CheckCircle2 size={64} className="mx-auto text-[#25D366]" />
                   <h3 className="mt-5 text-2xl font-bold">ধন্যবাদ!</h3>
-                  <p className="mt-3 text-lg leading-relaxed text-white/75">
+                  <p className="mt-3 text-lg leading-relaxed text-navy-900/75">
                     আপনার ডেমো ৪৮ ঘণ্টার মধ্যে WhatsApp-এ পাঠানো হবে।
                   </p>
-                  <p className="mt-1.5 text-sm text-white/50">
+                  <p className="mt-1.5 text-sm text-navy-900/50">
                     জরুরি হলে সরাসরি মেসেজ করুন: {WHATSAPP_DISPLAY}
                   </p>
                   <a
@@ -108,41 +97,41 @@ export default function FreeDemo() {
               <Reveal delay={300} clip>
                 <form
                   onSubmit={handleSubmit}
-                  className="rounded-3xl border border-aqua-400/20 bg-white/[0.03] p-8 md:p-10"
+                  className="rounded-3xl border border-aqua-200 bg-white p-8 md:p-10"
                 >
                   <h3 className="text-2xl font-bold">ফ্রি ডেমোর জন্য ফর্ম পূরণ করুন</h3>
-                  <p className="mt-2 text-[15px] text-white/55">
+                  <p className="mt-2 text-[15px] text-navy-900/55">
                     যতটুকু পারেন লিখুন — বাকিটা আমরা WhatsApp-এ জেনে নেব।
                   </p>
 
                   <div className="mt-8 grid gap-5 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-1.5 block text-sm font-semibold text-white/70">
-                        দোকানের নাম <span className="text-aqua-400">*</span>
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                        দোকানের নাম <span className="text-aqua-600">*</span>
                       </span>
                       <input
                         required
                         value={form.shop_name}
                         onChange={set('shop_name')}
                         placeholder="যেমন: রূপসা ফ্যাশন হাউস"
-                        className="w-full rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1.5 block text-sm font-semibold text-white/70">
-                        আপনার নাম <span className="text-aqua-400">*</span>
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                        আপনার নাম <span className="text-aqua-600">*</span>
                       </span>
                       <input
                         required
                         value={form.owner_name}
                         onChange={set('owner_name')}
                         placeholder="যেমন: মোঃ করিম মিয়া"
-                        className="w-full rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1.5 block text-sm font-semibold text-white/70">
-                        ফোন / WhatsApp নম্বর <span className="text-aqua-400">*</span>
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                        ফোন / WhatsApp নম্বর <span className="text-aqua-600">*</span>
                       </span>
                       <input
                         required
@@ -150,31 +139,31 @@ export default function FreeDemo() {
                         value={form.phone}
                         onChange={set('phone')}
                         placeholder="01XXXXXXXXX"
-                        className="w-full rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1.5 block text-sm font-semibold text-white/70">
-                        দোকানের ধরন <span className="text-aqua-400">*</span>
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                        দোকানের ধরন <span className="text-aqua-600">*</span>
                       </span>
                       <select
                         required
                         value={form.shop_type}
                         onChange={set('shop_type')}
-                        className="w-full appearance-none rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                        className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                       >
-                        <option value="" disabled className="bg-navy-800">
+                        <option value="" disabled className="bg-white">
                           বেছে নিন...
                         </option>
                         {SHOP_TYPES.map((t) => (
-                          <option key={t} value={t} className="bg-navy-800">
+                          <option key={t} value={t} className="bg-white">
                             {t}
                           </option>
                         ))}
                       </select>
                     </label>
                     <label className="block sm:col-span-2">
-                      <span className="mb-1.5 block text-sm font-semibold text-white/70">
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
                         আপনি কী কী বিক্রি করেন?
                       </span>
                       <textarea
@@ -182,13 +171,13 @@ export default function FreeDemo() {
                         value={form.products}
                         onChange={set('products')}
                         placeholder="যেমন: পাঞ্জাবি, শাড়ি, থ্রি-পিস, লুঙ্গি — দাম ৩০০ থেকে ৫০০০ টাকা"
-                        className="w-full resize-none rounded-xl border border-white/15 bg-navy-800/60 px-4 py-3 text-white placeholder:text-white/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                        className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
                       />
                     </label>
                   </div>
 
                   {status === 'error' && (
-                    <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-300">
+                    <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-600">
                       সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।
                     </p>
                   )}
@@ -207,7 +196,7 @@ export default function FreeDemo() {
                       'ফ্রি ডেমোর জন্য পাঠান'
                     )}
                   </button>
-                  <p className="mt-4 text-center text-sm text-white/45">
+                  <p className="mt-4 text-center text-sm text-navy-900/45">
                     আপনার তথ্য শুধু ডেমো বানানোর জন্য ব্যবহার হবে। কাউকে বিক্রি করা হবে না।
                   </p>
                 </form>

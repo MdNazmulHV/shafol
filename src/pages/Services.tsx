@@ -1,7 +1,5 @@
 import { MessageCircle, Globe, ShoppingBag, Camera, MapPin, Server, HeartHandshake } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
-import TiltCard from '@/components/TiltCard';
-import FlipCard from '@/components/FlipCard';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
 import { waLink } from '@/constants';
@@ -54,54 +52,34 @@ const SERVICES = [
 export default function Services() {
   return (
     <>
-      <section className="relative overflow-hidden pb-20 pt-36">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.18), transparent 70%)',
-          }}
-        />
-        <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <section className="bg-white pb-20 pt-36">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             badge="আমাদের সেবা"
             title="যা যা পাবেন — সব সহজ ভাষায়"
-            subtitle="প্রতিটি কার্ডে ক্লিক করলে পেছনে বিস্তারিত দেখা যায়। পছন্দ হলে WhatsApp-এ মেসেজ করুন।"
+            subtitle="প্রতিটি সেবার বিস্তারিত নিচেই লেখা আছে। পছন্দ হলে WhatsApp-এ মেসেজ করুন।"
           />
           <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 120} clip={i % 2 === 0}>
-                <FlipCard
-                  className="h-[380px]"
-                  front={
-                    <TiltCard className="h-full rounded-3xl" maxTilt={11}>
-                      <div className="flex h-full flex-col rounded-3xl border border-aqua-400/20 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-8">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-aqua-400/12 text-aqua-300">
-                          <s.icon size={32} />
-                        </div>
-                        <h3 className="mt-6 text-2xl font-bold">{s.title}</h3>
-                        <p className="mt-2 text-white/60">{s.short}</p>
-                        <p className="mt-auto text-sm font-semibold text-aqua-300">{s.price}</p>
-                        <p className="mt-1 text-xs text-white/40">বিস্তারিত দেখতে ক্লিক করুন ↻</p>
-                      </div>
-                    </TiltCard>
-                  }
-                  back={
-                    <div className="flex h-full flex-col rounded-3xl border border-aqua-400/40 bg-gradient-to-b from-aqua-900/70 to-navy-950 p-8">
-                      <h3 className="text-2xl font-bold text-aqua-300">{s.title}</h3>
-                      <p className="mt-4 flex-1 text-[15px] leading-relaxed text-white/80">{s.detail}</p>
-                      <p className="text-sm font-bold text-aqua-300">{s.price}</p>
-                      <a
-                        href={waLink(`আমি "${s.title}" সেবা সম্পর্কে জানতে চাই।`)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-transform hover:scale-[1.03]"
-                      >
-                        <MessageCircle size={18} />
-                        WhatsApp-এ জিজ্ঞেস করুন
-                      </a>
-                    </div>
-                  }
-                />
+              <Reveal key={s.title} delay={(i % 3) * 120}>
+                <div className="card-hover flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-8">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600">
+                    <s.icon size={32} />
+                  </div>
+                  <h3 className="mt-6 text-2xl font-bold text-navy-900">{s.title}</h3>
+                  <p className="mt-2 text-navy-900/60">{s.short}</p>
+                  <p className="mt-4 flex-1 text-[15px] leading-relaxed text-navy-900/65">{s.detail}</p>
+                  <p className="mt-5 text-sm font-semibold text-aqua-600">{s.price}</p>
+                  <a
+                    href={waLink(`আমি "${s.title}" সেবা সম্পর্কে জানতে চাই।`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-transform hover:scale-[1.02]"
+                  >
+                    <MessageCircle size={18} />
+                    WhatsApp-এ জিজ্ঞেস করুন
+                  </a>
+                </div>
               </Reveal>
             ))}
           </div>

@@ -85,16 +85,16 @@ export default function Privacy() {
         <div className="mt-14 space-y-4">
           {SECTIONS.map((s, i) => (
             <Reveal key={s.title} delay={i * 50} clip={i % 2 === 0}>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-7">
-                <h2 className="flex items-center gap-3 text-xl font-bold text-white">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-400/15 text-sm font-bold text-aqua-300">
+              <div className="rounded-2xl border border-slate-200 bg-white p-7">
+                <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-100 text-sm font-bold text-aqua-700">
                     {i + 1}
                   </span>
                   {s.title}
                 </h2>
                 <div className="mt-4 space-y-3 pl-11">
                   {s.body.map((p, pi) => (
-                    <p key={pi} className="text-[15.5px] leading-relaxed text-white/65">
+                    <p key={pi} className="text-[15.5px] leading-relaxed text-navy-900/65">
                       {p}
                     </p>
                   ))}

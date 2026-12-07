@@ -6,13 +6,13 @@ export default function Logo({ size = 44, withText = true }: { size?: number; wi
         alt="শফল Shafol লোগো"
         width={size}
         height={size}
-        className="rounded-xl shadow-[0_4px_16px_rgba(0,180,216,0.35)]"
+        className="rounded-xl shadow-[0_4px_16px_rgba(0,180,216,0.25)]"
         style={{ width: size, height: size }}
       />
       {withText && (
         <span className="flex flex-col leading-none">
-          <span className="text-lg font-bold text-white">শফল</span>
-          <span className="font-inter text-[10px] font-semibold tracking-[0.22em] text-aqua-300">SHAFOL</span>
+          <span className="text-lg font-bold text-navy-900">শফল</span>
+          <span className="font-inter text-[10px] font-semibold tracking-[0.22em] text-aqua-600">SHAFOL</span>
         </span>
       )}
     </span>

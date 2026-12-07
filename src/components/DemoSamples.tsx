@@ -3,10 +3,7 @@ import { MessageCircle } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
 import PhoneMockup from './PhoneMockup';
-import TiltCard from './TiltCard';
-import FlipCard from './FlipCard';
 import { waLink } from '@/constants';
-import { ReactNode } from 'react';
 
 const SAMPLES = [
   {
@@ -37,46 +34,33 @@ const SAMPLES = [
 
 export default function DemoSamples({ heading = 'আমাদের ডেমো দেখুন', showAllLink = true }: { heading?: string; showAllLink?: boolean }) {
   return (
-    <section className="relative py-20">
+    <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          badge="ডেমো নমুনা"
+          badge="০৩ · ডেমো নমুনা"
           title={heading}
-          subtitle="প্রতিটি নমুনা আসল দোকানের মতো করে বানানো। ছবিতে ক্লিক করলে পেছনের বিস্তারিত দেখা যায়।"
+          subtitle="প্রতিটি নমুনা আসল দোকানের মতো করে বানানো।"
         />
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {SAMPLES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 100} clip={i % 2 === 0}>
-              <FlipCard
-                className="h-[440px]"
-                front={
-                  <TiltCard className="h-full rounded-[2rem]" maxTilt={10}>
-                    <div className="flex h-full flex-col items-center justify-center rounded-[2rem] border border-aqua-400/20 bg-gradient-to-b from-navy-800 to-navy-950 p-5">
-                      <PhoneMockup screen="home" shop={s.shop} className="w-full" />
-                    </div>
-                    <div className="pointer-events-none absolute bottom-4 left-0 right-0 text-center">
-                      <p className="text-lg font-bold text-white">{s.title}</p>
-                      <p className="mt-0.5 text-sm text-aqua-300">বিস্তারিত দেখতে ক্লিক করুন</p>
-                    </div>
-                  </TiltCard>
-                }
-                back={
-                  <div className="flex h-full flex-col rounded-[2rem] border border-aqua-400/30 bg-gradient-to-b from-aqua-900/60 to-navy-950 p-6">
-                    <p className="text-2xl font-bold text-aqua-300">{s.title}</p>
-                    <p className="mt-4 flex-1 text-[15px] leading-relaxed text-white/75">{s.detail}</p>
-                    <p className="text-sm font-semibold text-white/60">শুরু মাত্র {s.price}</p>
-                    <a
-                      href={waLink(`আমি ${s.title} ডেমো দেখে আমার দোকানের জন্য ওয়েবসাইট চাই।`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-transform hover:scale-[1.03]"
-                    >
-                      <MessageCircle size={18} />
-                      WhatsApp-এ অর্ডার
-                    </a>
-                  </div>
-                }
-              />
+            <Reveal key={s.title} delay={i * 100}>
+              <div className="card-hover flex h-full flex-col rounded-[2rem] border border-slate-200 bg-white p-5">
+                <div className="flex justify-center rounded-[1.5rem] bg-slate-50 px-4 py-5">
+                  <PhoneMockup screen="home" shop={s.shop} className="w-full" />
+                </div>
+                <h3 className="mt-5 text-xl font-bold text-navy-900">{s.title}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-navy-900/60">{s.detail}</p>
+                <p className="mt-3 text-sm font-semibold text-navy-900/55">শুরু মাত্র {s.price}</p>
+                <a
+                  href={waLink(`আমি ${s.title} ডেমো দেখে আমার দোকানের জন্য ওয়েবসাইট চাই।`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-transform hover:scale-[1.02]"
+                >
+                  <MessageCircle size={18} />
+                  WhatsApp-এ অর্ডার
+                </a>
+              </div>
             </Reveal>
           ))}
         </div>

@@ -21,13 +21,13 @@ const LEGAL = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-aqua-400/15 bg-navy-950">
+    <footer className="relative border-t border-slate-200 bg-slate-50">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-aqua-400/60 to-transparent" />
       <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo size={46} />
-            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-white/55">
+            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-navy-900/60">
               টাঙ্গাইলের দোকান-বাজারকে অনলাইনে আনাই আমাদের কাজ। আগে ফ্রি ডেমো দেখুন, পছন্দ হলে তবেই টাকা দিন।
             </p>
             <a
@@ -42,13 +42,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-lg font-bold text-white">সব পেজ</h3>
+            <h3 className="text-lg font-bold text-navy-900">সব পেজ</h3>
             <ul className="mt-4 space-y-2.5">
               {LINKS.map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="text-[15px] text-white/55 transition-colors hover:text-aqua-300"
+                    className="text-[15px] text-navy-900/60 transition-colors hover:text-aqua-600"
                   >
                     {l.label}
                   </Link>
@@ -58,23 +58,23 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-lg font-bold text-white">যোগাযোগ</h3>
-            <ul className="mt-4 space-y-3.5 text-[15px] text-white/55">
+            <h3 className="text-lg font-bold text-navy-900">যোগাযোগ</h3>
+            <ul className="mt-4 space-y-3.5 text-[15px] text-navy-900/60">
               <li className="flex items-start gap-2.5">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-aqua-400" />
+                <MapPin size={18} className="mt-0.5 shrink-0 text-aqua-600" />
                 <span>{ADDRESS}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock size={18} className="mt-0.5 shrink-0 text-aqua-400" />
+                <Clock size={18} className="mt-0.5 shrink-0 text-aqua-600" />
                 <span>{HOURS}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone size={18} className="mt-0.5 shrink-0 text-aqua-400" />
+                <Phone size={18} className="mt-0.5 shrink-0 text-aqua-600" />
                 <a
                   href={waLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-aqua-300"
+                  className="transition-colors hover:text-aqua-600"
                 >
                   WhatsApp: {WHATSAPP_DISPLAY}
                 </a>
@@ -83,32 +83,32 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-lg font-bold text-white">শর্তাবলি</h3>
+            <h3 className="text-lg font-bold text-navy-900">শর্তাবলি</h3>
             <ul className="mt-4 space-y-2.5">
               {LEGAL.map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="text-[15px] text-white/55 transition-colors hover:text-aqua-300"
+                    className="text-[15px] text-navy-900/60 transition-colors hover:text-aqua-600"
                   >
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-6 rounded-2xl border border-aqua-400/20 bg-aqua-400/5 p-4">
-              <p className="text-sm leading-relaxed text-white/60">
-                💡 পছন্দ না হলে টাকা দিতে হবে না। প্রথমে ফ্রি ডেমো দেখুন।
+            <div className="mt-6 rounded-2xl border border-aqua-200 bg-aqua-50 p-4">
+              <p className="text-sm leading-relaxed text-navy-900/65">
+                পছন্দ না হলে টাকা দিতে হবে না। প্রথমে ফ্রি ডেমো দেখুন।
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-8 md:flex-row">
-          <p className="text-sm text-white/40">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 md:flex-row">
+          <p className="text-sm text-navy-900/45">
             © {new Date().getFullYear()} শফল Shafol — টাঙ্গাইল, বাংলাদেশ
           </p>
-          <p className="text-sm text-white/40">
+          <p className="text-sm text-navy-900/45">
             প্রতিষ্ঠাতা: মোঃ নাজমুল হাসান ভূঁইয়া
           </p>
         </div>

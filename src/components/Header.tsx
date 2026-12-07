@@ -41,8 +41,8 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-aqua-400/15 bg-navy-900/85 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl'
-          : 'bg-transparent'
+          ? 'border-b border-slate-200 bg-white/90 shadow-[0_8px_24px_rgba(10,25,47,0.08)] backdrop-blur-xl'
+          : 'bg-white'
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
@@ -58,8 +58,8 @@ export default function Header() {
               className={({ isActive }) =>
                 `rounded-xl px-3.5 py-2 text-[15px] font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-aqua-400/15 text-aqua-300'
-                    : 'text-white/70 hover:bg-white/5 hover:text-white'
+                    ? 'bg-aqua-50 text-aqua-700'
+                    : 'text-navy-900/70 hover:bg-slate-100 hover:text-navy-900'
                 }`
               }
             >
@@ -79,7 +79,7 @@ export default function Header() {
             href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-11 w-11 items-center justify-center rounded-xl bg-[#25D366]/15 text-[#25D366] transition-all hover:bg-[#25D366]/25 md:flex"
+            className="hidden h-11 w-11 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366] transition-all hover:bg-[#25D366]/20 md:flex"
             aria-label="WhatsApp-এ মেসেজ করুন"
           >
             <MessageCircle size={22} />
@@ -87,7 +87,7 @@ export default function Header() {
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-aqua-400/25 bg-white/[0.05] text-white lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 lg:hidden"
             aria-label={open ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
             aria-expanded={open}
           >
@@ -97,7 +97,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`fixed inset-0 top-[72px] z-40 bg-navy-900/97 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+        className={`fixed inset-0 top-[72px] z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
@@ -112,8 +112,8 @@ export default function Header() {
                   open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
                 } ${
                   isActive
-                    ? 'bg-aqua-400/15 text-aqua-300'
-                    : 'text-white/80 hover:bg-white/5'
+                    ? 'bg-aqua-50 text-aqua-700'
+                    : 'text-navy-900/80 hover:bg-slate-100'
                 }`
               }
             >

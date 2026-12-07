@@ -16,7 +16,7 @@ const Terms = lazy(() => import('@/pages/Terms'));
 
 function PageFallback() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-navy-900">
+    <div className="flex min-h-[70vh] items-center justify-center bg-white">
       <div className="h-12 w-12 animate-spin rounded-full border-4 border-aqua-400/30 border-t-aqua-400" />
     </div>
   );
@@ -24,7 +24,7 @@ function PageFallback() {
 
 export default function App() {
   return (
-    <div className="font-bengali bg-navy-900 text-white antialiased selection:bg-aqua-400/30 selection:text-white">
+    <div className="font-bengali bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900">
       <ScrollToTop />
       <Suspense fallback={<PageFallback />}>
         <Routes>
