@@ -1,9 +1,9 @@
-import { MessageCircle, MapPin, Clock, Target, HeartHandshake, Eye, User } from 'lucide-react';
+import { MessageCircle, MapPin, Clock, Target, HeartHandshake, Eye, User, Facebook } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import CountUp from '@/components/CountUp';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
-import { waLink, toBn } from '@/constants';
+import { waLink, toBn, FACEBOOK_URL } from '@/constants';
 
 export default function About() {
   return (
@@ -57,6 +57,14 @@ export default function About() {
                   className="flex items-center gap-2.5 transition-colors hover:text-aqua-700"
                 >
                   <MessageCircle size={18} className="text-[#25D366]" /> WhatsApp: 01521-749687
+                </a>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 transition-colors hover:text-aqua-700"
+                >
+                  <Facebook size={18} className="text-[#1877F2]" /> ফেসবুক পেজ: সফল Shafol
                 </a>
               </div>
             </Reveal>

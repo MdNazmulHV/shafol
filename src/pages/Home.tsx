@@ -227,7 +227,7 @@ export default function Home() {
         </div>
       </section>
 
-      <BigCTA />
+      <BigCTA showFacebook />
     </>
   );
 }

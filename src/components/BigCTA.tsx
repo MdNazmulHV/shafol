@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Facebook } from 'lucide-react';
 import Reveal from './Reveal';
-import { waLink } from '@/constants';
+import { waLink, FACEBOOK_URL } from '@/constants';
 
 type Props = {
   title?: string;
   subtitle?: string;
+  showFacebook?: boolean;
 };
 
 export default function BigCTA({
   title = 'আপনার দোকানের ওয়েবসাইট আজই শুরু করুন',
   subtitle = 'আগে ফ্রি ডেমো দেখুন। পছন্দ হলে তবেই টাকা দিন — কোনো ঝুঁকি নেই।',
+  showFacebook = false,
 }: Props) {
   return (
     <section className="py-20">
@@ -36,6 +38,17 @@ export default function BigCTA({
                 <MessageCircle size={20} />
                 WhatsApp-এ কথা বলুন
               </a>
+              {showFacebook && (
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline flex items-center gap-2 rounded-2xl border-[#1877F2]/40 px-8 py-4 text-lg font-bold text-[#1877F2]"
+                >
+                  <Facebook size={20} />
+                  ফেসবুক পেজ
+                </a>
+              )}
             </div>
           </Reveal>
         </div>

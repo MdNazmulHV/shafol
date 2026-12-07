@@ -1,10 +1,10 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2 } from 'lucide-react';
+import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2, Facebook } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 import supabase from '@/lib/supabase';
-import { waLink, WHATSAPP_DISPLAY } from '@/constants';
+import { waLink, WHATSAPP_DISPLAY, FACEBOOK_URL } from '@/constants';
 
 type Status = 'idle' | 'sending' | 'done' | 'error';
 
@@ -62,7 +62,31 @@ export default function Contact() {
                   </div>
                   <p className="mt-4 text-xl font-bold text-[#25D366]">{WHATSAPP_DISPLAY}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-navy-900/55">
-                    সাধারণত ৫ মিনিটে উত্তর দিই। দোকানের নাম বললেই আমরা বাকিটা বুঝে নেব।
+                    দোকানের নাম বললেই আমরা বাকিটা বুঝে নেব।
+                  </p>
+                </a>
+              </Reveal>
+
+              <Reveal delay={160}>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-hover block rounded-3xl border border-[#1877F2]/40 bg-[#1877F2]/10 p-7"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1877F2]/20 text-[#1877F2]">
+                      <Facebook size={28} />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#1877F2]">
+                        ফেসবুক পেজ
+                      </p>
+                      <p className="text-2xl font-bold text-navy-900">সফল Shafol</p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-navy-900/55">
+                    আমাদের কাজের আপডেট আর নতুন ডেমো দেখুন ফেসবুক পেজে।
                   </p>
                 </a>
               </Reveal>
@@ -127,7 +151,7 @@ export default function Contact() {
                     <CheckCircle2 size={64} className="text-[#25D366]" />
                     <h3 className="mt-5 text-2xl font-bold">ধন্যবাদ!</h3>
                     <p className="mt-3 text-lg leading-relaxed text-navy-900/75">
-                      আপনার মেসেজ পেয়ে গেছি। আমরা দ্রুত যোগাযোগ করব — সাধারণত ১ ঘণ্টার মধ্যে।
+                      আপনার মেসেজ পেয়ে গেছি। আমরা যোগাযোগ করব।
                     </p>
                     <a
                       href={waLink('আসসালামু আলাইকুম, আমি যোগাযোগ ফর্ম পূরণ করেছি।')}
