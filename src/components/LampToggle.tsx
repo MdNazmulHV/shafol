@@ -1,26 +1,52 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTheme } from '@/hooks/useTheme';
 
 /**
- * Hanging lamp theme toggle. The lamp hangs from the top of the header.
- * Pull the string (click) and the lamp swings, then the theme switches.
- * The bulb glows amber in dark mode. Light is the default.
+ * Hanging lamp theme toggle with real pendulum physics.
+ *
+ * A small spring simulation (requestAnimationFrame) drives the swing:
+ * pull the string and the lamp swings with decaying motion, like a real
+ * hanging lamp. A tiny idle sway (~1.2 degrees, ~7s period) keeps it
+ * alive when nobody touches it. The rotation is written straight to the
+ * SVG element, so there is no React re-render every frame.
+ * Reduced motion: the lamp never moves.
  */
 export default function LampToggle() {
   const { dark, toggle } = useTheme();
-  const [pulling, setPulling] = useState(false);
-  const timers = useRef<number[]>([]);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const physRef = useRef({ angle: 0, velocity: 0, last: 0 });
+  const reducedRef = useRef(false);
 
   useEffect(() => {
-    const t = timers.current;
-    return () => t.forEach((id) => window.clearTimeout(id));
+    reducedRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedRef.current) return;
+    let raf = 0;
+    const start = performance.now();
+    const step = (now: number) => {
+      const s = physRef.current;
+      const dt = Math.min((now - (s.last || now)) / 1000, 0.05);
+      s.last = now;
+      // Pendulum spring: k sets swing speed (~1.7s period), c the decay.
+      const accel = -14 * s.angle - 0.45 * s.velocity;
+      s.velocity += accel * dt;
+      s.angle += s.velocity * dt;
+      const idle = 1.2 * Math.sin(((now - start) / 1000) * 0.9);
+      if (svgRef.current) {
+        svgRef.current.style.transform = `rotate(${(s.angle + idle).toFixed(3)}deg)`;
+      }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const pull = () => {
-    if (pulling) return;
-    setPulling(true);
-    timers.current.push(window.setTimeout(toggle, 180));
-    timers.current.push(window.setTimeout(() => setPulling(false), 750));
+    if (!reducedRef.current) {
+      // Kick the pendulum through the centre, so it swings and settles.
+      const s = physRef.current;
+      s.velocity += (s.angle >= 0 ? -1 : 1) * 65;
+    }
+    window.setTimeout(toggle, 180);
   };
 
   return (
@@ -32,8 +58,9 @@ export default function LampToggle() {
       className="relative flex h-16 w-12 shrink-0 items-start justify-center rounded-xl transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-aqua-500 dark:hover:bg-white/10"
     >
       <svg
+        ref={svgRef}
         viewBox="0 0 48 64"
-        className={`h-16 w-12 ${pulling ? 'animate-lampSwing' : ''}`}
+        className="h-16 w-12"
         style={{ transformOrigin: '24px 0px' }}
         aria-hidden="true"
       >
@@ -58,10 +85,8 @@ export default function LampToggle() {
           strokeWidth="1"
         />
         {/* pull string + bead */}
-        <g className={pulling ? 'animate-pullString' : ''}>
-          <line x1="24" y1="34" x2="24" y2="50" stroke="#94A3B8" strokeWidth="1.5" />
-          <circle cx="24" cy="53" r="3" fill="#00B4D8" />
-        </g>
+        <line x1="24" y1="34" x2="24" y2="50" stroke="#94A3B8" strokeWidth="1.5" />
+        <circle cx="24" cy="53" r="3" fill="#00B4D8" />
       </svg>
     </button>
   );

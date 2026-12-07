@@ -49,18 +49,6 @@ export default {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
-        lampSwing: {
-          '0%': { transform: 'rotate(0deg)' },
-          '25%': { transform: 'rotate(5deg)' },
-          '55%': { transform: 'rotate(-3.5deg)' },
-          '80%': { transform: 'rotate(1.5deg)' },
-          '100%': { transform: 'rotate(0deg)' },
-        },
-        pullString: {
-          '0%': { transform: 'translateY(0)' },
-          '40%': { transform: 'translateY(5px)' },
-          '100%': { transform: 'translateY(0)' },
-        },
       },
       animation: {
         marquee: 'marquee 28s linear infinite',
@@ -69,8 +57,6 @@ export default {
         pulseGlow: 'pulseGlow 2.4s ease-in-out infinite',
         fadeInUp: 'fadeInUp 0.7s ease-out both',
         wave: 'wave 9s linear infinite',
-        lampSwing: 'lampSwing 0.7s ease-in-out',
-        pullString: 'pullString 0.35s ease',
       },
     },
   },
