@@ -13,13 +13,10 @@ const Faq = lazy(() => import('@/pages/Faq'));
 const Contact = lazy(() => import('@/pages/Contact'));
 const Privacy = lazy(() => import('@/pages/Privacy'));
 const Terms = lazy(() => import('@/pages/Terms'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
 function PageFallback() {
-  return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-white">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-aqua-400/30 border-t-aqua-400" />
-    </div>
-  );
+  return <div className="min-h-[70vh] bg-white" />;
 }
 
 export default function App() {
@@ -39,7 +36,7 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Suspense>
