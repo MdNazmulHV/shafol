@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { waLink } from '@/constants';
@@ -27,6 +27,8 @@ export default function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const [greeted, setGreeted] = useState(false);
+  const [autoOpened, setAutoOpened] = useState(false);
+  const interactedRef = useRef(false);
   const { pathname } = useLocation();
 
   const chatLink = waLink(
@@ -44,9 +46,28 @@ export default function WhatsAppFloat() {
     const t = setTimeout(() => {
       setOpen(true);
       setGreeted(true);
+      setAutoOpened(true);
     }, 6000);
     return () => clearTimeout(t);
   }, [visible, greeted]);
+
+  // An auto-opened popup must never sit on top of content: close it after
+  // 8s unless the user touched it. A popup the user opened by hand stays.
+  useEffect(() => {
+    if (!autoOpened || !open) return;
+    const t = setTimeout(() => {
+      if (!interactedRef.current) {
+        setOpen(false);
+        setAutoOpened(false);
+      }
+    }, 8000);
+    return () => clearTimeout(t);
+  }, [autoOpened, open]);
+
+  const closePopup = () => {
+    setOpen(false);
+    setAutoOpened(false);
+  };
 
   return (
     <div
@@ -55,8 +76,12 @@ export default function WhatsAppFloat() {
       }`}
     >
       {open && (
-        <div className="w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_48px_rgba(10,25,47,0.18)] dark:border-white/10 dark:bg-navy-900">
-          <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
+        <div
+          onPointerDown={() => {
+            interactedRef.current = true;
+          }}
+          className="w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_48px_rgba(10,25,47,0.18)] dark:border-white/10 dark:bg-navy-900"
+        >          <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
             <img
               src="/logo-mark.png"
               alt=""
@@ -70,7 +95,7 @@ export default function WhatsAppFloat() {
             </div>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={closePopup}
               aria-label="বন্ধ করুন"
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/15"
             >
@@ -101,7 +126,14 @@ export default function WhatsAppFloat() {
 
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (open) {
+            closePopup();
+          } else {
+            setAutoOpened(false);
+            setOpen(true);
+          }
+        }}
         aria-label="WhatsApp-এ মেসেজ করুন"
         className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.45)] transition-transform hover:scale-105 active:scale-95"
       >
