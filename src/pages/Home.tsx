@@ -6,7 +6,7 @@ import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
-import { waLink, formatBnPrice } from '@/constants';
+import { waLink, toBn, formatBnPrice } from '@/constants';
 
 const STEPS = [
   {
