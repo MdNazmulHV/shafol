@@ -37,14 +37,14 @@ export default function Home() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="bg-white pb-16 pt-32 md:pt-36">
+      <section className="bg-white pb-16 pt-32 transition-colors dark:bg-navy-950 md:pt-36">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>
-            <h1 className="text-4xl font-bold leading-[1.25] text-navy-900 md:text-[3.4rem] md:leading-[1.2]">
+            <h1 className="text-4xl font-bold leading-[1.25] text-navy-900 dark:text-white md:text-[3.4rem] md:leading-[1.2]">
               আপনার দোকানের <span className="text-aqua-600">সুন্দর</span> ওয়েবসাইট বানাই।
             </h1>
             <Reveal delay={240}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-900/65 md:text-xl">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-900/65 dark:text-slate-300 md:text-xl">
                 আমরা ওয়েবসাইট বানাই। আমাদের করা ওয়েবসাইটগুলো নিচে দেখুন।
               </p>
             </Reveal>
@@ -91,7 +91,7 @@ export default function Home() {
       </section>
 
       {/* ================= ০১ · THE PROBLEM ================= */}
-      <section className="bg-white py-24">
+      <section className="bg-white py-24 transition-colors dark:bg-navy-950">
         <div className="mx-auto max-w-4xl px-5 text-center">
           <SectionHeading
             badge="০১ · আসল সমস্যাটা"
@@ -104,25 +104,25 @@ export default function Home() {
                 <div className="text-6xl font-bold text-aqua-600 md:text-8xl">
                   <CountUp end={249} />
                 </div>
-                <p className="mt-2 text-sm text-navy-900/50">ওয়েবসাইট নেই</p>
+                <p className="mt-2 text-sm text-navy-900/50 dark:text-slate-400">ওয়েবসাইট নেই</p>
               </div>
-              <div className="pb-8 text-4xl font-bold text-navy-900/25 md:text-6xl">/</div>
+              <div className="pb-8 text-4xl font-bold text-navy-900/25 dark:text-white/25 md:text-6xl">/</div>
               <div>
-                <div className="text-6xl font-bold text-navy-900/70 md:text-8xl">
+                <div className="text-6xl font-bold text-navy-900/70 dark:text-white/70 md:text-8xl">
                   <CountUp end={300} />
                 </div>
-                <p className="mt-2 text-sm text-navy-900/50">ব্যবসা যাচাই করেছি</p>
+                <p className="mt-2 text-sm text-navy-900/50 dark:text-slate-400">ব্যবসা যাচাই করেছি</p>
               </div>
             </div>
           </Reveal>
           <Reveal delay={400}>
-            <div className="mx-auto mt-12 h-4 max-w-xl overflow-hidden rounded-full bg-slate-100">
+            <div className="mx-auto mt-12 h-4 max-w-xl overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
               <div
                 className="h-full rounded-full bg-aqua-400"
                 style={{ width: `${(249 / 300) * 100}%` }}
               />
             </div>
-            <p className="mt-3 text-sm text-navy-900/50">
+            <p className="mt-3 text-sm text-navy-900/50 dark:text-slate-400">
               অর্থাৎ প্রতি {toBn(100)}টি দোকানের মধ্যে {toBn(83)}টি অনলাইনে খুঁজে পাওয়া যায় না
             </p>
           </Reveal>
@@ -161,7 +161,7 @@ export default function Home() {
       <DemoSamples />
 
       {/* ================= ০৪ · PRICING TEASER ================= */}
-      <section className="bg-white py-20">
+      <section className="bg-white py-20 transition-colors dark:bg-navy-950">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
             badge="০৪ · দাম কত?"
@@ -178,8 +178,8 @@ export default function Home() {
                 <div
                   className={`card-hover relative h-full rounded-3xl border p-7 text-center ${
                     p.popular
-                      ? 'border-aqua-400 bg-aqua-50 shadow-[0_16px_40px_rgba(0,180,216,0.12)]'
-                      : 'border-slate-200 bg-white'
+                      ? 'border-aqua-400 bg-aqua-50 shadow-[0_16px_40px_rgba(0,180,216,0.12)] dark:bg-aqua-400/10'
+                      : 'border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900'
                   }`}
                 >
                   {p.popular && (
@@ -187,9 +187,9 @@ export default function Home() {
                       সবচেয়ে জনপ্রিয়
                     </span>
                   )}
-                  <p className="text-lg font-semibold text-navy-900/80">{p.name}</p>
+                  <p className="text-lg font-semibold text-navy-900/80 dark:text-slate-200">{p.name}</p>
                   <p className="mt-3 text-4xl font-bold text-aqua-600">{formatBnPrice(p.price)}</p>
-                  <p className="mt-1 text-sm text-navy-900/45">একবারের খরচ</p>
+                  <p className="mt-1 text-sm text-navy-900/45 dark:text-slate-400">একবারের খরচ</p>
                 </div>
               </Reveal>
             ))}

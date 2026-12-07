@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
+import LampToggle from './LampToggle';
 import { waLink } from '@/constants';
 
 const NAV = [
@@ -41,8 +42,8 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-slate-200 bg-white/90 shadow-[0_8px_24px_rgba(10,25,47,0.08)] backdrop-blur-xl'
-          : 'bg-white'
+          ? 'border-b border-slate-200 bg-white/90 shadow-[0_8px_24px_rgba(10,25,47,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-navy-950/90'
+          : 'bg-white dark:bg-navy-950'
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
@@ -58,8 +59,8 @@ export default function Header() {
               className={({ isActive }) =>
                 `rounded-xl px-3.5 py-2 text-[15px] font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-aqua-50 text-aqua-700'
-                    : 'text-navy-900/70 hover:bg-slate-100 hover:text-navy-900'
+                    ? 'bg-aqua-50 text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
+                    : 'text-navy-900/70 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
                 }`
               }
             >
@@ -68,7 +69,8 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
+          <LampToggle />
           <Link
             to="/free-demo"
             className="btn-aqua hidden rounded-xl px-5 py-2.5 text-[15px] font-semibold md:inline-flex"
@@ -87,7 +89,7 @@ export default function Header() {
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 lg:hidden"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 dark:border-white/15 dark:bg-navy-900 dark:text-white lg:hidden"
             aria-label={open ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
             aria-expanded={open}
           >
@@ -97,7 +99,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`fixed inset-0 top-[72px] z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+        className={`fixed inset-0 top-[72px] z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
@@ -112,8 +114,8 @@ export default function Header() {
                   open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
                 } ${
                   isActive
-                    ? 'bg-aqua-50 text-aqua-700'
-                    : 'text-navy-900/80 hover:bg-slate-100'
+                    ? 'bg-aqua-50 text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
+                    : 'text-navy-900/80 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10'
                 }`
               }
             >

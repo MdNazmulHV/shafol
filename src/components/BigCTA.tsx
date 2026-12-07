@@ -17,12 +17,12 @@ export default function BigCTA({
   return (
     <section className="py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="rounded-[2rem] border border-aqua-100 bg-aqua-50 px-6 py-14 text-center md:py-16">
+        <div className="rounded-[2rem] border border-aqua-100 bg-aqua-50 px-6 py-14 text-center transition-colors dark:border-aqua-400/20 dark:bg-aqua-400/10 md:py-16">
           <Reveal clip>
-            <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-snug text-navy-900 md:text-4xl">{title}</h2>
+            <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-4xl">{title}</h2>
           </Reveal>
           <Reveal delay={150}>
-            <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-navy-900/60">{subtitle}</p>
+            <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-navy-900/60 dark:text-slate-300">{subtitle}</p>
           </Reveal>
           <Reveal delay={300}>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">

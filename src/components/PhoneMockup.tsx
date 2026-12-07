@@ -421,7 +421,7 @@ function OrderScreen({ shop }: { shop: ShopConfig }) {
         </div>
         <div className="mt-3 rounded-xl p-3" style={{ background: 'rgba(37,211,102,0.1)', border: '1px solid rgba(37,211,102,0.3)' }}>
           <p className="text-[8.5px] leading-relaxed text-navy-900/75">
-            ডেলিভারি আপডেট পেতে WhatsApp-এ মেসেজ করুন। আমরা ১ ঘণ্টার মধ্যে উত্তর দিই।
+            ডেলিভারি আপডেট পেতে WhatsApp-এ মেসেজ করুন।
           </p>
         </div>
       </div>

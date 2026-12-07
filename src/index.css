@@ -4,6 +4,11 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -11,6 +16,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 ::selection {
@@ -28,6 +34,12 @@ body {
   background: #00b4d8;
   border-radius: 8px;
   border: 2px solid #f1f5f9;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #0a192f;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  border-color: #0a192f;
 }
 
 section {
@@ -57,6 +69,15 @@ section {
 .btn-outline:hover {
   background: #0a192f;
   color: #fff;
+}
+.dark .btn-outline {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+  background: transparent;
+}
+.dark .btn-outline:hover {
+  background: #fff;
+  color: #0a192f;
 }
 .btn-outline:active {
   transform: scale(0.97);

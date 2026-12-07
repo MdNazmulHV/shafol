@@ -5,7 +5,7 @@ import WhatsAppFloat from './WhatsAppFloat';
 
 export default function Layout() {
   return (
-    <div className="relative min-h-screen bg-white">
+    <div className="relative min-h-screen bg-white transition-colors dark:bg-navy-950">
       <Header />
       <main>
         <Outlet />

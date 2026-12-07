@@ -55,7 +55,7 @@ export default function WhatsAppFloat() {
       }`}
     >
       {open && (
-        <div className="w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_48px_rgba(10,25,47,0.18)]">
+        <div className="w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_48px_rgba(10,25,47,0.18)] dark:border-white/10 dark:bg-navy-900">
           <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
             <img
               src="/logo-mark.png"
@@ -77,11 +77,11 @@ export default function WhatsAppFloat() {
               <X size={18} />
             </button>
           </div>
-          <div className="bg-[#ECE5DD] px-4 py-4">
-            <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-navy-900 shadow-sm">
+          <div className="bg-[#ECE5DD] px-4 py-4 dark:bg-navy-950">
+            <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
               আসসালামু আলাইকুম! আপনার দোকানের নামটা লিখে পাঠান — ৪৮ ঘণ্টায় ফ্রি ডেমো বানিয়ে দেবো।
             </div>
-            <p className="mt-2 text-right text-xs text-navy-900/40">
+            <p className="mt-2 text-right text-xs text-navy-900/40 dark:text-slate-500">
               {new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })}
             </p>
           </div>
