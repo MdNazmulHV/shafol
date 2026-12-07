@@ -1,83 +1,116 @@
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 import { MessageCircle } from 'lucide-react';
-import { waLink, WHATSAPP_DISPLAY, FOUNDER_NAME } from '@/constants';
+import { useLanguage } from '@/hooks/useLanguage';
+import { waLink, WHATSAPP_DISPLAY, FOUNDER_NAME, FOUNDER_NAME_EN } from '@/constants';
 
 const SECTIONS = [
   {
-    title: 'সেবার পরিচিতি',
-    body: [
+    bn: { title: 'সেবার পরিচিতি', body: [
       'সফল টাঙ্গাইল, বাংলাদেশের দোকান ও ছোট ব্যবসার জন্য ওয়েবসাইট তৈরি করে। সেবার মধ্যে আছে: ওয়েবসাইট ডিজাইন ও তৈরি, পণ্যের তালিকা সাজানো, গুগল ম্যাপ সেটআপ, ডোমেইন-হোস্টিং ব্যবস্থা এবং মাসিক যত্ন (রক্ষণাবেক্ষণ)।',
       'এই ওয়েবসাইটের মাধ্যমে সেবা নেওয়ার আগে নিচের শর্তগুলো পড়ে নিন। ফর্ম পূরণ বা WhatsApp-এ কথা বললে শর্তগুলোতে সম্মতি ধরা হবে।',
-    ],
+    ] },
+    en: { title: 'About the service', body: [
+      'Shafol builds websites for shops and small businesses in Tangail, Bangladesh. The service includes: website design and building, arranging the product list, Google Maps setup, domain-hosting arrangement and monthly care (maintenance).',
+      'Before taking the service through this website, read the terms below. If you fill in a form or talk on WhatsApp, you agree to the terms.',
+    ] },
   },
   {
-    title: 'কাজ শুরুর নিয়ম',
-    body: [
+    bn: { title: 'কাজ শুরুর নিয়ম', body: [
       'কাজ শুরুর আগে দাম, ডিজাইন আর সময় WhatsApp-এ ঠিক করা হয়। যা ঠিক হবে, তাই হবে — পরে কোনো লুকানো শর্ত নেই।',
       'একই ব্যক্তি বা প্রতিষ্ঠান একাধিকবার ভিন্ন ভিন্ন নামে ফর্ম পূরণ করলে আমরা সীমিত করতে পারি।',
-    ],
+    ] },
+    en: { title: 'How work starts', body: [
+      'Before work starts, the price, design and time are fixed on WhatsApp. What is fixed is what happens — there are no hidden terms later.',
+      'If the same person or organisation fills in the form several times under different names, we may limit it.',
+    ] },
   },
   {
-    title: 'মূল্য পরিশোধ',
-    body: [
+    bn: { title: 'মূল্য পরিশোধ', body: [
       'প্যাকেজের দাম: শুরু ৳৩,৯৯৯, জনপ্রিয় ৳৬,৯৯৯, প্রিমিয়াম ৳৯,৯৯৯ (একবারের খরচ)। দাম সময়ে সময়ে পরিবর্তন হতে পারে — তবে কাজ শুরুর আগে যে দাম বলা হবে, সেটাই চূড়ান্ত।',
       'কাজ শুরুর আগে দাম চূড়ান্ত করা হয় — কাজের মাঝে দাম বাড়ানো হয় না।',
       'কাজ শুরুর আগে ৫০% এবং কাজ শেষে বাকি ৫০% দেওয়া যায়। অথবা ইচ্ছা করলে একবারে পুরোটা।',
       'ডোমেইন ও হোস্টিংয়ের বার্ষিক রিনিউ খরচ (২য় বছর থেকে, ৳১,২০০/বছর থেকে) আলাদা — এটা আগেই বলে জানানো হয়, লুকানো থাকে না।',
-    ],
+    ] },
+    en: { title: 'Payment', body: [
+      'Package prices: Starter Tk 3,999, Popular Tk 6,999, Premium Tk 9,999 (one-time cost). Prices may change from time to time — but the price told before work starts is final.',
+      'The price is fixed before work starts — the price is not raised in the middle of the work.',
+      '50% before work starts and the remaining 50% after work ends. Or all of it at once if you wish.',
+      'The yearly domain and hosting renewal cost (from the 2nd year, from Tk 1,200/year) is separate — it is told upfront, it is not hidden.',
+    ] },
   },
   {
-    title: 'মন বদলালে কী হবে',
-    body: [
+    bn: { title: 'মন বদলালে কী হবে', body: [
       'পেমেন্ট দেওয়ার পরে ওয়েবসাইট পুরোপুরি হাতে পাওয়ার আগে মন বদলালে আমরা যুক্তিসঙ্গত হিসেবে অগ্রিম ফেরত দেওয়ার চেষ্টা করব (ডোমেইন-হোস্টিং কেনা হয়ে গেলে সেই খরচ কাটে)।',
-    ],
+    ] },
+    en: { title: 'If you change your mind', body: [
+      'If you change your mind after paying, before the website is fully in your hands, we will try to return the advance on a reasonable calculation (if the domain-hosting has already been bought, that cost is cut).',
+    ] },
   },
   {
-    title: 'পরিবর্তন (রিভিশন)',
-    body: [
+    bn: { title: 'পরিবর্তন (রিভিশন)', body: [
       'ওয়েবসাইট হাতে পাওয়ার পর প্যাকেজ অনুযায়ী ফ্রি পরিবর্তন: শুরু ১ বার, জনপ্রিয় ৩ বার, প্রিমিয়াম ৬ বার।',
       'পরিবর্তন মানে: রং, লেখা, ছবির জায়গা, পণ্যের দাম হালনাগাদ ইত্যাদি। সম্পূর্ণ নতুন ডিজাইন বা নতুন ফিচার যোগ করা পরিবর্তনের মধ্যে পড়ে না — সেটার জন্য আলাদা খরচ হতে পারে, আগে বলা হবে।',
       'মাসিক যত্ন (৳৫০০/মাস থেকে) নিলে মাসে নিয়মিত আপডেট ফ্রি — আলাদা করে পরিবর্তন গোনা হয় না।',
-    ],
+    ] },
+    en: { title: 'Changes (revisions)', body: [
+      'After you get the website, free changes by package: Starter 1 time, Popular 3 times, Premium 6 times.',
+      'Change means: colours, text, photo places, product price updates and so on. A completely new design or adding a new feature is not part of a change — that may cost extra, and it will be told first.',
+      'If you take monthly care (from Tk 500/month), regular monthly updates are free — changes are not counted separately.',
+    ] },
   },
   {
-    title: 'কাজের সময়সীমা',
-    body: [
+    bn: { title: 'কাজের সময়সীমা', body: [
       'শুরু প্যাকেজ: ৫ দিন। জনপ্রিয় প্যাকেজ: ৩ দিন। প্রিমিয়াম প্যাকেজ: ৫ দিন (পণ্যের ছবি তোলা সহ)।',
       'আপনার পক্ষ থেকে তথ্য বা ছবি দিতে দেরি হলে সময়সীমা পিছিয়ে যেতে পারে — দ্রুত কাজ হতে হলে প্রয়োজনীয় তথ্য আগে পাঠান।',
-    ],
+    ] },
+    en: { title: 'Work timeline', body: [
+      'Starter package: 5 days. Popular package: 3 days. Premium package: 5 days (including taking product photos).',
+      'If you are late giving information or photos from your side, the timeline may move back — send what is needed first for fast work.',
+    ] },
   },
   {
-    title: 'মালিকানা ও দায়',
-    body: [
+    bn: { title: 'মালিকানা ও দায়', body: [
       'পেমেন্ট সম্পূর্ণ হলে ওয়েবসাইটের মালিকানা আপনার — ডোমেইন আপনার নামে থাকবে। পেমেন্ট না হওয়া পর্যন্ত ওয়েবসাইট ও কাজের ফাইল সফলের সম্পত্তি থাকবে।',
       'আপনার দেওয়া ছবি, লেখা ও দামের তথ্যের সঠিকতার দায়িত্ব আপনার। ওয়েবসাইট চালুর পর দাম বা তথ্য বদলালে আমাদের জানালে আমরা আপডেট করে দেব (মাসিক যত্নে ফ্রি)।',
       'আমরা ওয়েবসাইট সুচারুভাবে চালু রাখার চেষ্টা করি, তবে ইন্টারনেট, হোস্টিং বা বাইরের কোনো সেবার কারণে সাময়িক সমস্যা হলে সেজন্য আমরা দায়ী নই — তবে জানলে দ্রুত ঠিক করে দেব।',
-    ],
+    ] },
+    en: { title: 'Ownership and responsibility', body: [
+      'Once payment is complete, the website is yours — the domain will be in your name. Until payment is made, the website and work files remain Shafol\'s property.',
+      'The correctness of the photos, text and price information you give is your responsibility. If prices or information change after the website goes live, tell us and we will update it (free with monthly care).',
+      'We try to keep the website running smoothly, but if there is a temporary problem because of the internet, hosting or any outside service, we are not responsible for it — but if we know, we will fix it quickly.',
+    ] },
   },
   {
-    title: 'বাতিল বা বন্ধ করা',
-    body: [
+    bn: { title: 'বাতিল বা বন্ধ করা', body: [
       'যেকোনো সময় মাসিক যত্ন বন্ধ করতে চাইলে আগে থেকে জানালেই হবে — কোনো জরিমানা নেই। বন্ধ করলেও আপনার ওয়েবসাইট চলবে, শুধু আপডেট আপনাকে নিজে সামলাতে হবে।',
       'আমরা অশালীন আচরণ, প্রতারণা বা আইনবিরুদ্ধ কাজের জন্য কাউকে সেবা দেওয়া বন্ধ করতে পারি।',
-    ],
+    ] },
+    en: { title: 'Cancelling or stopping', body: [
+      'If you want to stop monthly care at any time, just tell us beforehand — there is no fine. Even after stopping, your website will keep running, you just have to handle updates yourself.',
+      'We may stop serving anyone for indecent behaviour, fraud or unlawful work.',
+    ] },
   },
   {
-    title: 'শর্ত পরিবর্তন',
-    body: [
+    bn: { title: 'শর্ত পরিবর্তন', body: [
       'এই শর্তাবলি হালনাগাদ করা হতে পারে। বর্তমান সংস্করণ সবসময় এই পেজে পাওয়া যাবে। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।',
-    ],
+    ] },
+    en: { title: 'Term changes', body: [
+      'These terms may be updated. The current version will always be found on this page. Last updated: December 2026.',
+    ] },
   },
   {
-    title: 'যোগাযোগ',
-    body: [
+    bn: { title: 'যোগাযোগ', body: [
       `শর্তাবলি নিয়ে প্রশ্ন থাকলে WhatsApp করুন: ${WHATSAPP_DISPLAY} — মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: প্রতিদিন সকাল ৯টা - রাত ৯টা।`,
-    ],
+    ] },
+    en: { title: 'Contact', body: [
+      `If you have questions about the terms, WhatsApp: ${WHATSAPP_DISPLAY} — ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: Every day 9am - 9pm.`,
+    ] },
   },
 ];
 
 export default function Terms() {
+  const { t } = useLanguage();
   return (
     <section className="relative overflow-hidden pb-24 pt-36">
       <div
@@ -88,25 +121,25 @@ export default function Terms() {
       />
       <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
         <SectionHeading
-          badge="শর্তাবলি"
-          title="সেবা নেওয়ার শর্তগুলো"
-          subtitle="সহজ বাংলায় লেখা — সব স্পষ্ট, কোনো লুকানো ধর্মঘট নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।"
+          badge={t('শর্তাবলি', 'Terms')}
+          title={t('সেবা নেওয়ার শর্তগুলো', 'Terms of taking the service')}
+          subtitle={t('সহজ বাংলায় লেখা — সব স্পষ্ট, কোনো লুকানো ধর্মঘট নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple Bengali — everything clear, nothing hidden. Last updated: December 2026.')}
         />
 
         <div className="mt-14 space-y-4">
           {SECTIONS.map((s, i) => (
-            <Reveal key={s.title} delay={i * 50} clip={i % 2 === 0}>
+            <Reveal key={s.bn.title} delay={i * 50} clip={i % 2 === 0}>
               <div className="rounded-2xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900">
                 <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900 dark:text-white">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-100 text-sm font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300">
                     {i + 1}
                   </span>
-                  {s.title}
+                  {t(s.bn.title, s.en.title)}
                 </h2>
                 <div className="mt-4 space-y-3 pl-11">
-                  {s.body.map((p, pi) => (
+                  {s.bn.body.map((p, pi) => (
                     <p key={pi} className="text-[15.5px] leading-relaxed text-navy-900/65 dark:text-slate-300">
-                      {p}
+                      {t(p, s.en.body[pi])}
                     </p>
                   ))}
                 </div>
@@ -117,15 +150,15 @@ export default function Terms() {
 
         <Reveal delay={200}>
           <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/8 p-8 text-center">
-            <p className="text-lg font-semibold dark:text-white">শর্ত নিয়ে প্রশ্ন আছে?</p>
+            <p className="text-lg font-semibold dark:text-white">{t('শর্ত নিয়ে প্রশ্ন আছে?', 'Questions about the terms?')}</p>
             <a
-              href={waLink('আমার শর্তাবলি সম্পর্কে একটি প্রশ্ন আছে।')}
+              href={waLink(t('আমার শর্তাবলি সম্পর্কে একটি প্রশ্ন আছে।', 'I have a question about the terms.'))}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-white transition-transform hover:scale-[1.03]"
             >
               <MessageCircle size={20} />
-              WhatsApp-এ জিজ্ঞেস করুন
+              {t('WhatsApp-এ জিজ্ঞেস করুন', 'Ask on WhatsApp')}
             </a>
           </div>
         </Reveal>
