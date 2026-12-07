@@ -16,13 +16,13 @@ const STEPS = [
   },
   {
     icon: Smartphone,
-    title: '৪৮ ঘণ্টায় ফ্রি ডেমো দেখুন',
-    desc: 'আমরা আপনার দোকানের নমুনা ওয়েবসাইট বানিয়ে WhatsApp-এ পাঠাব। এক টাকাও লাগবে না।',
+    title: 'কথা বলে ডিজাইন ঠিক করি',
+    desc: 'দোকানের নাম, পণ্য আর পছন্দের রং জানান — আমরা একসাথে ডিজাইন ঠিক করব।',
   },
   {
     icon: BadgeCheck,
-    title: 'পছন্দ হলে তবেই টাকা দিন',
-    desc: 'ডেমো পছন্দ না হলে টাকা দিতে হবে না। পছন্দ হলে প্যাকেজ বেছে শুরু করবেন।',
+    title: 'ওয়েবসাইট বানিয়ে দিই',
+    desc: 'প্যাকেজ বেছে নিলেই কাজ শুরু। দাম আগেই জানিয়ে দেওয়া হবে, পরে কোনো লুকানো খরচ নেই।',
   },
 ];
 
@@ -30,7 +30,6 @@ const STATS = [
   { value: '১,৩১৬', label: 'ব্যবসা যাচাই করেছি' },
   { value: '২৪৯', label: 'টির কোনো ওয়েবসাইট নেই' },
   { value: '৫', label: 'টি লাইভ ডেমো তৈরি' },
-  { value: '৪৮ ঘণ্টা', label: 'ডেমো পেতে সময় লাগে' },
 ];
 
 export default function Home() {
@@ -80,7 +79,7 @@ export default function Home() {
 
       {/* ================= STATS STRIP ================= */}
       <section className="border-y border-slate-200 bg-slate-50 py-10">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 text-center lg:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 text-center lg:grid-cols-3 lg:px-8">
           {STATS.map((s) => (
             <div key={s.label}>
               <p className="text-4xl font-bold text-navy-900 md:text-5xl">{s.value}</p>

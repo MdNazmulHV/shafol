@@ -1,5 +1,4 @@
 import { FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2, Facebook } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
@@ -86,7 +85,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-navy-900/55 dark:text-slate-300">
-                    আমাদের কাজের আপডেট আর নতুন ডেমো দেখুন ফেসবুক পেজে।
+                    আমাদের কাজের আপডেট আর নতুন ওয়েবসাইট দেখুন ফেসবুক পেজে।
                   </p>
                 </a>
               </Reveal>
@@ -131,14 +130,16 @@ export default function Contact() {
                 <div className="rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
                   <p className="text-lg font-semibold text-navy-900 dark:text-white">দোকানের ওয়েবসাইট চান?</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-navy-900/60 dark:text-slate-300">
-                    ফর্ম পূরণ না করেও সরাসরি ফ্রি ডেমো নিতে পারেন।
+                    ফর্ম পূরণ না করেও সরাসরি WhatsApp-এ মেসেজ করতে পারেন।
                   </p>
-                  <Link
-                    to="/free-demo"
+                  <a
+                    href={waLink('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।')}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="btn-aqua mt-5 inline-block rounded-2xl px-7 py-3.5 text-lg font-bold"
                   >
-                    ফ্রি ডেমো নিন
-                  </Link>
+                    WhatsApp-এ মেসেজ করুন
+                  </a>
                 </div>
               </Reveal>
             </div>

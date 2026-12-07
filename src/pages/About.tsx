@@ -39,7 +39,7 @@ export default function About() {
             <Reveal delay={360}>
               <p className="mt-4 text-lg leading-relaxed text-navy-900/65 dark:text-slate-300">
                 বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে — এটা দোকানির দোষ না। তাই সফল বানিয়েছি:
-                সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা — <strong className="text-aqua-700 dark:text-aqua-300">আগে ফ্রি ডেমো দেখুন, পছন্দ হলে তবেই টাকা দিন।</strong>
+                সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা — <strong className="text-aqua-700 dark:text-aqua-300">WhatsApp-এ কথা বলে শুরু করা যায়।</strong>
               </p>
             </Reveal>
             <Reveal delay={480}>
@@ -149,8 +149,8 @@ export default function About() {
               },
               {
                 icon: HeartHandshake,
-                title: 'আগে ডেমো, পরে টাকা',
-                desc: 'ঝুঁকি আমাদের, সুবিধা আপনার। ডেমো পছন্দ না হলে আপনার এক টাকাও লাগবে না।',
+                title: 'আগে কথা, তারপর কাজ',
+                desc: 'দাম আর ডিজাইন আগে ঠিক করি, তারপর কাজ শুরু করি। মাঝপথে কোনো চমক নেই।',
               },
               {
                 icon: Eye,
@@ -174,7 +174,7 @@ export default function About() {
 
       <BigCTA
         title="চলুন, আপনার দোকানের গল্পটাও অনলাইনে পৌঁছে দিই"
-        subtitle="WhatsApp-এ মেসেজ করুন বা ফ্রি ডেমোর ফর্ম পূরণ করুন।"
+        subtitle="WhatsApp-এ মেসেজ করুন বা ফর্মটি পূরণ করুন।"
       />
     </>
   );

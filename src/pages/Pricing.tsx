@@ -67,7 +67,6 @@ const TABLE_ROWS: { label: string; values: (string | boolean)[] }[] = [
   { label: 'ফ্রি ডোমেইন (১ বছর)', values: [false, true, true] },
   { label: 'ফ্রি হোস্টিং (১ বছর)', values: [false, false, true] },
   { label: 'মাসিক যত্ন (ফ্রি)', values: [false, false, '৩ মাস'] },
-  { label: 'পছন্দ না হলে টাকা দিতে হবে না', values: [true, true, true] },
 ];
 
 function Cell({ v }: { v: string | boolean }) {
@@ -122,7 +121,7 @@ export default function Pricing() {
                       ))}
                     </ul>
                     <a
-                      href={waLink(`আমি "${p.name}" প্যাকেজ (${formatBnPrice(p.price)}) নিতে চাই। আগে ফ্রি ডেমো দেখতে চাই।`)}
+                      href={waLink(`আমি "${p.name}" প্যাকেজ (${formatBnPrice(p.price)}) নিতে চাই।`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`mt-8 flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-lg font-bold transition-transform hover:scale-[1.03] ${
@@ -141,7 +140,7 @@ export default function Pricing() {
             <div className="mt-10 flex items-center justify-center gap-3 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/8 px-6 py-5 text-center">
               <ShieldCheck size={24} className="shrink-0 text-[#25D366]" />
               <p className="text-lg font-semibold text-navy-900/85 dark:text-slate-200">
-                পছন্দ না হলে টাকা দিতে হবে না — আগে সবসময় ফ্রি ডেমো দেখুন
+                কাজ শুরুর আগে দাম চূড়ান্ত — পরে কোনো লুকানো খরচ নেই
               </p>
             </div>
           </Reveal>
@@ -191,9 +190,9 @@ export default function Pricing() {
           <Reveal delay={200}>
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {[
-                { icon: Clock, title: 'ডেলিভারি সময়', desc: 'শুরু: ৫ দিন, জনপ্রিয়: ৩ দিন, প্রিমিয়াম: ৫ দিন। ফ্রি ডেমো তবে ৪৮ ঘণ্টায় পাবেন।' },
-                { icon: RefreshCw, title: 'পরিবর্তন (রিভিশন)', desc: 'ডেমো দেখে না পছন্দ হলে বলবেন — আমরা ঠিক করে দেব। প্যাকেজ অনুযায়ী ১ থেকে ৬ বার ফ্রি।' },
-                { icon: CreditCard, title: 'পেমেন্ট', desc: 'বিকাশ, নগদ বা ক্যাশ — যেভাবে সুবিধা। ডেমো পছন্দ হওয়ার পরে দিলেই হবে।' },
+                { icon: Clock, title: 'ডেলিভারি সময়', desc: 'শুরু: ৫ দিন, জনপ্রিয়: ৩ দিন, প্রিমিয়াম: ৫ দিন।' },
+                { icon: RefreshCw, title: 'পরিবর্তন (রিভিশন)', desc: 'ওয়েবসাইট দেখে রং বা লেখা বদলাতে চাইলে বলবেন — আমরা ঠিক করে দেব। প্যাকেজ অনুযায়ী ১ থেকে ৬ বার ফ্রি।' },
+                { icon: CreditCard, title: 'পেমেন্ট', desc: 'বিকাশ, নগদ বা ক্যাশ — যেভাবে সুবিধা। কাজ শুরুর আগে ৫০%, কাজ শেষে বাকি ৫০%।' },
               ].map((c) => (
                 <div key={c.title} className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
                   <c.icon size={28} className="text-aqua-600 dark:text-aqua-300" />
