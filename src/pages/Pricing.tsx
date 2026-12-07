@@ -81,7 +81,6 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'গুগল ম্যাপ + বিজনেস প্রোফাইল সেটআপ',
         'ডেলিভারি: ৫ দিনে',
         '৬ বার ফ্রি পরিবর্তন',
-        'ফ্রি হোস্টিং (১ বছর)',
         '৩ মাস ফ্রি মাসিক যত্ন',
       ],
     },
@@ -96,7 +95,6 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Google Maps + business profile setup',
         'Delivery: in 5 days',
         '6 free changes',
-        'Free hosting (1 year)',
         '3 months free monthly care',
       ],
     },
@@ -113,7 +111,6 @@ const TABLE_ROWS: { label: LangText; values: (LangText | boolean)[] }[] = [
   { label: { bn: 'ছবি তুলে দেওয়া', en: 'Photos taken for you' }, values: [false, false, true] },
   { label: { bn: 'WhatsApp অর্ডার', en: 'WhatsApp order' }, values: [true, true, true] },
   { label: { bn: 'গুগল ম্যাপ সেটআপ', en: 'Google Map setup' }, values: [false, true, true] },
-  { label: { bn: 'ফ্রি হোস্টিং (১ বছর)', en: 'Free hosting (1 year)' }, values: [false, false, true] },
   { label: { bn: 'মাসিক যত্ন (ফ্রি)', en: 'Monthly care (free)' }, values: [false, false, { bn: '৩ মাস', en: '3 months' }] },
 ];
 
