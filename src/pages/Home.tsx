@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, BadgeCheck, Smartphone, ArrowRight } from 'lucide-react';
+import { MessageCircle, BadgeCheck, Smartphone, ArrowRight, Pause, Play } from 'lucide-react';
 import CountUp from '@/components/CountUp';
 import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
@@ -36,10 +36,12 @@ const STATS = [
 export default function Home() {
   const { t, num, price } = useLanguage();
   const [shopName, setShopName] = useState('');
-  const previewName = shopName.trim() || 'English Language Society';
+  const previewName = shopName.trim() || t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
   // Video plays only when motion is allowed and the connection is not slow.
   // Otherwise the bright poster stays. A video error falls back to the poster too.
   const [showVideo, setShowVideo] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoPaused, setVideoPaused] = useState(false);
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const conn = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
@@ -59,6 +61,7 @@ export default function Home() {
           src="/hero-video-poster.jpg"
           alt=""
           aria-hidden="true"
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
         {showVideo && (
@@ -73,6 +76,7 @@ export default function Home() {
             preload="metadata"
             aria-hidden="true"
             ref={(el) => {
+              videoRef.current = el;
               if (el) el.muted = true;
             }}
             onError={() => setShowVideo(false)}
@@ -82,8 +86,28 @@ export default function Home() {
           className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/30 to-transparent"
           aria-hidden="true"
         />
+        {showVideo && (
+          <button
+            type="button"
+            onClick={() => {
+              const v = videoRef.current;
+              if (!v) return;
+              if (v.paused) {
+                v.play();
+                setVideoPaused(false);
+              } else {
+                v.pause();
+                setVideoPaused(true);
+              }
+            }}
+            aria-label={videoPaused ? t('ভিডিও চালান', 'Play video') : t('ভিডিও থামান', 'Pause video')}
+            className="absolute bottom-5 left-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-navy-900 shadow-lg transition hover:bg-white"
+          >
+            {videoPaused ? <Play size={20} /> : <Pause size={20} />}
+          </button>
+        )}
         <div className="relative mx-auto max-w-4xl px-5 text-center lg:px-8">
-          <p className="text-4xl font-bold leading-[1.25] text-navy-950 [text-shadow:0_2px_28px_rgba(255,255,255,0.95),0_0_14px_rgba(255,255,255,0.9)] md:text-6xl md:leading-[1.2]">
+          <p className="font-display text-4xl font-bold leading-[1.25] text-navy-950 [text-shadow:0_2px_28px_rgba(255,255,255,0.95),0_0_14px_rgba(255,255,255,0.9)] md:text-6xl md:leading-[1.2]">
             {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
           </p>
           <h1 className="mt-8 text-[1.75rem] font-bold leading-[1.2] text-navy-950 [text-shadow:0_1px_20px_rgba(255,255,255,0.9),0_0_10px_rgba(255,255,255,0.8)] md:text-4xl md:leading-[1.2]">
@@ -131,25 +155,25 @@ export default function Home() {
 
       {/* ================= MOTTO STRIP ================= */}
       <section className="bg-aqua-400 px-5 py-6 text-center md:py-8">
-        <p className="text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
+        <p className="font-display text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
           {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
         </p>
       </section>
 
       {/* ================= STATS STRIP ================= */}
-      <section className="border-y border-slate-200 bg-slate-50 py-10">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 text-center lg:grid-cols-3 lg:px-8">
+      <section className="border-y border-slate-200 bg-slate-50 py-10 dark:border-white/10 dark:bg-navy-950">
+        <div className="mx-auto grid max-w-7xl grid-cols-3 gap-4 px-5 text-center md:gap-8 lg:px-8">
           {STATS.map((s) => (
             <div key={s.bn}>
-              <p className="text-4xl font-bold text-navy-900 md:text-5xl">{num(s.value)}</p>
-              <p className="mt-2 text-sm text-navy-900/55">{t(s.bn, s.en)}</p>
+              <p className="font-display text-3xl font-bold text-navy-900 dark:text-white md:text-5xl">{num(s.value)}</p>
+              <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t(s.bn, s.en)}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ================= ০১ · THE PROBLEM ================= */}
-      <section className="bg-white py-24 transition-colors dark:bg-navy-950">
+      <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-4xl px-5 text-center">
           <SectionHeading
             badge={t('০১ · আসল সমস্যাটা', '01 · The Real Problem')}
@@ -159,17 +183,17 @@ export default function Home() {
           <Reveal delay={250}>
             <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
               <div>
-                <div className="text-6xl font-bold text-aqua-600 md:text-8xl">
+                <div className="font-display text-6xl font-bold text-aqua-600 md:text-8xl">
                   <CountUp end={249} />
                 </div>
-                <p className="mt-2 text-sm text-navy-900/50 dark:text-slate-400">{t('ওয়েবসাইট নেই', 'No website')}</p>
+                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t('ওয়েবসাইট নেই', 'No website')}</p>
               </div>
               <div className="pb-8 text-4xl font-bold text-navy-900/25 dark:text-white/25 md:text-6xl">/</div>
               <div>
-                <div className="text-6xl font-bold text-navy-900/70 dark:text-white/70 md:text-8xl">
+                <div className="font-display text-6xl font-bold text-navy-900/70 dark:text-white/70 md:text-8xl">
                   <CountUp end={300} />
                 </div>
-                <p className="mt-2 text-sm text-navy-900/50 dark:text-slate-400">{t('ব্যবসা যাচাই করেছি', 'Businesses checked')}</p>
+                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t('ব্যবসা যাচাই করেছি', 'Businesses checked')}</p>
               </div>
             </div>
           </Reveal>
@@ -180,7 +204,7 @@ export default function Home() {
                 style={{ width: `${(249 / 300) * 100}%` }}
               />
             </div>
-            <p className="mt-3 text-sm text-navy-900/50 dark:text-slate-400">
+            <p className="mt-3 text-sm text-navy-900/70 dark:text-slate-400">
               {t(`অর্থাৎ প্রতি ${num(100)}টি দোকানের মধ্যে ${num(83)}টি অনলাইনে খুঁজে পাওয়া যায় না`, `That means ${num(83)} out of every ${num(100)} shops cannot be found online`)}
             </p>
           </Reveal>
@@ -199,7 +223,7 @@ export default function Home() {
             {STEPS.map((s, i) => (
               <Reveal key={s.bn.title} delay={i * 150}>
                 <div className="card-hover relative h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
-                  <span className="absolute right-6 top-4 text-6xl font-bold text-aqua-400/20">
+                  <span className="font-display absolute right-6 top-4 text-6xl font-bold text-aqua-400/20">
                     {num(i + 1)}
                   </span>
                   <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
@@ -207,7 +231,7 @@ export default function Home() {
                   </div>
                   <p className="text-xs font-bold tracking-widest text-aqua-600 dark:text-aqua-300">{t('ধাপ', 'Step')} {num(i + 1)}</p>
                   <h3 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
-                  <p className="mt-3 leading-relaxed text-navy-900/60 dark:text-slate-300">{t(s.bn.desc, s.en.desc)}</p>
+                  <p className="mt-3 leading-relaxed text-navy-900/70 dark:text-slate-300">{t(s.bn.desc, s.en.desc)}</p>
                 </div>
               </Reveal>
             ))}
@@ -219,7 +243,7 @@ export default function Home() {
       <DemoSamples siteName={previewName} />
 
       {/* ================= ০৪ · PRICING TEASER ================= */}
-      <section className="bg-white py-20 transition-colors dark:bg-navy-950">
+      <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
             badge={t('০৪ · দাম কত?', '04 · How Much?')}
@@ -241,13 +265,13 @@ export default function Home() {
                   }`}
                 >
                   {p.popular && (
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-aqua-400 px-4 py-1 text-xs font-bold text-white">
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-aqua-400 px-4 py-1 text-xs font-bold text-navy-950">
                       {t('সবচেয়ে জনপ্রিয়', 'Most popular')}
                     </span>
                   )}
                   <p className="text-lg font-semibold text-navy-900/80 dark:text-slate-200">{p.name}</p>
-                  <p className="mt-3 text-4xl font-bold text-aqua-600">{price(p.price)}</p>
-                  <p className="mt-1 text-sm text-navy-900/45 dark:text-slate-400">{t('একবারের খরচ', 'One-time cost')}</p>
+                  <p className="font-display mt-3 text-4xl font-bold text-aqua-600">{price(p.price)}</p>
+                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('একবারের খরচ', 'One-time cost')}</p>
                 </div>
               </Reveal>
             ))}

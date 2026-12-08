@@ -18,16 +18,45 @@ html.dark {
 }
 
 body {
-  @apply bg-white text-navy-900 font-bengali;
+  @apply bg-white text-navy-900 dark:bg-navy-950 dark:text-white;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
+/* Bengali typography.
+   Headings use Anek Bangla (modern, distinctive) in Bengali mode; body uses
+   Hind Siliguri. In English mode the root is .font-inter, so these rules
+   never touch English headings.
+   Bengali needs tall line-height (vowel signs above/below the matra) and
+   must NEVER be letter-spaced or uppercased: tracking pulls letters off
+   the matra and breaks conjuncts. */
+.font-bengali {
+  line-height: 1.75;
+}
+.font-bengali h1,
+.font-bengali h2,
+.font-bengali h3 {
+  font-family: 'Anek Bangla', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+}
+.font-bengali .tracking-wide,
+.font-bengali .tracking-wider,
+.font-bengali .tracking-widest {
+  letter-spacing: 0;
+}
+.font-bengali .uppercase {
+  text-transform: none;
+}
+
 ::selection {
   background: rgba(0, 180, 216, 0.25);
   color: #0a192f;
+}
+
+:focus-visible {
+  outline: 2px solid #0077b6;
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {
@@ -87,7 +116,7 @@ section {
 
 .btn-aqua {
   background: #00b4d8;
-  color: #fff;
+  color: #0a192f;
   box-shadow: 0 8px 20px rgba(0, 180, 216, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
