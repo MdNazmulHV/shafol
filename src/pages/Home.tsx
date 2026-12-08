@@ -50,7 +50,7 @@ export default function Home() {
   return (
     <>
       {/* ================= HERO ================= */}
-      {/* Video hero: tunnel video bg + poster fallback + bottom scrim. Motto is the biggest message. */}
+      {/* Video hero: plexus video bg + poster fallback + bottom scrim. Motto is the biggest message, navy text with a soft white glow, no box behind the text. */}
       <section
         className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-20 pt-32 md:pt-36"
         style={{ minHeight: '100svh' }}
@@ -78,20 +78,17 @@ export default function Home() {
             onError={() => setShowVideo(false)}
           />
         )}
-        <div className="absolute inset-0 bg-navy-950/15" aria-hidden="true" />
         <div
           className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/30 to-transparent"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-4xl px-5 text-center lg:px-8">
-          <p className="text-4xl font-bold leading-[1.25] md:text-6xl md:leading-[1.2]">
-            <span className="inline-block rounded-2xl bg-aqua-400 px-5 py-3 text-navy-950 shadow-[0_16px_40px_rgba(0,0,0,0.3)]">
-              {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
-            </span>
+          <p className="text-4xl font-bold leading-[1.25] text-navy-950 [text-shadow:0_2px_28px_rgba(255,255,255,0.95),0_0_14px_rgba(255,255,255,0.9)] md:text-6xl md:leading-[1.2]">
+            {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
           </p>
-          <h1 className="mt-8 text-[1.75rem] font-bold leading-[1.2] text-white md:text-4xl md:leading-[1.2]">
+          <h1 className="mt-8 text-[1.75rem] font-bold leading-[1.2] text-navy-950 [text-shadow:0_1px_20px_rgba(255,255,255,0.9),0_0_10px_rgba(255,255,255,0.8)] md:text-4xl md:leading-[1.2]">
             {t('অদৃশ্য দোকান, এবার ', 'Invisible shops, now ')}
-            <span className="text-aqua-400">{t('অনলাইনে।', 'online.')}</span>
+            <span className="text-aqua-600">{t('অনলাইনে।', 'online.')}</span>
           </h1>
           <Reveal delay={300}>
             <div className="mx-auto mt-6 max-w-md">
