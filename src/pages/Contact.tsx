@@ -1,16 +1,23 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2, Facebook } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 import supabase from '@/lib/supabase';
 import { useLanguage } from '@/hooks/useLanguage';
-import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
+import { waLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
 
 type Status = 'idle' | 'sending' | 'done' | 'error';
+
+const toAsciiDigits = (s: string) => s.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d).toString());
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   const [form, setForm] = useState({ name: '', phone: '', message: '' });
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (status === 'done') successHeadingRef.current?.focus();
+  }, [status]);
   const { t } = useLanguage();
   const waMsg = t(
     'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।',
@@ -20,17 +27,21 @@ export default function Contact() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    const { error } = await supabase.from('contact_messages').insert({
-      name: form.name.trim(),
-      phone: form.phone.trim(),
-      message: form.message.trim(),
-    });
-    setStatus(error ? 'error' : 'done');
+    try {
+      const { error } = await supabase.from('contact_messages').insert({
+        name: form.name.trim(),
+        phone: toAsciiDigits(form.phone.trim()),
+        message: form.message.trim(),
+      });
+      setStatus(error ? 'error' : 'done');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
     <>
-      <section className="relative overflow-hidden pb-24 pt-36">
+      <section className="relative overflow-hidden pb-20 pt-36">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -39,6 +50,7 @@ export default function Contact() {
         />
         <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
           <SectionHeading
+          as="h1"
             badge={t('যোগাযোগ', 'Contact')}
             title={t('কথা বলতে চান? আমরা পাশেই আছি', 'Want to talk? We are right here')}
             subtitle={t('সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন — আমরাই আপনাকে খুঁজে নেব।', 'For the fastest reply, message us on WhatsApp. Or fill in the form below — we will find you.')}
@@ -47,7 +59,7 @@ export default function Contact() {
           <div className="mt-14 grid gap-8 lg:grid-cols-5">
             {/* Contact info cards */}
             <div className="space-y-5 lg:col-span-2">
-              <Reveal clip>
+              <Reveal>
                 <a
                   href={waLink(waMsg)}
                   target="_blank"
@@ -55,24 +67,24 @@ export default function Contact() {
                   className="card-hover block rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-7"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366]/20 text-[#25D366]">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366]/20 text-[#075E54]">
                       <MessageCircle size={28} />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#25D366]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#075E54]">
                         {t('সবচেয়ে দ্রুত', 'Fastest')}
                       </p>
                       <p className="text-2xl font-bold text-navy-900 dark:text-white">WhatsApp</p>
                     </div>
                   </div>
-                  <p className="mt-4 text-xl font-bold text-[#25D366]">{WHATSAPP_DISPLAY}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-navy-900/55 dark:text-slate-300">
+                  <p className="mt-4 text-xl font-bold text-[#075E54]">{WHATSAPP_DISPLAY}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
                     {t('দোকানের নাম বললেই আমরা বাকিটা বুঝে নেব।', 'Tell us your shop name and we will understand the rest.')}
                   </p>
                 </a>
               </Reveal>
 
-              <Reveal delay={160}>
+              <Reveal delay={120}>
                 <a
                   href={FACEBOOK_URL}
                   target="_blank"
@@ -80,23 +92,23 @@ export default function Contact() {
                   className="card-hover block rounded-3xl border border-[#1877F2]/40 bg-[#1877F2]/10 p-7"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1877F2]/20 text-[#1877F2]">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1877F2]/20 text-[#0B5ED7]">
                       <Facebook size={28} />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#1877F2]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#0B5ED7]">
                         {t('ফেসবুক পেজ', 'Facebook Page')}
                       </p>
                       <p className="text-2xl font-bold text-navy-900 dark:text-white">সফল Shafol</p>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-navy-900/55 dark:text-slate-300">
+                  <p className="mt-4 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
                     {t('আমাদের কাজের আপডেট আর নতুন ওয়েবসাইট দেখুন ফেসবুক পেজে।', 'See our work updates and new websites on the Facebook Page.')}
                   </p>
                 </a>
               </Reveal>
 
-              <Reveal delay={120}>
+              <Reveal delay={160}>
                   <div className="rounded-3xl border border-aqua-200 bg-white p-7 dark:border-aqua-400/25 dark:bg-navy-900">
                     <div className="flex items-start gap-4">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
@@ -104,7 +116,7 @@ export default function Contact() {
                       </span>
                       <div>
                         <p className="font-bold text-navy-900 dark:text-white">{t('ঠিকানা', 'Address')}</p>
-                        <p className="mt-1 leading-relaxed text-navy-900/60 dark:text-slate-300">
+                        <p className="mt-1 leading-relaxed text-navy-900/70 dark:text-slate-300">
                           {t(ADDRESS, ADDRESS_EN)}
                         </p>
                       </div>
@@ -115,7 +127,7 @@ export default function Contact() {
                       </span>
                       <div>
                         <p className="font-bold text-navy-900 dark:text-white">{t('সময়', 'Hours')}</p>
-                        <p className="mt-1 leading-relaxed text-navy-900/60 dark:text-slate-300">
+                        <p className="mt-1 leading-relaxed text-navy-900/70 dark:text-slate-300">
                           {t(HOURS, HOURS_EN)}
                         </p>
                       </div>
@@ -126,7 +138,7 @@ export default function Contact() {
                       </span>
                       <div>
                         <p className="font-bold text-navy-900 dark:text-white">{t('ফোন / WhatsApp', 'Phone / WhatsApp')}</p>
-                        <p className="mt-1 text-navy-900/60 dark:text-slate-300">{WHATSAPP_DISPLAY}</p>
+                        <p className="mt-1 text-navy-900/70 dark:text-slate-300"><a href={`tel:+${WHATSAPP_NUMBER}`} className="transition-colors hover:text-aqua-600">{WHATSAPP_DISPLAY}</a></p>
                       </div>
                     </div>
                   </div>
@@ -135,7 +147,7 @@ export default function Contact() {
               <Reveal delay={200}>
                 <div className="rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
                   <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('দোকানের ওয়েবসাইট চান?', 'Want a website for your shop?')}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-navy-900/60 dark:text-slate-300">
+                  <p className="mt-2 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                     {t('ফর্ম পূরণ না করেও সরাসরি WhatsApp-এ মেসেজ করতে পারেন।', 'You can message us on WhatsApp directly, without filling in the form.')}
                   </p>
                   <a
@@ -153,10 +165,10 @@ export default function Contact() {
             {/* Contact form */}
             <div className="lg:col-span-3">
               {status === 'done' ? (
-                <Reveal clip className="h-full">
-                  <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-[#25D366]/40 bg-[#25D366]/8 p-10 text-center">
+                <Reveal className="h-full">
+                  <div role="status" className="flex h-full flex-col items-center justify-center rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
                     <CheckCircle2 size={64} className="text-[#25D366]" />
-                    <h3 className="mt-5 text-2xl font-bold dark:text-white">{t('ধন্যবাদ!', 'Thank you!')}</h3>
+                    <h3 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold dark:text-white">{t('ধন্যবাদ!', 'Thank you!')}</h3>
                     <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">
                       {t('আপনার মেসেজ পেয়ে গেছি। আমরা যোগাযোগ করব।', 'We have got your message. We will get in touch.')}
                     </p>
@@ -164,66 +176,83 @@ export default function Contact() {
                       href={waLink(t('আসসালামু আলাইকুম, আমি যোগাযোগ ফর্ম পূরণ করেছি।', 'Hello, I have filled in the contact form.'))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 text-lg font-bold text-white transition-transform hover:scale-[1.03]"
+                      className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
                     >
                       <MessageCircle size={22} />
                       {t('তাড়াতাড়ি দরকার? WhatsApp করুন', 'Need it quickly? WhatsApp us')}
                     </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForm({ name: '', phone: '', message: '' });
+                        setStatus('idle');
+                      }}
+                      className="btn-outline mt-4 inline-block rounded-2xl px-6 py-3 text-base font-bold"
+                    >
+                      {t('আরেকটি মেসেজ পাঠান', 'Send another message')}
+                    </button>
                   </div>
                 </Reveal>
               ) : (
-                <Reveal delay={150} clip className="h-full">
+                <Reveal delay={150} className="h-full">
                   <form
                     onSubmit={handleSubmit}
                     className="flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
                   >
                     <h3 className="text-2xl font-bold dark:text-white">{t('মেসেজ পাঠান', 'Send a message')}</h3>
-                    <p className="mt-2 text-[15px] text-navy-900/55 dark:text-slate-300">
+                    <p className="mt-2 text-[15px] text-navy-900/70 dark:text-slate-300">
                       {t('নাম, ফোন আর কথাটা লিখুন — বাকিটা আমরা।', 'Write your name, phone and message — we will handle the rest.')}
                     </p>
                     <div className="mt-8 space-y-5">
                       <label className="block">
                         <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                          {t('আপনার নাম', 'Your name')} <span className="text-aqua-600 dark:text-aqua-300">*</span>
+                          {t('আপনার নাম', 'Your name')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
                         </span>
                         <input
                           required
+                          autoComplete="name"
+                          maxLength={100}
                           value={form.name}
                           onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                           placeholder={t('যেমন: মোঃ করিম মিয়া', 'e.g. Md. Karim Mia')}
-                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/50 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
                         />
                       </label>
                       <label className="block">
                         <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                          {t('ফোন / WhatsApp নম্বর', 'Phone / WhatsApp number')} <span className="text-aqua-600 dark:text-aqua-300">*</span>
+                          {t('ফোন / WhatsApp নম্বর', 'Phone / WhatsApp number')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
                         </span>
                         <input
                           required
                           type="tel"
+                          autoComplete="tel"
+                          inputMode="numeric"
+                          maxLength={11}
+                          pattern="^01[3-9][0-9]{8}$"
                           value={form.phone}
-                          onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                          onChange={(e) => setForm((f) => ({ ...f, phone: toAsciiDigits(e.target.value) }))}
                           placeholder="01XXXXXXXXX"
-                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/50 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
                         />
                       </label>
                       <label className="block">
                         <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                          {t('আপনার কথা', 'Your message')} <span className="text-aqua-600 dark:text-aqua-300">*</span>
+                          {t('আপনার কথা', 'Your message')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
                         </span>
                         <textarea
                           required
                           rows={5}
+                          maxLength={1000}
                           value={form.message}
                           onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                           placeholder={t('যেমন: আমার ফ্যাশন হাউসের জন্য ওয়েবসাইট চাই। কত টাকা লাগবে?', 'e.g. I want a website for my fashion house. How much will it cost?')}
-                          className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/30 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-400/30"
+                          className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/50 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
                         />
                       </label>
                     </div>
 
                     {status === 'error' && (
-                      <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-600 dark:text-red-400">
+                      <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-600 dark:text-red-400">
                         {t('সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।', 'Something went wrong, please try again. If it still does not work, message us on WhatsApp.')}
                       </p>
                     )}
@@ -231,7 +260,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={status === 'sending'}
-                      className="btn-aqua mt-auto flex items-center justify-center gap-2.5 rounded-2xl px-6 py-4 pt-4 text-lg font-bold disabled:cursor-not-allowed disabled:opacity-60"
+                      className="btn-aqua mt-auto flex items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-lg font-bold disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {status === 'sending' ? (
                         <>

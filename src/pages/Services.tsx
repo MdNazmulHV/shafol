@@ -13,7 +13,7 @@ const SERVICES = [
   },
   {
     icon: ShoppingBag,
-    bn: { title: 'WhatsApp অর্ডার', short: 'কাস্টমার মেসেজ করেই অর্ডার', detail: 'কাস্টমার ওয়েবসাইটে পণ্য দেখে এক ক্লিকে আপনার WhatsApp-এ মেসেজ পাঠাবে। অর্ডার হাতড়ে ধরার মতো সহজ — কোনো অ্যাপ ডাউনলোড লাগবে না।', price: '৳৬,৯৯৯ থেকে' },
+    bn: { title: 'WhatsApp অর্ডার', short: 'কাস্টমার মেসেজ করেই অর্ডার', detail: 'কাস্টমার ওয়েবসাইটে পণ্য দেখে এক ক্লিকে আপনার WhatsApp-এ মেসেজ পাঠাবে। অর্ডার দেওয়া এতটাই সহজ — কোনো অ্যাপ ডাউনলোড লাগবে না।', price: '৳৬,৯৯৯ থেকে' },
     en: { title: 'WhatsApp Order', short: 'Customers order by message', detail: 'Customers see products on the website and message your WhatsApp in one click. Ordering is that easy — no app to download.', price: 'from Tk 6,999' },
   },
   {
@@ -45,6 +45,7 @@ export default function Services() {
       <section className="bg-white pb-20 pt-36 dark:bg-navy-950">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
+          as="h1"
             badge={t('আমাদের সেবা', 'Our Services')}
             title={t('যা যা পাবেন — সব সহজ ভাষায়', 'Everything you get, in simple words')}
             subtitle={t('প্রতিটি সেবার বিস্তারিত নিচেই লেখা আছে। পছন্দ হলে WhatsApp-এ মেসেজ করুন।', 'Every service is explained below. If you like one, message us on WhatsApp.')}
@@ -53,18 +54,18 @@ export default function Services() {
             {SERVICES.map((s, i) => (
               <Reveal key={s.bn.title} delay={(i % 3) * 120}>
                 <div className="card-hover flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
-                    <s.icon size={32} />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
+                    <s.icon size={28} />
                   </div>
                   <h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
                   <p className="mt-2 text-navy-900/60 dark:text-slate-300">{t(s.bn.short, s.en.short)}</p>
-                  <p className="mt-4 flex-1 text-[15px] leading-relaxed text-navy-900/65 dark:text-slate-300">{t(s.bn.detail, s.en.detail)}</p>
+                  <p className="mt-4 flex-1 text-base leading-relaxed text-navy-900/65 dark:text-slate-300">{t(s.bn.detail, s.en.detail)}</p>
                   <p className="mt-5 text-sm font-semibold text-aqua-600 dark:text-aqua-300">{t(s.bn.price, s.en.price)}</p>
                   <a
                     href={waLink(t(`আমি "${s.bn.title}" সেবা সম্পর্কে জানতে চাই।`, `I want to know about the "${s.en.title}" service.`))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-transform hover:scale-[1.02]"
+                    className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-transform hover:scale-[1.02]"
                   >
                     <MessageCircle size={18} />
                     {t('WhatsApp-এ জিজ্ঞেস করুন', 'Ask on WhatsApp')}

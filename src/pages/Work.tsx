@@ -15,13 +15,24 @@ export default function Work() {
       <section className="bg-white pb-20 pt-36 dark:bg-navy-950">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
+          as="h1"
             badge={t('কাজের নমুনা', 'Work Samples')}
             title={t('আমাদের বানানো কাজ', 'Our built work')}
             subtitle={t('আসল ওয়েবসাইট। লাইভ দেখুন।', 'Real websites. See them live.')}
           />
 
-          <div className="mt-14">
+          <p className="mt-6 text-center text-sm font-semibold text-navy-900/70 dark:text-slate-400">
+            {t('১টি লাইভ সাইট', '1 live site')}
+          </p>
+
+          <div className="mt-10">
             <ElsShowcase />
+          </div>
+
+          <div className="mt-8 rounded-3xl border-2 border-dashed border-slate-300 p-10 text-center dark:border-white/15">
+            <p className="font-semibold text-navy-900/60 dark:text-slate-400">
+              {t('পরের ওয়েবসাইট আসছে', 'Next website coming soon')}
+            </p>
           </div>
         </div>
       </section>

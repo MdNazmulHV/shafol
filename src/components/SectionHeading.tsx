@@ -1,4 +1,3 @@
-import { ReactNode } from 'react';
 import Reveal from './Reveal';
 
 type Props = {
@@ -6,9 +5,11 @@ type Props = {
   title: string;
   subtitle?: string;
   align?: 'center' | 'left';
+  as?: 'h1' | 'h2';
 };
 
-export default function SectionHeading({ badge, title, subtitle, align = 'center' }: Props) {
+export default function SectionHeading({ badge, title, subtitle, align = 'center', as = 'h2' }: Props) {
+  const TitleTag = as === 'h1' ? 'h1' : 'h2';
   return (
     <div className={align === 'center' ? 'text-center' : ''}>
       {badge && (
@@ -18,13 +19,13 @@ export default function SectionHeading({ badge, title, subtitle, align = 'center
           </p>
         </Reveal>
       )}
-      <Reveal delay={100} clip>
-        <h2 className="text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">{title}</h2>
+      <Reveal delay={100}>
+        <TitleTag className="text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-4xl md:leading-[1.25]">{title}</TitleTag>
       </Reveal>
       {subtitle && (
         <Reveal delay={200}>
           <p
-            className={`mt-4 text-lg leading-relaxed text-navy-900/60 dark:text-slate-300 ${
+            className={`mt-4 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300 ${
               align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-2xl'
             }`}
           >

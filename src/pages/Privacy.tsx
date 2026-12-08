@@ -94,7 +94,7 @@ const SECTIONS = [
 export default function Privacy() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden pb-24 pt-36">
+    <section className="relative overflow-hidden pb-20 pt-36">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -103,24 +103,25 @@ export default function Privacy() {
       />
       <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
         <SectionHeading
+          as="h1"
           badge={t('প্রাইভেসি পলিসি', 'Privacy Policy')}
           title={t('আপনার তথ্যের গোপনীয়তা', 'Your information stays private')}
-          subtitle={t('সহজ বাংলায় লেখা — আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple Bengali — as few complicated legal words as possible. Last updated: December 2026.')}
+          subtitle={t('সহজ বাংলায় লেখা — আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple language — as few complicated legal words as possible. Last updated: December 2026.')}
         />
 
         <div className="mt-14 space-y-4">
           {SECTIONS.map((s, i) => (
-            <Reveal key={s.bn.title} delay={i * 50} clip={i % 2 === 0}>
-              <div className="rounded-2xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900">
+            <Reveal key={s.bn.title} delay={i * 50}>
+              <div className="rounded-3xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900">
                 <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900 dark:text-white">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-100 text-sm font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300">
                     {i + 1}
                   </span>
                   {t(s.bn.title, s.en.title)}
                 </h2>
-                <div className="mt-4 space-y-3 pl-11">
+                <div className="mt-4 space-y-3 pl-0 sm:pl-11">
                   {s.bn.body.map((p, pi) => (
-                    <p key={pi} className="text-[15.5px] leading-relaxed text-navy-900/65 dark:text-slate-300">
+                    <p key={pi} className="text-base leading-relaxed text-navy-900/65 dark:text-slate-300">
                       {t(p, s.en.body[pi])}
                     </p>
                   ))}
@@ -131,13 +132,13 @@ export default function Privacy() {
         </div>
 
         <Reveal delay={200}>
-          <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/8 p-8 text-center">
-            <p className="text-lg font-semibold dark:text-white">{t('প্রাইভেসি নিয়ে প্রশ্ন আছে?', 'Questions about privacy?')}</p>
+          <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:bg-[#25D366]/15">
+            <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('প্রাইভেসি নিয়ে প্রশ্ন আছে?', 'Questions about privacy?')}</p>
             <a
               href={waLink(t('আমার প্রাইভেসি সম্পর্কে একটি প্রশ্ন আছে।', 'I have a question about privacy.'))}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-white transition-transform hover:scale-[1.03]"
+              className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
             >
               <MessageCircle size={20} />
               {t('WhatsApp-এ জিজ্ঞেস করুন', 'Ask on WhatsApp')}
