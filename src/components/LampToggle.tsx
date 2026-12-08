@@ -22,13 +22,22 @@ export default function LampToggle() {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const physRef = useRef({ angle: 0, velocity: 0, last: 0 });
   const reducedRef = useRef(false);
+  const rafRef = useRef(0);
+  const runningRef = useRef(false);
+  const pendingRef = useRef(false);
+  const loopSinceRef = useRef(0);
+  const startLoopRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     reducedRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedRef.current) return;
-    let raf = 0;
     const start = performance.now();
     const step = (now: number) => {
+      // Pause the loop while the tab is hidden; it restarts on visibilitychange.
+      if (document.hidden) {
+        runningRef.current = false;
+        return;
+      }
       const s = physRef.current;
       const dt = Math.min((now - (s.last || now)) / 1000, 0.05);
       s.last = now;
@@ -40,19 +49,49 @@ export default function LampToggle() {
       if (svgRef.current) {
         svgRef.current.style.transform = `rotate(${(s.angle + idle).toFixed(3)}deg)`;
       }
-      raf = requestAnimationFrame(step);
+      // At rest: stop the loop (it restarts on the next pull). The loop runs
+      // at least one idle-sway period (~7s) so the gentle sway still shows.
+      if (now - loopSinceRef.current > 7000 && Math.abs(s.angle) < 0.05 && Math.abs(s.velocity) < 1) {
+        if (svgRef.current) svgRef.current.style.transform = 'rotate(0deg)';
+        runningRef.current = false;
+        return;
+      }
+      rafRef.current = requestAnimationFrame(step);
     };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    startLoopRef.current = () => {
+      if (runningRef.current || reducedRef.current) return;
+      runningRef.current = true;
+      loopSinceRef.current = performance.now();
+      physRef.current.last = 0;
+      rafRef.current = requestAnimationFrame(step);
+    };
+    const onVisibility = () => {
+      if (!document.hidden) startLoopRef.current();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    startLoopRef.current();
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      cancelAnimationFrame(rafRef.current);
+      runningRef.current = false;
+    };
   }, []);
 
   const pull = () => {
+    // Ignore a second pull while one is pending: two fast pulls used to
+    // queue two flips and net to no change.
+    if (pendingRef.current) return;
+    pendingRef.current = true;
     if (!reducedRef.current) {
       // Kick the pendulum through the centre, so it swings and settles.
       const s = physRef.current;
       s.velocity += (s.angle >= 0 ? -1 : 1) * 65;
+      startLoopRef.current();
     }
-    window.setTimeout(toggle, 180);
+    window.setTimeout(() => {
+      toggle();
+      pendingRef.current = false;
+    }, 180);
   };
 
   return (
@@ -60,7 +99,7 @@ export default function LampToggle() {
       type="button"
       onClick={pull}
       aria-label={dark ? t('লাইট মোড চালু করুন', 'Switch to light mode') : t('ডার্ক মোড চালু করুন', 'Switch to dark mode')}
-      title={dark ? 'লাইট মোড' : 'ডার্ক মোড'}
+      title={dark ? t('লাইট মোড', 'Light mode') : t('ডার্ক মোড', 'Dark mode')}
       className="relative flex h-16 w-auto shrink-0 items-center justify-center gap-1 rounded-xl px-1 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-aqua-500 dark:hover:bg-white/10"
     >
       <svg

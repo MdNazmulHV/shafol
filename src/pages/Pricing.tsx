@@ -106,7 +106,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
 const TABLE_ROWS: { label: LangText; values: (LangText | boolean)[] }[] = [
   { label: { bn: 'পেজ সংখ্যা', en: 'Number of pages' }, values: [{ bn: '১টি', en: '1' }, { bn: '৫টি', en: '5' }, { bn: 'প্রয়োজনমতো', en: 'As needed' }] },
   { label: { bn: 'ডেলিভারি সময়', en: 'Delivery time' }, values: [{ bn: '৫ দিন', en: '5 days' }, { bn: '৩ দিন', en: '3 days' }, { bn: '৫ দিন', en: '5 days' }] },
-  { label: { bn: 'ফ্রি পরিবর্তন', en: 'Free changes' }, values: [{ bn: '১ বার', en: '1 time' }, { bn: '৩ বার', en: '3 times' }, { bn: '৬ বার', en: '6 times' }] },
+  { label: { bn: 'ফ্রি পরিবর্তন', en: 'Free changes' }, values: [{ bn: '১ বার', en: '1 free change' }, { bn: '৩ বার', en: '3 free changes' }, { bn: '৬ বার', en: '6 free changes' }] },
   { label: { bn: 'পণ্যের তালিকা', en: 'Product list' }, values: [{ bn: '১০টি পর্যন্ত', en: 'Up to 10' }, { bn: 'সব পণ্য', en: 'All products' }, { bn: 'সব পণ্য + ক্যাটাগরি', en: 'All products + categories' }] },
   { label: { bn: 'ছবি তুলে দেওয়া', en: 'Photos taken for you' }, values: [false, false, true] },
   { label: { bn: 'WhatsApp অর্ডার', en: 'WhatsApp order' }, values: [true, true, true] },
@@ -117,7 +117,7 @@ const TABLE_ROWS: { label: LangText; values: (LangText | boolean)[] }[] = [
 function Cell({ v }: { v: LangText | boolean }) {
   const { t } = useLanguage();
   if (v === true) return <Check size={20} className="mx-auto text-[#25D366]" />;
-  if (v === false) return <X size={18} className="mx-auto text-navy-900/25 dark:text-slate-600" />;
+  if (v === false) return <X size={18} className="mx-auto text-navy-900/40 dark:text-slate-500" />;
   return <span className="text-[15px] text-navy-900/80 dark:text-slate-200">{t(v.bn, v.en)}</span>;
 }
 
@@ -125,7 +125,7 @@ export default function Pricing() {
   const { t, price } = useLanguage();
   return (
     <>
-      <section className="relative overflow-hidden pb-16 pt-36">
+      <section className="relative overflow-hidden pb-20 pt-36">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -134,6 +134,7 @@ export default function Pricing() {
         />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
+          as="h1"
             badge={t('প্যাকেজ ও দাম', 'Packages & Prices')}
             title={t('স্পষ্ট দাম, লুকানো কিছু নেই', 'Clear prices, nothing hidden')}
             subtitle={t('একবারের খরচ — মাসে মাসে বড় কোনো বিল নেই। প্যাকেজের দাম পরে বাড়ানো বা কমানো হতে পারে, তাই আজই ঠিক করুন।', 'A one-time cost — no big monthly bills. Package prices may go up or down later, so decide today.')}
@@ -142,7 +143,7 @@ export default function Pricing() {
           {/* Package cards */}
           <div className="mt-16 grid gap-8 lg:grid-cols-3 lg:items-stretch">
             {PACKAGES.map((p, i) => (
-              <Reveal key={p.bn.name} delay={i * 150} clip={p.popular} className="h-full">
+              <Reveal key={p.bn.name} delay={i * 150} className="h-full">
                   <div
                     className={`relative flex h-full flex-col rounded-3xl border p-8 ${
                       p.popular
@@ -156,12 +157,12 @@ export default function Pricing() {
                       </span>
                     )}
                     <h3 className="text-2xl font-bold dark:text-white">{t(p.bn.name, p.en.name)}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-navy-900/55 dark:text-slate-400">{t(p.bn.tagline, p.en.tagline)}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70 dark:text-slate-400">{t(p.bn.tagline, p.en.tagline)}</p>
                     <p className="mt-6 text-5xl font-bold text-aqua-700 dark:text-aqua-300">{price(p.price)}</p>
-                    <p className="mt-1 text-sm text-navy-900/45 dark:text-slate-400">{t('একবারের খরচ', 'One-time cost')}</p>
+                    <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('একবারের খরচ', 'One-time cost')}</p>
                     <ul className="mt-7 flex-1 space-y-3">
                       {p.bn.features.map((f, fi) => (
-                        <li key={f} className="flex items-start gap-2.5 text-[15px] text-navy-900/75 dark:text-slate-300">
+                        <li key={f} className="flex items-start gap-2.5 text-base text-navy-900/75 dark:text-slate-300">
                           <Check size={18} className="mt-0.5 shrink-0 text-[#25D366]" />
                           {t(f, p.en.features[fi])}
                         </li>
@@ -184,7 +185,7 @@ export default function Pricing() {
           </div>
 
           <Reveal delay={200}>
-            <div className="mt-10 flex items-center justify-center gap-3 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/8 px-6 py-5 text-center">
+            <div className="mt-10 flex items-center justify-center gap-3 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/10 px-6 py-5 text-center">
               <ShieldCheck size={24} className="shrink-0 text-[#25D366]" />
               <p className="text-lg font-semibold text-navy-900/85 dark:text-slate-200">
                 {t('কাজ শুরুর আগে দাম চূড়ান্ত — পরে কোনো লুকানো খরচ নেই', 'The price is fixed before work starts — no hidden cost later')}
@@ -195,33 +196,34 @@ export default function Pricing() {
       </section>
 
       {/* Comparison table */}
-      <section className="py-20">
+      <section className="py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
             badge={t('তুলনা করে দেখুন', 'Compare and see')}
             title={t('কোন প্যাকেজে কী কী আছে', 'What each package includes')}
           />
-          <Reveal delay={150} clip>
-            <div className="mt-12 overflow-x-auto rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
+          <Reveal delay={150}>
+            <div className="relative mt-12">
+              <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
               <table className="w-full min-w-[560px] text-center">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-white/10">
-                    <th className="p-4 text-left text-base font-semibold text-navy-900/50 dark:text-slate-400">{t('সুবিধা', 'Feature')}</th>
+                    <th className="sticky left-0 bg-white p-4 text-left text-base font-semibold text-navy-900/70 dark:bg-navy-900 dark:text-slate-400">{t('সুবিধা', 'Feature')}</th>
                     {PACKAGES.map((p) => (
                       <th
                         key={p.bn.name}
-                        className={`p-4 text-base font-bold ${p.popular ? 'bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300' : 'text-navy-900/80 dark:text-slate-200'}`}
+                        className={`p-4 text-base font-bold ${p.popular ? 'bg-aqua-50 text-aqua-700 underline decoration-2 underline-offset-4 dark:bg-aqua-400/10 dark:text-aqua-300' : 'text-navy-900/80 dark:text-slate-200'}`}
                       >
                         {t(p.bn.name, p.en.name)}
-                        <p className="mt-1 text-sm font-semibold text-navy-900/50 dark:text-slate-400">{price(p.price)}</p>
+                        <p className="mt-1 text-sm font-semibold text-navy-900/70 dark:text-slate-400">{price(p.price)}</p>
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {TABLE_ROWS.map((row, ri) => (
-                    <tr key={row.label.bn} className={ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'dark:bg-navy-950'}>
-                      <td className="p-4 text-left text-[15px] text-navy-900/70 dark:text-slate-300">{t(row.label.bn, row.label.en)}</td>
+                    <tr key={row.label.bn} className={ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}>
+                      <td className={`sticky left-0 p-4 text-left text-[15px] text-navy-900/70 dark:text-slate-300 ${ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}`}>{t(row.label.bn, row.label.en)}</td>
                       {row.values.map((v, vi) => (
                         <td key={vi} className={`p-4 ${PACKAGES[vi].popular ? 'bg-aqua-50 dark:bg-aqua-400/10' : ''}`}>
                           <Cell v={v} />
@@ -231,6 +233,8 @@ export default function Pricing() {
                   ))}
                 </tbody>
               </table>
+              </div>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-3xl bg-gradient-to-l from-white via-white/70 to-transparent dark:from-navy-900 dark:via-navy-900/70 sm:hidden" />
             </div>
           </Reveal>
 
@@ -241,10 +245,10 @@ export default function Pricing() {
                 { icon: RefreshCw, bn: { title: 'পরিবর্তন (রিভিশন)', desc: 'ওয়েবসাইট দেখে রং বা লেখা বদলাতে চাইলে বলবেন — আমরা ঠিক করে দেব। প্যাকেজ অনুযায়ী ১ থেকে ৬ বার ফ্রি।' }, en: { title: 'Changes (revisions)', desc: 'If you want the colours or text changed after seeing the website, just tell us — we will fix it. Free 1 to 6 times depending on the package.' } },
                 { icon: CreditCard, bn: { title: 'পেমেন্ট', desc: 'বিকাশ, নগদ বা ক্যাশ — যেভাবে সুবিধা। কাজ শুরুর আগে ৫০%, কাজ শেষে বাকি ৫০%।' }, en: { title: 'Payment', desc: 'bKash, Nagad or cash — whichever suits you. 50% before work starts, the remaining 50% after.' } },
               ].map((c) => (
-                <div key={c.bn.title} className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
+                <div key={c.bn.title} className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
                   <c.icon size={28} className="text-aqua-600 dark:text-aqua-300" />
                   <h3 className="mt-3 text-lg font-bold dark:text-white">{t(c.bn.title, c.en.title)}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-navy-900/60 dark:text-slate-300">{t(c.bn.desc, c.en.desc)}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-navy-900/70 dark:text-slate-300">{t(c.bn.desc, c.en.desc)}</p>
                 </div>
               ))}
             </div>

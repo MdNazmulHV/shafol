@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, type KeyboardEvent } from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
@@ -28,7 +28,7 @@ const FAQS = [
     en: { q: 'What is a domain? Do I need one?', a: "A domain is your shop's own web address — like apnardokan.com. It helps customers find you easily and builds trust. We set everything up, you do nothing." },
   },
   {
-    bn: { q: 'এক মাস পরে কী হবে? ওয়েবসাইট বন্ধ হয়ে যাবে?', a: 'না। ওয়েবসাইট আপনারই থাকবে, বন্ধ হবে না। মাসিক যত্ন (৳৫০০/মাস থেকে) নিলে আমরা নতুন পণ্য, দাম, ছবি নিয়মিত আপডেট করে রাখব। নিলেও ওয়েবসাইট চলবে — শুধু আপডেট আপনাকে বলতে হবে।' },
+    bn: { q: 'এক মাস পরে কী হবে? ওয়েবসাইট বন্ধ হয়ে যাবে?', a: 'না। ওয়েবসাইট আপনারই থাকবে, বন্ধ হবে না। মাসিক যত্ন (৳৫০০/মাস থেকে) নিলে আমরা নতুন পণ্য, দাম, ছবি নিয়মিত আপডেট করে রাখব। না নিলেও ওয়েবসাইট চলবে — শুধু আপডেট আপনাকে বলতে হবে।' },
     en: { q: 'What happens after one month? Will the website stop?', a: 'No. The website stays yours, it will not stop. If you take monthly care (from Tk 500/month), we keep new products, prices and photos updated regularly. Even without it the website keeps running — you just have to tell us the updates.' },
   },
   {
@@ -51,7 +51,20 @@ const FAQS = [
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const { t } = useLanguage();
+
+  const onFaqKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    let next: number | null = null;
+    if (e.key === 'ArrowDown') next = (i + 1) % FAQS.length;
+    else if (e.key === 'ArrowUp') next = (i - 1 + FAQS.length) % FAQS.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = FAQS.length - 1;
+    if (next !== null) {
+      e.preventDefault();
+      btnRefs.current[next]?.focus();
+    }
+  };
 
   return (
     <>
@@ -64,6 +77,7 @@ export default function Faq() {
         />
         <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
           <SectionHeading
+          as="h1"
             badge={t('প্রশ্নোত্তর', 'FAQ')}
             title={t('দোকানি ভাইদের সাধারণ প্রশ্নগুলোর উত্তর', 'Answers to the questions shopkeepers ask most')}
             subtitle={t('যে প্রশ্নগুলো আমাদের কাছে সবচেয়ে বেশি আসে — সহজ উত্তরসহ। আপনার প্রশ্ন এখানে না থাকলে WhatsApp-এ জিজ্ঞেস করুন।', 'The questions that come to us most, with simple answers. If your question is not here, ask us on WhatsApp.')}
@@ -75,19 +89,25 @@ export default function Faq() {
               return (
                 <Reveal key={i} delay={i * 60}>
                   <div
-                    className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
+                    className={`overflow-hidden rounded-3xl border transition-all duration-300 ${
                       isOpen
                         ? 'border-aqua-400 bg-aqua-50 shadow-[0_8px_24px_rgba(10,25,47,0.08)] dark:border-aqua-400/40 dark:bg-aqua-400/10'
                         : 'border-slate-200 bg-white hover:border-aqua-300 dark:border-white/10 dark:bg-navy-900 dark:hover:border-aqua-400/50'
                     }`}
                   >
                     <button
+                      id={`faq-button-${i}`}
+                      ref={(el) => {
+                        btnRefs.current[i] = el;
+                      }}
                       onClick={() => setOpen(isOpen ? null : i)}
+                      onKeyDown={(e) => onFaqKeyDown(e, i)}
                       className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                       aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${i}`}
                     >
                       <span className="flex items-start gap-3 text-[17px] font-semibold text-navy-900 dark:text-white">
-                        <span className={`mt-0.5 font-inter text-sm font-bold ${isOpen ? 'text-aqua-700 dark:text-aqua-300' : 'text-navy-900/35 dark:text-slate-500'}`}>
+                        <span className={`mt-0.5 font-inter text-sm font-bold ${isOpen ? 'text-aqua-700 dark:text-aqua-300' : 'text-navy-900/70 dark:text-slate-400'}`}>
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         {t(f.bn.q, f.en.q)}
@@ -98,11 +118,15 @@ export default function Faq() {
                       />
                     </button>
                     <div
+                      id={`faq-panel-${i}`}
+                      role="region"
+                      aria-labelledby={`faq-button-${i}`}
+                      hidden={!isOpen}
                       className="grid transition-all duration-300 ease-out"
                       style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                     >
                       <div className="overflow-hidden">
-                        <p className="px-6 pb-6 pl-[3.75rem] text-[15.5px] leading-relaxed text-navy-900/70 dark:text-slate-300">
+                        <p className="px-6 pb-6 pl-6 text-base leading-relaxed text-navy-900/70 dark:text-slate-300 sm:pl-[3.25rem]">
                           {t(f.bn.a, f.en.a)}
                         </p>
                       </div>
@@ -114,14 +138,14 @@ export default function Faq() {
           </div>
 
           <Reveal delay={200}>
-            <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/8 p-8 text-center">
+            <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:border-[#25D366]/40 dark:bg-[#25D366]/15">
               <p className="text-lg font-semibold dark:text-white">{t('আরও প্রশ্ন আছে?', 'More questions?')}</p>
-              <p className="mt-2 text-navy-900/60 dark:text-slate-300">{t('সরাসরি মেসেজ করুন — একজন মানুষ উত্তর দেবে।', 'Message us directly — a person will reply.')}</p>
+              <p className="mt-2 text-navy-900/70 dark:text-slate-300">{t('সরাসরি মেসেজ করুন — একজন মানুষ উত্তর দেবে।', 'Message us directly — a person will reply.')}</p>
               <a
                 href={waLink(t('আসসালামু আলাইকুম, আমার কিছু প্রশ্ন আছে।', 'Hello, I have some questions.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-white transition-transform hover:scale-[1.03]"
+                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
               >
                 <MessageCircle size={20} />
                 {t('WhatsApp-এ প্রশ্ন করুন', 'Ask on WhatsApp')}

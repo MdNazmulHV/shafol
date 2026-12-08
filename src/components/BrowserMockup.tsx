@@ -26,9 +26,9 @@ export default function BrowserMockup({ url, href, siteName, linkLabel, children
     >
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_40px_rgba(10,25,47,0.10)] transition-all duration-300 group-hover:shadow-[0_24px_56px_rgba(10,25,47,0.16)] motion-safe:group-hover:-translate-y-1 dark:border-white/10 dark:bg-navy-900">
         <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-navy-950">
-          <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-          <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-          <span className="h-3 w-3 rounded-full bg-[#28C840]" />
+          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-[#FF5F57]" />
+          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-[#FEBC2E]" />
+          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-[#28C840]" />
           <span className="ml-2 flex flex-1 items-center justify-center gap-1.5 truncate rounded-lg bg-white px-3 py-1.5 text-center font-mono text-[13px] font-medium text-navy-900/70 dark:bg-navy-900 dark:text-slate-300">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" />

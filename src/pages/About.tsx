@@ -4,10 +4,14 @@ import CountUp from '@/components/CountUp';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
 import { useLanguage } from '@/hooks/useLanguage';
-import { waLink, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
+import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
 
 export default function About() {
-  const { t, num } = useLanguage();
+  const { t, num, lang } = useLanguage();
+  const waMsg = t(
+    'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।',
+    'Hello, I want a website for my shop.',
+  );
   return (
     <>
       {/* Founder hero */}
@@ -25,11 +29,11 @@ export default function About() {
                 {t('আমাদের কথা', 'About Us')}
               </span>
             </Reveal>
-            <Reveal delay={120} clip>
-              <h1 className="mt-6 text-4xl font-bold leading-snug dark:text-white md:text-5xl">
+            <Reveal delay={120}>
+              <h1 className="mt-6 text-[2.5rem] font-bold leading-snug dark:text-white md:text-[3.375rem]">
                 {t('টাঙ্গাইলের প্রতিটি দোকান ', 'Every shop in Tangail should be found ')}
                 <span className="text-aqua-700 dark:text-aqua-300">{t('অনলাইনে', 'online')}</span>
-                {t(' পাওয়া যাক — এটাই আমাদের স্বপ্ন', ' — that is our dream')}
+                {t(' পাওয়া যাক, এটাই আমাদের স্বপ্ন', ', that is our dream')}
               </h1>
             </Reveal>
             <Reveal delay={240}>
@@ -46,7 +50,7 @@ export default function About() {
               </p>
             </Reveal>
             <Reveal delay={480}>
-              <div className="mt-8 flex flex-col gap-3 text-[15px] text-navy-900/60 dark:text-slate-300">
+              <div className="mt-8 flex flex-col gap-3 text-[15px] text-navy-900/70 dark:text-slate-300">
                 <span className="flex items-center gap-2.5">
                   <MapPin size={18} className="text-aqua-600 dark:text-aqua-300" /> {t(ADDRESS, ADDRESS_EN)}
                 </span>
@@ -54,12 +58,12 @@ export default function About() {
                   <Clock size={18} className="text-aqua-600 dark:text-aqua-300" /> {t(HOURS, HOURS_EN)}
                 </span>
                 <a
-                  href={waLink()}
+                  href={waLink(waMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2.5 transition-colors hover:text-aqua-700 dark:hover:text-aqua-300"
                 >
-                  <MessageCircle size={18} className="text-[#25D366]" /> WhatsApp: 01521-749687
+                  <MessageCircle size={18} className="text-[#25D366]" /> WhatsApp: {WHATSAPP_DISPLAY}
                 </a>
                 <a
                   href={FACEBOOK_URL}
@@ -75,18 +79,20 @@ export default function About() {
 
           {/* Founder card */}
           <Reveal delay={300} direction="none">
-            <div className="flex h-[480px] flex-col items-center justify-center rounded-[2rem] border border-slate-200 bg-slate-50 p-10 dark:border-white/10 dark:bg-navy-900">
+            <div className="flex min-h-[480px] flex-col items-center justify-center rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-navy-900 sm:p-10">
               <div className="flex h-32 w-32 items-center justify-center rounded-full border-4 border-aqua-200 bg-aqua-50 text-aqua-600 dark:border-aqua-400/30 dark:bg-aqua-400/10 dark:text-aqua-300">
                 <User size={64} />
               </div>
               <h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{t('মোঃ নাজমুল হাসান ভূঁইয়া', 'Md. Nazmul Hasan Bhuiyan')}</h3>
-              <p className="font-inter mt-1 text-sm tracking-widest text-aqua-600 dark:text-aqua-300">
-                Md. Nazmul Hasan Bhuiyan
-              </p>
+              {lang === 'bn' && (
+                <p className="font-inter mt-1 text-sm tracking-widest text-aqua-600 dark:text-aqua-300">
+                  Md. Nazmul Hasan Bhuiyan
+                </p>
+              )}
               <p className="mt-3 rounded-full border border-aqua-200 bg-aqua-50 px-4 py-1 text-sm font-semibold text-aqua-700 dark:border-aqua-400/30 dark:bg-aqua-400/10 dark:text-aqua-300">
                 {t('প্রতিষ্ঠাতা, সফল', 'Founder, Shafol')}
               </p>
-              <p className="mt-5 max-w-xs text-center text-sm leading-relaxed text-navy-900/50 dark:text-slate-400">
+              <p className="mt-5 max-w-xs text-center text-sm leading-relaxed text-navy-900/70 dark:text-slate-400">
                 {t('"প্রযুক্তি শুধু বড় শহরের জন্য না — টাঙ্গাইলের প্রতিটি দোকানেরও অধিকার।"', '"Technology is not only for big cities — every shop in Tangail has a right to it too."')}
               </p>
             </div>
@@ -95,27 +101,27 @@ export default function About() {
       </section>
 
       {/* The 249/300 story */}
-      <section className="py-20">
+      <section className="py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHeading
             badge={t('গল্পটা কী', 'What is the story')}
             title={t('২৪৯/৩০০ — এই সংখ্যাটাই সফল শুরু করার কারণ', '249/300 — this number is why Shafol began')}
           />
-          <Reveal delay={200} clip>
+          <Reveal delay={200}>
             <div className="mt-12 rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-12">
               <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-center sm:gap-10">
                 <div>
                   <span className="text-6xl font-bold text-aqua-700 dark:text-aqua-300">
                     <CountUp end={249} />
                   </span>
-                  <p className="mt-1 text-sm text-navy-900/50 dark:text-slate-400">{t('দোকানে ওয়েবসাইট নেই', 'Shops have no website')}</p>
+                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('দোকানে ওয়েবসাইট নেই', 'Shops have no website')}</p>
                 </div>
-                <span className="text-4xl text-navy-900/25 dark:text-slate-600">/</span>
+                <span className="text-4xl text-navy-900/25 dark:text-slate-400">/</span>
                 <div>
                   <span className="text-6xl font-bold text-navy-900/70 dark:text-slate-300">
                     <CountUp end={300} />
                   </span>
-                  <p className="mt-1 text-sm text-navy-900/50 dark:text-slate-400">{t('দোকান যাচাই করেছি', 'Shops checked')}</p>
+                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('দোকান যাচাই করেছি', 'Shops checked')}</p>
                 </div>
               </div>
               <div className="mt-10 space-y-5 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
@@ -137,7 +143,7 @@ export default function About() {
       </section>
 
       {/* Mission */}
-      <section className="py-20">
+      <section className="py-20 md:py-24">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <SectionHeading badge={t('আমাদের মিশন', 'Our Mission')} title={t('তিনটি প্রতিশ্রুতি', 'Three promises')} />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -158,13 +164,16 @@ export default function About() {
                 en: { title: 'Nothing hidden', desc: 'The price is clear from the start. No hidden bill later. What we say is what happens.' },
               },
             ].map((m, i) => (
-              <Reveal key={m.bn.title} delay={i * 150} clip={i === 1}>
-                <div className="card-hover h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
+              <Reveal key={m.bn.title} delay={i * 150}>
+                <div className="card-hover relative h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
+                  <span className="absolute right-6 top-4 text-5xl font-bold text-aqua-400/20" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
                     <m.icon size={28} />
                   </div>
                   <h3 className="mt-5 text-xl font-bold dark:text-white">{t(m.bn.title, m.en.title)}</h3>
-                  <p className="mt-3 leading-relaxed text-navy-900/60 dark:text-slate-300">{t(m.bn.desc, m.en.desc)}</p>
+                  <p className="mt-3 leading-relaxed text-navy-900/70 dark:text-slate-300">{t(m.bn.desc, m.en.desc)}</p>
                 </div>
               </Reveal>
             ))}
