@@ -191,8 +191,8 @@ export default function Home() {
       </section>
 
       {/* ================= ০২ · HOW IT WORKS ================= */}
-      <section className="bg-slate-50 py-24">
-        <div className="mx-auto max-w-6xl px-5 lg:px-8">
+      <section className="bg-slate-50 py-20 transition-colors dark:bg-navy-950 md:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             badge={t('০২ · কীভাবে কাজ হয়', '02 · How It Works')}
             title={t('মাত্র ৩টি ধাপ — সহজ কথায়', 'Just 3 steps, in simple words')}
@@ -201,16 +201,16 @@ export default function Home() {
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <Reveal key={s.bn.title} delay={i * 150}>
-                <div className="card-hover relative h-full rounded-3xl border border-slate-200 bg-white p-8">
+                <div className="card-hover relative h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
                   <span className="absolute right-6 top-4 text-6xl font-bold text-aqua-400/20">
                     {num(i + 1)}
                   </span>
-                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600">
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
                     <s.icon size={28} />
                   </div>
-                  <p className="text-xs font-bold tracking-widest text-aqua-600">{t('ধাপ', 'Step')} {num(i + 1)}</p>
-                  <h3 className="mt-1.5 text-xl font-bold text-navy-900">{t(s.bn.title, s.en.title)}</h3>
-                  <p className="mt-3 leading-relaxed text-navy-900/60">{t(s.bn.desc, s.en.desc)}</p>
+                  <p className="text-xs font-bold tracking-widest text-aqua-600 dark:text-aqua-300">{t('ধাপ', 'Step')} {num(i + 1)}</p>
+                  <h3 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
+                  <p className="mt-3 leading-relaxed text-navy-900/60 dark:text-slate-300">{t(s.bn.desc, s.en.desc)}</p>
                 </div>
               </Reveal>
             ))}
