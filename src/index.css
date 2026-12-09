@@ -13,6 +13,12 @@ html {
   }
 }
 
+/* While Lenis runs, it owns scrolling — the CSS smooth fallback must not
+   double-ease anchors and programmatic scrolls. */
+html.lenis-active {
+  scroll-behavior: auto;
+}
+
 html.dark {
   color-scheme: dark;
 }
@@ -25,20 +31,37 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Bengali typography.
-   Headings use Anek Bangla (modern, distinctive) in Bengali mode; body uses
-   Hind Siliguri. In English mode the root is .font-inter, so these rules
-   never touch English headings.
-   Bengali needs tall line-height (vowel signs above/below the matra) and
-   must NEVER be letter-spaced or uppercased: tracking pulls letters off
-   the matra and breaks conjuncts. */
+/* Bengali typography — Unseen Bangladesh style: ONE typeface only,
+   Noto Sans Bengali Variable. Body 400, headings one step thicker
+   (450), logo words 600 (Logo.tsx). English mode is untouched: the
+   root is .font-inter there, so these rules never touch English.
+   Bengali needs tall line-height (vowel signs above/below the matra)
+   and must NEVER be letter-spaced or uppercased: tracking pulls
+   letters off the matra and breaks conjuncts.
+   NOTE: headings are not all h1/h2/h3 elements — Home uses
+   .font-display on <p>/<div> for the hero title, stats and prices —
+   so the 450 rule covers .font-display too. Both rules outrank
+   Tailwind .font-bold (higher specificity), so headings render 450
+   even where the markup says font-bold. */
 .font-bengali {
   line-height: 1.75;
+  font-weight: 400;
 }
 .font-bengali h1,
 .font-bengali h2,
-.font-bengali h3 {
-  font-family: 'Anek Bangla', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+.font-bengali h3,
+.font-bengali .font-display {
+  font-family: 'Noto Sans Bengali Variable', sans-serif;
+  font-weight: 450;
+}
+
+/* English mode: display/headline text stays Inter (the English font),
+   with Noto Sans Bengali Variable as fallback for any Bengali glyph
+   (e.g. the ৳ sign in prices). Without this, .font-display would
+   render English headlines in Noto, since the display family is
+   Noto for Bangla mode. Weight stays 700 via font-bold, as before. */
+.font-inter .font-display {
+  font-family: Inter, 'Noto Sans Bengali Variable', sans-serif;
 }
 .font-bengali .tracking-wide,
 .font-bengali .tracking-wider,
@@ -47,6 +70,19 @@ body {
 }
 .font-bengali .uppercase {
   text-transform: none;
+}
+
+/* Theme changes cross-fade every surface, not just <body> and the header.
+   Specificity 0-0-0: any element with its own transition rule keeps it
+   (theme pill, buttons, cards, menu); this only fills in the surfaces
+   that would otherwise snap on light/dark switch. It also gives form
+   focus rings and other colour/border changes a smooth 0.35s. Disabled
+   for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
 }
 
 ::selection {
@@ -81,36 +117,45 @@ section {
   scroll-margin-top: 90px;
 }
 
-/* Gentle scroll reveals (used by Reveal.tsx). The animation only ever
-   runs after the element is seen; without it content stays visible. */
-@keyframes reveal-up {
+/* WhatsApp greeting popup: fades + rises from the float button instead
+   of popping in. The popup is conditionally rendered, so this enter
+   animation is the only transition it gets. */
+@keyframes wa-pop {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.wa-popup {
+  animation: wa-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom right;
+}
+
+/* Route change: each page fades + rises in instead of popping in after
+   the lazy chunk loads. Applied by Layout on a wrapper keyed by
+   pathname. Transform + opacity only, no layout thrash. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-@keyframes reveal-left {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.page-enter {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes reveal-right {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-popup,
+  .page-enter {
+    animation: none;
   }
 }
 

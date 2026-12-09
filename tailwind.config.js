@@ -25,9 +25,9 @@ export default {
         },
       },
       fontFamily: {
-        bengali: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
-        display: ['"Anek Bangla"', '"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
-        inter: ['Inter', '"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+        bengali: ['"Noto Sans Bengali Variable"', 'sans-serif'],
+        display: ['"Noto Sans Bengali Variable"', 'sans-serif'],
+        inter: ['Inter', '"Noto Sans Bengali Variable"', 'sans-serif'],
       },
       keyframes: {
         marquee: {

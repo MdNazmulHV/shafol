@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-bengali": "^5.3.1",
     "@fontsource/anek-bangla": "^5.3.1",
     "@fontsource/hind-siliguri": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
