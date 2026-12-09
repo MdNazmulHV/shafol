@@ -1,0 +1,154 @@
+import type { Lang } from '@/hooks/useLanguage';
+
+const SITE_URL = 'https://shafolbd.vercel.app';
+
+export type PageMeta = { title: string; desc: string };
+
+const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
+  '/': {
+    bn: {
+      title: 'সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে।',
+      desc: 'সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই, আমাদের করা ওয়েবসাইটগুলো দেখুন।',
+    },
+    en: {
+      title: 'Shafol, Invisible shops, now online.',
+      desc: 'Shafol, Invisible shops, now online. For those with no presence on the internet, only for them. We build websites. See the websites we have made.',
+    },
+  },
+  '/services': {
+    bn: {
+      title: 'সেবা | সফল Shafol',
+      desc: 'প্রতিটি সেবার বিস্তারিত নিচেই লেখা আছে। পছন্দ হলে WhatsApp-এ মেসেজ করুন।',
+    },
+    en: {
+      title: 'Services | Shafol',
+      desc: 'Every service is explained below. If you like one, message us on WhatsApp.',
+    },
+  },
+  '/pricing': {
+    bn: {
+      title: 'প্যাকেজ | সফল Shafol',
+      desc: 'একবারের খরচ, মাসে মাসে বড় কোনো বিল নেই।',
+    },
+    en: {
+      title: 'Pricing | Shafol',
+      desc: 'A one-time cost, no big monthly bills.',
+    },
+  },
+  '/enquiry': {
+    bn: {
+      title: 'ওয়েবসাইট বানাতে চান? | সফল Shafol',
+      desc: 'আপনার দোকানের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।',
+    },
+    en: {
+      title: 'Want a website built? | Shafol',
+      desc: 'Write about your shop, and we will talk on WhatsApp.',
+    },
+  },
+  '/work': {
+    bn: {
+      title: 'আমাদের কাজ | সফল Shafol',
+      desc: 'একটি আসল সাইট আর পাঁচটি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।',
+    },
+    en: {
+      title: 'Our Work | Shafol',
+      desc: 'One real site and five live demos. All samples of our work.',
+    },
+  },
+  '/about': {
+    bn: {
+      title: 'আমাদের কথা | সফল Shafol',
+      desc: 'টাঙ্গাইলের প্রতিটি দোকান অনলাইনে পাওয়া যাক, এটাই আমাদের স্বপ্ন।',
+    },
+    en: {
+      title: 'About Us | Shafol',
+      desc: 'Every shop in Tangail should be found online, that is our dream.',
+    },
+  },
+  '/faq': {
+    bn: {
+      title: 'প্রশ্নোত্তর | সফল Shafol',
+      desc: 'যে প্রশ্নগুলো আমাদের কাছে সবচেয়ে বেশি আসে, সহজ উত্তরসহ। আপনার প্রশ্ন এখানে না থাকলে WhatsApp-এ জিজ্ঞেস করুন।',
+    },
+    en: {
+      title: 'FAQ | Shafol',
+      desc: 'The questions that come to us most, with simple answers. If your question is not here, ask us on WhatsApp.',
+    },
+  },
+  '/contact': {
+    bn: {
+      title: 'যোগাযোগ | সফল Shafol',
+      desc: 'সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন, আমরাই আপনাকে খুঁজে নেব।',
+    },
+    en: {
+      title: 'Contact | Shafol',
+      desc: 'For the fastest reply, message us on WhatsApp. Or fill in the form below, we will find you.',
+    },
+  },
+  '/privacy': {
+    bn: {
+      title: 'গোপনীয়তা নীতি | সফল Shafol',
+      desc: 'সহজ বাংলায় লেখা, আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।',
+    },
+    en: {
+      title: 'Privacy Policy | Shafol',
+      desc: 'Written in simple language, as few complicated legal words as possible. Last updated: December 2026.',
+    },
+  },
+  '/terms': {
+    bn: {
+      title: 'সেবার শর্তাবলি | সফল Shafol',
+      desc: 'সহজ বাংলায় লেখা, সব স্পষ্ট, কোনো লুকানো শর্ত নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।',
+    },
+    en: {
+      title: 'Terms of Service | Shafol',
+      desc: 'Written in simple language, everything clear, nothing hidden. Last updated: December 2026.',
+    },
+  },
+};
+
+const NOT_FOUND_META: { bn: PageMeta; en: PageMeta } = {
+  bn: {
+    title: 'পেজটি পাওয়া যায়নি | সফল Shafol',
+    desc: 'ঠিকানাটা হয়তো ভুল টাইপ হয়েছে, অথবা পাতাটা সরিয়ে নেওয়া হয়েছে।',
+  },
+  en: {
+    title: 'Page not found | Shafol',
+    desc: 'The address may have been typed wrong, or the page may have been moved.',
+  },
+};
+
+function setMeta(name: string, content: string, attr: 'name' | 'property' = 'name') {
+  let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, name);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function setCanonical(url: string) {
+  let el = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', url);
+}
+
+/** Set the title, description, OG/Twitter tags and canonical for one route. */
+export function applyPageMeta(pathname: string, lang: Lang) {
+  const entry = META[pathname] ?? NOT_FOUND_META;
+  const meta = entry[lang];
+  const url = SITE_URL + (pathname === '/' ? '/' : pathname);
+  document.title = meta.title;
+  setMeta('description', meta.desc);
+  setMeta('og:title', meta.title, 'property');
+  setMeta('og:description', meta.desc, 'property');
+  setMeta('og:url', url, 'property');
+  setMeta('twitter:title', meta.title);
+  setMeta('twitter:description', meta.desc);
+  setCanonical(url);
+}

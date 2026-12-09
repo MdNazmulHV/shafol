@@ -5,17 +5,6 @@ export type Lang = 'bn' | 'en';
 
 const STORAGE_KEY = 'shafol-lang';
 
-const TITLES: Record<Lang, { title: string; desc: string }> = {
-  bn: {
-    title: 'সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে।',
-    desc: 'সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই, আমাদের করা ওয়েবসাইটগুলো দেখুন।',
-  },
-  en: {
-    title: 'Shafol, Invisible shops, now online.',
-    desc: 'Shafol, Invisible shops, now online. For those with no presence on the internet, only for them. We build websites. See the websites we have made.',
-  },
-};
-
 function readStored(): Lang {
   try {
     return localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'bn';
@@ -47,11 +36,10 @@ const LanguageContext = createContext<LanguageValue | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => readStored());
 
+  // Title and meta description are owned by the per-page meta effect in
+  // App.tsx (src/lib/pageMeta.ts), which knows the current route.
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = TITLES[lang].title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', TITLES[lang].desc);
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {

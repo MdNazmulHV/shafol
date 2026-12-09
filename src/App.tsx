@@ -1,8 +1,9 @@
-import { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import ScrollToTop from '@/components/ScrollToTop';
 import { useLanguage } from '@/hooks/useLanguage';
+import { applyPageMeta } from '@/lib/pageMeta';
 import Home from '@/pages/Home';
 
 const Services = lazy(() => import('@/pages/Services'));
@@ -30,6 +31,13 @@ function PageFallback() {
 
 export default function App() {
   const { lang } = useLanguage();
+  const { pathname } = useLocation();
+
+  // Per-page title, description, OG/Twitter tags and canonical (B79).
+  useEffect(() => {
+    applyPageMeta(pathname, lang);
+  }, [pathname, lang]);
+
   return (
     <div
       className={`${

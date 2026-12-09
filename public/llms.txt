@@ -1,0 +1,44 @@
+# Shafol (সফল)
+
+> Shafol builds websites for small businesses that have no online presence.
+> Motto: তুমি সফল হলে, সফল হবে বাংলাদেশ (If you succeed, Bangladesh will succeed).
+
+## What Shafol does
+
+- Builds a website for a shop or small business, with the shop name, address, phone number and product list in one place.
+- Adds WhatsApp ordering, so a customer can message the shop straight from the website.
+- Takes and arranges product photos and the product list.
+- Adds the shop to Google Maps.
+- Arranges domain and hosting, and renews them.
+- Monthly care: keeps products, prices and photos updated month by month.
+
+## How it works
+
+1. The shop owner messages Shafol on WhatsApp.
+2. They talk through the business and agree the design and price on WhatsApp.
+3. Shafol builds the website.
+
+## Contact
+
+- WhatsApp: https://wa.me/8801521749687 (phone 01521-749687)
+- Facebook Page: https://www.facebook.com/profile.php?id=61596330643656
+- Place: Tangail Sadar, Tangail, Bangladesh
+- Hours: Every day 9am - 9pm
+
+## Pages
+
+- Home: https://shafolbd.vercel.app/ - What Shafol does, and the real websites it built.
+- Services: https://shafolbd.vercel.app/services - The six services: Website, WhatsApp Order, Photos and Product List, Google Map, Domain and Hosting, Monthly Care.
+- Pricing: https://shafolbd.vercel.app/pricing - The three packages and what each includes.
+- Enquiry: https://shafolbd.vercel.app/enquiry - The form to ask for a website (shop name, owner name, phone, shop type, what is sold).
+- Work: https://shafolbd.vercel.app/work - One real site and five live demos, all samples of Shafol's work.
+- About: https://shafolbd.vercel.app/about - Why Shafol began, the founder, and the three promises.
+- FAQ: https://shafolbd.vercel.app/faq - Answers to the questions shopkeepers ask most.
+- Contact: https://shafolbd.vercel.app/contact - WhatsApp, Facebook, place and hours.
+- Privacy: https://shafolbd.vercel.app/privacy - What information is collected and how it is used.
+- Terms: https://shafolbd.vercel.app/terms - Terms of taking the service.
+
+## Real work
+
+- English Language Society, MBSTU: https://elsmbstu.qzz.io - a real website built by Shafol, live since 2018 as a club site.
+- Five demo websites (Sadaikhana, M/S. Mamun Motors, Kacchi Dine, Sugandha Restaurant, Red Queen Beauty Parlour 2) are shown as demos on the Work page, not as the businesses' official websites.
