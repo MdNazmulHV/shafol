@@ -6,15 +6,15 @@ import { ELS_URL } from '@/components/ElsShowcase';
 import Reveal from '@/components/Reveal';
 import { getSupabase } from '@/lib/supabase';
 import { useLanguage } from '@/hooks/useLanguage';
-import { waLink, WHATSAPP_DISPLAY } from '@/constants';
+import { waLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '@/constants';
 
 const SHOP_TYPES = [
-  { bn: 'ফ্যাশন হাউস', en: 'Fashion House' },
-  { bn: 'ফার্মেসি', en: 'Pharmacy' },
-  { bn: 'বেকারি', en: 'Bakery' },
-  { bn: 'ইলেকট্রনিক্স', en: 'Electronics' },
-  { bn: 'মুদি দোকান', en: 'Grocery Store' },
-  { bn: 'অন্যান্য', en: 'Other' },
+  { key: 'fashion', bn: 'ফ্যাশন হাউস', en: 'Fashion House' },
+  { key: 'pharmacy', bn: 'ফার্মেসি', en: 'Pharmacy' },
+  { key: 'bakery', bn: 'বেকারি', en: 'Bakery' },
+  { key: 'electronics', bn: 'ইলেকট্রনিক্স', en: 'Electronics' },
+  { key: 'grocery', bn: 'মুদি দোকান', en: 'Grocery Store' },
+  { key: 'other', bn: 'অন্যান্য', en: 'Other' },
 ];
 
 type Status = 'idle' | 'sending' | 'done' | 'error';
@@ -122,6 +122,10 @@ export default function Enquiry() {
                     {t('জরুরি হলে সরাসরি মেসেজ করুন:', 'If it is urgent, message us directly:')}{' '}
                     <a href={waLink()} target="_blank" rel="noopener noreferrer" className="font-bold text-[#075E54] underline dark:text-[#25D366]">
                       {WHATSAPP_DISPLAY}
+                    </a>{' '}
+                    {t('অথবা', 'or')}{' '}
+                    <a href={`tel:+${WHATSAPP_NUMBER}`} className="font-bold text-[#075E54] underline dark:text-[#25D366]">
+                      {t('কল করুন', 'call us')}
                     </a>
                   </p>
                   <a
@@ -170,7 +174,7 @@ export default function Enquiry() {
                         value={form.shop_name}
                         onChange={set('shop_name')}
                         placeholder={t('আপনার দোকানের নাম', 'Your shop name')}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/50 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
                       />
                     </label>
                     <label className="block">
@@ -184,7 +188,7 @@ export default function Enquiry() {
                         value={form.owner_name}
                         onChange={set('owner_name')}
                         placeholder={t('যেমন: মোঃ করিম মিয়া', 'e.g. Md. Karim Mia')}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/50 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
                       />
                     </label>
                     <label className="block">
@@ -201,7 +205,7 @@ export default function Enquiry() {
                         value={form.phone}
                         onChange={(e) => setForm((f) => ({ ...f, phone: toAsciiDigits(e.target.value) }))}
                         placeholder="01XXXXXXXXX"
-                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/50 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
                       />
                     </label>
                     <label className="relative block">
@@ -218,7 +222,7 @@ export default function Enquiry() {
                           {t('বেছে নিন...', 'Choose...')}
                         </option>
                         {SHOP_TYPES.map((ty) => (
-                          <option key={ty.bn} value={ty.bn} className="bg-white">
+                          <option key={ty.key} value={ty.key} className="bg-white">
                             {t(ty.bn, ty.en)}
                           </option>
                         ))}
@@ -235,7 +239,7 @@ export default function Enquiry() {
                         value={form.products}
                         onChange={set('products')}
                         placeholder={t('যেমন: পাঞ্জাবি, শাড়ি, থ্রি-পিস, লুঙ্গি, দাম ৩০০ থেকে ৫০০০ টাকা', 'e.g. Panjabi, saree, three-piece, lungi, prices from Tk 300 to Tk 5,000')}
-                        className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/50 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
                       />
                     </label>
                   </div>
