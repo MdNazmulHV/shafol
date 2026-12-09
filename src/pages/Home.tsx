@@ -36,8 +36,7 @@ const STATS = [
 
 export default function Home() {
   const { t, num, price } = useLanguage();
-  const [shopName, setShopName] = useState('');
-  const previewName = shopName.trim() || t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
+  const previewName = t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
   // Video is in the first paint; it is hidden only for reduced motion or a slow
   // connection (3G included). Otherwise the bright poster stays. A video error
   // falls back to the poster too.
@@ -64,11 +63,11 @@ export default function Home() {
           alt=""
           aria-hidden="true"
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover brightness-95"
         />
         {showVideo && (
           <video
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover brightness-95"
             poster="/hero-video-poster.jpg"
             autoPlay
             muted
@@ -116,52 +115,13 @@ export default function Home() {
           </button>
         )}
         <div className="relative mx-auto max-w-4xl px-3 text-center lg:px-8">
-          <p className="whitespace-pre-line bg-gradient-to-b from-white via-white to-cyan-200 bg-clip-text font-hero text-[2.5rem] font-extrabold leading-[1.25] text-transparent [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))] md:text-[5rem] md:leading-[1.2]">
+          <p className="whitespace-pre-line bg-gradient-to-b from-white/80 via-white/55 to-cyan-200/75 bg-clip-text font-hero text-[3.25rem] font-extrabold leading-[1.25] text-transparent [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))] md:text-[6.5rem] md:leading-[1.15]">
             {t('তুমি সফল হলে,\nসফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
           </p>
           <h1 className="mt-8 font-hero text-[1.75rem] font-extrabold leading-[1.2] text-white [text-shadow:0_1px_16px_rgba(2,12,27,0.5),0_0_8px_rgba(2,12,27,0.45)] md:text-[2.75rem] md:leading-[1.2]">
             {t('অদৃশ্য দোকান, এবার ', 'Invisible shops, now ')}
             <span className="text-cyan-300">{t('অনলাইনে।', 'online.')}</span>
           </h1>
-          <Reveal delay={300}>
-            <div className="mx-auto mt-6 max-w-md">
-              <label htmlFor="shop-name" className="sr-only">
-                {t('আপনার দোকানের নাম', 'Your shop name')}
-              </label>
-              <input
-                id="shop-name"
-                type="text"
-                value={shopName}
-                maxLength={40}
-                onChange={(e) => setShopName(e.target.value)}
-                placeholder={t('আপনার দোকানের নাম লিখুন', 'Type your shop name')}
-                className="h-12 w-full rounded-xl border border-white/25 bg-white/25 px-4 text-base text-navy-900 outline-none backdrop-blur-md transition placeholder:text-navy-900/60 focus:border-aqua-400 focus:ring-2 focus:ring-aqua-400/30"
-              />
-            </div>
-          </Reveal>
-          {/* Live preview under the input (N4): typing a shop name shows
-              what the website would be named, with a link to build it. */}
-          {shopName.trim() && (
-            <div className="mx-auto mt-4 max-w-md rounded-2xl border border-white/25 bg-white/15 p-4 text-left backdrop-blur-md">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-green-400/80" />
-                <span className="ml-2 truncate text-xs text-white/80">{shopName.trim()}</span>
-              </div>
-              <p className="mt-3 text-xl font-bold text-white">{shopName.trim()}</p>
-              <p className="mt-1 text-sm leading-relaxed text-white/80">
-                {t('এই নামে আপনার ওয়েবসাইট এমন দেখাবে', 'Your website with this name will look like this')}
-              </p>
-              <Link
-                to="/enquiry"
-                className="mt-3 inline-flex items-center gap-2 rounded-xl bg-white/90 px-4 py-2 text-sm font-bold text-navy-900 transition hover:bg-white"
-              >
-                {t('এই নামে ওয়েবসাইট বানান', 'Build a website with this name')}
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-          )}
           <Reveal delay={360}>
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
