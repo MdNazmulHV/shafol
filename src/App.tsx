@@ -17,7 +17,15 @@ const Terms = lazy(() => import('@/pages/Terms'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
 function PageFallback() {
-  return <div className="min-h-[70vh] bg-white dark:bg-navy-950" />;
+  return (
+    <div className="flex min-h-[70vh] items-center justify-center bg-white dark:bg-navy-950">
+      <div
+        className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-aqua-500 dark:border-white/10 dark:border-t-aqua-400"
+        role="status"
+        aria-label="Loading"
+      />
+    </div>
+  );
 }
 
 export default function App() {
@@ -26,7 +34,7 @@ export default function App() {
     <div
       className={`${
         lang === 'en' ? 'font-inter' : 'font-bengali'
-      } bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900`}
+      } bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900 dark:bg-navy-950 dark:text-white`}
     >      <ScrollToTop />
       <Suspense fallback={<PageFallback />}>
         <Routes>

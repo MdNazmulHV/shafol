@@ -8,11 +8,11 @@ const STORAGE_KEY = 'shafol-lang';
 const TITLES: Record<Lang, { title: string; desc: string }> = {
   bn: {
     title: 'সফল Shafol — অদৃশ্য দোকান, এবার অনলাইনে।',
-    desc: 'অদৃশ্য দোকান, এবার অনলাইনে।',
+    desc: 'সফল Shafol — অদৃশ্য দোকান, এবার অনলাইনে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই — আমাদের করা ওয়েবসাইটগুলো দেখুন।',
   },
   en: {
     title: 'Shafol — Invisible shops, now online.',
-    desc: 'Invisible shops, now online.',
+    desc: 'Shafol — Invisible shops, now online. For those with no presence on the internet, only for them. We build websites. See the websites we have made.',
   },
 };
 

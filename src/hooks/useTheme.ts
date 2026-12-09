@@ -16,6 +16,8 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0A192F' : '#ffffff');
     try {
       localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light');
     } catch {
