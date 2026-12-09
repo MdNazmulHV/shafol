@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, MessageCircle } from 'lucide-react';
+import { Home, Menu, X, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
 import LampToggle from './LampToggle';
 import LanguageToggle from './LanguageToggle';
@@ -64,26 +64,29 @@ export default function Header() {
     };
   }, [open]);
 
+  // Floating glass pill once scrolled (stays a full bar while the mobile menu is open).
+  const floating = scrolled && !open;
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-[60] transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-slate-200 bg-white/90 shadow-[0_8px_24px_rgba(10,25,47,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-navy-950/90'
+        floating
+          ? 'mx-2 mt-2 rounded-[24px] border border-slate-200/70 bg-white/85 shadow-[0_12px_32px_rgba(10,25,47,0.12)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-navy-950/85 sm:mx-4'
           : 'bg-white dark:bg-navy-950'
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-10">
         <Link to="/" aria-label={t('সফল হোম', 'Shafol home')}>
-          <Logo size={42} />
+          <Logo size={40} />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label={t('প্রধান মেনু', 'Main menu')}>
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t('প্রধান মেনু', 'Main menu')}>
           {NAV.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               className={({ isActive }) =>
-                `rounded-xl px-3.5 py-2 text-[15px] font-medium transition-all duration-200 ${
+                `rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-aqua-50 font-semibold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
                     : 'text-navy-900/70 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
@@ -95,7 +98,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <LanguageToggle />
           <LampToggle />
           <a
@@ -109,7 +112,7 @@ export default function Header() {
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 dark:border-white/15 dark:bg-navy-900 dark:text-white lg:hidden"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 dark:border-white/15 dark:bg-navy-900 dark:text-white xl:hidden"
             aria-label={open ? t('মেনু বন্ধ করুন', 'Close menu') : t('মেনু খুলুন', 'Open menu')}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -122,18 +125,18 @@ export default function Header() {
       <div
         id="mobile-menu"
         ref={menuRef}
-        className={`fixed inset-0 top-[72px] z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 lg:hidden ${
+        className={`fixed inset-0 top-[76px] z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 xl:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
-        <nav className="flex h-full flex-col gap-1 overflow-y-auto px-6 py-8" aria-label={t('মোবাইল মেনু', 'Mobile menu')}>
+        <nav className="flex h-full flex-col gap-1 overflow-y-auto px-6 py-6" aria-label={t('মোবাইল মেনু', 'Mobile menu')}>
           {NAV.map((n, i) => (
             <NavLink
               key={n.to}
               to={n.to}
               style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
               className={({ isActive }) =>
-                `rounded-2xl px-4 py-3.5 text-xl font-semibold transition-all duration-300 ${
+                `flex items-center gap-2.5 rounded-2xl px-4 py-3.5 text-xl font-semibold transition-all duration-300 ${
                   open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
                 } ${
                   isActive
@@ -142,6 +145,7 @@ export default function Header() {
                 }`
               }
             >
+              {i === 0 && <Home size={20} aria-hidden="true" />}
               {t(n.bn, n.en)}
             </NavLink>
           ))}

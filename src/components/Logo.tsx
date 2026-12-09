@@ -1,12 +1,11 @@
 export default function Logo({ size = 44, withText = true }: { size?: number; withText?: boolean }) {
   return (
-    <span className="flex shrink-0 items-center gap-2.5">
+    <span className="flex shrink-0 select-none items-center gap-3">
       <img
         src="/logo-mark.png"
         alt=""
         width={size}
         height={size}
-        className="rounded-xl shadow-[0_4px_16px_rgba(0,180,216,0.25)]"
         style={{ width: size, height: size }}
       />
       {withText && (
