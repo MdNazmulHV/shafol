@@ -32,20 +32,20 @@ export default function About() {
               </h1>
             </Reveal>
             <Reveal delay={240}>
-              <p className="mt-6 text-lg leading-relaxed text-navy-900/65 dark:text-slate-300">
+              <p className="mt-6 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
                 {t('আমি ', 'I am ')}
                 <strong className="text-navy-900 dark:text-white">{t('মোঃ নাজমুল হাসান ভূঁইয়া', 'Md. Nazmul Hasan Bhuiyan')}</strong>
                 {t(', সফলের প্রতিষ্ঠাতা। টাঙ্গাইলের রাস্তায় রাস্তায় ঘুরে আমি দেখেছি, আমাদের দোকানি ভাইয়েরা সকাল থেকে রাত পর্যন্ত কষ্ট করেন, কিন্তু কাস্টমার তাদের খুঁজে পায় না। কারণ একটাই, অনলাইনে তাদের কোনো অস্তিত্ব নেই।', ', the founder of Shafol. Walking the streets of Tangail, I saw it, our shopkeepers work from morning to night, but customers cannot find them. For one reason only: they do not exist online.')}
               </p>
             </Reveal>
             <Reveal delay={360}>
-              <p className="mt-4 text-lg leading-relaxed text-navy-900/65 dark:text-slate-300">
+              <p className="mt-4 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
                 {t('বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে, এটা দোকানির দোষ না। তাই সফল বানিয়েছি: সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা, ', 'A big agency charges lakhs of taka for a website, that is not the shopkeeper\'s fault. So I built Shafol: in simple Bengali, at a price you can afford, and best of all, ')}
                 <strong className="text-aqua-700 dark:text-aqua-300">{t('WhatsApp-এ কথা বলে শুরু করা যায়।', 'you can start just by talking on WhatsApp.')}</strong>
               </p>
             </Reveal>
             <Reveal delay={480}>
-              <div className="mt-8 flex flex-col gap-3 text-[15px] text-navy-900/70 dark:text-slate-300">
+              <div className="mt-8 flex flex-col gap-3 text-base text-navy-900/70 dark:text-slate-300">
                 <span className="flex items-center gap-2.5">
                   <MapPin size={18} className="text-aqua-600 dark:text-aqua-300" /> {t(ADDRESS, ADDRESS_EN)}
                 </span>

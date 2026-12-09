@@ -58,7 +58,7 @@ export default function Services() {
                   </div>
                   <h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
                   <p className="mt-2 text-navy-900/60 dark:text-slate-300">{t(s.bn.short, s.en.short)}</p>
-                  <p className="mt-4 flex-1 text-base leading-relaxed text-navy-900/65 dark:text-slate-300">{t(s.bn.detail, s.en.detail)}</p>
+                  <p className="mt-4 flex-1 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">{t(s.bn.detail, s.en.detail)}</p>
                   <p className="mt-5 text-sm font-semibold text-aqua-600 dark:text-aqua-300">{t(s.bn.price, s.en.price)}</p>
                   <a
                     href={waLink(t(`আমি "${s.bn.title}" সেবা সম্পর্কে জানতে চাই।`, `I want to know about the "${s.en.title}" service.`))}

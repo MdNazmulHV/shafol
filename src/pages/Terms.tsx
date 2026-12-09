@@ -1,10 +1,18 @@
+import { Link } from 'react-router-dom';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 import { MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY, FOUNDER_NAME, FOUNDER_NAME_EN } from '@/constants';
 
-const SECTIONS = [
+type SectionLink = { to: string; bn: string; en: string };
+type Section = {
+  bn: { title: string; body: string[] };
+  en: { title: string; body: string[] };
+  link?: SectionLink;
+};
+
+const SECTIONS: Section[] = [
   {
     bn: { title: 'সেবার পরিচিতি', body: [
       'সফল টাঙ্গাইল, বাংলাদেশের দোকান ও ছোট ব্যবসার জন্য ওয়েবসাইট তৈরি করে। সেবার মধ্যে আছে: ওয়েবসাইট ডিজাইন ও তৈরি, পণ্যের তালিকা সাজানো, গুগল ম্যাপ সেটআপ, ডোমেইন-হোস্টিং ব্যবস্থা এবং মাসিক যত্ন (রক্ষণাবেক্ষণ)।',
@@ -38,6 +46,7 @@ const SECTIONS = [
       '50% before work starts and the remaining 50% after work ends. Or all of it at once if you wish.',
       'The yearly domain and hosting renewal cost (from the 2nd year, from Tk 1,200/year) is separate, it is told upfront, it is not hidden.',
     ] },
+    link: { to: '/pricing', bn: 'প্যাকেজের বিস্তারিত দেখুন', en: 'See the packages in detail' },
   },
   {
     bn: { title: 'মন বদলালে কী হবে', body: [
@@ -138,10 +147,17 @@ export default function Terms() {
                 </h2>
                 <div className="mt-4 space-y-3 pl-0 sm:pl-11">
                   {s.bn.body.map((p, pi) => (
-                    <p key={pi} className="text-base leading-relaxed text-navy-900/65 dark:text-slate-300">
+                    <p key={pi} className="text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                       {t(p, s.en.body[pi])}
                     </p>
                   ))}
+                  {s.link && (
+                    <p>
+                      <Link to={s.link.to} className="font-semibold text-aqua-600 underline hover:text-aqua-700 dark:text-aqua-300 dark:hover:text-aqua-200">
+                        {t(s.link.bn, s.link.en)}
+                      </Link>
+                    </p>
+                  )}
                 </div>
               </div>
             </Reveal>

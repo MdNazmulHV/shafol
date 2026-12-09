@@ -39,7 +39,7 @@ export default function BrowserMockup({ url, href, siteName, linkLabel, children
         </div>
         <div className="flex items-center gap-2 border-b border-slate-100 bg-white px-5 py-3 dark:border-white/5 dark:bg-navy-900">
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-aqua-500" aria-hidden="true" />
-          <span className="truncate text-[15px] font-bold text-navy-900 dark:text-white">{siteName}</span>
+          <span className="truncate text-base font-bold text-navy-900 dark:text-white">{siteName}</span>
         </div>
         {children}
       </div>

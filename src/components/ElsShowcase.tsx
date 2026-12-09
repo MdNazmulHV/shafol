@@ -36,7 +36,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                 className="block h-auto w-full"
               />
             </BrowserMockup>
-            <p className="mt-3 text-center text-xs text-navy-900/50 dark:text-slate-400">
+            <p className="mt-3 text-center text-xs text-navy-900/70 dark:text-slate-400">
               {t('স্ক্রিনশট: ৭ ডিসেম্বর ২০২৬', 'Screenshot: 7 December 2026')}
             </p>
           </div>
@@ -46,7 +46,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
             <h3 className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
               English Language Society of MBSTU
             </h3>
-            <p className="mt-3 text-base leading-relaxed text-navy-900/65 dark:text-slate-300">
+            <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
               {t('মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের ইংলিশ ক্লাবের ওয়েবসাইট। ২০১৮ সাল থেকে চলছে, ফ্রি লেসন, ইভেন্ট আর কমিটি, সব এক জায়গায়।', 'The website of the English club of Mawlana Bhashani Science and Technology University. Running since 2018, free lessons, events and committee, all in one place.')}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">

@@ -1,10 +1,18 @@
+import { Link } from 'react-router-dom';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 import { MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY, FOUNDER_NAME, FOUNDER_NAME_EN } from '@/constants';
 
-const SECTIONS = [
+type SectionLink = { to: string; bn: string; en: string };
+type Section = {
+  bn: { title: string; body: string[] };
+  en: { title: string; body: string[] };
+  link?: SectionLink;
+};
+
+const SECTIONS: Section[] = [
   {
     bn: { title: 'ভূমিকা', body: [
       'সফল ("আমরা", "আমাদের") টাঙ্গাইলের দোকান-ব্যবসায়ীদের ওয়েবসাইট তৈরির সেবা দেয়। আপনার ব্যক্তিগত তথ্যের গোপনীয়তা আমাদের কাছে গুরুত্বপূর্ণ। এই পলিসিতে বলা হয়েছে আমরা কী তথ্য নিই, কীভাবে ব্যবহার করি এবং কীভাবে সুরক্ষা দিই।',
@@ -26,6 +34,7 @@ const SECTIONS = [
       'In the contact form: your name, phone number and message.',
       'We do not ask for and do not keep any password, bank card number or national ID information.',
     ] },
+    link: { to: '/enquiry', bn: 'ওয়েবসাইট বানানোর ফর্মটি দেখুন', en: 'See the website form' },
   },
   {
     bn: { title: 'তথ্য কীভাবে ব্যবহার করি', body: [
@@ -120,10 +129,17 @@ export default function Privacy() {
                 </h2>
                 <div className="mt-4 space-y-3 pl-0 sm:pl-11">
                   {s.bn.body.map((p, pi) => (
-                    <p key={pi} className="text-base leading-relaxed text-navy-900/65 dark:text-slate-300">
+                    <p key={pi} className="text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                       {t(p, s.en.body[pi])}
                     </p>
                   ))}
+                  {s.link && (
+                    <p>
+                      <Link to={s.link.to} className="font-semibold text-aqua-600 underline hover:text-aqua-700 dark:text-aqua-300 dark:hover:text-aqua-200">
+                        {t(s.link.bn, s.link.en)}
+                      </Link>
+                    </p>
+                  )}
                 </div>
               </div>
             </Reveal>

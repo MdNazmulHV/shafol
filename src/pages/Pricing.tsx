@@ -117,8 +117,8 @@ const TABLE_ROWS: { label: LangText; values: (LangText | boolean)[] }[] = [
 function Cell({ v }: { v: LangText | boolean }) {
   const { t } = useLanguage();
   if (v === true) return <Check size={20} className="mx-auto text-[#25D366]" />;
-  if (v === false) return <X size={18} className="mx-auto text-navy-900/40 dark:text-slate-500" />;
-  return <span className="text-[15px] text-navy-900/80 dark:text-slate-200">{t(v.bn, v.en)}</span>;
+  if (v === false) return <X size={18} className="mx-auto text-navy-900/40 dark:text-slate-400" />;
+  return <span className="text-base text-navy-900/80 dark:text-slate-200">{t(v.bn, v.en)}</span>;
 }
 
 export default function Pricing() {
@@ -221,7 +221,7 @@ export default function Pricing() {
                 <tbody>
                   {TABLE_ROWS.map((row, ri) => (
                     <tr key={row.label.bn} className={ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}>
-                      <td className={`sticky left-0 p-4 text-left text-[15px] text-navy-900/70 dark:text-slate-300 ${ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}`}>{t(row.label.bn, row.label.en)}</td>
+                      <td className={`sticky left-0 p-4 text-left text-base text-navy-900/70 dark:text-slate-300 ${ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}`}>{t(row.label.bn, row.label.en)}</td>
                       {row.values.map((v, vi) => (
                         <td key={vi} className={`p-4 ${PACKAGES[vi].popular ? 'bg-aqua-50 dark:bg-aqua-400/10' : ''}`}>
                           <Cell v={v} />
@@ -250,7 +250,7 @@ export default function Pricing() {
                     <ul className="mt-3 divide-y divide-slate-100 dark:divide-white/10">
                       {TABLE_ROWS.map((row) => (
                         <li key={row.label.bn} className="flex items-center justify-between gap-4 py-3">
-                          <span className="text-[15px] text-navy-900/70 dark:text-slate-300">{t(row.label.bn, row.label.en)}</span>
+                          <span className="text-base text-navy-900/70 dark:text-slate-300">{t(row.label.bn, row.label.en)}</span>
                           <span className="shrink-0">
                             <Cell v={row.values[pi]} />
                           </span>
@@ -273,7 +273,7 @@ export default function Pricing() {
                 <div key={c.bn.title} className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
                   <c.icon size={28} className="text-aqua-600 dark:text-aqua-300" />
                   <h3 className="mt-3 text-lg font-bold dark:text-white">{t(c.bn.title, c.en.title)}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-navy-900/70 dark:text-slate-300">{t(c.bn.desc, c.en.desc)}</p>
+                  <p className="mt-2 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">{t(c.bn.desc, c.en.desc)}</p>
                 </div>
               ))}
             </div>

@@ -63,7 +63,7 @@ export default function Footer() {
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="inline-flex min-h-[44px] items-center text-[15px] text-navy-900/70 transition-colors hover:text-aqua-600 dark:text-slate-400 dark:hover:text-aqua-300"
+                    className="inline-flex min-h-[44px] items-center text-base text-navy-900/70 transition-colors hover:text-aqua-600 dark:text-slate-400 dark:hover:text-aqua-300"
                   >
                     {t(l.bn, l.en)}
                   </Link>
@@ -74,7 +74,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-lg font-bold text-navy-900 dark:text-white">{t('যোগাযোগ', 'Contact')}</h3>
-            <ul className="mt-4 space-y-3.5 text-[15px] text-navy-900/70 dark:text-slate-400">
+            <ul className="mt-4 space-y-3.5 text-base text-navy-900/70 dark:text-slate-400">
               <li className="flex items-start gap-2.5">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-aqua-600" />
                 <span>{t(ADDRESS, ADDRESS_EN)}</span>
@@ -102,7 +102,7 @@ export default function Footer() {
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="inline-flex min-h-[44px] items-center text-[15px] text-navy-900/70 transition-colors hover:text-aqua-600 dark:text-slate-400 dark:hover:text-aqua-300"
+                    className="inline-flex min-h-[44px] items-center text-base text-navy-900/70 transition-colors hover:text-aqua-600 dark:text-slate-400 dark:hover:text-aqua-300"
                   >
                     {t(l.bn, l.en)}
                   </Link>

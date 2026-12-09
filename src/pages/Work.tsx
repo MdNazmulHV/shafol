@@ -139,7 +139,7 @@ export default function Work() {
                     <p className="mt-1 text-sm font-semibold text-navy-900/60 dark:text-slate-400">
                       {t(d.typeBn, d.typeEn)}
                     </p>
-                    <p className="mt-3 text-base leading-relaxed text-navy-900/65 dark:text-slate-300">
+                    <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                       {t('এই ব্যবসার জন্য বানানো ডেমো ওয়েবসাইট।', 'Demo website built for this business.')}
                     </p>
                     <p className="mt-3 text-sm font-semibold text-navy-900 dark:text-white">

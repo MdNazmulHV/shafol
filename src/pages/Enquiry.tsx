@@ -158,7 +158,7 @@ export default function Enquiry() {
                   className="rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
                 >
                   <h3 className="text-2xl font-bold dark:text-white">{t('আপনার দোকানের কথা লিখুন', 'Write about your shop')}</h3>
-                  <p className="mt-2 text-[15px] text-navy-900/70 dark:text-slate-300">
+                  <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
                     {t('যতটুকু পারেন লিখুন, বাকিটা আমরা WhatsApp-এ জেনে নেব।', 'Write as much as you can, we will ask the rest on WhatsApp.')}
                   </p>
 
@@ -245,13 +245,13 @@ export default function Enquiry() {
                   </div>
 
                   {fieldError && (
-                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-600 dark:text-red-400">
+                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
                       {fieldError}
                     </p>
                   )}
 
                   {status === 'error' && (
-                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[15px] text-red-600 dark:text-red-400">
+                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
                       {t('সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।', 'Something went wrong, please try again. If it still does not work, message us on WhatsApp.')}
                     </p>
                   )}

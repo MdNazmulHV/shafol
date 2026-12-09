@@ -127,10 +127,10 @@ export default function WhatsAppFloat() {
             </button>
           </div>
           <div className="bg-[#ECE5DD] px-4 py-4 dark:bg-navy-950">
-            <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
+            <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-base leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
               {t('আসসালামু আলাইকুম! আপনার দোকানের নামটা লিখে পাঠান।', 'Hello! Send us your shop name.')}
             </div>
-            <p className="mt-2 text-right text-xs text-navy-900/40 dark:text-slate-400">
+            <p className="mt-2 text-right text-xs text-navy-900/70 dark:text-slate-400">
               {openedAt
                 ? openedAt.toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-BD', { hour: '2-digit', minute: '2-digit' })
                 : ''}

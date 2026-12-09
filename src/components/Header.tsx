@@ -45,6 +45,19 @@ export default function Header() {
     if (open) {
       const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') setOpen(false);
+        if (e.key === 'Tab') {
+          const els = menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+          if (!els || els.length === 0) return;
+          const first = els[0];
+          const last = els[els.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       };
       document.addEventListener('keydown', onKey);
       const t = setTimeout(() => menuRef.current?.querySelector('a')?.focus(), 60);
@@ -105,7 +118,7 @@ export default function Header() {
             href={waLink(waMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-aqua hidden rounded-2xl px-5 py-2.5 text-[15px] font-semibold md:inline-flex"
+            className="btn-aqua hidden rounded-2xl px-5 py-2.5 text-base font-semibold md:inline-flex"
           >
             {t('মেসেজ করুন', 'Message Us')}
           </a>
