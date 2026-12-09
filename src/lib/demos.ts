@@ -6,17 +6,20 @@ export const MAMUN_MOTORS_URL = 'https://mamun-motors-demo.netlify.app';
 export const KACCHI_DINE_URL = 'https://kacchi-dine-demo.netlify.app';
 export const SUGANDHA_URL = 'https://sugandha-demo.netlify.app';
 export const RED_QUEEN_URL = 'https://red-queen-demo.netlify.app';
+export const FIZZHOUSE_URL = 'https://fizzhouse-demo.netlify.app';
 
 export type Demo = {
   name: string;
   typeBn: string;
   typeEn: string;
-  phone: string;
-  tel: string;
+  phone?: string;
+  tel?: string;
   url: string;
   shot: string;
   shotAltBn: string;
   shotAltEn: string;
+  noteBn?: string;
+  noteEn?: string;
 };
 
 export const DEMOS: Demo[] = [
@@ -74,5 +77,16 @@ export const DEMOS: Demo[] = [
     shot: '/demo-red-queen.jpg',
     shotAltBn: 'রেড কুইন বিউটি পার্লার ২-এর ডেমো ওয়েবসাইটের হোমপেজ',
     shotAltEn: 'Homepage of the Red Queen demo website',
+  },
+  {
+    name: 'FizzHouse',
+    typeBn: 'কনসেপ্ট ডেমো, কাল্পনিক ক্রাফট সোডা ব্র্যান্ড',
+    typeEn: 'Concept demo, fictional craft soda brand',
+    url: FIZZHOUSE_URL,
+    shot: '/demo-fizzhouse.jpg',
+    shotAltBn: 'ফিজহাউসের কনসেপ্ট ডেমো ওয়েবসাইটের হোমপেজ',
+    shotAltEn: 'Homepage of the FizzHouse concept demo website',
+    noteBn: 'কাল্পনিক ব্র্যান্ডের কনসেপ্ট ডেমো, আমাদের ডিজাইন আর কাজের নমুনা।',
+    noteEn: 'Concept demo of a fictional brand, a sample of our design and build.',
   },
 ];

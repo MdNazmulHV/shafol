@@ -9,8 +9,9 @@ import { useLanguage } from '@/hooks/useLanguage';
 
 /**
  * Work page (v2 Part 6): real sites only. ELS first, then the five client
- * demo sites, each labelled honestly as a demo website built for the
- * business, never claimed as the business's official live site.
+ * demo sites plus one concept demo, each labelled honestly as a demo
+ * website built for the business (or a concept demo of a fictional brand),
+ * never claimed as the business's official live site.
  * No phone mockups anywhere.
  */
 export default function Work() {
@@ -22,11 +23,11 @@ export default function Work() {
           <SectionHeading
             as="h1"
             title={t('আমাদের বানানো কাজ', 'Our built work')}
-            subtitle={t('একটি আসল সাইট আর পাঁচটি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।', 'One real site and five live demos. All samples of our work.')}
+            subtitle={t('একটি আসল সাইট আর ছয়টি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।', 'One real site and six live demos. All samples of our work.')}
           />
 
           <p className="mt-6 text-center text-sm font-semibold text-navy-900/70 dark:text-slate-400">
-            {t('১টি আসল সাইট + ৫টি লাইভ ডেমো', '1 real site + 5 live demos')}
+            {t('১টি আসল সাইট + ৬টি লাইভ ডেমো', '1 real site + 6 live demos')}
           </p>
 
           <div className="mt-10">
@@ -63,11 +64,13 @@ export default function Work() {
                       {t(d.typeBn, d.typeEn)}
                     </p>
                     <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
-                      {t('এই ব্যবসার জন্য বানানো ডেমো ওয়েবসাইট।', 'Demo website built for this business.')}
+                      {t(d.noteBn ?? 'এই ব্যবসার জন্য বানানো ডেমো ওয়েবসাইট।', d.noteEn ?? 'Demo website built for this business.')}
                     </p>
-                    <p className="mt-3 text-sm font-semibold text-navy-900 dark:text-white">
-                      <a href={`tel:${d.tel}`}>{d.phone}</a>
-                    </p>
+                    {d.phone && d.tel && (
+                      <p className="mt-3 text-sm font-semibold text-navy-900 dark:text-white">
+                        <a href={`tel:${d.tel}`}>{d.phone}</a>
+                      </p>
+                    )}
                     <a
                       href={d.url}
                       target="_blank"
