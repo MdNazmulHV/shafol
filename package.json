@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource-variable/noto-sans-bengali": "^5.3.1",
     "@fontsource/anek-bangla": "^5.3.1",
+    "@fontsource/baloo-da-2": "^5.3.1",
     "@fontsource/hind-siliguri": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "@supabase/supabase-js": "^2.57.4",

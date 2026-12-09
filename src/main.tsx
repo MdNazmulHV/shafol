@@ -10,6 +10,7 @@ import 'lenis/dist/lenis.css';
 // typeface only, Unseen Bangladesh style — body 400, headings 450,
 // logo words 600. Latin UI: Inter 500/600.
 import '@fontsource-variable/noto-sans-bengali';
+import '@fontsource/baloo-da-2/800.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import './index.css';

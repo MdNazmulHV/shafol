@@ -55,6 +55,17 @@ body {
   font-weight: 450;
 }
 
+/* Hero motto + H1 only: Baloo Da 2 ExtraBold (800), the display font
+   with character — NOT the site-wide display family, so section
+   headings, stats and prices stay Noto Sans Bengali 450. Placed
+   after the 450 rule so it wins on equal specificity. The motto
+   also gets its white-to-cyan gradient + drop-shadow from the
+   markup (Home.tsx); this rule only sets family + weight. */
+.font-bengali .font-hero {
+  font-family: 'Baloo Da 2', sans-serif;
+  font-weight: 800;
+}
+
 /* English mode: display/headline text stays Inter (the English font),
    with Noto Sans Bengali Variable as fallback for any Bengali glyph
    (e.g. the ৳ sign in prices). Without this, .font-display would
@@ -62,6 +73,23 @@ body {
    Noto for Bangla mode. Weight stays 700 via font-bold, as before. */
 .font-inter .font-display {
   font-family: Inter, 'Noto Sans Bengali Variable', sans-serif;
+}
+
+/* English hero: motto + H1 stay Inter, never Baloo — Baloo's Latin
+   is a rounded display face and the English hero must match the
+   rest of the English site. Weight stays 800 via font-extrabold. */
+.font-inter .font-hero {
+  font-family: Inter, sans-serif;
+}
+
+/* English motto only, desktop: cap at 52px so "If you succeed,
+   Bangladesh will succeed" sits on two balanced lines. At the
+   Bengali 80px it flowed to three lines with "succeed" orphaned
+   alone on line 3. p-only so the H1 (44px) is untouched. */
+@media (min-width: 768px) {
+  .font-inter p.font-hero {
+    font-size: 3.25rem;
+  }
 }
 .font-bengali .tracking-wide,
 .font-bengali .tracking-wider,

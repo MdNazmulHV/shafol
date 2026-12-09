@@ -27,6 +27,7 @@ export default {
       fontFamily: {
         bengali: ['"Noto Sans Bengali Variable"', 'sans-serif'],
         display: ['"Noto Sans Bengali Variable"', 'sans-serif'],
+        hero: ['"Baloo Da 2"', 'sans-serif'],
         inter: ['Inter', '"Noto Sans Bengali Variable"', 'sans-serif'],
       },
       keyframes: {
