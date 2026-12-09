@@ -84,12 +84,20 @@ body {
 
 /* English motto only, desktop: cap at 52px so "If you succeed,
    Bangladesh will succeed" sits on two balanced lines. At the
-   Bengali 80px it flowed to three lines with "succeed" orphaned
-   alone on line 3. p-only so the H1 (44px) is untouched. */
+   Bengali 104px it flowed to three lines with "succeed" orphaned
+   alone on line 3. h1-only now (the motto is the page H1). */
 @media (min-width: 768px) {
-  .font-inter p.font-hero {
+  .font-inter h1.font-hero {
     font-size: 3.25rem;
   }
+}
+
+/* Hero motto (h1): crisp glass border. The -webkit-text-stroke keeps
+   the letter edges sharp while the semi-transparent gradient fill
+   lets the video show through. Tailwind drops this as an arbitrary
+   property, so it lives here as a plain rule. */
+h1.font-hero {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
 }
 .font-bengali .tracking-wide,
 .font-bengali .tracking-wider,

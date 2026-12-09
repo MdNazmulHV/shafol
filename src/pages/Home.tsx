@@ -114,13 +114,9 @@ export default function Home() {
             {videoPaused ? <Play size={20} /> : <Pause size={20} />}
           </button>
         )}
-        <div className="relative mx-auto max-w-4xl px-3 text-center lg:px-8">
-          <p className="whitespace-pre-line bg-gradient-to-b from-white/80 via-white/55 to-cyan-200/75 bg-clip-text font-hero text-[3.25rem] font-extrabold leading-[1.25] text-transparent [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))] md:text-[6.5rem] md:leading-[1.15]">
+        <div className="relative mx-auto max-w-6xl px-3 text-center lg:px-8">
+          <h1 className="whitespace-pre-line bg-gradient-to-b from-white/95 via-white/80 to-cyan-200/90 bg-clip-text font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.2] text-transparent [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))]">
             {t('তুমি সফল হলে,\nসফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
-          </p>
-          <h1 className="mt-8 font-hero text-[1.75rem] font-extrabold leading-[1.2] text-white [text-shadow:0_1px_16px_rgba(2,12,27,0.5),0_0_8px_rgba(2,12,27,0.45)] md:text-[2.75rem] md:leading-[1.2]">
-            {t('অদৃশ্য দোকান, এবার ', 'Invisible shops, now ')}
-            <span className="text-cyan-300">{t('অনলাইনে।', 'online.')}</span>
           </h1>
           <Reveal delay={360}>
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
