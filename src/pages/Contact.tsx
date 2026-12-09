@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2, Facebook } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
-import supabase from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
 
@@ -28,7 +28,7 @@ export default function Contact() {
     e.preventDefault();
     setStatus('sending');
     try {
-      const { error } = await supabase.from('contact_messages').insert({
+      const { error } = await getSupabase().from('contact_messages').insert({
         name: form.name.trim(),
         phone: toAsciiDigits(form.phone.trim()),
         message: form.message.trim(),
@@ -51,7 +51,6 @@ export default function Contact() {
         <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
-            badge={t('যোগাযোগ', 'Contact')}
             title={t('কথা বলতে চান? আমরা পাশেই আছি', 'Want to talk? We are right here')}
             subtitle={t('সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন — আমরাই আপনাকে খুঁজে নেব।', 'For the fastest reply, message us on WhatsApp. Or fill in the form below — we will find you.')}
           />

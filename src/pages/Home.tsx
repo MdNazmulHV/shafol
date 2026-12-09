@@ -126,7 +126,7 @@ export default function Home() {
                 maxLength={40}
                 onChange={(e) => setShopName(e.target.value)}
                 placeholder={t('আপনার দোকানের নাম লিখুন', 'Type your shop name')}
-                className="h-12 w-full rounded-xl border border-white/25 bg-white/10 px-4 text-base text-white outline-none backdrop-blur-sm transition placeholder:text-white/50 focus:border-aqua-400 focus:ring-2 focus:ring-aqua-400/30"
+                className="h-12 w-full rounded-xl border border-white/25 bg-white/25 px-4 text-base text-white outline-none backdrop-blur-md transition placeholder:text-white/80 focus:border-aqua-400 focus:ring-2 focus:ring-aqua-400/30"
               />
             </div>
           </Reveal>
@@ -176,7 +176,6 @@ export default function Home() {
       <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-4xl px-5 text-center">
           <SectionHeading
-            badge={t('০১ · আসল সমস্যাটা', '01 · The Real Problem')}
             title={t('আমরা যাচাই করা ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই', 'Of the 300 businesses we checked, 249 have no website at all')}
             subtitle={t('টাঙ্গাইলের দোকানগুলো ভালো চলে — কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর দোকানে যায়।', "Tangail's shops do good business, but you cannot find them on Google. Today customers look online first, then visit the shop.")}
           />
@@ -215,7 +214,6 @@ export default function Home() {
       <section className="bg-slate-50 py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
-            badge={t('০২ · কীভাবে কাজ হয়', '02 · How It Works')}
             title={t('মাত্র ৩টি ধাপ — সহজ কথায়', 'Just 3 steps, in simple words')}
             subtitle={t('কোনো ঝামেলা নেই, কোনো টেকনিক্যাল কথা নেই। আমরা সব কাজ করব, আপনি শুধু দেখে বলবেন।', 'No hassle, no technical talk. We do all the work, you just look and tell us.')}
           />
@@ -246,7 +244,6 @@ export default function Home() {
       <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
-            badge={t('০৪ · দাম কত?', '04 · How Much?')}
             title={t('সবচেয়ে সাশ্রয়ী প্যাকেজ থেকে শুরু', 'Starting from the most affordable package')}
             subtitle={t('একবারের খরচ, সারা বছরের সুবিধা। বিস্তারিত প্যাকেজ পেজে আছে।', 'A one-time cost, with benefits all year. Full details are on the Pricing page.')}
           />

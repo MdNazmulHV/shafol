@@ -4,7 +4,7 @@ import SectionHeading from '@/components/SectionHeading';
 import BrowserMockup from '@/components/BrowserMockup';
 import { ELS_URL } from '@/components/ElsShowcase';
 import Reveal from '@/components/Reveal';
-import supabase from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY } from '@/constants';
 
@@ -57,7 +57,7 @@ export default function Enquiry() {
     }
     setStatus('sending');
     try {
-      const { error } = await supabase.from('demo_requests').insert({
+      const { error } = await getSupabase().from('demo_requests').insert({
         shop_name: shop,
         owner_name: owner,
         phone,
@@ -82,7 +82,6 @@ export default function Enquiry() {
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
-            badge={t('মেসেজ পাঠান', 'Send a message')}
             title={t('ওয়েবসাইট বানাতে চান?', 'Want a website built?')}
             subtitle={t('আপনার দোকানের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।', 'Write about your shop, and we will talk on WhatsApp.')}
           />

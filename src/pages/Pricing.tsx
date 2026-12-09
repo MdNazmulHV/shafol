@@ -135,7 +135,6 @@ export default function Pricing() {
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
-            badge={t('প্যাকেজ ও দাম', 'Packages & Prices')}
             title={t('স্পষ্ট দাম, লুকানো কিছু নেই', 'Clear prices, nothing hidden')}
             subtitle={t('একবারের খরচ — মাসে মাসে বড় কোনো বিল নেই। প্যাকেজের দাম পরে বাড়ানো বা কমানো হতে পারে, তাই আজই ঠিক করুন।', 'A one-time cost — no big monthly bills. Package prices may go up or down later, so decide today.')}
           />
@@ -199,12 +198,11 @@ export default function Pricing() {
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
-            badge={t('তুলনা করে দেখুন', 'Compare and see')}
             title={t('কোন প্যাকেজে কী কী আছে', 'What each package includes')}
           />
           <Reveal delay={150}>
             <div className="relative mt-12">
-              <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
+              <div className="hidden overflow-x-auto rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 md:block">
               <table className="w-full min-w-[560px] text-center">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-white/10">
@@ -234,7 +232,34 @@ export default function Pricing() {
                 </tbody>
               </table>
               </div>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-3xl bg-gradient-to-l from-white via-white/70 to-transparent dark:from-navy-900 dark:via-navy-900/70 sm:hidden" />
+              {/* Mobile: stacked per-package comparison, no sideways scroll */}
+              <div className="grid gap-5 md:hidden">
+                {PACKAGES.map((p, pi) => (
+                  <div
+                    key={p.bn.name}
+                    className={`rounded-3xl border p-5 ${
+                      p.popular
+                        ? 'border-aqua-300 bg-aqua-50/60 dark:border-aqua-400/40 dark:bg-aqua-400/10'
+                        : 'border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900'
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="text-lg font-bold text-navy-900 dark:text-white">{t(p.bn.name, p.en.name)}</h3>
+                      <p className="shrink-0 text-lg font-bold text-aqua-700 dark:text-aqua-300">{price(p.price)}</p>
+                    </div>
+                    <ul className="mt-3 divide-y divide-slate-100 dark:divide-white/10">
+                      {TABLE_ROWS.map((row) => (
+                        <li key={row.label.bn} className="flex items-center justify-between gap-4 py-3">
+                          <span className="text-[15px] text-navy-900/70 dark:text-slate-300">{t(row.label.bn, row.label.en)}</span>
+                          <span className="shrink-0">
+                            <Cell v={row.values[pi]} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
           </Reveal>
 

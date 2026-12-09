@@ -58,12 +58,12 @@ export default function Footer() {
 
           <div>
             <h3 className="text-lg font-bold text-navy-900 dark:text-white">{t('সব পেজ', 'All Pages')}</h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-1">
               {LINKS.map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="text-[15px] text-navy-900/70 transition-colors hover:text-aqua-600 dark:text-slate-400 dark:hover:text-aqua-300"
+                    className="inline-flex min-h-[44px] items-center text-[15px] text-navy-900/70 transition-colors hover:text-aqua-600 dark:text-slate-400 dark:hover:text-aqua-300"
                   >
                     {t(l.bn, l.en)}
                   </Link>
@@ -87,7 +87,7 @@ export default function Footer() {
                 <Phone size={18} className="mt-0.5 shrink-0 text-aqua-600" />
                 <a
                   href={`tel:+${WHATSAPP_NUMBER}`}
-                  className="transition-colors hover:text-aqua-600"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-aqua-600"
                 >
                   WhatsApp: {WHATSAPP_DISPLAY}
                 </a>
@@ -97,12 +97,12 @@ export default function Footer() {
 
           <div>
             <h3 className="text-lg font-bold text-navy-900 dark:text-white">{t('শর্তাবলি', 'Terms')}</h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-1">
               {LEGAL.map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="text-[15px] text-navy-900/70 transition-colors hover:text-aqua-600 dark:text-slate-400 dark:hover:text-aqua-300"
+                    className="inline-flex min-h-[44px] items-center text-[15px] text-navy-900/70 transition-colors hover:text-aqua-600 dark:text-slate-400 dark:hover:text-aqua-300"
                   >
                     {t(l.bn, l.en)}
                   </Link>
