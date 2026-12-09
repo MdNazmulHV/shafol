@@ -29,7 +29,9 @@ export default function WhatsAppFloat() {
   const [open, setOpen] = useState(false);
   const [greeted, setGreeted] = useState(false);
   const [autoOpened, setAutoOpened] = useState(false);
+  const [openedAt, setOpenedAt] = useState<Date | null>(null);
   const interactedRef = useRef(false);
+  const floatBtnRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
   const { t, lang } = useLanguage();
 
@@ -67,10 +69,26 @@ export default function WhatsAppFloat() {
     return () => clearTimeout(t);
   }, [autoOpened, open]);
 
-  const closePopup = () => {
+  const closePopup = (returnFocus = false) => {
     setOpen(false);
     setAutoOpened(false);
+    if (returnFocus) floatBtnRef.current?.focus();
   };
+
+  // Capture the time once, when the popup opens — not on every render.
+  useEffect(() => {
+    if (open) setOpenedAt(new Date());
+  }, [open]);
+
+  // Escape closes the popup and returns focus to the float button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closePopup(true);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
     <div
@@ -80,10 +98,13 @@ export default function WhatsAppFloat() {
     >
       {open && (
         <div
+          role="dialog"
+          aria-label={t('WhatsApp চ্যাট', 'WhatsApp chat')}
+          aria-live="polite"
           onPointerDown={() => {
             interactedRef.current = true;
           }}
-          className="w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_48px_rgba(10,25,47,0.18)] dark:border-white/10 dark:bg-navy-900"
+          className="w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_16px_48px_rgba(10,25,47,0.18)] dark:border-white/10 dark:bg-navy-900"
         >          <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
             <img
               src="/logo-mark.png"
@@ -98,7 +119,7 @@ export default function WhatsAppFloat() {
             </div>
             <button
               type="button"
-              onClick={closePopup}
+              onClick={() => closePopup(true)}
               aria-label={t('বন্ধ করুন', 'Close')}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/15"
             >
@@ -109,8 +130,10 @@ export default function WhatsAppFloat() {
             <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
               {t('আসসালামু আলাইকুম! আপনার দোকানের নামটা লিখে পাঠান।', 'Hello! Send us your shop name.')}
             </div>
-            <p className="mt-2 text-right text-xs text-navy-900/40 dark:text-slate-500">
-              {new Date().toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-BD', { hour: '2-digit', minute: '2-digit' })}
+            <p className="mt-2 text-right text-xs text-navy-900/40 dark:text-slate-400">
+              {openedAt
+                ? openedAt.toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-BD', { hour: '2-digit', minute: '2-digit' })
+                : ''}
             </p>
           </div>
           <div className="p-3">
@@ -118,7 +141,7 @@ export default function WhatsAppFloat() {
               href={chatLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white transition-colors hover:bg-[#1eb856]"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-colors hover:bg-[#1eb856]"
             >
               <WhatsAppIcon size={22} />
               {t('WhatsApp-এ চ্যাট শুরু করুন', 'Start a WhatsApp chat')}
@@ -129,16 +152,17 @@ export default function WhatsAppFloat() {
 
       <button
         type="button"
+        ref={floatBtnRef}
         onClick={() => {
           if (open) {
-            closePopup();
+            closePopup(true);
           } else {
             setAutoOpened(false);
             setOpen(true);
           }
         }}
         aria-label={t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.45)] transition-transform hover:scale-105 active:scale-95"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-navy-950 shadow-[0_10px_28px_rgba(37,211,102,0.45)] transition-transform hover:scale-105 active:scale-95"
       >
         {open ? <X size={26} /> : <WhatsAppIcon size={30} />}
       </button>

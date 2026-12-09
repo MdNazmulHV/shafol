@@ -6,7 +6,6 @@ type RevealProps = {
   delay?: number;
   className?: string;
   direction?: 'up' | 'left' | 'right' | 'none';
-  clip?: boolean;
 };
 
 /**
@@ -25,16 +24,20 @@ export default function Reveal({
   direction = 'up',
 }: RevealProps) {
   const [shown, setShown] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const ref = useReveal<HTMLDivElement>(() => setShown(true));
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShown(true);
+      setReduced(true);
     }
   }, []);
 
   const animName =
-    direction === 'left'
+    reduced
+      ? undefined
+      : direction === 'left'
       ? 'reveal-left'
       : direction === 'right'
         ? 'reveal-right'

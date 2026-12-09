@@ -23,6 +23,10 @@ export default function CountUp({
   const { lang } = useLanguage();
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(end);
+      return;
+    }
     const start = performance.now();
     const tick = (now: number) => {
       const p = Math.min((now - start) / duration, 1);

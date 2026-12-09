@@ -6,7 +6,7 @@ export default function LanguageToggle() {
   const base =
     'flex h-11 items-center rounded-full px-3.5 text-sm font-bold transition-colors duration-200';
   const active =
-    'bg-aqua-400 text-white shadow-[0_4px_12px_rgba(0,180,216,0.35)] dark:bg-aqua-400 dark:text-navy-950';
+    'bg-aqua-400 text-navy-950 shadow-[0_4px_12px_rgba(0,180,216,0.35)] dark:bg-aqua-400 dark:text-navy-950';
   const idle =
     'text-navy-900/60 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white';
 
