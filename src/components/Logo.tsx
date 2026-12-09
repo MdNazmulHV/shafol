@@ -6,6 +6,15 @@ export default function Logo({ size = 44, withText = true }: { size?: number; wi
         alt=""
         width={size}
         height={size}
+        className="dark:hidden"
+        style={{ width: size, height: size }}
+      />
+      <img
+        src="/logo-mark-dark.png"
+        alt=""
+        width={size}
+        height={size}
+        className="hidden dark:block"
         style={{ width: size, height: size }}
       />
       {withText && (
