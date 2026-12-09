@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shafolbd.vercel.app/sitemap.xml
