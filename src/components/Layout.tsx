@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import WhatsAppFloat from './WhatsAppFloat';
@@ -6,6 +6,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 
 export default function Layout() {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
   return (
     <div className="relative min-h-screen bg-white transition-colors dark:bg-navy-950">
       <a
@@ -16,7 +17,11 @@ export default function Layout() {
       </a>
       <Header />
       <main id="main-content">
-        <Outlet />
+        {/* Keyed by route so each page fades + rises in on navigation
+            instead of popping in after the lazy chunk loads. */}
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <WhatsAppFloat />

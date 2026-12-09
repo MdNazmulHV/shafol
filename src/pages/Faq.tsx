@@ -120,7 +120,7 @@ export default function Faq() {
                       id={`faq-panel-${i}`}
                       role="region"
                       aria-labelledby={`faq-button-${i}`}
-                      hidden={!isOpen}
+                      aria-hidden={!isOpen}
                       className="grid transition-all duration-300 ease-out"
                       style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                     >

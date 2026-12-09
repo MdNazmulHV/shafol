@@ -117,7 +117,13 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            <span
+              className={`flex items-center justify-center transition-transform duration-300 motion-reduce:transition-none ${
+                open ? 'rotate-90' : ''
+              }`}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </span>
           </button>
         </div>
       </div>

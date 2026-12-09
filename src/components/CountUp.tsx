@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toBn } from '@/constants';
 import { useLanguage } from '@/hooks/useLanguage';
 
@@ -18,25 +18,50 @@ export default function CountUp({
   suffix = '',
 }: CountUpProps) {
   const [value, setValue] = useState(0);
+  const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
-  const started = useRef(false);
   const { lang } = useLanguage();
 
+  // Start counting only when the number scrolls into view — starting on
+  // mount wastes the whole animation on stats below the fold, so the user
+  // arrives after it finished.
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setValue(end);
       return;
     }
+    if (typeof IntersectionObserver === 'undefined') {
+      setStarted(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setStarted(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [end]);
+
+  useEffect(() => {
+    if (!started) return;
     const start = performance.now();
+    let raf = 0;
     const tick = (now: number) => {
       const p = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 3);
       setValue(Math.round(eased * end));
-      if (p < 1) requestAnimationFrame(tick);
+      if (p < 1) raf = requestAnimationFrame(tick);
     };
-    const raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [end, duration]);
+  }, [started, end, duration]);
 
   const display = lang === 'bn' ? toBn(value) : String(value);
 

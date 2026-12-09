@@ -20,9 +20,13 @@ export default function SmoothScroll() {
       autoRaf: true,
     });
     setLenis(lenis);
+    // Lenis owns scrolling while active: the CSS scroll-behavior: smooth
+    // fallback must not fight it (double easing on anchors / skip link).
+    document.documentElement.classList.add('lenis-active');
     return () => {
       lenis.destroy();
       setLenis(null);
+      document.documentElement.classList.remove('lenis-active');
     };
   }, []);
 
