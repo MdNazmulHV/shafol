@@ -15,6 +15,7 @@ const NAV = [
   { to: '/work', bn: 'আমাদের কাজ', en: 'Our Work' },
   { to: '/about', bn: 'আমাদের কথা', en: 'About Us' },
   { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
+  { to: '/tools', bn: 'টুলস', en: 'Tools' },
   { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
 ];
 

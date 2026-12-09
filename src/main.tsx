@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import SmoothScroll from './components/SmoothScroll';
 import { LanguageProvider } from './hooks/useLanguage';
+import { ThemeProvider } from './hooks/useTheme';
 import 'lenis/dist/lenis.css';
 // Self-hosted fonts (Fontsource): no Google Fonts request at runtime.
 // Bangla (both body and headings): Noto Sans Bengali Variable, one
@@ -18,10 +19,12 @@ import './index.css';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LanguageProvider>
-      <BrowserRouter>
-        <SmoothScroll />
-        <App />
-      </BrowserRouter>
+      <ThemeProvider>
+        <BrowserRouter>
+          <SmoothScroll />
+          <App />
+        </BrowserRouter>
+      </ThemeProvider>
     </LanguageProvider>
   </StrictMode>,
 );

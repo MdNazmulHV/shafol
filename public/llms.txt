@@ -37,6 +37,7 @@
 - Contact: https://shafolbd.vercel.app/contact - WhatsApp, Facebook, place and hours.
 - Privacy: https://shafolbd.vercel.app/privacy - What information is collected and how it is used.
 - Terms: https://shafolbd.vercel.app/terms - Terms of taking the service.
+- Tools: https://shafolbd.vercel.app/tools - Two free tools for shops: a Google checker that teaches the visitor how to tell if their business is on Google, and a Bengali business-name idea tool. Both run in the browser, no information is sent anywhere.
 
 ## Real work
 

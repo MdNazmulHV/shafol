@@ -105,6 +105,16 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'Written in simple language, everything clear, nothing hidden. Last updated: December 2026.',
     },
   },
+  '/tools': {
+    bn: {
+      title: 'ফ্রি টুলস | সফল Shafol',
+      desc: 'দোকানের জন্য দুটি ছোট টুল, কোনো তথ্য কোথাও পাঠানো হয় না।',
+    },
+    en: {
+      title: 'Free Tools | Shafol',
+      desc: 'Two small tools for your shop, no information is sent anywhere.',
+    },
+  },
 };
 
 const NOT_FOUND_META: { bn: PageMeta; en: PageMeta } = {
