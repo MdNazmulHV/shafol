@@ -91,14 +91,6 @@ body {
     font-size: 3.25rem;
   }
 }
-
-/* Hero motto (h1): crisp glass border. The -webkit-text-stroke keeps
-   the letter edges sharp while the semi-transparent gradient fill
-   lets the video show through. Tailwind drops this as an arbitrary
-   property, so it lives here as a plain rule. */
-h1.font-hero {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
-}
 .font-bengali .tracking-wide,
 .font-bengali .tracking-wider,
 .font-bengali .tracking-widest {

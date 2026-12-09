@@ -115,8 +115,9 @@ export default function Home() {
           </button>
         )}
         <div className="relative mx-auto max-w-6xl px-3 text-center lg:px-8">
-          <h1 className="whitespace-pre-line bg-gradient-to-b from-white/95 via-white/80 to-cyan-200/90 bg-clip-text font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.2] text-transparent [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))]">
-            {t('তুমি সফল হলে,\nসফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
+          <h1 className="font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.2] [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))]">
+            <span className="block text-white/90">{t('তুমি সফল হলে,', 'If you succeed,')}</span>
+            <span className="block text-cyan-200/85">{t('সফল হবে বাংলাদেশ', 'Bangladesh will succeed')}</span>
           </h1>
           <Reveal delay={360}>
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
