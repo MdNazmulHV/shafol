@@ -24,11 +24,6 @@ export default function About() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>
-            <Reveal>
-              <span className="inline-block rounded-full border border-aqua-300 bg-aqua-50 px-4 py-1.5 text-sm font-semibold text-aqua-700 dark:border-aqua-400/40 dark:bg-aqua-400/10 dark:text-aqua-300">
-                {t('আমাদের কথা', 'About Us')}
-              </span>
-            </Reveal>
             <Reveal delay={120}>
               <h1 className="mt-6 text-[2.5rem] font-bold leading-snug dark:text-white md:text-[3.375rem]">
                 {t('টাঙ্গাইলের প্রতিটি দোকান ', 'Every shop in Tangail should be found ')}
@@ -89,9 +84,6 @@ export default function About() {
                   Md. Nazmul Hasan Bhuiyan
                 </p>
               )}
-              <p className="mt-3 rounded-full border border-aqua-200 bg-aqua-50 px-4 py-1 text-sm font-semibold text-aqua-700 dark:border-aqua-400/30 dark:bg-aqua-400/10 dark:text-aqua-300">
-                {t('প্রতিষ্ঠাতা, সফল', 'Founder, Shafol')}
-              </p>
               <p className="mt-5 max-w-xs text-center text-sm leading-relaxed text-navy-900/70 dark:text-slate-400">
                 {t('"প্রযুক্তি শুধু বড় শহরের জন্য না — টাঙ্গাইলের প্রতিটি দোকানেরও অধিকার।"', '"Technology is not only for big cities — every shop in Tangail has a right to it too."')}
               </p>
@@ -104,7 +96,6 @@ export default function About() {
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHeading
-            badge={t('গল্পটা কী', 'What is the story')}
             title={t('২৪৯/৩০০ — এই সংখ্যাটাই সফল শুরু করার কারণ', '249/300 — this number is why Shafol began')}
           />
           <Reveal delay={200}>
@@ -145,7 +136,7 @@ export default function About() {
       {/* Mission */}
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <SectionHeading badge={t('আমাদের মিশন', 'Our Mission')} title={t('তিনটি প্রতিশ্রুতি', 'Three promises')} />
+          <SectionHeading title={t('তিনটি প্রতিশ্রুতি', 'Three promises')} />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               {

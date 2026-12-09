@@ -16,7 +16,6 @@ export default function DemoSamples({ heading, showAllLink = true, siteName }: {
     <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          badge={t('০৩ · আসল ওয়েবসাইট', '03 · Real websites')}
           title={shownHeading}
           subtitle={t('আসল ওয়েবসাইট। লাইভ দেখুন।', 'A real website. See it live.')}
         />

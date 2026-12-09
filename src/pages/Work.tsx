@@ -16,7 +16,6 @@ export default function Work() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
-            badge={t('কাজের নমুনা', 'Work Samples')}
             title={t('আমাদের বানানো কাজ', 'Our built work')}
             subtitle={t('আসল ওয়েবসাইট। লাইভ দেখুন।', 'Real websites. See them live.')}
           />

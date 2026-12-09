@@ -78,7 +78,6 @@ export default function Faq() {
         <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
-            badge={t('প্রশ্নোত্তর', 'FAQ')}
             title={t('দোকানি ভাইদের সাধারণ প্রশ্নগুলোর উত্তর', 'Answers to the questions shopkeepers ask most')}
             subtitle={t('যে প্রশ্নগুলো আমাদের কাছে সবচেয়ে বেশি আসে — সহজ উত্তরসহ। আপনার প্রশ্ন এখানে না থাকলে WhatsApp-এ জিজ্ঞেস করুন।', 'The questions that come to us most, with simple answers. If your question is not here, ask us on WhatsApp.')}
           />

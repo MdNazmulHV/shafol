@@ -46,7 +46,6 @@ export default function Services() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
-            badge={t('আমাদের সেবা', 'Our Services')}
             title={t('যা যা পাবেন — সব সহজ ভাষায়', 'Everything you get, in simple words')}
             subtitle={t('প্রতিটি সেবার বিস্তারিত নিচেই লেখা আছে। পছন্দ হলে WhatsApp-এ মেসেজ করুন।', 'Every service is explained below. If you like one, message us on WhatsApp.')}
           />

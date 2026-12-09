@@ -43,9 +43,6 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
 
           {/* Text */}
           <div>
-            <span className="inline-block rounded-full border border-aqua-300 bg-aqua-50 px-4 py-1.5 text-sm font-semibold text-aqua-700 dark:border-aqua-400/40 dark:bg-aqua-400/10 dark:text-aqua-300">
-              {t('আমাদের বানানো কাজ', 'Built by us')}
-            </span>
             <h3 className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
               English Language Society of MBSTU
             </h3>

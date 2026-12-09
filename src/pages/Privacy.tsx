@@ -104,7 +104,6 @@ export default function Privacy() {
       <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
         <SectionHeading
           as="h1"
-          badge={t('প্রাইভেসি পলিসি', 'Privacy Policy')}
           title={t('আপনার তথ্যের গোপনীয়তা', 'Your information stays private')}
           subtitle={t('সহজ বাংলায় লেখা — আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple language — as few complicated legal words as possible. Last updated: December 2026.')}
         />

@@ -122,7 +122,6 @@ export default function Terms() {
       <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
         <SectionHeading
           as="h1"
-          badge={t('শর্তাবলি', 'Terms')}
           title={t('সেবা নেওয়ার শর্তগুলো', 'Terms of taking the service')}
           subtitle={t('সহজ বাংলায় লেখা — সব স্পষ্ট, কোনো লুকানো শর্ত নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple language — everything clear, nothing hidden. Last updated: December 2026.')}
         />
