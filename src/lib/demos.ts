@@ -20,6 +20,8 @@ export type Demo = {
   shotAltEn: string;
   noteBn?: string;
   noteEn?: string;
+  shotDateBn?: string;
+  shotDateEn?: string;
 };
 
 export const DEMOS: Demo[] = [
@@ -88,5 +90,7 @@ export const DEMOS: Demo[] = [
     shotAltEn: 'Homepage of the FizzHouse concept demo website',
     noteBn: 'কাল্পনিক ব্র্যান্ডের কনসেপ্ট ডেমো, আমাদের ডিজাইন আর কাজের নমুনা।',
     noteEn: 'Concept demo of a fictional brand, a sample of our design and build.',
+    shotDateBn: 'স্ক্রিনশট: ১০ ডিসেম্বর ২০২৬',
+    shotDateEn: 'Screenshot: 10 December 2026',
   },
 ];

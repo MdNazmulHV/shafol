@@ -180,9 +180,30 @@ section {
   animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Infinite marquee (ELS committee style): a duplicated track translates
+   -50% at a constant linear speed, so the loop is seamless. One card
+   pitch takes about 7.5 seconds, the same pace as the ELS carousels.
+   Hover or the pause button freezes it; reduced motion stops it. */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-left 52s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee-paused .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wa-popup,
-  .page-enter {
+  .page-enter,
+  .marquee-track {
     animation: none;
   }
 }
