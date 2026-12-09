@@ -37,22 +37,23 @@ export default function Home() {
   const { t, num, price } = useLanguage();
   const [shopName, setShopName] = useState('');
   const previewName = shopName.trim() || t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
-  // Video plays only when motion is allowed and the connection is not slow.
-  // Otherwise the bright poster stays. A video error falls back to the poster too.
-  const [showVideo, setShowVideo] = useState(false);
+  // Video is in the first paint; it is hidden only for reduced motion or a slow
+  // connection (3G included). Otherwise the bright poster stays. A video error
+  // falls back to the poster too.
+  const [showVideo, setShowVideo] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoPaused, setVideoPaused] = useState(false);
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const conn = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
-    const slow = conn ? ['slow-2g', '2g'].includes(conn.effectiveType ?? '') : false;
-    if (!reduced && !slow) setShowVideo(true);
+    const slow = conn ? ['slow-2g', '2g', '3g'].includes(conn.effectiveType ?? '') : false;
+    if (reduced || slow) setShowVideo(false);
   }, []);
 
   return (
     <>
       {/* ================= HERO ================= */}
-      {/* Video hero: plexus video bg + poster fallback + bottom scrim. Motto is the biggest message, navy text with a soft white glow, no box behind the text. */}
+      {/* Video hero: white wavy video bg + poster fallback + bottom scrim. Motto is the biggest message, navy text with a soft white glow, no box behind the text. */}
       <section
         className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-20 pt-32 md:pt-36"
         style={{ minHeight: '100svh' }}
@@ -67,20 +68,27 @@ export default function Home() {
         {showVideo && (
           <video
             className="absolute inset-0 h-full w-full object-cover"
-            src="/hero-video.mp4"
             poster="/hero-video-poster.jpg"
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             aria-hidden="true"
             ref={(el) => {
               videoRef.current = el;
               if (el) el.muted = true;
             }}
-            onError={() => setShowVideo(false)}
-          />
+            onError={(e) => {
+              // A <source> error (e.g. the mobile source skipped by its media
+              // query) is not a video failure. Hide only when the <video>
+              // itself errors, i.e. every source failed.
+              if (e.target === e.currentTarget) setShowVideo(false);
+            }}
+          >
+            <source src="/hero-video-mobile.mp4" media="(max-width: 768px)" type="video/mp4" />
+            <source src="/hero-video.mp4" type="video/mp4" />
+          </video>
         )}
         <div
           className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/30 to-transparent"
@@ -126,7 +134,7 @@ export default function Home() {
                 maxLength={40}
                 onChange={(e) => setShopName(e.target.value)}
                 placeholder={t('আপনার দোকানের নাম লিখুন', 'Type your shop name')}
-                className="h-12 w-full rounded-xl border border-white/25 bg-white/25 px-4 text-base text-white outline-none backdrop-blur-md transition placeholder:text-white/80 focus:border-aqua-400 focus:ring-2 focus:ring-aqua-400/30"
+                className="h-12 w-full rounded-xl border border-white/25 bg-white/25 px-4 text-base text-navy-900 outline-none backdrop-blur-md transition placeholder:text-navy-900/60 focus:border-aqua-400 focus:ring-2 focus:ring-aqua-400/30"
               />
             </div>
           </Reveal>
