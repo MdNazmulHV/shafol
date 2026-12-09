@@ -42,4 +42,4 @@
 ## Real work
 
 - English Language Society, MBSTU: https://elsmbstu.qzz.io - a real website built by Shafol, live since 2018 as a club site.
-- Five demo websites (Sadaikhana, M/S. Mamun Motors, Kacchi Dine, Sugandha Restaurant, Red Queen Beauty Parlour 2) are shown as demos on the Work page, not as the businesses' official websites.
+- Five demo websites (TazaHaat, M/S. Goti Motors, Kacchi Adda, SwadGhar Restaurant, Alpona Beauty Parlour) are shown as demos on the Work page, not as the businesses' official websites.

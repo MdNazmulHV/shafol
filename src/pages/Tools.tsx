@@ -95,7 +95,7 @@ export default function Tools() {
                     maxLength={100}
                     value={shopName}
                     onChange={(e) => setShopName(e.target.value)}
-                    placeholder={t('যেমন: সদাইখানা', 'e.g. Sadaikhana')}
+                    placeholder={t('যেমন: তাজাহাট', 'e.g. TazaHaat')}
                     className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
                   />
                 </label>
