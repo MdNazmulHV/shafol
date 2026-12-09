@@ -93,7 +93,7 @@ export default function Enquiry() {
 
   return (
     <>
-      <section className="relative overflow-hidden pb-20 pt-36">
+      <section className="relative overflow-hidden pb-20 pt-28">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -109,7 +109,7 @@ export default function Enquiry() {
 
           {/* Real website preview (v2: browser frame, real ELS site) */}
           <Reveal delay={200} direction="none">
-            <div className="mx-auto mt-14 w-full max-w-[640px]">
+            <div className="mx-auto mt-14 w-full max-w-2xl">
               <BrowserMockup
                 url="elsmbstu.qzz.io"
                 href={ELS_URL}

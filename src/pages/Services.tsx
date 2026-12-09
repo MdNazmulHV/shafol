@@ -42,7 +42,7 @@ export default function Services() {
   const { t } = useLanguage();
   return (
     <>
-      <section className="bg-white pb-20 pt-36 dark:bg-navy-950">
+      <section className="bg-white pb-20 pt-28 dark:bg-navy-950">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"

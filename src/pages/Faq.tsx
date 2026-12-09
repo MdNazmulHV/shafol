@@ -102,7 +102,7 @@ export default function Faq() {
 
   return (
     <>
-      <section className="relative overflow-hidden pb-20 pt-36">
+      <section className="relative overflow-hidden pb-20 pt-28">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -169,7 +169,7 @@ export default function Faq() {
                           <div
                             className={`overflow-hidden rounded-3xl border transition-all duration-300 ${
                               isOpen
-                                ? 'border-aqua-400 bg-aqua-50 shadow-[0_8px_24px_rgba(10,25,47,0.08)] dark:border-aqua-400/40 dark:bg-aqua-400/10'
+                                ? 'border-aqua-400 bg-aqua-50 shadow-card dark:border-aqua-400/40 dark:bg-aqua-400/10'
                                 : 'border-slate-200 bg-white hover:border-aqua-300 dark:border-white/10 dark:bg-navy-900 dark:hover:border-aqua-400/50'
                             }`}
                           >

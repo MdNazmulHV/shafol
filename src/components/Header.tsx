@@ -84,11 +84,11 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-[60] transition-all duration-300 ${
         floating
-          ? 'mx-2 mt-2 rounded-[24px] border border-slate-200/70 bg-white/85 shadow-[0_12px_32px_rgba(10,25,47,0.12)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-navy-950/85 sm:mx-4'
+          ? 'mx-2 mt-2 rounded-[24px] border border-slate-200/70 bg-white/85 shadow-lift backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-navy-950/85 sm:mx-4'
           : 'bg-white dark:bg-navy-950'
       }`}
     >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[72px] lg:px-10">
         <Link to="/" aria-label={t('সফল হোম', 'Shafol home')}>
           <Logo size={40} />
         </Link>
@@ -144,7 +144,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         ref={menuRef}
-        className={`fixed inset-0 top-[76px] z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 xl:hidden ${
+        className={`fixed inset-0 top-16 z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 md:top-[72px] xl:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >

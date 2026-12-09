@@ -121,7 +121,7 @@ const SECTIONS: Section[] = [
 export default function Terms() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-slate-50 pb-20 pt-36 dark:bg-navy-950">
+    <section className="relative overflow-hidden bg-slate-50 pb-20 pt-28 dark:bg-navy-950">
       <div
         className="pointer-events-none absolute inset-0"
         style={{

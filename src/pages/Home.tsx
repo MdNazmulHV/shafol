@@ -56,7 +56,7 @@ export default function Home() {
       {/* ================= HERO ================= */}
       {/* Video hero: white wavy video bg + poster fallback + bottom scrim. Motto is the biggest message, navy text with a soft white glow, no box behind the text. */}
       <section
-        className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-20 pt-32 md:pt-36"
+        className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-20 pt-24 md:pt-28"
         style={{ minHeight: '100svh' }}
       >
         <img

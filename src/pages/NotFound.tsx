@@ -5,7 +5,7 @@ import { waLink } from '@/constants';
 export default function NotFound() {
   const { t } = useLanguage();
   return (
-    <section className="bg-white pb-24 pt-36 dark:bg-navy-950">
+    <section className="bg-white pb-24 pt-28 dark:bg-navy-950">
       <div className="mx-auto max-w-2xl px-5 text-center">
         <p className="font-inter text-7xl font-bold text-aqua-600 dark:text-aqua-300">404</p>
         <h1 className="mt-6 text-[2.5rem] font-bold leading-snug text-navy-900 dark:text-white md:text-[3.375rem]">

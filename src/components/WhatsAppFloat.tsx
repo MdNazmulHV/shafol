@@ -104,7 +104,7 @@ export default function WhatsAppFloat() {
           onPointerDown={() => {
             interactedRef.current = true;
           }}
-          className="wa-popup w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_16px_48px_rgba(10,25,47,0.18)] dark:border-white/10 dark:bg-navy-900"
+          className="wa-popup w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift dark:border-white/10 dark:bg-navy-900"
         >          <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
             <img
               src="/logo-mark.png"

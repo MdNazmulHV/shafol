@@ -103,7 +103,7 @@ const SECTIONS: Section[] = [
 export default function Privacy() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden pb-20 pt-36">
+    <section className="relative overflow-hidden pb-20 pt-28">
       <div
         className="pointer-events-none absolute inset-0"
         style={{

@@ -1,4 +1,14 @@
 /** @type {import('tailwindcss').Config} */
+// Container widths (B118): one rule for the whole site.
+// 7xl (1280px): full page sections and wide grids (Home, Work, Services).
+// 6xl (1152px): wide content (About hero, Contact).
+// 5xl (1024px): medium sections (Pricing teaser).
+// 4xl (896px): narrow text sections (Home problem, About story).
+// 3xl (768px): document pages (Privacy, Terms, FAQ).
+// 2xl (672px): forms and previews (Enquiry form, Contact form, ELS preview).
+// xl (576px) and below: small text blocks, inputs, chat bubbles.
+// The two viewport-based caps in WhatsAppFloat (popup width, message width)
+// are not layout containers and stay as they are.
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -23,6 +33,14 @@ export default {
           900: '#0A192F',
           950: '#060F1E',
         },
+      },
+      boxShadow: {
+        // Two shadow tokens (B117). The five neutral shadows site-wide use
+        // these; the three coloured accent glows (aqua toggle pill, aqua
+        // popular card, green WhatsApp button) stay as intentional brand
+        // values, they are glows, not neutral shadows.
+        card: '0 8px 24px rgba(10,25,47,0.08)',
+        lift: '0 16px 40px rgba(10,25,47,0.12)',
       },
       fontFamily: {
         bengali: ['"Noto Sans Bengali Variable"', 'sans-serif'],

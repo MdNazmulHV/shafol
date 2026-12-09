@@ -24,7 +24,7 @@ export default function BrowserMockup({ url, href, siteName, linkLabel, children
       aria-label={linkLabel}
       className={`group block ${className}`}
     >
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_40px_rgba(10,25,47,0.10)] transition-all duration-300 group-hover:shadow-[0_24px_56px_rgba(10,25,47,0.16)] motion-safe:group-hover:-translate-y-1 dark:border-white/10 dark:bg-navy-900">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all duration-300 group-hover:shadow-lift motion-safe:group-hover:-translate-y-1 dark:border-white/10 dark:bg-navy-900">
         <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-navy-950">
           <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-[#FF5F57]" />
           <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-[#FEBC2E]" />
