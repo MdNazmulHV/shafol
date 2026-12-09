@@ -29,14 +29,17 @@ export default function RealSitesStrip() {
       className="card-hover w-[240px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[280px]"
       aria-label={t('English Language Society-র লাইভ ওয়েবসাইট খুলুন', 'Open the live English Language Society website')}
     >
-      <img
-        src="/els-homepage.jpg"
-        alt={t('English Language Society-র ওয়েবসাইটের হোমপেজ', 'Homepage of the English Language Society website')}
-        width={1400}
-        height={990}
-        loading="lazy"
-        className="block h-auto w-full"
-      />
+      <picture>
+        <source srcSet="/els-homepage.webp" type="image/webp" />
+        <img
+          src="/els-homepage.jpg"
+          alt={t('English Language Society-র ওয়েবসাইটের হোমপেজ', 'Homepage of the English Language Society website')}
+          width={1400}
+          height={990}
+          loading="lazy"
+          className="block h-auto w-full"
+        />
+      </picture>
       <div className="p-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-base font-bold leading-snug text-navy-900 dark:text-white">

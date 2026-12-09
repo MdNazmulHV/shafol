@@ -27,14 +27,17 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
               siteName={shownName}
               linkLabel={t('ELS-এর লাইভ ওয়েবসাইট খুলুন', 'Open the live ELS website')}
             >
-              <img
-                src="/els-homepage.jpg"
-                alt={t('English Language Society-র ওয়েবসাইটের হোমপেজ', 'Homepage of the English Language Society website')}
-                width={1400}
-                height={990}
-                loading="lazy"
-                className="block h-auto w-full"
-              />
+              <picture>
+                <source srcSet="/els-homepage.webp" type="image/webp" />
+                <img
+                  src="/els-homepage.jpg"
+                  alt={t('English Language Society-র ওয়েবসাইটের হোমপেজ', 'Homepage of the English Language Society website')}
+                  width={1400}
+                  height={990}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+              </picture>
             </BrowserMockup>
             <p className="mt-3 text-center text-xs text-navy-900/70 dark:text-slate-400">
               {t('স্ক্রিনশট: ৭ ডিসেম্বর ২০২৬', 'Screenshot: 7 December 2026')}
