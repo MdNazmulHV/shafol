@@ -8,7 +8,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 
 /**
  * Real-sites marquee (ELS committee style, mixed with the events pause
- * button): the one real site first, then the six live demo sites, in a
+ * button): the one real site first, then the seven live demo sites, in a
  * single row that scrolls left forever at a constant speed, about one
  * card every 7.5 seconds. The track is duplicated so the loop is
  * seamless, and cards bleed off both edges of the viewport. Hovering
@@ -26,7 +26,7 @@ export default function RealSitesStrip() {
       href={ELS_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="card-hover w-[240px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[280px]"
+      className="card-hover w-[300px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[360px]"
       aria-label={t('English Language Society-র লাইভ ওয়েবসাইট খুলুন', 'Open the live English Language Society website')}
     >
       <picture>
@@ -40,22 +40,6 @@ export default function RealSitesStrip() {
           className="block h-auto w-full"
         />
       </picture>
-      <div className="p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-base font-bold leading-snug text-navy-900 dark:text-white">
-            English Language Society
-          </span>
-          <span className="rounded-full bg-aqua-500/10 px-2.5 py-0.5 text-xs font-bold text-aqua-600 dark:text-aqua-400">
-            {t('আসল সাইট', 'Real site')}
-          </span>
-        </div>
-        <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">
-          {t('MBSTU-র ইংলিশ ক্লাবের ওয়েবসাইট', 'Website of the English club of MBSTU')}
-        </p>
-        <p className="mt-2 text-xs text-navy-900/60 dark:text-slate-400">
-          {t('স্ক্রিনশট: ৭ ডিসেম্বর ২০২৬', 'Screenshot: 7 December 2026')}
-        </p>
-      </div>
     </a>
   );
 
@@ -65,7 +49,7 @@ export default function RealSitesStrip() {
       href={d.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="card-hover w-[240px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[280px]"
+      className="card-hover w-[300px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[360px]"
       aria-label={t(`${d.name}-এর ডেমো ওয়েবসাইট খুলুন`, `Open the ${d.name} demo website`)}
     >
       <img
@@ -76,18 +60,6 @@ export default function RealSitesStrip() {
         loading="lazy"
         className="block h-auto w-full"
       />
-      <div className="p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-base font-bold leading-snug text-navy-900 dark:text-white">{d.name}</span>
-          <span className="rounded-full bg-aqua-500/10 px-2.5 py-0.5 text-xs font-bold text-aqua-600 dark:text-aqua-400">
-            {t('ডেমো', 'Demo')}
-          </span>
-        </div>
-        <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t(d.typeBn, d.typeEn)}</p>
-        <p className="mt-2 text-xs text-navy-900/60 dark:text-slate-400">
-          {t(d.shotDateBn ?? 'স্ক্রিনশট: ৯ ডিসেম্বর ২০২৬', d.shotDateEn ?? 'Screenshot: 9 December 2026')}
-        </p>
-      </div>
     </a>
   );
 
@@ -101,7 +73,7 @@ export default function RealSitesStrip() {
                 {t('আসল সাইট আর লাইভ ডেমো', 'Real sites and live demos')}
               </h2>
               <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
-                {t('১টি আসল সাইট + ৬টি লাইভ ডেমো', '1 real site + 6 live demos')}
+                {t('১টি আসল সাইট + ৭টি লাইভ ডেমো', '1 real site + 7 live demos')}
               </p>
             </div>
             <div className="flex items-center gap-3">
