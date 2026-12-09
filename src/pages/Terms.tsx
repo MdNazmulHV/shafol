@@ -121,7 +121,7 @@ const SECTIONS: Section[] = [
 export default function Terms() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden pb-20 pt-36">
+    <section className="relative overflow-hidden bg-slate-50 pb-20 pt-36 dark:bg-navy-950">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -135,13 +135,15 @@ export default function Terms() {
           subtitle={t('সহজ বাংলায় লেখা, সব স্পষ্ট, কোনো লুকানো শর্ত নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple language, everything clear, nothing hidden. Last updated: December 2026.')}
         />
 
-        <div className="mt-14 space-y-4">
-          {SECTIONS.map((s, i) => (
-            <Reveal key={s.bn.title} delay={i * 50}>
-              <div className="rounded-3xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900">
-                <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900 dark:text-white">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-100 text-sm font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300">
-                    {i + 1}
+        {/* One document panel with dividers (B111): Privacy uses separate
+            numbered cards, Terms reads as a single document. */}
+        <Reveal delay={100}>
+          <div className="mt-14 divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-navy-900">
+            {SECTIONS.map((s, i) => (
+              <div key={s.bn.title} className="p-7 md:p-8">
+                <h2 className="flex items-baseline gap-3 text-xl font-bold text-navy-900 dark:text-white">
+                  <span className="font-inter shrink-0 text-sm font-bold text-aqua-600 dark:text-aqua-300">
+                    {String(i + 1).padStart(2, '0')}
                   </span>
                   {t(s.bn.title, s.en.title)}
                 </h2>
@@ -160,12 +162,12 @@ export default function Terms() {
                   )}
                 </div>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal delay={200}>
-          <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:bg-[#25D366]/15">
+          <div className="mt-12 rounded-3xl border border-aqua-200 bg-aqua-50 p-8 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
             <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('শর্ত নিয়ে প্রশ্ন আছে?', 'Questions about the terms?')}</p>
             <a
               href={waLink(t('আমার শর্তাবলি সম্পর্কে একটি প্রশ্ন আছে।', 'I have a question about the terms.'))}

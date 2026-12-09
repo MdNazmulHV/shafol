@@ -1,4 +1,4 @@
-import { MessageCircle, MapPin, Clock, Target, HeartHandshake, Eye, User, Facebook } from 'lucide-react';
+import { MessageCircle, MapPin, Clock, Target, HeartHandshake, Eye, User, Facebook, ClipboardCheck, Camera } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import CountUp from '@/components/CountUp';
 import Reveal from '@/components/Reveal';
@@ -130,6 +130,50 @@ export default function About() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* How Shafol works (B102): the method only Shafol can claim. */}
+      <section className="bg-slate-50 py-20 transition-colors dark:bg-navy-950 md:py-24">
+        <div className="mx-auto max-w-6xl px-5 lg:px-8">
+          <SectionHeading title={t('কীভাবে কাজ করি', 'How we work')} />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: MapPin,
+                bn: { title: 'দোকানে যাই', desc: 'দোকানে গিয়ে দেখি, দোকানটা আসলেই আছে কিনা, কী বিক্রি হয়।' },
+                en: { title: 'We go to the shop', desc: 'We go to the shop and see it, whether it really exists, what it sells.' },
+              },
+              {
+                icon: ClipboardCheck,
+                bn: { title: 'জিজ্ঞেস করি, যাচাই করি', desc: 'দোকানের নাম, ঠিকানা, ফোন নম্বর আর পণ্যের তালিকা হাতে লিখে নিই, নিজে যাচাই করি।' },
+                en: { title: 'We ask and check', desc: 'We write down the shop name, address, phone number and product list by hand, and check them ourselves.' },
+              },
+              {
+                icon: Camera,
+                bn: { title: 'ছবি তুলি', desc: 'দোকান আর পণ্যের ছবি তুলি, যাতে ওয়েবসাইটে আসল ছবি থাকে।' },
+                en: { title: 'We take photos', desc: 'We photograph the shop and the products, so the website has real photos.' },
+              },
+              {
+                icon: Eye,
+                bn: { title: 'আগে বানাই, লাইভ দেখাই', desc: 'ওয়েবসাইট বানিয়ে লাইভ দেখাই, তারপর দামের কথা বলি।' },
+                en: { title: 'We build first, show it live', desc: 'We build the website and show it live, then talk about the price.' },
+              },
+            ].map((s, i) => (
+              <Reveal key={s.bn.title} delay={i * 120}>
+                <div className="card-hover relative h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
+                  <span className="absolute right-6 top-4 text-5xl font-bold text-aqua-400/20" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
+                    <s.icon size={28} />
+                  </div>
+                  <h3 className="mt-5 text-xl font-bold dark:text-white">{t(s.bn.title, s.en.title)}</h3>
+                  <p className="mt-3 leading-relaxed text-navy-900/70 dark:text-slate-300">{t(s.bn.desc, s.en.desc)}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
