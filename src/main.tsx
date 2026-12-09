@@ -7,7 +7,7 @@ import { LanguageProvider } from './hooks/useLanguage';
 import 'lenis/dist/lenis.css';
 // Self-hosted fonts (Fontsource): no Google Fonts request at runtime.
 // Bangla (both body and headings): Noto Sans Bengali Variable, one
-// typeface only, Unseen Bangladesh style — body 400, headings 450,
+// typeface only, Unseen Bangladesh style, body 400, headings 450,
 // logo words 600. Latin UI: Inter 500/600.
 import '@fontsource-variable/noto-sans-bengali';
 import '@fontsource/baloo-da-2/800.css';

@@ -12,7 +12,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
   {
     bn: {
       name: 'শুরু',
-      tagline: 'ছোট দোকানের জন্য — অনলাইনে পা রাখার প্রথম ধাপ',
+      tagline: 'ছোট দোকানের জন্য, অনলাইনে পা রাখার প্রথম ধাপ',
       features: [
         '১ পেজের সুন্দর ওয়েবসাইট',
         'দোকানের নাম, ঠিকানা, ফোন নম্বর',
@@ -25,7 +25,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
     },
     en: {
       name: 'Starter',
-      tagline: 'For small shops — your first step online',
+      tagline: 'For small shops, your first step online',
       features: [
         'A beautiful 1-page website',
         'Shop name, address, phone number',
@@ -136,7 +136,7 @@ export default function Pricing() {
           <SectionHeading
           as="h1"
             title={t('স্পষ্ট দাম, লুকানো কিছু নেই', 'Clear prices, nothing hidden')}
-            subtitle={t('একবারের খরচ — মাসে মাসে বড় কোনো বিল নেই। প্যাকেজের দাম পরে বাড়ানো বা কমানো হতে পারে, তাই আজই ঠিক করুন।', 'A one-time cost — no big monthly bills. Package prices may go up or down later, so decide today.')}
+            subtitle={t('একবারের খরচ, মাসে মাসে বড় কোনো বিল নেই। প্যাকেজের দাম পরে বাড়ানো বা কমানো হতে পারে, তাই আজই ঠিক করুন।', 'A one-time cost, no big monthly bills. Package prices may go up or down later, so decide today.')}
           />
 
           {/* Package cards */}
@@ -187,7 +187,7 @@ export default function Pricing() {
             <div className="mt-10 flex items-center justify-center gap-3 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/10 px-6 py-5 text-center">
               <ShieldCheck size={24} className="shrink-0 text-[#25D366]" />
               <p className="text-lg font-semibold text-navy-900/85 dark:text-slate-200">
-                {t('কাজ শুরুর আগে দাম চূড়ান্ত — পরে কোনো লুকানো খরচ নেই', 'The price is fixed before work starts — no hidden cost later')}
+                {t('কাজ শুরুর আগে দাম চূড়ান্ত, পরে কোনো লুকানো খরচ নেই', 'The price is fixed before work starts, no hidden cost later')}
               </p>
             </div>
           </Reveal>
@@ -267,8 +267,8 @@ export default function Pricing() {
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {[
                 { icon: Clock, bn: { title: 'ডেলিভারি সময়', desc: 'শুরু: ৫ দিন, জনপ্রিয়: ৩ দিন, প্রিমিয়াম: ৫ দিন।' }, en: { title: 'Delivery time', desc: 'Starter: 5 days, Popular: 3 days, Premium: 5 days.' } },
-                { icon: RefreshCw, bn: { title: 'পরিবর্তন (রিভিশন)', desc: 'ওয়েবসাইট দেখে রং বা লেখা বদলাতে চাইলে বলবেন — আমরা ঠিক করে দেব। প্যাকেজ অনুযায়ী ১ থেকে ৬ বার ফ্রি।' }, en: { title: 'Changes (revisions)', desc: 'If you want the colours or text changed after seeing the website, just tell us — we will fix it. Free 1 to 6 times depending on the package.' } },
-                { icon: CreditCard, bn: { title: 'পেমেন্ট', desc: 'বিকাশ, নগদ বা ক্যাশ — যেভাবে সুবিধা। কাজ শুরুর আগে ৫০%, কাজ শেষে বাকি ৫০%।' }, en: { title: 'Payment', desc: 'bKash, Nagad or cash — whichever suits you. 50% before work starts, the remaining 50% after.' } },
+                { icon: RefreshCw, bn: { title: 'পরিবর্তন (রিভিশন)', desc: 'ওয়েবসাইট দেখে রং বা লেখা বদলাতে চাইলে বলবেন, আমরা ঠিক করে দেব। প্যাকেজ অনুযায়ী ১ থেকে ৬ বার ফ্রি।' }, en: { title: 'Changes (revisions)', desc: 'If you want the colours or text changed after seeing the website, just tell us, we will fix it. Free 1 to 6 times depending on the package.' } },
+                { icon: CreditCard, bn: { title: 'পেমেন্ট', desc: 'বিকাশ, নগদ বা ক্যাশ, যেভাবে সুবিধা। কাজ শুরুর আগে ৫০%, কাজ শেষে বাকি ৫০%।' }, en: { title: 'Payment', desc: 'bKash, Nagad or cash, whichever suits you. 50% before work starts, the remaining 50% after.' } },
               ].map((c) => (
                 <div key={c.bn.title} className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
                   <c.icon size={28} className="text-aqua-600 dark:text-aqua-300" />
@@ -283,7 +283,7 @@ export default function Pricing() {
 
       <BigCTA
         title={t('কোন প্যাকেজ আপনার জন্য ঠিক আছে বুঝতে পারছেন না?', 'Not sure which package is right for you?')}
-        subtitle={t('দোকানের নাম WhatsApp-এ বলুন — আমরা দেখে বলব কোনটা আপনার জন্য সবচেয়ে ভালো।', 'Tell us your shop name on WhatsApp and we will tell you which one suits you best.')}
+        subtitle={t('দোকানের নাম WhatsApp-এ বলুন, আমরা দেখে বলব কোনটা আপনার জন্য সবচেয়ে ভালো।', 'Tell us your shop name on WhatsApp and we will tell you which one suits you best.')}
       />
     </>
   );

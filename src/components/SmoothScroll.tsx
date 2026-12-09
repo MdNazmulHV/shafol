@@ -5,7 +5,7 @@ import { setLenis } from '@/lib/lenis';
 /**
  * Buttery smooth scrolling (Lenis). Runs its own requestAnimationFrame loop
  * (autoRaf), eases wheel input, and intercepts in-page anchor links.
- * Skipped entirely when the user prefers reduced motion — then the plain
+ * Skipped entirely when the user prefers reduced motion, then the plain
  * CSS scroll-behavior fallback (also disabled for reduced motion) applies.
  */
 export default function SmoothScroll() {

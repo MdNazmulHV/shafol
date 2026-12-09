@@ -75,7 +75,7 @@ export default function WhatsAppFloat() {
     if (returnFocus) floatBtnRef.current?.focus();
   };
 
-  // Capture the time once, when the popup opens — not on every render.
+  // Capture the time once, when the popup opens, not on every render.
   useEffect(() => {
     if (open) setOpenedAt(new Date());
   }, [open]);

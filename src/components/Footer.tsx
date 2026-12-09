@@ -119,7 +119,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 dark:border-white/10 md:flex-row">
           <p className="text-sm text-navy-900/70 dark:text-slate-400">
-            © {new Date().getFullYear()} {t('সফল Shafol — টাঙ্গাইল, বাংলাদেশ', 'Shafol — Tangail, Bangladesh')}
+            © {new Date().getFullYear()} {t('সফল Shafol, টাঙ্গাইল, বাংলাদেশ', 'Shafol, Tangail, Bangladesh')}
           </p>
           <p className="text-sm text-navy-900/70 dark:text-slate-400">
             {t('প্রতিষ্ঠাতা: মোঃ নাজমুল হাসান ভূঁইয়া', 'Founder: Md. Nazmul Hasan Bhuiyan')}

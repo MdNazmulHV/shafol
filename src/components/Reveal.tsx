@@ -14,7 +14,7 @@ type RevealProps = {
  * Before the element is seen it sits at opacity 0, offset 16px; when the
  * observer fires it transitions to fully visible over 0.6s ease-out, after
  * `delay` ms. The delay is a *transition* delay, so during the wait the
- * element stays invisible — it never blinks out after appearing, which is
+ * element stays invisible, it never blinks out after appearing, which is
  * what the old animation + fill-mode version did on staggered cards.
  * Reduced motion: shown immediately, no transition. No
  * IntersectionObserver (very old browser): shown immediately, so content

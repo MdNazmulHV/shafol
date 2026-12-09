@@ -47,7 +47,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
               English Language Society of MBSTU
             </h3>
             <p className="mt-3 text-base leading-relaxed text-navy-900/65 dark:text-slate-300">
-              {t('মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের ইংলিশ ক্লাবের ওয়েবসাইট। ২০১৮ সাল থেকে চলছে — ফ্রি লেসন, ইভেন্ট আর কমিটি, সব এক জায়গায়।', 'The website of the English club of Mawlana Bhashani Science and Technology University. Running since 2018 — free lessons, events and committee, all in one place.')}
+              {t('মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের ইংলিশ ক্লাবের ওয়েবসাইট। ২০১৮ সাল থেকে চলছে, ফ্রি লেসন, ইভেন্ট আর কমিটি, সব এক জায়গায়।', 'The website of the English club of Mawlana Bhashani Science and Technology University. Running since 2018, free lessons, events and committee, all in one place.')}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a

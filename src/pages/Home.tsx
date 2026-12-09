@@ -12,12 +12,12 @@ import { useLanguage } from '@/hooks/useLanguage';
 const STEPS = [
   {
     icon: MessageCircle,
-    bn: { title: 'WhatsApp-এ জানান', desc: 'আপনার দোকানের নাম আর কী বিক্রি করেন — শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।' },
+    bn: { title: 'WhatsApp-এ জানান', desc: 'আপনার দোকানের নাম আর কী বিক্রি করেন, শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।' },
     en: { title: 'Tell us on WhatsApp', desc: 'Just message your shop name and what you sell, to 01521-749687.' },
   },
   {
     icon: Smartphone,
-    bn: { title: 'কথা বলে ডিজাইন ঠিক করি', desc: 'দোকানের নাম, পণ্য আর পছন্দের রং জানান — আমরা একসাথে ডিজাইন ঠিক করব।' },
+    bn: { title: 'কথা বলে ডিজাইন ঠিক করি', desc: 'দোকানের নাম, পণ্য আর পছন্দের রং জানান, আমরা একসাথে ডিজাইন ঠিক করব।' },
     en: { title: 'We agree the design together', desc: 'Tell us the shop name, products and your favourite colours, and we will settle the design together.' },
   },
   {
@@ -185,7 +185,7 @@ export default function Home() {
         <div className="mx-auto max-w-4xl px-5 text-center">
           <SectionHeading
             title={t('আমরা যাচাই করা ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই', 'Of the 300 businesses we checked, 249 have no website at all')}
-            subtitle={t('টাঙ্গাইলের দোকানগুলো ভালো চলে — কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর দোকানে যায়।', "Tangail's shops do good business, but you cannot find them on Google. Today customers look online first, then visit the shop.")}
+            subtitle={t('টাঙ্গাইলের দোকানগুলো ভালো চলে, কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর দোকানে যায়।', "Tangail's shops do good business, but you cannot find them on Google. Today customers look online first, then visit the shop.")}
           />
           <Reveal delay={250}>
             <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
@@ -222,7 +222,7 @@ export default function Home() {
       <section className="bg-slate-50 py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
-            title={t('মাত্র ৩টি ধাপ — সহজ কথায়', 'Just 3 steps, in simple words')}
+            title={t('মাত্র ৩টি ধাপ, সহজ কথায়', 'Just 3 steps, in simple words')}
             subtitle={t('কোনো ঝামেলা নেই, কোনো টেকনিক্যাল কথা নেই। আমরা সব কাজ করব, আপনি শুধু দেখে বলবেন।', 'No hassle, no technical talk. We do all the work, you just look and tell us.')}
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">

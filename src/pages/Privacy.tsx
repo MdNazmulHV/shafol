@@ -17,12 +17,12 @@ const SECTIONS = [
   },
   {
     bn: { title: 'আমরা কী তথ্য নিই', body: [
-      'ওয়েবসাইট বানানোর ফর্মে: দোকানের নাম, আপনার নাম, ফোন/WhatsApp নম্বর, দোকানের ধরন এবং আপনি কী বিক্রি করেন — এগুলো লিখলে তা সংরক্ষিত হয়।',
+      'ওয়েবসাইট বানানোর ফর্মে: দোকানের নাম, আপনার নাম, ফোন/WhatsApp নম্বর, দোকানের ধরন এবং আপনি কী বিক্রি করেন, এগুলো লিখলে তা সংরক্ষিত হয়।',
       'যোগাযোগ ফর্মে: আপনার নাম, ফোন নম্বর এবং মেসেজ।',
       'আমরা কোনো পাসওয়ার্ড, ব্যাংক কার্ডের নম্বর বা জাতীয় পরিচয়পত্রের তথ্য চাই না ও রাখি না।',
     ] },
     en: { title: 'What information we take', body: [
-      'In the website form: shop name, your name, phone/WhatsApp number, shop type and what you sell — if you write these, they are saved.',
+      'In the website form: shop name, your name, phone/WhatsApp number, shop type and what you sell, if you write these, they are saved.',
       'In the contact form: your name, phone number and message.',
       'We do not ask for and do not keep any password, bank card number or national ID information.',
     ] },
@@ -49,12 +49,12 @@ const SECTIONS = [
   },
   {
     bn: { title: 'কোন তথ্য প্রকাশ্যে থাকে', body: [
-      'ওয়েবসাইট বানানোর পর আপনার দোকানের নাম, ঠিকানা, ফোন নম্বর ও পণ্যের তথ্য ওয়েবসাইটে প্রকাশ্যে থাকবে — কারণ এটাই ওয়েবসাইটের উদ্দেশ্য: কাস্টমার যেন আপনাকে খুঁজে পায়।',
-      'কোনো তথ্য প্রকাশ না করতে চাইলে ওয়েবসাইট বানানোর আগেই আমাদের বলবেন — আমরা সেভাবেই সাজাব।',
+      'ওয়েবসাইট বানানোর পর আপনার দোকানের নাম, ঠিকানা, ফোন নম্বর ও পণ্যের তথ্য ওয়েবসাইটে প্রকাশ্যে থাকবে, কারণ এটাই ওয়েবসাইটের উদ্দেশ্য: কাস্টমার যেন আপনাকে খুঁজে পায়।',
+      'কোনো তথ্য প্রকাশ না করতে চাইলে ওয়েবসাইট বানানোর আগেই আমাদের বলবেন, আমরা সেভাবেই সাজাব।',
     ] },
     en: { title: 'What information is public', body: [
-      'After the website is built, your shop name, address, phone number and product information will be public on the website — because that is the purpose of a website: so customers can find you.',
-      'If you do not want any information to be public, tell us before we build the website — we will arrange it that way.',
+      'After the website is built, your shop name, address, phone number and product information will be public on the website, because that is the purpose of a website: so customers can find you.',
+      'If you do not want any information to be public, tell us before we build the website, we will arrange it that way.',
     ] },
   },
   {
@@ -83,10 +83,10 @@ const SECTIONS = [
   },
   {
     bn: { title: 'যোগাযোগ', body: [
-      `প্রাইভেসি সম্পর্কিত যেকোনো প্রশ্ন বা অনুরোধের জন্য WhatsApp করুন: ${WHATSAPP_DISPLAY} — মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: প্রতিদিন সকাল ৯টা - রাত ৯টা।`,
+      `প্রাইভেসি সম্পর্কিত যেকোনো প্রশ্ন বা অনুরোধের জন্য WhatsApp করুন: ${WHATSAPP_DISPLAY}, মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: প্রতিদিন সকাল ৯টা - রাত ৯টা।`,
     ] },
     en: { title: 'Contact', body: [
-      `For any question or request about privacy, WhatsApp: ${WHATSAPP_DISPLAY} — ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: Every day 9am - 9pm.`,
+      `For any question or request about privacy, WhatsApp: ${WHATSAPP_DISPLAY}, ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: Every day 9am - 9pm.`,
     ] },
   },
 ];
@@ -105,7 +105,7 @@ export default function Privacy() {
         <SectionHeading
           as="h1"
           title={t('আপনার তথ্যের গোপনীয়তা', 'Your information stays private')}
-          subtitle={t('সহজ বাংলায় লেখা — আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple language — as few complicated legal words as possible. Last updated: December 2026.')}
+          subtitle={t('সহজ বাংলায় লেখা, আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple language, as few complicated legal words as possible. Last updated: December 2026.')}
         />
 
         <div className="mt-14 space-y-4">

@@ -17,26 +17,26 @@ const SECTIONS = [
   },
   {
     bn: { title: 'কাজ শুরুর নিয়ম', body: [
-      'কাজ শুরুর আগে দাম, ডিজাইন আর সময় WhatsApp-এ ঠিক করা হয়। যা ঠিক হবে, তাই হবে — পরে কোনো লুকানো শর্ত নেই।',
+      'কাজ শুরুর আগে দাম, ডিজাইন আর সময় WhatsApp-এ ঠিক করা হয়। যা ঠিক হবে, তাই হবে, পরে কোনো লুকানো শর্ত নেই।',
       'একই ব্যক্তি বা প্রতিষ্ঠান একাধিকবার ভিন্ন ভিন্ন নামে ফর্ম পূরণ করলে আমরা সীমিত করতে পারি।',
     ] },
     en: { title: 'How work starts', body: [
-      'Before work starts, the price, design and time are fixed on WhatsApp. What is fixed is what happens — there are no hidden terms later.',
+      'Before work starts, the price, design and time are fixed on WhatsApp. What is fixed is what happens, there are no hidden terms later.',
       'If the same person or organisation fills in the form several times under different names, we may limit it.',
     ] },
   },
   {
     bn: { title: 'মূল্য পরিশোধ', body: [
-      'প্যাকেজের দাম: শুরু ৳৩,৯৯৯, জনপ্রিয় ৳৬,৯৯৯, প্রিমিয়াম ৳৯,৯৯৯ (একবারের খরচ)। দাম সময়ে সময়ে পরিবর্তন হতে পারে — তবে কাজ শুরুর আগে যে দাম বলা হবে, সেটাই চূড়ান্ত।',
-      'কাজ শুরুর আগে দাম চূড়ান্ত করা হয় — কাজের মাঝে দাম বাড়ানো হয় না।',
+      'প্যাকেজের দাম: শুরু ৳৩,৯৯৯, জনপ্রিয় ৳৬,৯৯৯, প্রিমিয়াম ৳৯,৯৯৯ (একবারের খরচ)। দাম সময়ে সময়ে পরিবর্তন হতে পারে, তবে কাজ শুরুর আগে যে দাম বলা হবে, সেটাই চূড়ান্ত।',
+      'কাজ শুরুর আগে দাম চূড়ান্ত করা হয়, কাজের মাঝে দাম বাড়ানো হয় না।',
       'কাজ শুরুর আগে ৫০% এবং কাজ শেষে বাকি ৫০% দেওয়া যায়। অথবা ইচ্ছা করলে একবারে পুরোটা।',
-      'ডোমেইন ও হোস্টিংয়ের বার্ষিক রিনিউ খরচ (২য় বছর থেকে, ৳১,২০০/বছর থেকে) আলাদা — এটা আগেই বলে জানানো হয়, লুকানো থাকে না।',
+      'ডোমেইন ও হোস্টিংয়ের বার্ষিক রিনিউ খরচ (২য় বছর থেকে, ৳১,২০০/বছর থেকে) আলাদা, এটা আগেই বলে জানানো হয়, লুকানো থাকে না।',
     ] },
     en: { title: 'Payment', body: [
-      'Package prices: Starter Tk 3,999, Popular Tk 6,999, Premium Tk 9,999 (one-time cost). Prices may change from time to time — but the price told before work starts is final.',
-      'The price is fixed before work starts — the price is not raised in the middle of the work.',
+      'Package prices: Starter Tk 3,999, Popular Tk 6,999, Premium Tk 9,999 (one-time cost). Prices may change from time to time, but the price told before work starts is final.',
+      'The price is fixed before work starts, the price is not raised in the middle of the work.',
       '50% before work starts and the remaining 50% after work ends. Or all of it at once if you wish.',
-      'The yearly domain and hosting renewal cost (from the 2nd year, from Tk 1,200/year) is separate — it is told upfront, it is not hidden.',
+      'The yearly domain and hosting renewal cost (from the 2nd year, from Tk 1,200/year) is separate, it is told upfront, it is not hidden.',
     ] },
   },
   {
@@ -50,44 +50,44 @@ const SECTIONS = [
   {
     bn: { title: 'পরিবর্তন (রিভিশন)', body: [
       'ওয়েবসাইট হাতে পাওয়ার পর প্যাকেজ অনুযায়ী ফ্রি পরিবর্তন: শুরু ১ বার, জনপ্রিয় ৩ বার, প্রিমিয়াম ৬ বার।',
-      'পরিবর্তন মানে: রং, লেখা, ছবির জায়গা, পণ্যের দাম হালনাগাদ ইত্যাদি। সম্পূর্ণ নতুন ডিজাইন বা নতুন ফিচার যোগ করা পরিবর্তনের মধ্যে পড়ে না — সেটার জন্য আলাদা খরচ হতে পারে, আগে বলা হবে।',
-      'মাসিক যত্ন (৳৫০০/মাস থেকে) নিলে মাসে নিয়মিত আপডেট ফ্রি — আলাদা করে পরিবর্তন গোনা হয় না।',
+      'পরিবর্তন মানে: রং, লেখা, ছবির জায়গা, পণ্যের দাম হালনাগাদ ইত্যাদি। সম্পূর্ণ নতুন ডিজাইন বা নতুন ফিচার যোগ করা পরিবর্তনের মধ্যে পড়ে না, সেটার জন্য আলাদা খরচ হতে পারে, আগে বলা হবে।',
+      'মাসিক যত্ন (৳৫০০/মাস থেকে) নিলে মাসে নিয়মিত আপডেট ফ্রি, আলাদা করে পরিবর্তন গোনা হয় না।',
     ] },
     en: { title: 'Changes (revisions)', body: [
       'After you get the website, free changes by package: Starter 1 time, Popular 3 times, Premium 6 times.',
-      'Change means: colours, text, photo places, product price updates and so on. A completely new design or adding a new feature is not part of a change — that may cost extra, and it will be told first.',
-      'If you take monthly care (from Tk 500/month), regular monthly updates are free — changes are not counted separately.',
+      'Change means: colours, text, photo places, product price updates and so on. A completely new design or adding a new feature is not part of a change, that may cost extra, and it will be told first.',
+      'If you take monthly care (from Tk 500/month), regular monthly updates are free, changes are not counted separately.',
     ] },
   },
   {
     bn: { title: 'কাজের সময়সীমা', body: [
       'শুরু প্যাকেজ: ৫ দিন। জনপ্রিয় প্যাকেজ: ৩ দিন। প্রিমিয়াম প্যাকেজ: ৫ দিন (পণ্যের ছবি তোলা সহ)।',
-      'আপনার পক্ষ থেকে তথ্য বা ছবি দিতে দেরি হলে সময়সীমা পিছিয়ে যেতে পারে — দ্রুত কাজ হতে হলে প্রয়োজনীয় তথ্য আগে পাঠান।',
+      'আপনার পক্ষ থেকে তথ্য বা ছবি দিতে দেরি হলে সময়সীমা পিছিয়ে যেতে পারে, দ্রুত কাজ হতে হলে প্রয়োজনীয় তথ্য আগে পাঠান।',
     ] },
     en: { title: 'Work timeline', body: [
       'Starter package: 5 days. Popular package: 3 days. Premium package: 5 days (including taking product photos).',
-      'If you are late giving information or photos from your side, the timeline may move back — send what is needed first for fast work.',
+      'If you are late giving information or photos from your side, the timeline may move back, send what is needed first for fast work.',
     ] },
   },
   {
     bn: { title: 'মালিকানা ও দায়', body: [
-      'পেমেন্ট সম্পূর্ণ হলে ওয়েবসাইটের মালিকানা আপনার — ডোমেইন আপনার নামে থাকবে। পেমেন্ট না হওয়া পর্যন্ত ওয়েবসাইট ও কাজের ফাইল সফলের সম্পত্তি থাকবে।',
+      'পেমেন্ট সম্পূর্ণ হলে ওয়েবসাইটের মালিকানা আপনার, ডোমেইন আপনার নামে থাকবে। পেমেন্ট না হওয়া পর্যন্ত ওয়েবসাইট ও কাজের ফাইল সফলের সম্পত্তি থাকবে।',
       'আপনার দেওয়া ছবি, লেখা ও দামের তথ্যের সঠিকতার দায়িত্ব আপনার। ওয়েবসাইট চালুর পর দাম বা তথ্য বদলালে আমাদের জানালে আমরা আপডেট করে দেব (মাসিক যত্নে ফ্রি)।',
-      'আমরা ওয়েবসাইট সুচারুভাবে চালু রাখার চেষ্টা করি, তবে ইন্টারনেট, হোস্টিং বা বাইরের কোনো সেবার কারণে সাময়িক সমস্যা হলে সেজন্য আমরা দায়ী নই — তবে জানলে দ্রুত ঠিক করে দেব।',
+      'আমরা ওয়েবসাইট সুচারুভাবে চালু রাখার চেষ্টা করি, তবে ইন্টারনেট, হোস্টিং বা বাইরের কোনো সেবার কারণে সাময়িক সমস্যা হলে সেজন্য আমরা দায়ী নই, তবে জানলে দ্রুত ঠিক করে দেব।',
     ] },
     en: { title: 'Ownership and responsibility', body: [
-      'Once payment is complete, the website is yours — the domain will be in your name. Until payment is made, the website and work files remain Shafol\'s property.',
+      'Once payment is complete, the website is yours, the domain will be in your name. Until payment is made, the website and work files remain Shafol\'s property.',
       'The correctness of the photos, text and price information you give is your responsibility. If prices or information change after the website goes live, tell us and we will update it (free with monthly care).',
-      'We try to keep the website running smoothly, but if there is a temporary problem because of the internet, hosting or any outside service, we are not responsible for it — but if we know, we will fix it quickly.',
+      'We try to keep the website running smoothly, but if there is a temporary problem because of the internet, hosting or any outside service, we are not responsible for it, but if we know, we will fix it quickly.',
     ] },
   },
   {
     bn: { title: 'বাতিল বা বন্ধ করা', body: [
-      'যেকোনো সময় মাসিক যত্ন বন্ধ করতে চাইলে আগে থেকে জানালেই হবে — কোনো জরিমানা নেই। বন্ধ করলেও আপনার ওয়েবসাইট চলবে, শুধু আপডেট আপনাকে নিজে সামলাতে হবে।',
+      'যেকোনো সময় মাসিক যত্ন বন্ধ করতে চাইলে আগে থেকে জানালেই হবে, কোনো জরিমানা নেই। বন্ধ করলেও আপনার ওয়েবসাইট চলবে, শুধু আপডেট আপনাকে নিজে সামলাতে হবে।',
       'আমরা অশালীন আচরণ, প্রতারণা বা আইনবিরুদ্ধ কাজের জন্য কাউকে সেবা দেওয়া বন্ধ করতে পারি।',
     ] },
     en: { title: 'Cancelling or stopping', body: [
-      'If you want to stop monthly care at any time, just tell us beforehand — there is no fine. Even after stopping, your website will keep running, you just have to handle updates yourself.',
+      'If you want to stop monthly care at any time, just tell us beforehand, there is no fine. Even after stopping, your website will keep running, you just have to handle updates yourself.',
       'We may stop serving anyone for indecent behaviour, fraud or unlawful work.',
     ] },
   },
@@ -101,10 +101,10 @@ const SECTIONS = [
   },
   {
     bn: { title: 'যোগাযোগ', body: [
-      `শর্তাবলি নিয়ে প্রশ্ন থাকলে WhatsApp করুন: ${WHATSAPP_DISPLAY} — মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: প্রতিদিন সকাল ৯টা - রাত ৯টা।`,
+      `শর্তাবলি নিয়ে প্রশ্ন থাকলে WhatsApp করুন: ${WHATSAPP_DISPLAY}, মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: প্রতিদিন সকাল ৯টা - রাত ৯টা।`,
     ] },
     en: { title: 'Contact', body: [
-      `If you have questions about the terms, WhatsApp: ${WHATSAPP_DISPLAY} — ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: Every day 9am - 9pm.`,
+      `If you have questions about the terms, WhatsApp: ${WHATSAPP_DISPLAY}, ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: Every day 9am - 9pm.`,
     ] },
   },
 ];
@@ -123,7 +123,7 @@ export default function Terms() {
         <SectionHeading
           as="h1"
           title={t('সেবা নেওয়ার শর্তগুলো', 'Terms of taking the service')}
-          subtitle={t('সহজ বাংলায় লেখা — সব স্পষ্ট, কোনো লুকানো শর্ত নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple language — everything clear, nothing hidden. Last updated: December 2026.')}
+          subtitle={t('সহজ বাংলায় লেখা, সব স্পষ্ট, কোনো লুকানো শর্ত নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।', 'Written in simple language, everything clear, nothing hidden. Last updated: December 2026.')}
         />
 
         <div className="mt-14 space-y-4">

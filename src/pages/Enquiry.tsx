@@ -48,7 +48,7 @@ export default function Enquiry() {
     const owner = form.owner_name.trim();
     const phone = toAsciiDigits(form.phone.trim());
     if (!shop || !owner) {
-      setFieldError(t('দোকানের নাম আর আপনার নাম — দুটোই লিখুন।', 'Please write both the shop name and your name.'));
+      setFieldError(t('দোকানের নাম আর আপনার নাম, দুটোই লিখুন।', 'Please write both the shop name and your name.'));
       return;
     }
     if (!/^01[3-9][0-9]{8}$/.test(phone)) {
@@ -155,7 +155,7 @@ export default function Enquiry() {
                 >
                   <h3 className="text-2xl font-bold dark:text-white">{t('আপনার দোকানের কথা লিখুন', 'Write about your shop')}</h3>
                   <p className="mt-2 text-[15px] text-navy-900/70 dark:text-slate-300">
-                    {t('যতটুকু পারেন লিখুন — বাকিটা আমরা WhatsApp-এ জেনে নেব।', 'Write as much as you can — we will ask the rest on WhatsApp.')}
+                    {t('যতটুকু পারেন লিখুন, বাকিটা আমরা WhatsApp-এ জেনে নেব।', 'Write as much as you can, we will ask the rest on WhatsApp.')}
                   </p>
 
                   <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -234,7 +234,7 @@ export default function Enquiry() {
                         maxLength={1000}
                         value={form.products}
                         onChange={set('products')}
-                        placeholder={t('যেমন: পাঞ্জাবি, শাড়ি, থ্রি-পিস, লুঙ্গি — দাম ৩০০ থেকে ৫০০০ টাকা', 'e.g. Panjabi, saree, three-piece, lungi — prices from Tk 300 to Tk 5,000')}
+                        placeholder={t('যেমন: পাঞ্জাবি, শাড়ি, থ্রি-পিস, লুঙ্গি, দাম ৩০০ থেকে ৫০০০ টাকা', 'e.g. Panjabi, saree, three-piece, lungi, prices from Tk 300 to Tk 5,000')}
                         className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/50 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
                       />
                     </label>

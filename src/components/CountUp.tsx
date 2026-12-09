@@ -22,7 +22,7 @@ export default function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const { lang } = useLanguage();
 
-  // Start counting only when the number scrolls into view — starting on
+  // Start counting only when the number scrolls into view, starting on
   // mount wastes the whole animation on stats below the fold, so the user
   // arrives after it finished.
   useEffect(() => {

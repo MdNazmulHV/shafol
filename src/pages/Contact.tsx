@@ -52,7 +52,7 @@ export default function Contact() {
           <SectionHeading
           as="h1"
             title={t('কথা বলতে চান? আমরা পাশেই আছি', 'Want to talk? We are right here')}
-            subtitle={t('সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন — আমরাই আপনাকে খুঁজে নেব।', 'For the fastest reply, message us on WhatsApp. Or fill in the form below — we will find you.')}
+            subtitle={t('সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন, আমরাই আপনাকে খুঁজে নেব।', 'For the fastest reply, message us on WhatsApp. Or fill in the form below, we will find you.')}
           />
 
           <div className="mt-14 grid gap-8 lg:grid-cols-5">
@@ -200,7 +200,7 @@ export default function Contact() {
                   >
                     <h3 className="text-2xl font-bold dark:text-white">{t('মেসেজ পাঠান', 'Send a message')}</h3>
                     <p className="mt-2 text-[15px] text-navy-900/70 dark:text-slate-300">
-                      {t('নাম, ফোন আর কথাটা লিখুন — বাকিটা আমরা।', 'Write your name, phone and message — we will handle the rest.')}
+                      {t('নাম, ফোন আর কথাটা লিখুন, বাকিটা আমরা।', 'Write your name, phone and message, we will handle the rest.')}
                     </p>
                     <div className="mt-8 space-y-5">
                       <label className="block">

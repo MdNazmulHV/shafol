@@ -35,12 +35,12 @@ export default function About() {
               <p className="mt-6 text-lg leading-relaxed text-navy-900/65 dark:text-slate-300">
                 {t('আমি ', 'I am ')}
                 <strong className="text-navy-900 dark:text-white">{t('মোঃ নাজমুল হাসান ভূঁইয়া', 'Md. Nazmul Hasan Bhuiyan')}</strong>
-                {t(', সফলের প্রতিষ্ঠাতা। টাঙ্গাইলের রাস্তায় রাস্তায় ঘুরে আমি দেখেছি — আমাদের দোকানি ভাইয়েরা সকাল থেকে রাত পর্যন্ত কষ্ট করেন, কিন্তু কাস্টমার তাদের খুঁজে পায় না। কারণ একটাই — অনলাইনে তাদের কোনো অস্তিত্ব নেই।', ', the founder of Shafol. Walking the streets of Tangail, I saw it — our shopkeepers work from morning to night, but customers cannot find them. For one reason only: they do not exist online.')}
+                {t(', সফলের প্রতিষ্ঠাতা। টাঙ্গাইলের রাস্তায় রাস্তায় ঘুরে আমি দেখেছি, আমাদের দোকানি ভাইয়েরা সকাল থেকে রাত পর্যন্ত কষ্ট করেন, কিন্তু কাস্টমার তাদের খুঁজে পায় না। কারণ একটাই, অনলাইনে তাদের কোনো অস্তিত্ব নেই।', ', the founder of Shafol. Walking the streets of Tangail, I saw it, our shopkeepers work from morning to night, but customers cannot find them. For one reason only: they do not exist online.')}
               </p>
             </Reveal>
             <Reveal delay={360}>
               <p className="mt-4 text-lg leading-relaxed text-navy-900/65 dark:text-slate-300">
-                {t('বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে — এটা দোকানির দোষ না। তাই সফল বানিয়েছি: সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা — ', 'A big agency charges lakhs of taka for a website — that is not the shopkeeper\'s fault. So I built Shafol: in simple Bengali, at a price you can afford, and best of all — ')}
+                {t('বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে, এটা দোকানির দোষ না। তাই সফল বানিয়েছি: সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা, ', 'A big agency charges lakhs of taka for a website, that is not the shopkeeper\'s fault. So I built Shafol: in simple Bengali, at a price you can afford, and best of all, ')}
                 <strong className="text-aqua-700 dark:text-aqua-300">{t('WhatsApp-এ কথা বলে শুরু করা যায়।', 'you can start just by talking on WhatsApp.')}</strong>
               </p>
             </Reveal>
@@ -85,7 +85,7 @@ export default function About() {
                 </p>
               )}
               <p className="mt-5 max-w-xs text-center text-sm leading-relaxed text-navy-900/70 dark:text-slate-400">
-                {t('"প্রযুক্তি শুধু বড় শহরের জন্য না — টাঙ্গাইলের প্রতিটি দোকানেরও অধিকার।"', '"Technology is not only for big cities — every shop in Tangail has a right to it too."')}
+                {t('"প্রযুক্তি শুধু বড় শহরের জন্য না, টাঙ্গাইলের প্রতিটি দোকানেরও অধিকার।"', '"Technology is not only for big cities, every shop in Tangail has a right to it too."')}
               </p>
             </div>
           </Reveal>
@@ -96,7 +96,7 @@ export default function About() {
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHeading
-            title={t('২৪৯/৩০০ — এই সংখ্যাটাই সফল শুরু করার কারণ', '249/300 — this number is why Shafol began')}
+            title={t('২৪৯/৩০০, এই সংখ্যাটাই সফল শুরু করার কারণ', '249/300, this number is why Shafol began')}
           />
           <Reveal delay={200}>
             <div className="mt-12 rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-12">
@@ -117,7 +117,7 @@ export default function About() {
               </div>
               <div className="mt-10 space-y-5 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
                 <p>
-                  {t(`২০২৫ সালে আমরা টাঙ্গাইল শহর ও টাঙ্গাইল সদরের ${num(300)}টি দোকান হাঁটতে হাঁটতে দেখেছি — ফ্যাশন হাউস, ফার্মেসি, বেকারি, ইলেকট্রনিক্স, মুদি দোকান। তার মধ্যে মাত্র ${num(51)}টি দোকানের কোনো না কোনো অনলাইন উপস্থিতি ছিল।`, `In 2025 we walked around Tangail town and Tangail Sadar and checked ${num(300)} shops — fashion houses, pharmacies, bakeries, electronics, grocery stores. Only ${num(51)} of them had any online presence at all.`)}
+                  {t(`২০২৫ সালে আমরা টাঙ্গাইল শহর ও টাঙ্গাইল সদরের ${num(300)}টি দোকান হাঁটতে হাঁটতে দেখেছি, ফ্যাশন হাউস, ফার্মেসি, বেকারি, ইলেকট্রনিক্স, মুদি দোকান। তার মধ্যে মাত্র ${num(51)}টি দোকানের কোনো না কোনো অনলাইন উপস্থিতি ছিল।`, `In 2025 we walked around Tangail town and Tangail Sadar and checked ${num(300)} shops, fashion houses, pharmacies, bakeries, electronics, grocery stores. Only ${num(51)} of them had any online presence at all.`)}
                 </p>
                 <p>
                   {t('বাকি ', 'The remaining ')}
@@ -125,7 +125,7 @@ export default function About() {
                   {t(' গুগলে খুঁজলে পাওয়াই যায় না। কাস্টমার জানেই না দোকানটা কোথায়, কী বিক্রি হয়, কখন খোলে। ফলে সেই কাস্টমার চলে যায় অনলাইনে আছে এমন বড় দোকানের কাছে।', ' cannot be found on Google at all. Customers do not know where the shop is, what it sells, or when it opens. So those customers go to the big shops that are online.')}
                 </p>
                 <p className="font-semibold text-navy-900 dark:text-white">
-                  {t(`সফলের লক্ষ্য: এই ${num(249)}টি দোকানকে অনলাইনে আনা — একটা একটা করে, সহজ বাংলায়, সাধ্যের দামে।`, `Shafol's goal: bring these ${num(249)} shops online — one by one, in simple Bengali, at a price they can afford.`)}
+                  {t(`সফলের লক্ষ্য: এই ${num(249)}টি দোকানকে অনলাইনে আনা, একটা একটা করে, সহজ বাংলায়, সাধ্যের দামে।`, `Shafol's goal: bring these ${num(249)} shops online, one by one, in simple Bengali, at a price they can afford.`)}
                 </p>
               </div>
             </div>

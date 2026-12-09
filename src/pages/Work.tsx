@@ -29,8 +29,8 @@ type Demo = {
 const DEMOS: Demo[] = [
   {
     name: 'Sadaikhana',
-    typeBn: 'মাছ, মাংস ও বাজার — হোম ডেলিভারি',
-    typeEn: 'Fish, meat & groceries — home delivery',
+    typeBn: 'মাছ, মাংস ও বাজার, হোম ডেলিভারি',
+    typeEn: 'Fish, meat & groceries, home delivery',
     phone: '01795-351753',
     tel: '+8801795351753',
     url: SADAIKHANA_URL,
@@ -87,7 +87,7 @@ const DEMOS: Demo[] = [
 /**
  * Work page (v2 Part 6): real sites only. ELS first, then the five client
  * demo sites, each labelled honestly as a demo website built for the
- * business — never claimed as the business's official live site.
+ * business, never claimed as the business's official live site.
  * No phone mockups anywhere.
  */
 export default function Work() {

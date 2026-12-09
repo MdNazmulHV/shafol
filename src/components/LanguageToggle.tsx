@@ -8,7 +8,7 @@ export default function LanguageToggle() {
   const [pill, setPill] = useState({ left: 0, width: 0 });
 
   // The active pill slides behind the chosen language instead of the
-  // colour snapping — same premium feel as the theme pill. Measured from
+  // colour snapping, same premium feel as the theme pill. Measured from
   // the real buttons so it fits both widths (বাংলা is wider than EN);
   // re-measured on language change, resize, and once fonts load.
   useLayoutEffect(() => {

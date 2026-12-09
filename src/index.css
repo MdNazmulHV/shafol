@@ -13,7 +13,7 @@ html {
   }
 }
 
-/* While Lenis runs, it owns scrolling — the CSS smooth fallback must not
+/* While Lenis runs, it owns scrolling, the CSS smooth fallback must not
    double-ease anchors and programmatic scrolls. */
 html.lenis-active {
   scroll-behavior: auto;
@@ -31,15 +31,15 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Bengali typography — Unseen Bangladesh style: ONE typeface only,
+/* Bengali typography, Unseen Bangladesh style: ONE typeface only,
    Noto Sans Bengali Variable. Body 400, headings one step thicker
    (450), logo words 600 (Logo.tsx). English mode is untouched: the
    root is .font-inter there, so these rules never touch English.
    Bengali needs tall line-height (vowel signs above/below the matra)
    and must NEVER be letter-spaced or uppercased: tracking pulls
    letters off the matra and breaks conjuncts.
-   NOTE: headings are not all h1/h2/h3 elements — Home uses
-   .font-display on <p>/<div> for the hero title, stats and prices —
+   NOTE: headings are not all h1/h2/h3 elements, Home uses
+   .font-display on <p>/<div> for the hero title, stats and prices,
    so the 450 rule covers .font-display too. Both rules outrank
    Tailwind .font-bold (higher specificity), so headings render 450
    even where the markup says font-bold. */
@@ -56,7 +56,7 @@ body {
 }
 
 /* Hero motto + H1 only: Baloo Da 2 ExtraBold (800), the display font
-   with character — NOT the site-wide display family, so section
+   with character, NOT the site-wide display family, so section
    headings, stats and prices stay Noto Sans Bengali 450. Placed
    after the 450 rule so it wins on equal specificity. The motto
    also gets its white-to-cyan gradient + drop-shadow from the
@@ -75,7 +75,7 @@ body {
   font-family: Inter, 'Noto Sans Bengali Variable', sans-serif;
 }
 
-/* English hero: motto + H1 stay Inter, never Baloo — Baloo's Latin
+/* English hero: motto + H1 stay Inter, never Baloo, Baloo's Latin
    is a rounded display face and the English hero must match the
    rest of the English site. Weight stays 800 via font-extrabold. */
 .font-inter .font-hero {
