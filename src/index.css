@@ -193,7 +193,7 @@ section {
   }
 }
 .marquee-track {
-  animation: marquee-left 52s linear infinite;
+  animation: marquee-left 210s linear infinite;
 }
 .marquee:hover .marquee-track,
 .marquee-paused .marquee-track {

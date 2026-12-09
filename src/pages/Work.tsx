@@ -9,7 +9,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 
 /**
  * Work page (v2 Part 6): real sites only. ELS first, then the five client
- * demo sites plus one concept demo, each labelled honestly as a demo
+ * demo sites plus one concept demo and one AI lab demo, each labelled honestly as a demo
  * website built for the business (or a concept demo of a fictional brand),
  * never claimed as the business's official live site.
  * No phone mockups anywhere.
@@ -23,11 +23,11 @@ export default function Work() {
           <SectionHeading
             as="h1"
             title={t('আমাদের বানানো কাজ', 'Our built work')}
-            subtitle={t('একটি আসল সাইট আর ছয়টি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।', 'One real site and six live demos. All samples of our work.')}
+            subtitle={t('একটি আসল সাইট আর সাতাশটি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।', 'One real site and twenty-seven live demos. All samples of our work.')}
           />
 
           <p className="mt-6 text-center text-sm font-semibold text-navy-900/70 dark:text-slate-400">
-            {t('১টি আসল সাইট + ৬টি লাইভ ডেমো', '1 real site + 6 live demos')}
+            {t('১টি আসল সাইট + ২৭টি লাইভ ডেমো', '1 real site + 27 live demos')}
           </p>
 
           <div className="mt-10">

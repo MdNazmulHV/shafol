@@ -8,7 +8,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 
 /**
  * Real-sites marquee (ELS committee style, mixed with the events pause
- * button): the one real site first, then the seven live demo sites, in a
+ * button): the one real site first, then the twenty-seven live demo sites, in a
  * single row that scrolls left forever at a constant speed, about one
  * card every 7.5 seconds. The track is duplicated so the loop is
  * seamless, and cards bleed off both edges of the viewport. Hovering
@@ -73,7 +73,7 @@ export default function RealSitesStrip() {
                 {t('আসল সাইট আর লাইভ ডেমো', 'Real sites and live demos')}
               </h2>
               <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
-                {t('১টি আসল সাইট + ৭টি লাইভ ডেমো', '1 real site + 7 live demos')}
+                {t('১টি আসল সাইট + ২৭টি লাইভ ডেমো', '1 real site + 27 live demos')}
               </p>
             </div>
             <div className="flex items-center gap-3">
