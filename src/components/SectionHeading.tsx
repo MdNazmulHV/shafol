@@ -20,7 +20,15 @@ export default function SectionHeading({ badge, title, subtitle, align = 'center
         </Reveal>
       )}
       <Reveal delay={100}>
-        <TitleTag className="text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-4xl md:leading-[1.25]">{title}</TitleTag>
+        <TitleTag
+          className={
+            as === 'h1'
+              ? 'text-[2.5rem] font-bold leading-snug text-navy-900 dark:text-white md:text-[3.375rem]'
+              : 'text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-4xl md:leading-[1.25]'
+          }
+        >
+          {title}
+        </TitleTag>
       </Reveal>
       {subtitle && (
         <Reveal delay={200}>
