@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Home, Menu, X, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
-import LampToggle from './LampToggle';
+import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink } from '@/constants';
@@ -100,7 +100,7 @@ export default function Header() {
 
         <div className="flex items-center gap-1.5">
           <LanguageToggle />
-          <LampToggle />
+          <ThemeToggle />
           <a
             href={waLink(waMsg)}
             target="_blank"
