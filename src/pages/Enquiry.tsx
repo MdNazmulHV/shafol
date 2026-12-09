@@ -35,8 +35,24 @@ export default function Enquiry() {
     phone: '',
     shop_type: '',
     products: '',
+    // Honeypot (B94): invisible to humans, bots that fill it get a fake
+    // success and nothing is written to Supabase. Never inserted.
+    website: '',
   });
   const { t } = useLanguage();
+
+  // Success-panel WhatsApp message (B92): names the shop the visitor typed,
+  // so the chat opens with their shop named.
+  const shopName = form.shop_name.trim();
+  const successWaMsg = shopName
+    ? t(
+        `আসসালামু আলাইকুম, আমি ${shopName} এর জন্য ওয়েবসাইট বানাতে চাই। ফর্ম পূরণ করেছি।`,
+        `Hello, I want a website built for ${shopName}. I have filled in the form.`,
+      )
+    : t(
+        'আসসালামু আলাইকুম, আমি ওয়েবসাইট বানানোর জন্য ফর্ম পূরণ করেছি।',
+        'Hello, I have filled in the form to get a website built.',
+      );
 
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -44,6 +60,11 @@ export default function Enquiry() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setFieldError('');
+    // Honeypot filled: a bot. Fake success, write nothing.
+    if (form.website.trim()) {
+      setStatus('done');
+      return;
+    }
     const shop = form.shop_name.trim();
     const owner = form.owner_name.trim();
     const phone = toAsciiDigits(form.phone.trim());
@@ -120,7 +141,7 @@ export default function Enquiry() {
                   </p>
                   <p className="mt-1.5 text-sm text-navy-900/70 dark:text-slate-300">
                     {t('জরুরি হলে সরাসরি মেসেজ করুন:', 'If it is urgent, message us directly:')}{' '}
-                    <a href={waLink()} target="_blank" rel="noopener noreferrer" className="font-bold text-[#075E54] underline dark:text-[#25D366]">
+                    <a href={waLink(successWaMsg)} target="_blank" rel="noopener noreferrer" className="font-bold text-[#075E54] underline dark:text-[#25D366]">
                       {WHATSAPP_DISPLAY}
                     </a>{' '}
                     {t('অথবা', 'or')}{' '}
@@ -129,7 +150,7 @@ export default function Enquiry() {
                     </a>
                   </p>
                   <a
-                    href={waLink(t('আসসালামু আলাইকুম, আমি ওয়েবসাইট বানানোর জন্য ফর্ম পূরণ করেছি।', 'Hello, I have filled in the form to get a website built.'))}
+                    href={waLink(successWaMsg)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
@@ -141,7 +162,7 @@ export default function Enquiry() {
                     <button
                       type="button"
                       onClick={() => {
-                        setForm({ shop_name: '', owner_name: '', phone: '', shop_type: '', products: '' });
+                        setForm({ shop_name: '', owner_name: '', phone: '', shop_type: '', products: '', website: '' });
                         setStatus('idle');
                       }}
                       className="btn-outline mt-4 inline-block rounded-2xl px-6 py-3 text-base font-bold"
@@ -155,7 +176,7 @@ export default function Enquiry() {
               <Reveal delay={300}>
                 <form
                   onSubmit={handleSubmit}
-                  className="rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
+                  className="relative rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
                 >
                   <h3 className="text-2xl font-bold dark:text-white">{t('আপনার দোকানের কথা লিখুন', 'Write about your shop')}</h3>
                   <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
@@ -249,6 +270,22 @@ export default function Enquiry() {
                       {fieldError}
                     </p>
                   )}
+
+                  {/* Honeypot (B94): off-screen, hidden from screen readers and
+                      the keyboard. A bot that fills it never reaches Supabase. */}
+                  <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden">
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        name="website"
+                        autoComplete="off"
+                        tabIndex={-1}
+                        value={form.website}
+                        onChange={set('website')}
+                      />
+                    </label>
+                  </div>
 
                   {status === 'error' && (
                     <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">

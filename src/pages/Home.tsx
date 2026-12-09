@@ -4,6 +4,7 @@ import { MessageCircle, BadgeCheck, Smartphone, ArrowRight, Pause, Play } from '
 import CountUp from '@/components/CountUp';
 import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
+import RealSitesStrip from '@/components/RealSitesStrip';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
 import { waLink } from '@/constants';
@@ -138,6 +139,29 @@ export default function Home() {
               />
             </div>
           </Reveal>
+          {/* Live preview under the input (N4): typing a shop name shows
+              what the website would be named, with a link to build it. */}
+          {shopName.trim() && (
+            <div className="mx-auto mt-4 max-w-md rounded-2xl border border-white/25 bg-white/15 p-4 text-left backdrop-blur-md">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-green-400/80" />
+                <span className="ml-2 truncate text-xs text-white/80">{shopName.trim()}</span>
+              </div>
+              <p className="mt-3 text-xl font-bold text-white">{shopName.trim()}</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/80">
+                {t('এই নামে আপনার ওয়েবসাইট এমন দেখাবে', 'Your website with this name will look like this')}
+              </p>
+              <Link
+                to="/enquiry"
+                className="mt-3 inline-flex items-center gap-2 rounded-xl bg-white/90 px-4 py-2 text-sm font-bold text-navy-900 transition hover:bg-white"
+              >
+                {t('এই নামে ওয়েবসাইট বানান', 'Build a website with this name')}
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          )}
           <Reveal delay={360}>
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
@@ -167,6 +191,9 @@ export default function Home() {
           {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
         </p>
       </section>
+
+      {/* ================= REAL SITES STRIP (B96) ================= */}
+      <RealSitesStrip />
 
       {/* ================= STATS STRIP ================= */}
       <section className="border-y border-slate-200 bg-slate-50 py-10 dark:border-white/10 dark:bg-navy-950">
