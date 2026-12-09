@@ -7,16 +7,20 @@ import LanguageToggle from './LanguageToggle';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink } from '@/constants';
 
-const NAV = [
+const DESKTOP_NAV = [
   { to: '/', bn: 'হোম', en: 'Home' },
   { to: '/services', bn: 'সেবা', en: 'Services' },
   { to: '/pricing', bn: 'প্যাকেজ', en: 'Pricing' },
+  { to: '/work', bn: 'কাজ', en: 'Work' },
+  { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
+];
+
+const NAV = [
+  ...DESKTOP_NAV,
   { to: '/enquiry', bn: 'ওয়েবসাইট বানাতে চান?', en: 'Want a website?' },
-  { to: '/work', bn: 'আমাদের কাজ', en: 'Our Work' },
   { to: '/about', bn: 'আমাদের কথা', en: 'About Us' },
   { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
   { to: '/tools', bn: 'টুলস', en: 'Tools' },
-  { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
 ];
 
 export default function Header() {
@@ -94,15 +98,15 @@ export default function Header() {
           <Logo size={40} />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t('প্রধান মেনু', 'Main menu')}>
-          {NAV.map((n) => (
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={t('প্রধান মেনু', 'Main menu')}>
+          {DESKTOP_NAV.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
+                `whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   isActive
-                    ? 'bg-aqua-50 font-semibold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
+                    ? 'bg-aqua-50 font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
                     : 'text-navy-900/70 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
                 }`
               }
@@ -119,14 +123,14 @@ export default function Header() {
             href={waLink(waMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-aqua hidden rounded-2xl px-5 py-2.5 text-base font-semibold md:inline-flex"
+            className="btn-aqua hidden shrink-0 whitespace-nowrap rounded-2xl px-5 py-2.5 text-base font-semibold md:inline-flex"
           >
             {t('মেসেজ করুন', 'Message Us')}
           </a>
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 dark:border-white/15 dark:bg-navy-900 dark:text-white xl:hidden"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 dark:border-white/15 dark:bg-navy-900 dark:text-white lg:hidden"
             aria-label={open ? t('মেনু বন্ধ করুন', 'Close menu') : t('মেনু খুলুন', 'Open menu')}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -145,7 +149,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         ref={menuRef}
-        className={`fixed inset-0 top-16 z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 md:top-[72px] xl:hidden ${
+        className={`fixed inset-0 top-16 z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 md:top-[72px] lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
