@@ -56,7 +56,7 @@ export default function About() {
                   href={waLink(waMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 transition-colors hover:text-aqua-700 dark:hover:text-aqua-300"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-aqua-700 dark:hover:text-aqua-300"
                 >
                   <MessageCircle size={18} className="text-[#25D366]" /> WhatsApp: {WHATSAPP_DISPLAY}
                 </a>
@@ -64,7 +64,7 @@ export default function About() {
                   href={FACEBOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 transition-colors hover:text-aqua-700 dark:hover:text-aqua-300"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-aqua-700 dark:hover:text-aqua-300"
                 >
                   <Facebook size={18} className="text-[#1877F2]" /> {t('ফেসবুক পেজ: সফল Shafol', 'Facebook Page: Shafol')}
                 </a>
@@ -74,7 +74,7 @@ export default function About() {
 
           {/* Founder card */}
           <Reveal delay={300} direction="none">
-            <div className="flex min-h-[480px] flex-col items-center justify-center rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-navy-900 sm:p-10">
+            <div className="card-hover flex min-h-[480px] flex-col items-center justify-center rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-navy-900 sm:p-10">
               <div className="flex h-32 w-32 items-center justify-center rounded-full border-4 border-aqua-200 bg-aqua-50 text-aqua-600 dark:border-aqua-400/30 dark:bg-aqua-400/10 dark:text-aqua-300">
                 <User size={64} />
               </div>
@@ -99,7 +99,7 @@ export default function About() {
             title={t('২৪৯/৩০০, এই সংখ্যাটাই সফল শুরু করার কারণ', '249/300, this number is why Shafol began')}
           />
           <Reveal delay={200}>
-            <div className="mt-12 rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-12">
+            <div className="card-hover mt-12 rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-12">
               <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-center sm:gap-10">
                 <div>
                   <span className="text-6xl font-bold text-aqua-700 dark:text-aqua-300">

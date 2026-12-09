@@ -108,7 +108,7 @@ export default function Contact() {
               </Reveal>
 
               <Reveal delay={160}>
-                  <div className="rounded-3xl border border-aqua-200 bg-white p-7 dark:border-aqua-400/25 dark:bg-navy-900">
+                  <div className="card-hover rounded-3xl border border-aqua-200 bg-white p-7 dark:border-aqua-400/25 dark:bg-navy-900">
                     <div className="flex items-start gap-4">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
                         <MapPin size={24} />
@@ -137,14 +137,14 @@ export default function Contact() {
                       </span>
                       <div>
                         <p className="font-bold text-navy-900 dark:text-white">{t('ফোন / WhatsApp', 'Phone / WhatsApp')}</p>
-                        <p className="mt-1 text-navy-900/70 dark:text-slate-300"><a href={`tel:+${WHATSAPP_NUMBER}`} className="transition-colors hover:text-aqua-600">{WHATSAPP_DISPLAY}</a></p>
+                        <p className="mt-1 text-navy-900/70 dark:text-slate-300"><a href={`tel:+${WHATSAPP_NUMBER}`} className="min-h-[44px] inline-flex items-center transition-colors hover:text-aqua-600">{WHATSAPP_DISPLAY}</a></p>
                       </div>
                     </div>
                   </div>
               </Reveal>
 
               <Reveal delay={200}>
-                <div className="rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
+                <div className="card-hover rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
                   <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('দোকানের ওয়েবসাইট চান?', 'Want a website for your shop?')}</p>
                   <p className="mt-2 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                     {t('ফর্ম পূরণ না করেও সরাসরি WhatsApp-এ মেসেজ করতে পারেন।', 'You can message us on WhatsApp directly, without filling in the form.')}
@@ -175,7 +175,7 @@ export default function Contact() {
                       href={waLink(t('আসসালামু আলাইকুম, আমি যোগাযোগ ফর্ম পূরণ করেছি।', 'Hello, I have filled in the contact form.'))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
+                      className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03] active:scale-[0.97]"
                     >
                       <MessageCircle size={22} />
                       {t('তাড়াতাড়ি দরকার? WhatsApp করুন', 'Need it quickly? WhatsApp us')}

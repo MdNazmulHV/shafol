@@ -22,7 +22,7 @@ export default function BrowserMockup({ url, href, siteName, linkLabel, children
       target="_blank"
       rel="noopener noreferrer"
       aria-label={linkLabel}
-      className={`group block ${className}`}
+      className={`group shot-zoom block ${className}`}
     >
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-all duration-300 group-hover:shadow-lift motion-safe:group-hover:-translate-y-1 dark:border-white/10 dark:bg-navy-900">
         <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-navy-950">

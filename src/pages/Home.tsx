@@ -109,7 +109,7 @@ export default function Home() {
               }
             }}
             aria-label={videoPaused ? t('ভিডিও চালান', 'Play video') : t('ভিডিও থামান', 'Pause video')}
-            className="absolute bottom-5 left-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-navy-900 shadow-lg transition hover:bg-white"
+            className="absolute bottom-5 left-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-navy-900 shadow-lg transition hover:bg-white active:scale-95"
           >
             {videoPaused ? <Play size={20} /> : <Pause size={20} />}
           </button>
@@ -143,9 +143,11 @@ export default function Home() {
 
       {/* ================= MOTTO STRIP ================= */}
       <section className="bg-aqua-400 px-5 py-6 text-center md:py-8">
-        <p className="font-display text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
-          {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
-        </p>
+        <Reveal direction="none">
+          <p className="font-display text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
+            {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
+          </p>
+        </Reveal>
       </section>
 
       {/* ================= REAL SITES STRIP (B96) ================= */}
@@ -153,14 +155,16 @@ export default function Home() {
 
       {/* ================= STATS STRIP ================= */}
       <section className="border-y border-slate-200 bg-slate-50 py-10 dark:border-white/10 dark:bg-navy-950">
-        <div className="mx-auto grid max-w-7xl grid-cols-3 gap-4 px-5 text-center md:gap-8 lg:px-8">
-          {STATS.map((s) => (
-            <div key={s.bn}>
-              <p className="font-display text-3xl font-bold text-navy-900 dark:text-white md:text-5xl">{num(s.value)}</p>
-              <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t(s.bn, s.en)}</p>
-            </div>
-          ))}
-        </div>
+        <Reveal direction="none">
+          <div className="mx-auto grid max-w-7xl grid-cols-3 gap-4 px-5 text-center md:gap-8 lg:px-8">
+            {STATS.map((s) => (
+              <div key={s.bn}>
+                <p className="font-display text-3xl font-bold text-navy-900 dark:text-white md:text-5xl">{num(s.value)}</p>
+                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t(s.bn, s.en)}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* ================= ০১ · THE PROBLEM ================= */}

@@ -94,7 +94,7 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[72px] lg:px-10">
-        <Link to="/" aria-label={t('সফল হোম', 'Shafol home')}>
+        <Link to="/" aria-label={t('সফল হোম', 'Shafol home')} className="transition active:scale-[0.97]">
           <Logo size={40} />
         </Link>
 
@@ -130,7 +130,7 @@ export default function Header() {
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 dark:border-white/15 dark:bg-navy-900 dark:text-white lg:hidden"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 transition hover:bg-slate-100 active:scale-95 dark:border-white/15 dark:bg-navy-900 dark:text-white dark:hover:bg-white/10 lg:hidden"
             aria-label={open ? t('মেনু বন্ধ করুন', 'Close menu') : t('মেনু খুলুন', 'Open menu')}
             aria-expanded={open}
             aria-controls="mobile-menu"

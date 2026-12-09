@@ -144,7 +144,7 @@ export default function Pricing() {
             {PACKAGES.map((p, i) => (
               <Reveal key={p.bn.name} delay={i * 150} className="h-full">
                   <div
-                    className={`relative flex h-full flex-col rounded-3xl border p-8 ${
+                    className={`relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:border-aqua-400/60 ${
                       p.popular
                         ? 'border-aqua-400 bg-aqua-50 shadow-lift dark:border-aqua-400/40 dark:bg-aqua-400/10 lg:scale-[1.04]'
                         : 'border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900'
@@ -171,7 +171,7 @@ export default function Pricing() {
                       href={waLink(t(`আমি "${p.bn.name}" প্যাকেজ (${price(p.price)}) নিতে চাই।`, `I want the "${p.en.name}" package (${price(p.price)}).`))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`mt-8 flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-lg font-bold transition-transform hover:scale-[1.03] ${
+                      className={`mt-8 flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-lg font-bold transition-transform hover:scale-[1.03] active:scale-[0.97] ${
                         p.popular ? 'btn-aqua' : 'btn-outline'
                       }`}
                     >
@@ -237,7 +237,7 @@ export default function Pricing() {
                 {PACKAGES.map((p, pi) => (
                   <div
                     key={p.bn.name}
-                    className={`rounded-3xl border p-5 ${
+                    className={`card-hover rounded-3xl border p-5 ${
                       p.popular
                         ? 'border-aqua-300 bg-aqua-50/60 dark:border-aqua-400/40 dark:bg-aqua-400/10'
                         : 'border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900'
@@ -270,7 +270,7 @@ export default function Pricing() {
                 { icon: RefreshCw, bn: { title: 'পরিবর্তন (রিভিশন)', desc: 'ওয়েবসাইট দেখে রং বা লেখা বদলাতে চাইলে বলবেন, আমরা ঠিক করে দেব। প্যাকেজ অনুযায়ী ১ থেকে ৬ বার ফ্রি।' }, en: { title: 'Changes (revisions)', desc: 'If you want the colours or text changed after seeing the website, just tell us, we will fix it. Free 1 to 6 times depending on the package.' } },
                 { icon: CreditCard, bn: { title: 'পেমেন্ট', desc: 'বিকাশ, নগদ বা ক্যাশ, যেভাবে সুবিধা। কাজ শুরুর আগে ৫০%, কাজ শেষে বাকি ৫০%।' }, en: { title: 'Payment', desc: 'bKash, Nagad or cash, whichever suits you. 50% before work starts, the remaining 50% after.' } },
               ].map((c) => (
-                <div key={c.bn.title} className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
+                <div key={c.bn.title} className="card-hover rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
                   <c.icon size={28} className="text-aqua-600 dark:text-aqua-300" />
                   <h3 className="mt-3 text-lg font-bold dark:text-white">{t(c.bn.title, c.en.title)}</h3>
                   <p className="mt-2 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">{t(c.bn.desc, c.en.desc)}</p>

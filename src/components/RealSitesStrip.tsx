@@ -26,7 +26,7 @@ export default function RealSitesStrip() {
       href={ELS_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="card-hover w-[300px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[360px]"
+      className="card-hover shot-zoom w-[300px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[360px]"
       aria-label={t('English Language Society-র লাইভ ওয়েবসাইট খুলুন', 'Open the live English Language Society website')}
     >
       <picture>
@@ -49,7 +49,7 @@ export default function RealSitesStrip() {
       href={d.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="card-hover w-[300px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[360px]"
+      className="card-hover shot-zoom w-[300px] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 sm:w-[360px]"
       aria-label={t(`${d.name}-এর ডেমো ওয়েবসাইট খুলুন`, `Open the ${d.name} demo website`)}
     >
       <img
@@ -81,17 +81,17 @@ export default function RealSitesStrip() {
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 aria-label={paused ? t('স্ক্রল চালান', 'Play scrolling') : t('স্ক্রল থামান', 'Pause scrolling')}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-navy-900 transition hover:border-aqua-400 hover:text-aqua-600 dark:border-white/20 dark:bg-navy-900 dark:text-white"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-navy-900 transition hover:border-aqua-400 hover:text-aqua-600 active:scale-95 dark:border-white/20 dark:bg-navy-900 dark:text-white"
               >
                 {paused ? <Play size={16} /> : <Pause size={16} />}
                 {paused ? t('চালান', 'Play') : t('থামান', 'Pause')}
               </button>
               <Link
                 to="/work"
-                className="inline-flex items-center gap-1.5 text-base font-bold text-aqua-700 hover:text-aqua-600 dark:text-aqua-300"
+                className="group inline-flex items-center gap-1.5 text-base font-bold text-aqua-700 hover:text-aqua-600 dark:text-aqua-300"
               >
                 {t('সব কাজ দেখুন', 'See all work')}
-                <ArrowUpRight size={18} />
+                <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>

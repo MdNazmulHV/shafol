@@ -64,7 +64,7 @@ export default function Services() {
                     href={waLink(t(`আমি "${s.bn.title}" সেবা সম্পর্কে জানতে চাই।`, `I want to know about the "${s.en.title}" service.`))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-transform hover:scale-[1.02]"
+                    className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-transform hover:scale-[1.02] active:scale-[0.97]"
                   >
                     <MessageCircle size={18} />
                     {t('WhatsApp-এ জিজ্ঞেস করুন', 'Ask on WhatsApp')}

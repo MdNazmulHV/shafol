@@ -70,7 +70,7 @@ export default function Tools() {
 
           {/* Google checker (B106) */}
           <Reveal delay={100}>
-            <div className="mt-14 rounded-3xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900 md:p-8">
+            <div className="card-hover mt-14 rounded-3xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900 md:p-8">
               <div className="flex items-center gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
                   <Search size={24} />
@@ -164,7 +164,7 @@ export default function Tools() {
 
           {/* Business-name idea tool (B107) */}
           <Reveal delay={150}>
-            <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900 md:p-8">
+            <div className="card-hover mt-8 rounded-3xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900 md:p-8">
               <div className="flex items-center gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
                   <Lightbulb size={24} />
@@ -223,7 +223,7 @@ export default function Tools() {
                   {ideas.map((idea) => (
                     <li
                       key={idea}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-lg font-bold text-navy-900 dark:border-white/10 dark:bg-navy-950 dark:text-white"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-lg font-bold text-navy-900 transition-colors hover:border-aqua-300 dark:border-white/10 dark:bg-navy-950 dark:text-white"
                     >
                       {idea}
                       <a
@@ -250,7 +250,7 @@ export default function Tools() {
                 href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
+                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03] active:scale-[0.97]"
               >
                 <MessageCircle size={20} />
                 {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}

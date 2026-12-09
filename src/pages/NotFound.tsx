@@ -32,10 +32,10 @@ export default function NotFound() {
         </div>
         <div className="mx-auto mt-10 border-t border-slate-200 pt-6 dark:border-white/10">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base">
-            <Link to="/services" className="text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('সেবা', 'Services')}</Link>
-            <Link to="/pricing" className="text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('প্যাকেজ', 'Pricing')}</Link>
-            <Link to="/work" className="text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('কাজের নমুনা', 'Our Work')}</Link>
-            <Link to="/faq" className="text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('প্রশ্নোত্তর', 'FAQ')}</Link>
+            <Link to="/services" className="inline-flex min-h-[44px] items-center text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('সেবা', 'Services')}</Link>
+            <Link to="/pricing" className="inline-flex min-h-[44px] items-center text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('প্যাকেজ', 'Pricing')}</Link>
+            <Link to="/work" className="inline-flex min-h-[44px] items-center text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('কাজের নমুনা', 'Our Work')}</Link>
+            <Link to="/faq" className="inline-flex min-h-[44px] items-center text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('প্রশ্নোত্তর', 'FAQ')}</Link>
           </div>
         </div>
       </div>

@@ -133,7 +133,7 @@ export default function Faq() {
           </div>
 
           {visible.length === 0 ? (
-            <div className="mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-white/10 dark:bg-navy-900">
+            <div className="card-hover mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-white/10 dark:bg-navy-900">
               <p className="text-lg font-semibold text-navy-900 dark:text-white">
                 {t(`"${query.trim()}" নিয়ে কোনো প্রশ্ন পাওয়া যায়নি`, `No question matches "${query.trim()}"`)}
               </p>
@@ -144,7 +144,7 @@ export default function Faq() {
                 href={waLink(t('আসসালামু আলাইকুম, আমার কিছু প্রশ্ন আছে।', 'Hello, I have some questions.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
+                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03] active:scale-[0.97]"
               >
                 <MessageCircle size={20} />
                 {t('WhatsApp-এ প্রশ্ন করুন', 'Ask on WhatsApp')}
@@ -220,14 +220,14 @@ export default function Faq() {
           )}
 
           <Reveal delay={200}>
-            <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:border-[#25D366]/40 dark:bg-[#25D366]/15">
+            <div className="card-hover mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:border-[#25D366]/40 dark:bg-[#25D366]/15">
               <p className="text-lg font-semibold dark:text-white">{t('আরও প্রশ্ন আছে?', 'More questions?')}</p>
               <p className="mt-2 text-navy-900/70 dark:text-slate-300">{t('সরাসরি মেসেজ করুন, একজন মানুষ উত্তর দেবে।', 'Message us directly, a person will reply.')}</p>
               <a
                 href={waLink(t('আসসালামু আলাইকুম, আমার কিছু প্রশ্ন আছে।', 'Hello, I have some questions.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
+                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03] active:scale-[0.97]"
               >
                 <MessageCircle size={20} />
                 {t('WhatsApp-এ প্রশ্ন করুন', 'Ask on WhatsApp')}
