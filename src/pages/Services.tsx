@@ -18,13 +18,13 @@ const SERVICES = [
   },
   {
     icon: Camera,
-    bn: { title: 'ছবি ও পণ্য তালিকা', short: 'পণ্যের সুন্দর ছবি ও দাম', detail: 'আপনার পণ্যের ছবি তুলে পরিষ্কার করে সাজিয়ে দেব, দামসহ। ভালো ছবি দেখলে কাস্টমারের আগ্রহ বাড়ে, বিক্রিও বাড়ে।', price: '৳১,৫০০ থেকে' },
-    en: { title: 'Photos & Product List', short: 'Beautiful photos and prices', detail: 'We will take your product photos, clean them up and arrange them with prices. Good photos make customers more interested, and sales grow.', price: 'from Tk 1,500' },
+    bn: { title: 'ছবি ও পণ্য তালিকা', short: 'পণ্যের সুন্দর ছবি ও দাম', detail: 'আপনার পণ্যের ছবি তুলে পরিষ্কার করে সাজিয়ে দেব, দামসহ। ভালো ছবি দেখলে কাস্টমারের আগ্রহ বাড়ে।', price: '৳১,৫০০ থেকে' },
+    en: { title: 'Photos & Product List', short: 'Beautiful photos and prices', detail: 'We will take your product photos, clean them up and arrange them with prices. Good photos make customers more interested.', price: 'from Tk 1,500' },
   },
   {
     icon: MapPin,
-    bn: { title: 'গুগল ম্যাপ', short: 'দোকান ম্যাপে খুঁজে পাওয়া যাবে', detail: 'গুগল ম্যাপে আপনার দোকানের লোকেশন যোগ করে দেব। কাস্টমার "নিয়ার মি" খুঁজলেই আপনার দোকান দেখাবে এবং রাস্তা দেখে আসতে পারবে।', price: '৳৫০০ থেকে' },
-    en: { title: 'Google Map', short: 'Your shop found on the map', detail: 'We will add your shop location to Google Maps. When customers search "near me", your shop shows up and they can follow the road to you.', price: 'from Tk 500' },
+    bn: { title: 'গুগল ম্যাপ', short: 'দোকান ম্যাপে খুঁজে পাওয়া যাবে', detail: 'গুগল ম্যাপে আপনার দোকানের লোকেশন যোগ করে দেব।', price: '৳৫০০ থেকে' },
+    en: { title: 'Google Map', short: 'Your shop found on the map', detail: 'We will add your shop location to Google Maps.', price: 'from Tk 500' },
   },
   {
     icon: Server,
@@ -33,8 +33,8 @@ const SERVICES = [
   },
   {
     icon: HeartHandshake,
-    bn: { title: 'মাসিক যত্ন', short: 'আমরাই সব আপডেট রাখব', detail: 'নতুন পণ্য, নতুন দাম, ছবি বদলানো, মাসে মাসে সব আপডেট করে দেব। সমস্যা হলে সাথে সাথে ঠিক করব। আপনি চিন্তাই করবেন না।', price: '৳৫০০/মাস থেকে' },
-    en: { title: 'Monthly Care', short: 'We keep everything updated', detail: 'New products, new prices, photo changes, we update everything month by month. If something breaks, we fix it right away. You do not worry at all.', price: 'from Tk 500/month' },
+    bn: { title: 'মাসিক যত্ন', short: 'আমরাই সব আপডেট রাখব', detail: 'নতুন পণ্য, নতুন দাম, ছবি বদলানো, মাসে মাসে সব আপডেট করে দেব। আপনি চিন্তাই করবেন না।', price: '৳৫০০/মাস থেকে' },
+    en: { title: 'Monthly Care', short: 'We keep everything updated', detail: 'New products, new prices, photo changes, we update everything month by month. You do not worry at all.', price: 'from Tk 500/month' },
   },
 ];
 

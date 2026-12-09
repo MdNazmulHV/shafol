@@ -9,7 +9,7 @@ const LINKS = [
   { to: '/services', bn: 'সেবা', en: 'Services' },
   { to: '/pricing', bn: 'প্যাকেজ', en: 'Pricing' },
   { to: '/enquiry', bn: 'ওয়েবসাইট বানাতে চান?', en: 'Want a website?' },
-  { to: '/work', bn: 'কাজের নমুনা', en: 'Our Work' },
+  { to: '/work', bn: 'আমাদের কাজ', en: 'Our Work' },
   { to: '/about', bn: 'আমাদের কথা', en: 'About Us' },
   { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
   { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },

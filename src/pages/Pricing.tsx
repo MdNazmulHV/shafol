@@ -136,7 +136,7 @@ export default function Pricing() {
           <SectionHeading
           as="h1"
             title={t('স্পষ্ট দাম, লুকানো কিছু নেই', 'Clear prices, nothing hidden')}
-            subtitle={t('একবারের খরচ, মাসে মাসে বড় কোনো বিল নেই। প্যাকেজের দাম পরে বাড়ানো বা কমানো হতে পারে, তাই আজই ঠিক করুন।', 'A one-time cost, no big monthly bills. Package prices may go up or down later, so decide today.')}
+            subtitle={t('একবারের খরচ, মাসে মাসে বড় কোনো বিল নেই।', 'A one-time cost, no big monthly bills.')}
           />
 
           {/* Package cards */}

@@ -13,6 +13,8 @@
       try {
         if (localStorage.getItem('shafol-theme') === 'dark') {
           document.documentElement.classList.add('dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#0A192F');
         }
         if (localStorage.getItem('shafol-lang') === 'en') {
           document.documentElement.setAttribute('lang', 'en');

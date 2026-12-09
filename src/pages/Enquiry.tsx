@@ -112,7 +112,7 @@ export default function Enquiry() {
           <div className="mx-auto mt-12 max-w-2xl">
             {status === 'done' ? (
               <Reveal>
-                <div role="status" className="rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
+                <div role="status" aria-live="polite" className="rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
                   <CheckCircle2 size={64} className="mx-auto text-[#25D366]" />
                   <h3 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold dark:text-white">{t('ধন্যবাদ!', 'Thank you!')}</h3>
                   <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">

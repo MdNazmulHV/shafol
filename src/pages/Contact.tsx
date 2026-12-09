@@ -165,7 +165,7 @@ export default function Contact() {
             <div className="lg:col-span-3">
               {status === 'done' ? (
                 <Reveal className="h-full">
-                  <div role="status" className="flex h-full flex-col items-center justify-center rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
+                  <div role="status" aria-live="polite" className="flex h-full flex-col items-center justify-center rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
                     <CheckCircle2 size={64} className="text-[#25D366]" />
                     <h3 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold dark:text-white">{t('ধন্যবাদ!', 'Thank you!')}</h3>
                     <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">
