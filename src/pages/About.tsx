@@ -26,11 +26,11 @@ function LogoAnimation() {
     return () => io.disconnect();
   }, []);
   return (
-    <section className="overflow-hidden bg-[#020B14] py-14 md:py-20" aria-label="Shafol logo animation">
+    <section className="overflow-hidden bg-white py-14 transition-colors dark:bg-navy-950 md:py-20" aria-label="Shafol logo animation">
       <div className="mx-auto max-w-3xl px-5 lg:px-8">
         <video
           ref={ref}
-          className="block aspect-video w-full object-cover [mask-image:radial-gradient(ellipse_105%_105%_at_50%_50%,black_82%,transparent_100%)]"
+          className="block aspect-video w-full rounded-3xl border border-slate-200 object-cover shadow-[0_24px_60px_rgba(10,25,47,0.16)] dark:border-white/10"
           src="/shafol-logo-animation.mp4"
           poster="/shafol-logo-animation-poster.jpg"
           muted
