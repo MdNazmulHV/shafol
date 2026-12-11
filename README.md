@@ -64,3 +64,4 @@ VS Code-এ ফাইল বদলালেই ব্রাউজারে স�
 
 Live site: https://shafol.dpdns.org
 Deployed with Vercel from the main branch.
+Auto-deploy verified from main branch.
