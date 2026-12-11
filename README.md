@@ -59,3 +59,8 @@ VS Code-এ ফাইল বদলালেই ব্রাউজারে স�
 - কোনো AI-slop না: ভারী অ্যানিমেশন, পার্টিকল, ফ্লিপ কার্ড নিষেধ
 - দাম বদলাতে হলে `src/pages/Pricing.tsx` আর `src/pages/Home.tsx`-এর দামের অংশ বদলাও
 - ফোন/WhatsApp/Facebook বদলাতে হলে শুধু `src/constants.ts` বদলালেই পুরো সাইটে বদলে যাবে
+
+## Deployment
+
+Live site: https://shafol.dpdns.org
+Deployed with Vercel from the main branch.
