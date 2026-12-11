@@ -1,25 +1,25 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, BadgeCheck, Smartphone, ArrowRight, Pause, Play } from 'lucide-react';
+import { MessageCircle, BadgeCheck, Smartphone, ArrowRight } from 'lucide-react';
 import CountUp from '@/components/CountUp';
 import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
 import RealSitesStrip from '@/components/RealSitesStrip';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
+import HeroShowcase from '@/components/HeroShowcase';
 import { waLink } from '@/constants';
 import { useLanguage } from '@/hooks/useLanguage';
 
 const STEPS = [
   {
     icon: MessageCircle,
-    bn: { title: 'WhatsApp-এ জানান', desc: 'আপনার ব্র্যান্ডের নাম আর কী বিক্রি করেন, শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।' },
-    en: { title: 'Tell us on WhatsApp', desc: 'Just message your brand name and what you sell, to 01521-749687.' },
+    bn: { title: 'WhatsApp-এ জানান', desc: 'কী ধরনের ওয়েবসাইট চান, শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।' },
+    en: { title: 'Tell us on WhatsApp', desc: 'Just message what kind of website you need, to 01521-749687.' },
   },
   {
     icon: Smartphone,
-    bn: { title: 'কথা বলে ডিজাইন ঠিক করি', desc: 'ব্র্যান্ডের নাম, পণ্য আর পছন্দের রং জানান, আমরা একসাথে ডিজাইন ঠিক করব।' },
-    en: { title: 'We agree the design together', desc: 'Tell us the brand name, products and your favourite colours, and we will settle the design together.' },
+    bn: { title: 'কথা বলে ডিজাইন ঠিক করি', desc: 'আপনার পরিচয়, কাজ আর পছন্দের রং জানান, আমরা একসাথে ডিজাইন ঠিক করব।' },
+    en: { title: 'We agree the design together', desc: 'Tell us about your work and favourite colours, and we will settle the design together.' },
   },
   {
     icon: BadgeCheck,
@@ -31,124 +31,97 @@ const STEPS = [
 const STATS = [
   { value: 1316, bn: 'ব্যবসা যাচাই করেছি', en: 'Businesses checked' },
   { value: 249, bn: 'টির কোনো ওয়েবসাইট নেই', en: 'have no website' },
-  { value: 5, bn: 'টি লাইভ ডেমো তৈরি', en: 'live demos made' },
+  { value: 27, bn: 'টি ডেমো ওয়েবসাইট তৈরি', en: 'demo websites made' },
 ];
 
 export default function Home() {
   const { t, num, price } = useLanguage();
   const previewName = t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
-  // Video is in the first paint; it is hidden only for reduced motion or a slow
-  // connection (3G included). Otherwise the bright poster stays. A video error
-  // falls back to the poster too.
-  const [showVideo, setShowVideo] = useState(true);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoPaused, setVideoPaused] = useState(false);
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const conn = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
-    const slow = conn ? ['slow-2g', '2g', '3g'].includes(conn.effectiveType ?? '') : false;
-    if (reduced || slow) setShowVideo(false);
-  }, []);
 
   return (
     <>
       {/* ================= HERO ================= */}
-      {/* Video hero: white wavy video bg + poster fallback + bottom scrim. Motto is the biggest message, navy text with a soft white glow, no box behind the text. */}
-      <section
-        className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-20 pt-24 md:pt-28"
-        style={{ minHeight: '100svh' }}
-      >
-        <img
-          src="/hero-video-poster.jpg"
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover brightness-95"
-        />
-        {showVideo && (
-          <video
-            className="absolute inset-0 h-full w-full object-cover brightness-95"
-            poster="/hero-video-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            ref={(el) => {
-              videoRef.current = el;
-              if (el) el.muted = true;
-            }}
-            onError={(e) => {
-              // A <source> error (e.g. the mobile source skipped by its media
-              // query) is not a video failure. Hide only when the <video>
-              // itself errors, i.e. every source failed.
-              if (e.target === e.currentTarget) setShowVideo(false);
-            }}
-          >
-            <source src="/hero-video-mobile.mp4" media="(max-width: 768px)" type="video/mp4" />
-            <source src="/hero-video.mp4" type="video/mp4" />
-          </video>
-        )}
-        <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(2,12,27,0.55),rgba(2,12,27,0.22)_55%,transparent_100%)]"
-          aria-hidden="true"
-        />
-        {showVideo && (
-          <button
-            type="button"
-            onClick={() => {
-              const v = videoRef.current;
-              if (!v) return;
-              if (v.paused) {
-                v.play();
-                setVideoPaused(false);
-              } else {
-                v.pause();
-                setVideoPaused(true);
-              }
-            }}
-            aria-label={videoPaused ? t('ভিডিও চালান', 'Play video') : t('ভিডিও থামান', 'Pause video')}
-            className="absolute bottom-5 left-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-navy-900 shadow-lg transition hover:bg-white active:scale-95"
-          >
-            {videoPaused ? <Play size={20} /> : <Pause size={20} />}
-          </button>
-        )}
-        <div className="relative mx-auto max-w-6xl px-3 text-center lg:px-8">
-          <h1 className="font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.2] [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))]">
-            <span className="block text-white/90">{t('তুমি সফল হলে,', 'If you succeed,')}</span>
-            <span className="block text-cyan-200/85">{t('সফল হবে বাংলাদেশ', 'Bangladesh will succeed')}</span>
-          </h1>
-          <Reveal delay={360}>
-            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-              <Link
-                to="/work"
-                className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-lg font-bold"
-              >
-                {t('আমাদের কাজ দেখুন', 'See Our Work')}
-                <ArrowRight size={22} />
-              </Link>
-              <a
-                href={waLink(t('আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my brand.'))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 rounded-2xl border-2 border-white/70 px-8 py-4 text-lg font-bold text-white transition hover:bg-white/10 active:scale-[0.97]"
-              >
-                <MessageCircle size={22} className="text-[#25D366]" />
-                {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
-              </a>
-            </div>
+      {/* Light futuristic hero, Unseen Bangladesh style: white ground, faint
+          aqua grid, navy type. The motto is the tagline and the H1. The
+          interactive showcase is the visual centrepiece. The old dark video
+          background does not fit a light hero, so it is out of the hero;
+          the video files stay in public/. */}
+      <section className="hero-grid relative overflow-hidden bg-white pb-16 pt-28 transition-colors dark:bg-navy-950 md:pb-20 md:pt-36">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-8">
+          <div>
+            <Reveal direction="none">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-aqua-400/40 bg-aqua-50 px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
+                <span className="h-2 w-2 rounded-full bg-aqua-400" aria-hidden="true" />
+                WEBSITE DESIGN &amp; DEVELOPMENT STUDIO
+              </p>
+            </Reveal>
+            <Reveal delay={100}>
+              <h1 className="font-hero mt-7 text-[clamp(2.4rem,6.2vw,4.6rem)] font-extrabold leading-[1.18] text-navy-900 dark:text-white">
+                <span className="block">{t('তুমি সফল হলে,', 'If you succeed,')}</span>
+                <span className="block text-aqua-600 dark:text-aqua-300">{t('সফল হবে বাংলাদেশ', 'Bangladesh will succeed')}</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={200}>
+              <p className="mt-4 text-sm font-semibold tracking-wide text-navy-900/50 dark:text-slate-400">
+                Your Work Deserves a Website.
+              </p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">
+                {t(
+                  'শিক্ষার্থী, পেশাজীবী, ফ্রিল্যান্সার ও উদ্যোক্তাদের জন্য Personal Portfolio এবং Professional Website তৈরি করি। পাশাপাশি Business, Brand ও Organization Website নিয়েও কাজ করি।',
+                  'We build Personal Portfolio and Professional Websites for students, professionals, freelancers and entrepreneurs. We also build Business, Brand and Organization websites.',
+                )}
+              </p>
+            </Reveal>
+            <Reveal delay={300}>
+              <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+                <a
+                  href={waLink(
+                    t(
+                      'আসসালামু আলাইকুম, আমি আমার প্রজেক্ট নিয়ে কথা বলতে চাই। আমি একটি ওয়েবসাইট বানাতে চাই।',
+                      'Hello, I would like to talk about my project. I want a website built.',
+                    ),
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-aqua flex items-center justify-center gap-2.5 rounded-2xl px-8 py-4 text-lg font-bold"
+                >
+                  <MessageCircle size={22} aria-hidden="true" />
+                  {t('প্রজেক্ট নিয়ে কথা বলুন', 'Talk About Your Project')}
+                </a>
+                <Link
+                  to="/work"
+                  className="btn-outline flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-lg font-bold"
+                >
+                  {t('আমাদের কাজ দেখুন', 'See Our Work')}
+                  <ArrowRight size={22} aria-hidden="true" />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal delay={200}>
+            <HeroShowcase />
           </Reveal>
         </div>
       </section>
 
-      {/* ================= MOTTO STRIP ================= */}
-      <section className="bg-aqua-400 px-5 py-6 text-center md:py-8">
-        <Reveal direction="none">
-          <p className="font-display text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
-            {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
-          </p>
-        </Reveal>
+      {/* ================= POSITIONING INTRO ================= */}
+      <section className="border-t border-slate-100 bg-white py-14 transition-colors dark:border-white/5 dark:bg-navy-950 md:py-16">
+        <div className="mx-auto max-w-4xl px-5 text-center">
+          <Reveal direction="none">
+            <h2 className="font-display text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-4xl">
+              {t(
+                'আপনার পরিচয়, দক্ষতা ও কাজের জন্য একটি নিজস্ব ওয়েবসাইট।',
+                'A website of your own, for your identity, skills and work.',
+              )}
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-navy-900/70 dark:text-slate-300">
+              {t(
+                'Personal Portfolio থেকে শুরু করে Professional Website, Business Website ও Custom Web Solutions। আপনার প্রয়োজন বুঝে আমরা পরিকল্পনা, ডিজাইন ও ওয়েবসাইট তৈরি করি।',
+                'From Personal Portfolio to Professional Website, Business Website and Custom Web Solutions. We plan, design and build around what you need.',
+              )}
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       {/* ================= REAL SITES STRIP (B96) ================= */}
