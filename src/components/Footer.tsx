@@ -24,8 +24,8 @@ const LEGAL = [
 export default function Footer() {
   const { t } = useLanguage();
   const waMsg = t(
-    'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।',
-    'Hello, I want a website for my shop.',
+    'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
+    'Hello, I want a website for my brand.',
   );
   return (
     <footer className="relative border-t border-slate-200 bg-slate-50 transition-colors dark:border-white/10 dark:bg-navy-950">

@@ -37,7 +37,7 @@ export default function WhatsAppFloat() {
 
   const pageMsg = PAGE_MESSAGES[pathname];
   const chatLink = waLink(
-    pageMsg ? t(pageMsg.bn, pageMsg.en) : t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'),
+    pageMsg ? t(pageMsg.bn, pageMsg.en) : t('আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my brand.'),
   );
 
   useEffect(() => {
@@ -128,7 +128,7 @@ export default function WhatsAppFloat() {
           </div>
           <div className="bg-[#ECE5DD] px-4 py-4 dark:bg-navy-950">
             <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-base leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
-              {t('আসসালামু আলাইকুম! আপনার দোকানের নামটা লিখে পাঠান।', 'Hello! Send us your shop name.')}
+              {t('আসসালামু আলাইকুম! আপনার ব্র্যান্ডের নামটা লিখে পাঠান।', 'Hello! Send us your brand name.')}
             </div>
             <p className="mt-2 text-right text-xs text-navy-900/70 dark:text-slate-400">
               {openedAt

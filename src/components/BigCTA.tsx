@@ -13,10 +13,10 @@ type Props = {
 export default function BigCTA({ title, subtitle, showFacebook = false }: Props) {
   const { t } = useLanguage();
   const waMsg = t(
-    'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।',
-    'Hello, I want a website for my shop.',
+    'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
+    'Hello, I want a website for my brand.',
   );
-  const shownTitle = title ?? t('আপনার দোকানের ওয়েবসাইট আজই শুরু করুন', 'Start your shop website today');
+  const shownTitle = title ?? t('আপনার ব্র্যান্ডকে ইন্টারনেটে নিয়ে যান আজই', 'Bring your brand onto the internet today');
   const shownSubtitle = subtitle ?? t('আমাদের করা ওয়েবসাইটগুলো দেখুন।', 'See the websites we have made.');
   return (
     <section className="py-20 md:py-24">

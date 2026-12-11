@@ -32,8 +32,8 @@ export default function Header() {
   const wasOpenRef = useRef(false);
   const { t } = useLanguage();
   const waMsg = t(
-    'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।',
-    'Hello, I want a website for my shop.',
+    'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
+    'Hello, I want a website for my brand.',
   );
 
   useEffect(() => {
