@@ -4,6 +4,7 @@ import { MessageCircle, BadgeCheck, Smartphone, ArrowRight, Sparkles, Eye, Globe
 import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
 import RealSitesStrip from '@/components/RealSitesStrip';
+import RollingWebsites from '@/components/RollingWebsites';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
 import { waLink } from '@/constants';
@@ -90,6 +91,16 @@ export default function Home() {
           className="absolute inset-0 h-full w-full object-cover brightness-95"
         />
         <video
+          ref={(el) => {
+            if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              el.muted = true;
+              el.play().catch(() => undefined);
+            }
+          }}
+          onCanPlay={(e) => {
+            e.currentTarget.muted = true;
+            e.currentTarget.play().catch(() => undefined);
+          }}
           className="absolute inset-0 h-full w-full object-cover brightness-95 motion-reduce:hidden"
           poster="/hero-video-poster.jpg"
           autoPlay
@@ -97,6 +108,7 @@ export default function Home() {
           loop
           playsInline
           preload="auto"
+          disablePictureInPicture
           aria-hidden="true"
         >
           <source media="(max-width: 767px)" src="/hero-video-mobile.mp4" type="video/mp4" />
@@ -271,6 +283,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Rolling websites, right after the showcase. */}
+      <RollingWebsites />
 
       {/* ================= REAL SITES STRIP (B96) ================= */}
       <RealSitesStrip />
