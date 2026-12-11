@@ -34,8 +34,8 @@ const STATS = [
   { value: 5, bn: 'টি লাইভ ডেমো তৈরি', en: 'live demos made' },
 ];
 
-const HERO_MAIN = DEMOS.find((d) => d.name === 'Kacchi Adda') ?? DEMOS[0];
-const HERO_SIDE = ['Shuffle Labs', 'Canvasly']
+const HERO_MAIN = DEMOS.find((d) => d.name === 'FizzHouse') ?? DEMOS[0];
+const HERO_SIDE = ['Kacchi Adda', 'Alpona Beauty Parlour']
   .map((name) => DEMOS.find((d) => d.name === name))
   .filter((d): d is NonNullable<typeof d> => Boolean(d));
 
@@ -73,18 +73,65 @@ export default function Home() {
 
   return (
     <>
-      {/* ================= HERO ================= */}
-      {/* Futuristic dark hero. First screen must say what Shafol does:
-          builds websites for small businesses, shown live first. The motto
-          stays prominent under the CTAs, no longer the only message.
-          Background is pure CSS (grid, glow orbs, circuit lines), far
-          lighter than the old hero video. Product shown in browser
-          frames using real demo thumbnails. */}
+      {/* ================= HERO (restored) ================= */}
+      {/* Previous hero, restored on top per user instruction: full-screen
+          abstract hero video (no humans, muted, no audio), dimmed
+          brightness-95, motto as the H1 in exactly two lines, Baloo Da 2
+          ExtraBold via font-hero, plain colours with drop-shadow only.
+          Never background-clip:text or text-stroke on Bengali, it breaks
+          combining marks. English motto capped at 52px on desktop in
+          index.css. Reduced motion: poster still, no video. */}
+      <section className="relative flex overflow-hidden bg-navy-950 text-white" style={{ minHeight: '100svh' }}>
+        <img
+          src="/hero-video-poster.jpg"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover brightness-95"
+        />
+        <video
+          className="absolute inset-0 h-full w-full object-cover brightness-95 motion-reduce:hidden"
+          poster="/hero-video-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source media="(max-width: 767px)" src="/hero-video-mobile.mp4" type="video/mp4" />
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#040D1C] to-transparent"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-5 pb-24 pt-32 text-center lg:px-8">
+          <h1 className="font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.3] [filter:drop-shadow(0_4px_28px_rgba(0,25,47,0.55))]">
+            <span className="block text-white/90">{t('তুমি সফল হলে,', 'If you succeed,')}</span>
+            <span className="block text-cyan-200/85">{t('সফল হবে বাংলাদেশ', 'Bangladesh will succeed')}</span>
+          </h1>
+          <a
+            href="#showcase"
+            aria-label={t('নিচে আমাদের কাজ দেখুন', 'Scroll down to see our work')}
+            className="mt-14 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/25 bg-white/5 text-cyan-100 backdrop-blur transition hover:border-aqua-400/60 hover:bg-aqua-400/10 active:scale-[0.97]"
+          >
+            <ArrowRight size={22} className="rotate-90" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      {/* ================= SHOWCASE ================= */}
+      {/* Futuristic showcase below the restored hero: says what Shafol
+          does, builds websites for small businesses, shown live first,
+          and shows the product in browser frames using real demo
+          thumbnails. Background is pure CSS (grid, glow orbs, circuit
+          lines). */}
       <section
         ref={heroRef}
         onMouseMove={onHeroMove}
-        className="hero-future relative overflow-hidden bg-[#040D1C] pb-16 pt-28 text-white md:pb-24 md:pt-36"
-        style={{ minHeight: '100svh' }}
+        id="showcase"
+        className="hero-future relative overflow-hidden bg-[#040D1C] pb-20 pt-16 text-white md:pb-28 md:pt-24"
       >
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-orb hero-orb-a" aria-hidden="true" />
@@ -111,10 +158,10 @@ export default function Home() {
               {t('সফল Shafol, ওয়েবসাইট বানানোর কোম্পানি', 'Shafol, a website building company')}
             </p>
 
-            <h1 className="font-hero hero-rise hero-rise-1 mt-7 text-[clamp(2.35rem,7.2vw,4.9rem)] font-extrabold leading-[1.28] [filter:drop-shadow(0_4px_28px_rgba(0,180,216,0.35))]">
+            <h2 className="font-hero hero-rise hero-rise-1 mt-7 text-[clamp(2.35rem,7.2vw,4.9rem)] font-extrabold leading-[1.28] [filter:drop-shadow(0_4px_28px_rgba(0,180,216,0.35))]">
               <span className="block text-white">{t('ছোট ব্যবসার ওয়েবসাইট', 'Websites for small businesses,')}</span>
               <span className="block text-cyan-300">{t('বানিয়ে লাইভ দেখাই আগে', 'built and shown live first')}</span>
-            </h1>
+            </h2>
 
             <p className="hero-rise hero-rise-2 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-200/90 lg:mx-0 md:text-xl">
               {t(
@@ -184,7 +231,7 @@ export default function Home() {
               <img
                 src={HERO_MAIN.shot}
                 alt={t(HERO_MAIN.shotAltBn, HERO_MAIN.shotAltEn)}
-                fetchPriority="high"
+                loading="lazy"
                 className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
               />
               <span className="absolute bottom-4 left-4 rounded-full border border-white/25 bg-navy-950/70 px-4 py-2 text-sm font-bold text-white backdrop-blur">
