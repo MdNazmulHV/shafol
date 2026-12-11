@@ -19,13 +19,13 @@ function RollCard({ demo, duplicate }: { demo: Demo; duplicate?: boolean }) {
       aria-hidden={duplicate || undefined}
       tabIndex={duplicate ? -1 : undefined}
       aria-label={duplicate ? undefined : t(demo.shotAltBn, demo.shotAltEn)}
-      className="roll-card group block w-[280px] shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-navy-900 shadow-[0_18px_44px_rgba(0,0,0,0.45),0_0_28px_rgba(0,180,216,0.14)] transition duration-300 hover:-translate-y-1.5 hover:border-aqua-400/60 sm:w-[340px]"
+      className="roll-card group block w-[280px] shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_40px_rgba(10,25,47,0.10)] transition duration-300 hover:-translate-y-1.5 hover:border-aqua-400/60 dark:border-white/10 dark:bg-navy-900 sm:w-[340px]"
     >
-      <span className="flex items-center gap-1.5 border-b border-white/10 bg-white/5 px-3.5 py-2.5">
+      <span className="flex items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-navy-950">
         <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FF5F57]" />
         <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FEBC2E]" />
         <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#28C840]" />
-        <span className="ml-1.5 flex-1 truncate rounded-md bg-white/10 px-2.5 py-1 text-center font-mono text-[11px] font-medium text-cyan-100/85">
+        <span className="ml-1.5 flex-1 truncate rounded-md bg-white px-2.5 py-1 text-center font-mono text-[11px] font-medium text-navy-900/70 dark:bg-navy-900 dark:text-slate-300">
           {hostOf(demo.url)}
         </span>
       </span>
@@ -36,8 +36,8 @@ function RollCard({ demo, duplicate }: { demo: Demo; duplicate?: boolean }) {
         className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
       />
       <span className="flex items-baseline justify-between gap-3 px-4 py-3">
-        <span className="truncate text-sm font-bold text-white">{demo.name}</span>
-        <span className="shrink-0 truncate text-xs font-semibold text-cyan-200/80">
+        <span className="truncate text-sm font-bold text-navy-900 dark:text-white">{demo.name}</span>
+        <span className="shrink-0 truncate text-xs font-semibold text-aqua-700 dark:text-cyan-200/80">
           {t(demo.typeBn, demo.typeEn)}
         </span>
       </span>
@@ -67,20 +67,24 @@ export default function RollingWebsites() {
   const rowB = DEMOS.slice(half);
 
   return (
-    <section className="hero-future relative overflow-hidden bg-[#040D1C] py-16 text-white md:py-24">
-      <div className="hero-grid" aria-hidden="true" />
-      <div className="hero-orb hero-orb-a" aria-hidden="true" />
-      <div className="hero-orb hero-orb-b" aria-hidden="true" />
+    <section id="rolling-websites" className="relative overflow-hidden bg-white py-16 text-navy-900 transition-colors dark:bg-navy-950 dark:text-white md:py-24">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.14), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
       <div className="relative mx-auto max-w-7xl px-5 text-center lg:px-8">
-        <p className="inline-flex items-center gap-2.5 rounded-full border border-aqua-400/40 bg-aqua-400/10 px-4 py-2 text-sm font-bold text-cyan-200 shadow-[0_0_24px_rgba(0,180,216,0.25)] backdrop-blur">
-          <span className="hero-pulse-dot" aria-hidden="true" />
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-aqua-200 bg-aqua-50 px-4 py-2 text-sm font-bold text-aqua-700 dark:border-aqua-400/40 dark:bg-aqua-400/10 dark:text-cyan-200">
+          <span className="h-2.5 w-2.5 rounded-full bg-aqua-400 motion-safe:animate-pulse" aria-hidden="true" />
           {t('আমাদের বানানো ওয়েবসাইট', 'Websites we build')}
         </p>
-        <h2 className="font-hero mx-auto mt-6 max-w-4xl text-[clamp(1.9rem,5.5vw,3.6rem)] font-extrabold leading-[1.3] [filter:drop-shadow(0_4px_24px_rgba(0,180,216,0.35))]">
-          <span className="block text-white">{t('এখান থেকে একের পর এক', 'Websites rolling out,')}</span>
-          <span className="block text-cyan-300">{t('ওয়েবসাইট বের হচ্ছে', 'one after another')}</span>
+        <h2 className="font-hero mx-auto mt-6 max-w-4xl text-[clamp(1.9rem,5.5vw,3.6rem)] font-extrabold leading-[1.3]">
+          <span className="block text-navy-900 dark:text-white">{t('এখান থেকে একের পর এক', 'Websites rolling out,')}</span>
+          <span className="block text-aqua-600 dark:text-cyan-300">{t('ওয়েবসাইট বের হচ্ছে', 'one after another')}</span>
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-200/90">
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
           {t(
             'প্রতিটি কার্ডই একটি আসল লাইভ ওয়েবসাইট। যেকোনো একটিতে ক্লিক করে নিজে ঘুরে দেখুন, এমন ওয়েবসাইটই আমরা আপনার ব্যবসার জন্য বানাই।',
             'Every card is a real live website. Click any one and look around yourself, this is the kind of website we build for your business.',
