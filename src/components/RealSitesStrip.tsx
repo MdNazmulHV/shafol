@@ -67,15 +67,7 @@ export default function RealSitesStrip() {
     <section className="border-b border-slate-200 bg-slate-50 py-12 dark:border-white/10 dark:bg-navy-950">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="text-2xl font-bold text-navy-900 dark:text-white md:text-3xl">
-                {t('আসল সাইট আর লাইভ ডেমো', 'Real sites and live demos')}
-              </h2>
-              <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
-                {t('১টি আসল সাইট + ২৭টি লাইভ ডেমো', '1 real site + 27 live demos')}
-              </p>
-            </div>
+          <div className="flex flex-wrap items-end justify-end gap-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"

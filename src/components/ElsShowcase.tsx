@@ -39,9 +39,6 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                 />
               </picture>
             </BrowserMockup>
-            <p className="mt-3 text-center text-xs text-navy-900/70 dark:text-slate-400">
-              {t('স্ক্রিনশট: ৭ ডিসেম্বর ২০২৬', 'Screenshot: 7 December 2026')}
-            </p>
           </div>
 
           {/* Text */}
