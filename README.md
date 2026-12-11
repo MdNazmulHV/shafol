@@ -1,5 +1,5 @@
 # সফল Shafol — ওয়েবসাইট
-![Stars](https://img.shields.io/github/stars/MdNazmulHV/shafol) ![Last commit](https://img.shields.io/github/last-commit/MdNazmulHV/shafol)
+![Stars](https://img.shields.io/github/stars/MdNazmulHV/shafol-web) ![Last commit](https://img.shields.io/github/last-commit/MdNazmulHV/shafol-web)
 
 ![Shafol preview](docs/preview.png)
 
@@ -13,8 +13,8 @@
 
 ```bash
 # 1. VS Code খুলে Terminal > New Terminal
-git clone https://github.com/MdNazmulHV/shafol.git
-cd shafol
+git clone https://github.com/MdNazmulHV/shafol-web.git
+cd shafol-web
 
 # 2. প্যাকেজ ইনস্টল (প্রথমবার একবারই)
 npm install
@@ -22,7 +22,7 @@ npm install
 # 3. ফর্মের জন্য Supabase চাবি বসানো
 cp .env.example .env
 # .env ফাইলটা খুলে VITE_SUPABASE_ANON_KEY-এর জায়গায় আসল চাবিটা বসাও
-# চাবিটা পাবা: https://vercel.com/md-nazmul-hasan-bhuiyan-s-projects/shafol/settings/environment-variables
+# চাবিটা পাবা: https://vercel.com/md-nazmul-hasan-bhuiyan-s-projects/shafol-web/settings/environment-variables
 # (VITE_SUPABASE_ANON_KEY লাইনের চোখের আইকনে ক্লিক করলেই দেখা যাবে)
 ```
 
@@ -59,9 +59,3 @@ VS Code-এ ফাইল বদলালেই ব্রাউজারে স�
 - কোনো AI-slop না: ভারী অ্যানিমেশন, পার্টিকল, ফ্লিপ কার্ড নিষেধ
 - দাম বদলাতে হলে `src/pages/Pricing.tsx` আর `src/pages/Home.tsx`-এর দামের অংশ বদলাও
 - ফোন/WhatsApp/Facebook বদলাতে হলে শুধু `src/constants.ts` বদলালেই পুরো সাইটে বদলে যাবে
-
-## Deployment
-
-Live site: https://shafol.dpdns.org
-Deployed with Vercel from the main branch.
-Auto-deploy verified from main branch.
