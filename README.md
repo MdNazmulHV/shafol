@@ -10,7 +10,7 @@
 
 ```bash
 # 1. VS Code খুলে Terminal > New Terminal
-git clone https://github.com/mdnazmulhv-xirus/shafol-web.git
+git clone https://github.com/MdNazmulHV/shafol-web.git
 cd shafol-web
 
 # 2. প্যাকেজ ইনস্টল (প্রথমবার একবারই)
