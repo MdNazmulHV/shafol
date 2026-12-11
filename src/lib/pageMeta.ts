@@ -7,12 +7,12 @@ export type PageMeta = { title: string; desc: string };
 const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/': {
     bn: {
-      title: 'সফল Shafol, অদৃশ্য ব্র্যান্ড, এবার ইন্টারনেটে।',
-      desc: 'সফল Shafol, অদৃশ্য ব্র্যান্ড, এবার ইন্টারনেটে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই, আমাদের করা ওয়েবসাইটগুলো দেখুন।',
+      title: 'সফল Shafol | Personal Portfolio ও Professional Website, বাংলাদেশ',
+      desc: 'সফল Shafol একটি Website Design ও Development Studio। বাংলাদেশে Personal Portfolio, Professional Website, Business ও Organization Website তৈরি করি। তুমি সফল হলে, সফল হবে বাংলাদেশ।',
     },
     en: {
-      title: 'Shafol, Invisible brands, now on the internet.',
-      desc: 'Shafol, Invisible brands, now on the internet. For those with no presence on the internet, only for them. We build websites. See the websites we have made.',
+      title: 'Shafol | Personal Portfolio and Professional Websites in Bangladesh',
+      desc: 'Shafol is a Website Design and Development Studio in Bangladesh. Personal portfolio websites, professional websites, business and organization websites. Your Work Deserves a Website.',
     },
   },
   '/services': {
