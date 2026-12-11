@@ -5,16 +5,16 @@
 
 ## What Shafol does
 
-- Builds a website for a shop or small business, with the shop name, address, phone number and product list in one place.
-- Adds WhatsApp ordering, so a customer can message the shop straight from the website.
+- Builds a website for a brand or small business, with the brand name, address, phone number and product list in one place.
+- Adds WhatsApp ordering, so a customer can message the brand straight from the website.
 - Takes and arranges product photos and the product list.
-- Adds the shop to Google Maps.
+- Adds the business to Google Maps.
 - Arranges domain and hosting, and renews them.
 - Monthly care: keeps products, prices and photos updated month by month.
 
 ## How it works
 
-1. The shop owner messages Shafol on WhatsApp.
+1. The business owner messages Shafol on WhatsApp.
 2. They talk through the business and agree the design and price on WhatsApp.
 3. Shafol builds the website.
 
@@ -30,14 +30,14 @@
 - Home: https://shafolbd.vercel.app/ - What Shafol does, and the real websites it built.
 - Services: https://shafolbd.vercel.app/services - The six services: Website, WhatsApp Order, Photos and Product List, Google Map, Domain and Hosting, Monthly Care.
 - Pricing: https://shafolbd.vercel.app/pricing - The three packages and what each includes.
-- Enquiry: https://shafolbd.vercel.app/enquiry - The form to ask for a website (shop name, owner name, phone, shop type, what is sold).
+- Enquiry: https://shafolbd.vercel.app/enquiry - The form to ask for a website (brand name, owner name, phone, business type, what is sold).
 - Work: https://shafolbd.vercel.app/work - One real site and five live demos, all samples of Shafol's work.
 - About: https://shafolbd.vercel.app/about - Why Shafol began, the founder, and the three promises.
-- FAQ: https://shafolbd.vercel.app/faq - Answers to the questions shopkeepers ask most.
+- FAQ: https://shafolbd.vercel.app/faq - Answers to the questions business owners ask most.
 - Contact: https://shafolbd.vercel.app/contact - WhatsApp, Facebook, place and hours.
 - Privacy: https://shafolbd.vercel.app/privacy - What information is collected and how it is used.
 - Terms: https://shafolbd.vercel.app/terms - Terms of taking the service.
-- Tools: https://shafolbd.vercel.app/tools - Two free tools for shops: a Google checker that teaches the visitor how to tell if their business is on Google, and a Bengali business-name idea tool. Both run in the browser, no information is sent anywhere.
+- Tools: https://shafolbd.vercel.app/tools - Two free tools for brands: a Google checker that teaches the visitor how to tell if their business is on Google, and a Bengali business-name idea tool. Both run in the browser, no information is sent anywhere.
 
 ## Real work
 
