@@ -7,12 +7,12 @@ export type PageMeta = { title: string; desc: string };
 const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/': {
     bn: {
-      title: 'সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে।',
-      desc: 'সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই, আমাদের করা ওয়েবসাইটগুলো দেখুন।',
+      title: 'সফল Shafol, অদৃশ্য ব্র্যান্ড, এবার ইন্টারনেটে।',
+      desc: 'সফল Shafol, অদৃশ্য ব্র্যান্ড, এবার ইন্টারনেটে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই, আমাদের করা ওয়েবসাইটগুলো দেখুন।',
     },
     en: {
-      title: 'Shafol, Invisible shops, now online.',
-      desc: 'Shafol, Invisible shops, now online. For those with no presence on the internet, only for them. We build websites. See the websites we have made.',
+      title: 'Shafol, Invisible brands, now on the internet.',
+      desc: 'Shafol, Invisible brands, now on the internet. For those with no presence on the internet, only for them. We build websites. See the websites we have made.',
     },
   },
   '/services': {
@@ -38,11 +38,11 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/enquiry': {
     bn: {
       title: 'ওয়েবসাইট বানাতে চান? | সফল Shafol',
-      desc: 'আপনার দোকানের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।',
+      desc: 'আপনার ব্র্যান্ডের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।',
     },
     en: {
       title: 'Want a website built? | Shafol',
-      desc: 'Write about your shop, and we will talk on WhatsApp.',
+      desc: 'Write about your brand, and we will talk on WhatsApp.',
     },
   },
   '/work': {
@@ -58,11 +58,11 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/about': {
     bn: {
       title: 'আমাদের কথা | সফল Shafol',
-      desc: 'টাঙ্গাইলের প্রতিটি দোকান অনলাইনে পাওয়া যাক, এটাই আমাদের স্বপ্ন।',
+      desc: 'টাঙ্গাইলের প্রতিটি ব্র্যান্ড অনলাইনে পাওয়া যাক, এটাই আমাদের স্বপ্ন।',
     },
     en: {
       title: 'About Us | Shafol',
-      desc: 'Every shop in Tangail should be found online, that is our dream.',
+      desc: 'Every brand in Tangail should be found online, that is our dream.',
     },
   },
   '/faq': {
@@ -108,11 +108,11 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/tools': {
     bn: {
       title: 'ফ্রি টুলস | সফল Shafol',
-      desc: 'দোকানের জন্য দুটি ছোট টুল, কোনো তথ্য কোথাও পাঠানো হয় না।',
+      desc: 'ব্র্যান্ডের জন্য দুটি ছোট টুল, কোনো তথ্য কোথাও পাঠানো হয় না।',
     },
     en: {
       title: 'Free Tools | Shafol',
-      desc: 'Two small tools for your shop, no information is sent anywhere.',
+      desc: 'Two small tools for your brand, no information is sent anywhere.',
     },
   },
 };
