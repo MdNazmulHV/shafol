@@ -1,4 +1,5 @@
 # সফল Shafol — ওয়েবসাইট
+![Stars](https://img.shields.io/github/stars/MdNazmulHV/shafol-web) ![Last commit](https://img.shields.io/github/last-commit/MdNazmulHV/shafol-web)
 
 টাঙ্গাইলের যে দোকানের ওয়েবসাইট নেই, তাকে অনলাইনে আনা — আগে ফ্রি ডেমো, পছন্দ হলে তবেই টাকা।
 
