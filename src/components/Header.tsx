@@ -12,13 +12,13 @@ const DESKTOP_NAV = [
   { to: '/services', bn: 'সেবা', en: 'Services' },
   { to: '/pricing', bn: 'প্যাকেজ', en: 'Pricing' },
   { to: '/work', bn: 'কাজ', en: 'Work' },
+  { to: '/about', bn: 'সম্পর্কে', en: 'About' },
   { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
 ];
 
 const NAV = [
   ...DESKTOP_NAV,
   { to: '/enquiry', bn: 'ওয়েবসাইট বানাতে চান?', en: 'Want a website?' },
-  { to: '/about', bn: 'আমাদের কথা', en: 'About Us' },
   { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
   { to: '/tools', bn: 'টুলস', en: 'Tools' },
 ];
@@ -93,18 +93,18 @@ export default function Header() {
           : 'bg-white dark:bg-navy-950'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[72px] lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[72px] lg:px-6 xl:px-10">
         <Link to="/" aria-label={t('সফল হোম', 'Shafol home')} className="transition active:scale-[0.97]">
           <Logo size={40} />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label={t('প্রধান মেনু', 'Main menu')}>
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label={t('প্রধান মেনু', 'Main menu')}>
           {DESKTOP_NAV.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               className={({ isActive }) =>
-                `whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
+                `whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold transition-all duration-200 xl:px-3.5 ${
                   isActive
                     ? 'bg-aqua-50 font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
                     : 'text-navy-900/70 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
