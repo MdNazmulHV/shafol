@@ -290,3 +290,38 @@ section {
 .shot-zoom:hover img {
   transform: scale(1.04);
 }
+
+/* Phase 1 hero: faint aqua blueprint grid on white, futuristic detail
+   without a dark theme or decorative objects. Grid lines only. */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(0, 180, 216, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.dark .hero-grid {
+  background-image:
+    linear-gradient(rgba(0, 180, 216, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.1) 1px, transparent 1px);
+}
+
+/* Showcase category switch: the new preview fades and rises a few
+   pixels. Transform and opacity only. */
+@keyframes hero-showcase-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-showcase-in {
+  animation: hero-showcase-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-showcase-in {
+    animation: none;
+  }
+}
