@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, BadgeCheck, Smartphone, ArrowRight, Pause, Play } from 'lucide-react';
-import CountUp from '@/components/CountUp';
 import SectionHeading from '@/components/SectionHeading';
 import DemoSamples from '@/components/DemoSamples';
 import RealSitesStrip from '@/components/RealSitesStrip';
@@ -142,15 +141,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= MOTTO STRIP ================= */}
-      <section className="bg-aqua-400 px-5 py-6 text-center md:py-8">
-        <Reveal direction="none">
-          <p className="font-display text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
-            {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
-          </p>
-        </Reveal>
-      </section>
-
       {/* ================= REAL SITES STRIP (B96) ================= */}
       <RealSitesStrip />
 
@@ -168,50 +158,11 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* ================= ০১ · THE PROBLEM ================= */}
-      <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
-        <div className="mx-auto max-w-4xl px-5 text-center">
-          <SectionHeading
-            eyebrow={t('০১', '01')}
-            title={t('আমরা যাচাই করা ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই', 'Of the 300 businesses we checked, 249 have no website at all')}
-            subtitle={t('টাঙ্গাইলের দোকানগুলো ভালো চলে, কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর দোকানে যায়।', "Tangail's shops do good business, but you cannot find them on Google. Today customers look online first, then visit the shop.")}
-          />
-          <Reveal delay={250}>
-            <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
-              <div>
-                <div className="font-display text-6xl font-bold text-aqua-600 md:text-8xl">
-                  <CountUp end={249} />
-                </div>
-                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t('ওয়েবসাইট নেই', 'No website')}</p>
-              </div>
-              <div className="pb-8 text-4xl font-bold text-navy-900/25 dark:text-white/25 md:text-6xl">/</div>
-              <div>
-                <div className="font-display text-6xl font-bold text-navy-900/70 dark:text-white/70 md:text-8xl">
-                  <CountUp end={300} />
-                </div>
-                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t('ব্যবসা যাচাই করেছি', 'Businesses checked')}</p>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={400}>
-            <div className="mx-auto mt-12 h-4 max-w-xl overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-              <div
-                className="h-full rounded-full bg-aqua-400"
-                style={{ width: `${(249 / 300) * 100}%` }}
-              />
-            </div>
-            <p className="mt-3 text-sm text-navy-900/70 dark:text-slate-400">
-              {t(`অর্থাৎ প্রতি ${num(100)}টি দোকানের মধ্যে ${num(83)}টি অনলাইনে খুঁজে পাওয়া যায় না`, `That means ${num(83)} out of every ${num(100)} shops cannot be found online`)}
-            </p>
-          </Reveal>
-        </div>
-      </section>
 
-      {/* ================= ০২ · HOW IT WORKS ================= */}
+      {/* ================= HOW IT WORKS ================= */}
       <section className="bg-slate-50 py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
-            eyebrow={t('০২', '02')}
             title={t('মাত্র ৩টি ধাপ, সহজ কথায়', 'Just 3 steps, in simple words')}
             subtitle={t('কোনো ঝামেলা নেই, কোনো টেকনিক্যাল কথা নেই। আমরা সব কাজ করব, আপনি শুধু দেখে বলবেন।', 'No hassle, no technical talk. We do all the work, you just look and tell us.')}
           />
@@ -235,14 +186,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= ০৩ · DEMO SAMPLES ================= */}
-      <DemoSamples siteName={previewName} eyebrow={t('০৩', '03')} />
+      {/* ================= DEMO SAMPLES ================= */}
+      <DemoSamples siteName={previewName} />
 
-      {/* ================= ০৪ · PRICING TEASER ================= */}
+      {/* ================= PRICING TEASER ================= */}
       <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
-            eyebrow={t('০৪', '04')}
             title={t('সবচেয়ে সাশ্রয়ী প্যাকেজ থেকে শুরু', 'Starting from the most affordable package')}
             subtitle={t('একবারের খরচ, সারা বছরের সুবিধা। বিস্তারিত প্যাকেজ পেজে আছে।', 'A one-time cost, with benefits all year. Full details are on the Pricing page.')}
           />
