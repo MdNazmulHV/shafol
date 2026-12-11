@@ -1,4 +1,16 @@
+import { Link } from 'react-router-dom';
 import { DEMOS, type Demo } from '@/lib/demos';
+
+// The one real live site, shown first so visitors see real work before demos.
+const ELS_SITE: Demo = {
+  name: 'English Language Society',
+  typeBn: 'আসল লাইভ সাইট',
+  typeEn: 'Real live site',
+  url: 'https://elsmbstu.qzz.io',
+  shot: '/els-homepage.jpg',
+  shotAltBn: 'English Language Society-র আসল লাইভ ওয়েবসাইট',
+  shotAltEn: 'The real live English Language Society website',
+};
 import { useLanguage } from '@/hooks/useLanguage';
 
 function hostOf(url: string) {
@@ -63,7 +75,7 @@ function RollRow({ demos, reverse }: { demos: Demo[]; reverse?: boolean }) {
 export default function RollingWebsites() {
   const { t } = useLanguage();
   const half = Math.ceil(DEMOS.length / 2);
-  const rowA = DEMOS.slice(0, half);
+  const rowA = [ELS_SITE, ...DEMOS.slice(0, half)];
   const rowB = DEMOS.slice(half);
 
   return (
@@ -76,18 +88,14 @@ export default function RollingWebsites() {
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-5 text-center lg:px-8">
-        <p className="inline-flex items-center gap-2.5 rounded-full border border-aqua-200 bg-aqua-50 px-4 py-2 text-sm font-bold text-aqua-700 dark:border-aqua-400/40 dark:bg-aqua-400/10 dark:text-cyan-200">
-          <span className="h-2.5 w-2.5 rounded-full bg-aqua-400 motion-safe:animate-pulse" aria-hidden="true" />
-          {t('আমাদের বানানো ওয়েবসাইট', 'Websites we build')}
-        </p>
-        <h2 className="font-hero mx-auto mt-6 max-w-4xl text-[clamp(1.9rem,5.5vw,3.6rem)] font-extrabold leading-[1.3]">
+        <h2 className="font-hero mx-auto max-w-4xl text-[clamp(1.9rem,5.5vw,3.6rem)] font-extrabold leading-[1.3]">
           <span className="block text-navy-900 dark:text-white">{t('এখান থেকে একের পর এক', 'Websites rolling out,')}</span>
           <span className="block text-aqua-600 dark:text-cyan-300">{t('ওয়েবসাইট বের হচ্ছে', 'one after another')}</span>
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
           {t(
-            'প্রতিটি কার্ডই একটি আসল লাইভ ওয়েবসাইট। যেকোনো একটিতে ক্লিক করে নিজে ঘুরে দেখুন, এমন ওয়েবসাইটই আমরা আপনার ব্যবসার জন্য বানাই।',
-            'Every card is a real live website. Click any one and look around yourself, this is the kind of website we build for your business.',
+            'প্রথম কার্ডটি আসল লাইভ সাইট, বাকিগুলো ডেমো। যেকোনো কার্ডে ক্লিক করে নিজে ঘুরে দেখুন।',
+            'The first card is a real live site, the rest are demos. Click any card and look around yourself.',
           )}
         </p>
       </div>
@@ -96,6 +104,11 @@ export default function RollingWebsites() {
         <div className="hidden sm:block">
           <RollRow demos={rowB} reverse />
         </div>
+      </div>
+      <div className="relative mt-10 text-center">
+        <Link to="/work" className="btn-outline inline-block rounded-2xl px-8 py-3.5 text-lg font-semibold">
+          {t('সব কাজ দেখুন →', 'See all work →')}
+        </Link>
       </div>
     </section>
   );
