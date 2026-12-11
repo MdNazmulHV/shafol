@@ -20,8 +20,8 @@ export default function Contact() {
   }, [status]);
   const { t } = useLanguage();
   const waMsg = t(
-    'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।',
-    'Hello, I want a website for my shop.',
+    'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
+    'Hello, I want a website for my brand.',
   );
 
   const handleSubmit = async (e: FormEvent) => {
@@ -78,7 +78,7 @@ export default function Contact() {
                   </div>
                   <p className="mt-4 text-xl font-bold text-[#075E54]">{WHATSAPP_DISPLAY}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
-                    {t('দোকানের নাম বললেই আমরা বাকিটা বুঝে নেব।', 'Tell us your shop name and we will understand the rest.')}
+                    {t('ব্র্যান্ডের নাম বললেই আমরা বাকিটা বুঝে নেব।', 'Tell us your brand name and we will understand the rest.')}
                   </p>
                 </a>
               </Reveal>
@@ -145,7 +145,7 @@ export default function Contact() {
 
               <Reveal delay={200}>
                 <div className="card-hover rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
-                  <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('দোকানের ওয়েবসাইট চান?', 'Want a website for your shop?')}</p>
+                  <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('ব্র্যান্ডের ওয়েবসাইট চান?', 'Want a website for your brand?')}</p>
                   <p className="mt-2 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                     {t('ফর্ম পূরণ না করেও সরাসরি WhatsApp-এ মেসেজ করতে পারেন।', 'You can message us on WhatsApp directly, without filling in the form.')}
                   </p>

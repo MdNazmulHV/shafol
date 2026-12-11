@@ -42,7 +42,7 @@ export default function Enquiry() {
   const { t } = useLanguage();
 
   // Success-panel WhatsApp message (B92): names the shop the visitor typed,
-  // so the chat opens with their shop named.
+  // so the chat opens with their brand named.
   const shopName = form.shop_name.trim();
   const successWaMsg = shopName
     ? t(
@@ -69,7 +69,7 @@ export default function Enquiry() {
     const owner = form.owner_name.trim();
     const phone = toAsciiDigits(form.phone.trim());
     if (!shop || !owner) {
-      setFieldError(t('দোকানের নাম আর আপনার নাম, দুটোই লিখুন।', 'Please write both the shop name and your name.'));
+      setFieldError(t('ব্র্যান্ডের নাম আর আপনার নাম, দুটোই লিখুন।', 'Please write both the brand name and your name.'));
       return;
     }
     if (!/^01[3-9][0-9]{8}$/.test(phone)) {
@@ -104,7 +104,7 @@ export default function Enquiry() {
           <SectionHeading
           as="h1"
             title={t('ওয়েবসাইট বানাতে চান?', 'Want a website built?')}
-            subtitle={t('আপনার দোকানের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।', 'Write about your shop, and we will talk on WhatsApp.')}
+            subtitle={t('আপনার ব্র্যান্ডের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।', 'Write about your brand, and we will talk on WhatsApp.')}
           />
 
           {/* Real website preview (v2: browser frame, real ELS site) */}
@@ -128,7 +128,7 @@ export default function Enquiry() {
                   />
                 </picture>
               </BrowserMockup>
-              <p className="mt-4 text-center text-sm font-semibold text-navy-900/70 dark:text-slate-300">{t('এমন দেখতে হবে আপনার দোকানের ওয়েবসাইট', 'Your shop website will look like this')}</p>
+              <p className="mt-4 text-center text-sm font-semibold text-navy-900/70 dark:text-slate-300">{t('এমন দেখতে হবে আপনার ব্র্যান্ডের ওয়েবসাইট', 'Your brand website will look like this')}</p>
             </div>
           </Reveal>
 
@@ -181,7 +181,7 @@ export default function Enquiry() {
                   onSubmit={handleSubmit}
                   className="relative rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
                 >
-                  <h3 className="text-2xl font-bold dark:text-white">{t('আপনার দোকানের কথা লিখুন', 'Write about your shop')}</h3>
+                  <h3 className="text-2xl font-bold dark:text-white">{t('আপনার ব্র্যান্ডের কথা লিখুন', 'Write about your brand')}</h3>
                   <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
                     {t('যতটুকু পারেন লিখুন, বাকিটা আমরা WhatsApp-এ জেনে নেব।', 'Write as much as you can, we will ask the rest on WhatsApp.')}
                   </p>
@@ -189,7 +189,7 @@ export default function Enquiry() {
                   <div className="mt-8 grid gap-5 sm:grid-cols-2">
                     <label className="block">
                       <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                        {t('দোকানের নাম', 'Shop name')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                        {t('ব্র্যান্ডের নাম', 'Brand name')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
                       </span>
                       <input
                         required
@@ -197,7 +197,7 @@ export default function Enquiry() {
                         maxLength={100}
                         value={form.shop_name}
                         onChange={set('shop_name')}
-                        placeholder={t('আপনার দোকানের নাম', 'Your shop name')}
+                        placeholder={t('আপনার ব্র্যান্ডের নাম', 'Your brand name')}
                         className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
                       />
                     </label>
@@ -234,7 +234,7 @@ export default function Enquiry() {
                     </label>
                     <label className="relative block">
                       <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                        {t('দোকানের ধরন', 'Shop type')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                        {t('ব্যবসার ধরন', 'Business type')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
                       </span>
                       <select
                         required

@@ -88,8 +88,8 @@ export default function Work() {
         </div>
       </section>
       <BigCTA
-        title={t('আপনার দোকানের ওয়েবসাইট বানাতে চান?', 'Want a website for your shop?')}
-        subtitle={t('দোকানের নাম বলুন, আমাদের করা ওয়েবসাইটগুলো দেখুন।', 'Tell us your shop name, and see the websites we have made.')}
+        title={t('আপনার ব্র্যান্ডের ওয়েবসাইট বানাতে চান?', 'Want a website for your brand?')}
+        subtitle={t('ব্র্যান্ডের নাম বলুন, আমাদের করা ওয়েবসাইটগুলো দেখুন।', 'Tell us your brand name, and see the websites we have made.')}
       />
     </>
   );

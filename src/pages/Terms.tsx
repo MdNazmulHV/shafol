@@ -15,11 +15,11 @@ type Section = {
 const SECTIONS: Section[] = [
   {
     bn: { title: 'সেবার পরিচিতি', body: [
-      'সফল টাঙ্গাইল, বাংলাদেশের দোকান ও ছোট ব্যবসার জন্য ওয়েবসাইট তৈরি করে। সেবার মধ্যে আছে: ওয়েবসাইট ডিজাইন ও তৈরি, পণ্যের তালিকা সাজানো, গুগল ম্যাপ সেটআপ, ডোমেইন-হোস্টিং ব্যবস্থা এবং মাসিক যত্ন (রক্ষণাবেক্ষণ)।',
+      'সফল টাঙ্গাইল, বাংলাদেশের ব্র্যান্ড ও ছোট ব্যবসার জন্য ওয়েবসাইট তৈরি করে। সেবার মধ্যে আছে: ওয়েবসাইট ডিজাইন ও তৈরি, পণ্যের তালিকা সাজানো, গুগল ম্যাপ সেটআপ, ডোমেইন-হোস্টিং ব্যবস্থা এবং মাসিক যত্ন (রক্ষণাবেক্ষণ)।',
       'এই ওয়েবসাইটের মাধ্যমে সেবা নেওয়ার আগে নিচের শর্তগুলো পড়ে নিন। ফর্ম পূরণ বা WhatsApp-এ কথা বললে শর্তগুলোতে সম্মতি ধরা হবে।',
     ] },
     en: { title: 'About the service', body: [
-      'Shafol builds websites for shops and small businesses in Tangail, Bangladesh. The service includes: website design and building, arranging the product list, Google Maps setup, domain-hosting arrangement and monthly care (maintenance).',
+      'Shafol builds websites for brands and small businesses in Tangail, Bangladesh. The service includes: website design and building, arranging the product list, Google Maps setup, domain-hosting arrangement and monthly care (maintenance).',
       'Before taking the service through this website, read the terms below. If you fill in a form or talk on WhatsApp, you agree to the terms.',
     ] },
   },

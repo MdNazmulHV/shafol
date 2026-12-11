@@ -13,13 +13,13 @@ import { useLanguage } from '@/hooks/useLanguage';
 const STEPS = [
   {
     icon: MessageCircle,
-    bn: { title: 'WhatsApp-এ জানান', desc: 'আপনার দোকানের নাম আর কী বিক্রি করেন, শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।' },
-    en: { title: 'Tell us on WhatsApp', desc: 'Just message your shop name and what you sell, to 01521-749687.' },
+    bn: { title: 'WhatsApp-এ জানান', desc: 'আপনার ব্র্যান্ডের নাম আর কী বিক্রি করেন, শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।' },
+    en: { title: 'Tell us on WhatsApp', desc: 'Just message your brand name and what you sell, to 01521-749687.' },
   },
   {
     icon: Smartphone,
-    bn: { title: 'কথা বলে ডিজাইন ঠিক করি', desc: 'দোকানের নাম, পণ্য আর পছন্দের রং জানান, আমরা একসাথে ডিজাইন ঠিক করব।' },
-    en: { title: 'We agree the design together', desc: 'Tell us the shop name, products and your favourite colours, and we will settle the design together.' },
+    bn: { title: 'কথা বলে ডিজাইন ঠিক করি', desc: 'ব্র্যান্ডের নাম, পণ্য আর পছন্দের রং জানান, আমরা একসাথে ডিজাইন ঠিক করব।' },
+    en: { title: 'We agree the design together', desc: 'Tell us the brand name, products and your favourite colours, and we will settle the design together.' },
   },
   {
     icon: BadgeCheck,
@@ -129,7 +129,7 @@ export default function Home() {
                 <ArrowRight size={22} />
               </Link>
               <a
-                href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
+                href={waLink(t('আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my brand.'))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2.5 rounded-2xl border-2 border-white/70 px-8 py-4 text-lg font-bold text-white transition hover:bg-white/10 active:scale-[0.97]"
@@ -174,7 +174,7 @@ export default function Home() {
           <SectionHeading
             eyebrow={t('০১', '01')}
             title={t('আমরা যাচাই করা ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই', 'Of the 300 businesses we checked, 249 have no website at all')}
-            subtitle={t('টাঙ্গাইলের দোকানগুলো ভালো চলে, কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর দোকানে যায়।', "Tangail's shops do good business, but you cannot find them on Google. Today customers look online first, then visit the shop.")}
+            subtitle={t('টাঙ্গাইলের ব্যবসাগুলো ভালো চলে, কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর কিনতে যায়। আমরা সেই ব্র্যান্ডগুলোকে ইন্টারনেটে নিয়ে যাই।', "Tangail's businesses do well, but you cannot find them on Google. Today customers look online first, then buy. We bring those brands onto the internet.")}
           />
           <Reveal delay={250}>
             <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
@@ -201,7 +201,7 @@ export default function Home() {
               />
             </div>
             <p className="mt-3 text-sm text-navy-900/70 dark:text-slate-400">
-              {t(`অর্থাৎ প্রতি ${num(100)}টি দোকানের মধ্যে ${num(83)}টি অনলাইনে খুঁজে পাওয়া যায় না`, `That means ${num(83)} out of every ${num(100)} shops cannot be found online`)}
+              {t(`অর্থাৎ প্রতি ${num(100)}টি ব্যবসার মধ্যে ${num(83)}টি অনলাইনে খুঁজে পাওয়া যায় না`, `That means ${num(83)} out of every ${num(100)} businesses cannot be found online`)}
             </p>
           </Reveal>
         </div>

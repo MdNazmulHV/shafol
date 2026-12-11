@@ -8,8 +8,8 @@ import { waLink } from '@/constants';
 const SERVICES = [
   {
     icon: Globe,
-    bn: { title: 'ওয়েবসাইট', short: 'আপনার দোকানের নিজের পেজ', detail: 'গুগলে খুঁজলেই আপনার দোকান পাওয়া যাবে। দোকানের নাম, ঠিকানা, ফোন নম্বর, পণ্যের তালিকা, সব এক জায়গায়। মোবাইলে সুন্দর দেখায়।', price: '৳৩,৯৯৯ থেকে' },
-    en: { title: 'Website', short: "Your shop's own page", detail: 'Google will find your shop. Shop name, address, phone number, product list, all in one place. Looks beautiful on mobile.', price: 'from Tk 3,999' },
+    bn: { title: 'ওয়েবসাইট', short: 'আপনার ব্র্যান্ডের নিজের পেজ', detail: 'গুগলে খুঁজলেই আপনার ব্র্যান্ড পাওয়া যাবে। ব্র্যান্ডের নাম, ঠিকানা, ফোন নম্বর, পণ্যের তালিকা, সব এক জায়গায়। মোবাইলে সুন্দর দেখায়।', price: '৳৩,৯৯৯ থেকে' },
+    en: { title: 'Website', short: "Your brand's own page", detail: 'Google will find your brand. Brand name, address, phone number, product list, all in one place. Looks beautiful on mobile.', price: 'from Tk 3,999' },
   },
   {
     icon: ShoppingBag,
@@ -23,13 +23,13 @@ const SERVICES = [
   },
   {
     icon: MapPin,
-    bn: { title: 'গুগল ম্যাপ', short: 'দোকান ম্যাপে খুঁজে পাওয়া যাবে', detail: 'গুগল ম্যাপে আপনার দোকানের লোকেশন যোগ করে দেব।', price: '৳৫০০ থেকে' },
-    en: { title: 'Google Map', short: 'Your shop found on the map', detail: 'We will add your shop location to Google Maps.', price: 'from Tk 500' },
+    bn: { title: 'গুগল ম্যাপ', short: 'ব্র্যান্ড ম্যাপে খুঁজে পাওয়া যাবে', detail: 'গুগল ম্যাপে আপনার ব্যবসার লোকেশন যোগ করে দেব।', price: '৳৫০০ থেকে' },
+    en: { title: 'Google Map', short: 'Your brand found on the map', detail: 'We will add your business location to Google Maps.', price: 'from Tk 500' },
   },
   {
     icon: Server,
-    bn: { title: 'ডোমেইন ও হোস্টিং', short: 'আপনার নিজের নামে ঠিকানা', detail: 'যেমন apnardokan.com, আপনার দোকানের নিজের ওয়েব ঠিকানা। সারা বছর চলবে, আমরাই সব রিনিউ করে রাখব। নামটা আপনারই থাকবে।', price: '৳১,২০০/বছর থেকে' },
-    en: { title: 'Domain & Hosting', short: 'An address in your own name', detail: "Like apnardokan.com, your shop's own web address. It runs all year, and we renew everything for you. The name stays yours.", price: 'from Tk 1,200/year' },
+    bn: { title: 'ডোমেইন ও হোস্টিং', short: 'আপনার নিজের নামে ঠিকানা', detail: 'যেমন apnarbrand.com, আপনার ব্র্যান্ডের নিজের ওয়েব ঠিকানা। সারা বছর চলবে, আমরাই সব রিনিউ করে রাখব। নামটা আপনারই থাকবে।', price: '৳১,২০০/বছর থেকে' },
+    en: { title: 'Domain & Hosting', short: 'An address in your own name', detail: "Like apnarbrand.com, your brand's own web address. It runs all year, and we renew everything for you. The name stays yours.", price: 'from Tk 1,200/year' },
   },
   {
     icon: HeartHandshake,
@@ -77,7 +77,7 @@ export default function Services() {
       </section>
       <BigCTA
         title={t('কোন সেবা আপনার দরকার বুঝতে পারছেন না?', 'Not sure which service you need?')}
-        subtitle={t('কোনো সমস্যা নেই। WhatsApp-এ আপনার দোকানের নাম বলুন, আমরা বুঝিয়ে বলব কোনটা আপনার জন্য ভালো।', 'No problem. Tell us your shop name on WhatsApp and we will explain which one is best for you.')}
+        subtitle={t('কোনো সমস্যা নেই। WhatsApp-এ আপনার ব্র্যান্ডের নাম বলুন, আমরা বুঝিয়ে বলব কোনটা আপনার জন্য ভালো।', 'No problem. Tell us your brand name on WhatsApp and we will explain which one is best for you.')}
       />
     </>
   );

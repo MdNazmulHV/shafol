@@ -12,10 +12,10 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
   {
     bn: {
       name: 'শুরু',
-      tagline: 'ছোট দোকানের জন্য, অনলাইনে পা রাখার প্রথম ধাপ',
+      tagline: 'ছোট ব্র্যান্ডের জন্য, অনলাইনে পা রাখার প্রথম ধাপ',
       features: [
         '১ পেজের সুন্দর ওয়েবসাইট',
-        'দোকানের নাম, ঠিকানা, ফোন নম্বর',
+        'ব্র্যান্ডের নাম, ঠিকানা, ফোন নম্বর',
         'পণ্যের তালিকা (১০টি পর্যন্ত)',
         'WhatsApp বাটন',
         'মোবাইলে পারফেক্ট দেখায়',
@@ -25,10 +25,10 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
     },
     en: {
       name: 'Starter',
-      tagline: 'For small shops, your first step online',
+      tagline: 'For small brands, your first step online',
       features: [
         'A beautiful 1-page website',
-        'Shop name, address, phone number',
+        'Brand name, address, phone number',
         'Product list (up to 10)',
         'WhatsApp button',
         'Looks perfect on mobile',
@@ -42,12 +42,12 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
   {
     bn: {
       name: 'জনপ্রিয়',
-      tagline: 'বেশিরভাগ দোকানের জন্য এটাই যথেষ্ট',
+      tagline: 'বেশিরভাগ ব্র্যান্ডের জন্য এটাই যথেষ্ট',
       features: [
         '৫ পেজের ওয়েবসাইট',
         'সব পণ্য ছবিসহ দাম দেখানো',
         'WhatsApp অর্ডার বাটন',
-        'গুগল ম্যাপে দোকানের লোকেশন',
+        'গুগল ম্যাপে ব্যবসার লোকেশন',
         'বিকাশ / নগদ পেমেন্ট তথ্য',
         'ডেলিভারি: ৩ দিনে',
         '৩ বার ফ্রি পরিবর্তন',
@@ -55,12 +55,12 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
     },
     en: {
       name: 'Popular',
-      tagline: 'Enough for most shops',
+      tagline: 'Enough for most brands',
       features: [
         '5-page website',
         'All products shown with photos and prices',
         'WhatsApp order button',
-        'Shop location on Google Maps',
+        'Business location on Google Maps',
         'bKash / Nagad payment info',
         'Delivery: in 3 days',
         '3 free changes',
@@ -72,7 +72,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
   {
     bn: {
       name: 'প্রিমিয়াম',
-      tagline: 'বড় দোকান, অনলাইনে পুরো দোকান চান যারা',
+      tagline: 'বড় ব্র্যান্ড, ইন্টারনেটে পুরো ব্র্যান্ড চান যারা',
       features: [
         'প্রয়োজনমতো যত পেজ দরকার',
         'সব পণ্য, ক্যাটাগরি অনুযায়ী সাজানো',
@@ -86,7 +86,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
     },
     en: {
       name: 'Premium',
-      tagline: 'For big shops that want the whole shop online',
+      tagline: 'For big brands that want the whole brand on the internet',
       features: [
         'As many pages as you need',
         'All products, arranged by category',
@@ -283,7 +283,7 @@ export default function Pricing() {
 
       <BigCTA
         title={t('কোন প্যাকেজ আপনার জন্য ঠিক আছে বুঝতে পারছেন না?', 'Not sure which package is right for you?')}
-        subtitle={t('দোকানের নাম WhatsApp-এ বলুন, আমরা দেখে বলব কোনটা আপনার জন্য সবচেয়ে ভালো।', 'Tell us your shop name on WhatsApp and we will tell you which one suits you best.')}
+        subtitle={t('ব্র্যান্ডের নাম WhatsApp-এ বলুন, আমরা দেখে বলব কোনটা আপনার জন্য সবচেয়ে ভালো।', 'Tell us your brand name on WhatsApp and we will tell you which one suits you best.')}
       />
     </>
   );

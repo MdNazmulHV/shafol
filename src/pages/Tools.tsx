@@ -65,7 +65,7 @@ export default function Tools() {
           <SectionHeading
             as="h1"
             title={t('ফ্রি টুলস', 'Free tools')}
-            subtitle={t('দোকানের জন্য দুটি ছোট টুল, কোনো তথ্য কোথাও পাঠানো হয় না।', 'Two small tools for your shop, no information is sent anywhere.')}
+            subtitle={t('ব্র্যান্ডের জন্য দুটি ছোট টুল, কোনো তথ্য কোথাও পাঠানো হয় না।', 'Two small tools for your brand, no information is sent anywhere.')}
           />
 
           {/* Google checker (B106) */}
@@ -81,14 +81,14 @@ export default function Tools() {
               </div>
               <p className="mt-4 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                 {t(
-                  'এই টুল নিজে কিছু যাচাই করে না। আপনার দোকানের নাম লিখুন, গুগল খুলবে, আর নিচের ধাপগুলো দেখে নিজেই বুঝবেন আপনার দোকান গুগলে আছে কিনা।',
-                  'This tool does not check anything itself. Type your shop name, Google will open, and the steps below will show you how to tell whether your shop is on Google.',
+                  'এই টুল নিজে কিছু যাচাই করে না। আপনার ব্র্যান্ডের নাম লিখুন, গুগল খুলবে, আর নিচের ধাপগুলো দেখে নিজেই বুঝবেন আপনার ব্র্যান্ড গুগলে আছে কিনা।',
+                  'This tool does not check anything itself. Type your brand name, Google will open, and the steps below will show you how to tell whether your brand is on Google.',
                 )}
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                    {t('দোকানের নাম', 'Shop name')}
+                    {t('ব্র্যান্ডের নাম', 'Brand name')}
                   </span>
                   <input
                     type="text"
@@ -144,19 +144,19 @@ export default function Tools() {
               <ol className="mt-8 space-y-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                 <li className="flex gap-3">
                   <span className="font-inter shrink-0 font-bold text-aqua-600 dark:text-aqua-300">1.</span>
-                  {t('দোকানের নাম লিখে উপরের বাটনে চাপুন, গুগল নতুন ট্যাবে খুলবে।', 'Type the shop name and press the button above, Google will open in a new tab.')}
+                  {t('ব্র্যান্ডের নাম লিখে উপরের বাটনে চাপুন, গুগল নতুন ট্যাবে খুলবে।', 'Type the brand name and press the button above, Google will open in a new tab.')}
                 </li>
                 <li className="flex gap-3">
                   <span className="font-inter shrink-0 font-bold text-aqua-600 dark:text-aqua-300">2.</span>
-                  {t('আপনার দোকানের নাম, ঠিকানা বা ফোন নম্বর দেখা গেলে আপনার দোকান গুগলে আছে।', 'If your shop name, address or phone number shows up, your shop is on Google.')}
+                  {t('আপনার ব্র্যান্ডের নাম, ঠিকানা বা ফোন নম্বর দেখা গেলে আপনার ব্র্যান্ড গুগলে আছে।', 'If your brand name, address or phone number shows up, your brand is on Google.')}
                 </li>
                 <li className="flex gap-3">
                   <span className="font-inter shrink-0 font-bold text-aqua-600 dark:text-aqua-300">3.</span>
-                  {t('কিছু না পাওয়া গেলে, বা শুধু অন্য দোকান দেখা গেলে, আপনার দোকান এখনো গুগলে নেই।', 'If nothing shows up, or only other shops show up, your shop is not on Google yet.')}
+                  {t('কিছু না পাওয়া গেলে, বা শুধু অন্য ব্যবসা দেখা গেলে, আপনার ব্র্যান্ড এখনো গুগলে নেই।', 'If nothing shows up, or only other businesses show up, your brand is not on Google yet.')}
                 </li>
                 <li className="flex gap-3">
                   <span className="font-inter shrink-0 font-bold text-aqua-600 dark:text-aqua-300">4.</span>
-                  {t('গুগলে না থাকলে WhatsApp-এ মেসেজ করুন, আমরা আপনার দোকানকে গুগলে তুলে দেব।', 'If you are not on Google, message us on WhatsApp and we will put your shop on Google.')}
+                  {t('গুগলে না থাকলে WhatsApp-এ মেসেজ করুন, আমরা আপনার ব্র্যান্ডকে গুগলে তুলে দেব।', 'If you are not on Google, message us on WhatsApp and we will put your brand on Google.')}
                 </li>
               </ol>
             </div>
@@ -170,19 +170,19 @@ export default function Tools() {
                   <Lightbulb size={24} />
                 </span>
                 <h2 className="text-xl font-bold text-navy-900 dark:text-white md:text-2xl">
-                  {t('দোকানের নামের আইডিয়া', 'Business name ideas')}
+                  {t('ব্র্যান্ডের নামের আইডিয়া', 'Business name ideas')}
                 </h2>
               </div>
               <p className="mt-4 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                 {t(
-                  'দোকানের ধরন আর এলাকা লিখুন, বাংলা নামের আইডিয়া পাবেন। এগুলো শুধু আইডিয়া, কোনো নামই নিশ্চিত নয়, ব্যবহার করার আগে দেখে নিন নামটি আর কেউ ব্যবহার করছে কিনা।',
-                  'Type the shop type and area, and get Bengali name ideas. These are only ideas, no name is guaranteed, check before using one that nobody else is already using it.',
+                  'ব্যবসার ধরন আর এলাকা লিখুন, বাংলা নামের আইডিয়া পাবেন। এগুলো শুধু আইডিয়া, কোনো নামই নিশ্চিত নয়, ব্যবহার করার আগে দেখে নিন নামটি আর কেউ ব্যবহার করছে কিনা।',
+                  'Type the business type and area, and get Bengali name ideas. These are only ideas, no name is guaranteed, check before using one that nobody else is already using it.',
                 )}
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                    {t('দোকানের ধরন', 'Shop type')}
+                    {t('ব্যবসার ধরন', 'Business type')}
                   </span>
                   <select
                     value={nameType}
@@ -244,10 +244,10 @@ export default function Tools() {
           <Reveal delay={200}>
             <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:border-[#25D366]/40 dark:bg-[#25D366]/15">
               <p className="text-lg font-semibold text-navy-900 dark:text-white">
-                {t('দোকানের ওয়েবসাইট বানাতে চান?', 'Want a website for your shop?')}
+                {t('ব্র্যান্ডের ওয়েবসাইট বানাতে চান?', 'Want a website for your brand?')}
               </p>
               <a
-                href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
+                href={waLink(t('আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my brand.'))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03] active:scale-[0.97]"

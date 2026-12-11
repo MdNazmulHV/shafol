@@ -15,22 +15,22 @@ type Section = {
 const SECTIONS: Section[] = [
   {
     bn: { title: 'ভূমিকা', body: [
-      'সফল ("আমরা", "আমাদের") টাঙ্গাইলের দোকান-ব্যবসায়ীদের ওয়েবসাইট তৈরির সেবা দেয়। আপনার ব্যক্তিগত তথ্যের গোপনীয়তা আমাদের কাছে গুরুত্বপূর্ণ। এই পলিসিতে বলা হয়েছে আমরা কী তথ্য নিই, কীভাবে ব্যবহার করি এবং কীভাবে সুরক্ষা দিই।',
+      'সফল ("আমরা", "আমাদের") টাঙ্গাইলের ব্র্যান্ড ও ব্যবসার ওয়েবসাইট তৈরির সেবা দেয়। আপনার ব্যক্তিগত তথ্যের গোপনীয়তা আমাদের কাছে গুরুত্বপূর্ণ। এই পলিসিতে বলা হয়েছে আমরা কী তথ্য নিই, কীভাবে ব্যবহার করি এবং কীভাবে সুরক্ষা দিই।',
       'এই ওয়েবসাইট ব্যবহার করলে বা ফর্ম পূরণ করলে আপনি এই পলিসিতে সম্মতি দিচ্ছেন।',
     ] },
     en: { title: 'Introduction', body: [
-      'Shafol ("we", "us") makes websites for shop owners in Tangail. Your personal information matters to us. This policy says what information we take, how we use it and how we protect it.',
+      'Shafol ("we", "us") makes websites for brands and businesses in Tangail. Your personal information matters to us. This policy says what information we take, how we use it and how we protect it.',
       'If you use this website or fill in a form, you agree to this policy.',
     ] },
   },
   {
     bn: { title: 'আমরা কী তথ্য নিই', body: [
-      'ওয়েবসাইট বানানোর ফর্মে: দোকানের নাম, আপনার নাম, ফোন/WhatsApp নম্বর, দোকানের ধরন এবং আপনি কী বিক্রি করেন, এগুলো লিখলে তা সংরক্ষিত হয়।',
+      'ওয়েবসাইট বানানোর ফর্মে: ব্র্যান্ডের নাম, আপনার নাম, ফোন/WhatsApp নম্বর, ব্যবসার ধরন এবং আপনি কী বিক্রি করেন, এগুলো লিখলে তা সংরক্ষিত হয়।',
       'যোগাযোগ ফর্মে: আপনার নাম, ফোন নম্বর এবং মেসেজ।',
       'আমরা কোনো পাসওয়ার্ড, ব্যাংক কার্ডের নম্বর বা জাতীয় পরিচয়পত্রের তথ্য চাই না ও রাখি না।',
     ] },
     en: { title: 'What information we take', body: [
-      'In the website form: shop name, your name, phone/WhatsApp number, shop type and what you sell, if you write these, they are saved.',
+      'In the website form: brand name, your name, phone/WhatsApp number, business type and what you sell, if you write these, they are saved.',
       'In the contact form: your name, phone number and message.',
       'We do not ask for and do not keep any password, bank card number or national ID information.',
     ] },
@@ -38,11 +38,11 @@ const SECTIONS: Section[] = [
   },
   {
     bn: { title: 'তথ্য কীভাবে ব্যবহার করি', body: [
-      'আপনার তথ্য শুধু এই কাজগুলোর জন্য ব্যবহার হয়: (১) আপনার সাথে WhatsApp-এ কথা বলা, (২) আপনার মেসেজের উত্তর দেওয়া, (৩) ওয়েবসাইট বানানোর সময় দোকানের নাম, ঠিকানা ও পণ্যের তথ্য সাজানো।',
+      'আপনার তথ্য শুধু এই কাজগুলোর জন্য ব্যবহার হয়: (১) আপনার সাথে WhatsApp-এ কথা বলা, (২) আপনার মেসেজের উত্তর দেওয়া, (৩) ওয়েবসাইট বানানোর সময় ব্র্যান্ডের নাম, ঠিকানা ও পণ্যের তথ্য সাজানো।',
       'আমরা আপনার ফোন নম্বর কাউকে বিক্রি করি না, ভাড়া দিই না, বিজ্ঞাপনদাতাকে দিই না।',
     ] },
     en: { title: 'How we use information', body: [
-      'Your information is used only for these: (1) talking to you on WhatsApp, (2) replying to your message, (3) arranging the shop name, address and product information while building the website.',
+      'Your information is used only for these: (1) talking to you on WhatsApp, (2) replying to your message, (3) arranging the brand name, address and product information while building the website.',
       'We do not sell your phone number to anyone, do not rent it out, do not give it to advertisers.',
     ] },
   },
@@ -58,11 +58,11 @@ const SECTIONS: Section[] = [
   },
   {
     bn: { title: 'কোন তথ্য প্রকাশ্যে থাকে', body: [
-      'ওয়েবসাইট বানানোর পর আপনার দোকানের নাম, ঠিকানা, ফোন নম্বর ও পণ্যের তথ্য ওয়েবসাইটে প্রকাশ্যে থাকবে, কারণ এটাই ওয়েবসাইটের উদ্দেশ্য: কাস্টমার যেন আপনাকে খুঁজে পায়।',
+      'ওয়েবসাইট বানানোর পর আপনার ব্র্যান্ডের নাম, ঠিকানা, ফোন নম্বর ও পণ্যের তথ্য ওয়েবসাইটে প্রকাশ্যে থাকবে, কারণ এটাই ওয়েবসাইটের উদ্দেশ্য: কাস্টমার যেন আপনাকে খুঁজে পায়।',
       'কোনো তথ্য প্রকাশ না করতে চাইলে ওয়েবসাইট বানানোর আগেই আমাদের বলবেন, আমরা সেভাবেই সাজাব।',
     ] },
     en: { title: 'What information is public', body: [
-      'After the website is built, your shop name, address, phone number and product information will be public on the website, because that is the purpose of a website: so customers can find you.',
+      'After the website is built, your brand name, address, phone number and product information will be public on the website, because that is the purpose of a website: so customers can find you.',
       'If you do not want any information to be public, tell us before we build the website, we will arrange it that way.',
     ] },
   },
@@ -76,10 +76,10 @@ const SECTIONS: Section[] = [
   },
   {
     bn: { title: 'বাচ্চাদের তথ্য', body: [
-      'আমাদের সেবা প্রাপ্তবয়স্ক দোকান মালিকদের জন্য। আমরা ইচ্ছাকৃতভাবে ১৮ বছরের কম বয়সীদের থেকে কোনো তথ্য সংগ্রহ করি না।',
+      'আমাদের সেবা প্রাপ্তবয়স্ক ব্যবসার মালিকদের জন্য। আমরা ইচ্ছাকৃতভাবে ১৮ বছরের কম বয়সীদের থেকে কোনো তথ্য সংগ্রহ করি না।',
     ] },
     en: { title: "Children's information", body: [
-      'Our service is for adult shop owners. We do not knowingly collect any information from anyone under 18.',
+      'Our service is for adult business owners. We do not knowingly collect any information from anyone under 18.',
     ] },
   },
   {

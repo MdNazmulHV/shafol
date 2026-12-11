@@ -9,8 +9,8 @@ import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOO
 export default function About() {
   const { t, num, lang } = useLanguage();
   const waMsg = t(
-    'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।',
-    'Hello, I want a website for my shop.',
+    'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
+    'Hello, I want a website for my brand.',
   );
   return (
     <>
@@ -26,7 +26,7 @@ export default function About() {
           <div>
             <Reveal delay={120}>
               <h1 className="mt-6 text-[2.5rem] font-bold leading-snug dark:text-white md:text-[3.375rem]">
-                {t('টাঙ্গাইলের প্রতিটি দোকান ', 'Every shop in Tangail should be found ')}
+                {t('টাঙ্গাইলের প্রতিটি ব্র্যান্ড ', 'Every brand in Tangail should be found ')}
                 <span className="text-aqua-700 dark:text-aqua-300">{t('অনলাইনে', 'online')}</span>
                 {t(' পাওয়া যাক, এটাই আমাদের স্বপ্ন', ', that is our dream')}
               </h1>
@@ -35,12 +35,12 @@ export default function About() {
               <p className="mt-6 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
                 {t('আমি ', 'I am ')}
                 <strong className="text-navy-900 dark:text-white">{t('মোঃ নাজমুল হাসান ভূঁইয়া', 'Md. Nazmul Hasan Bhuiyan')}</strong>
-                {t(', সফলের প্রতিষ্ঠাতা। টাঙ্গাইলের রাস্তায় রাস্তায় ঘুরে আমি দেখেছি, আমাদের দোকানি ভাইয়েরা সকাল থেকে রাত পর্যন্ত কষ্ট করেন, কিন্তু কাস্টমার তাদের খুঁজে পায় না। কারণ একটাই, অনলাইনে তাদের কোনো অস্তিত্ব নেই।', ', the founder of Shafol. Walking the streets of Tangail, I saw it, our shopkeepers work from morning to night, but customers cannot find them. For one reason only: they do not exist online.')}
+                {t(', সফলের প্রতিষ্ঠাতা। টাঙ্গাইলের রাস্তায় রাস্তায় ঘুরে আমি দেখেছি, আমাদের ব্যবসায়ীরা সকাল থেকে রাত পর্যন্ত কষ্ট করেন, কিন্তু কাস্টমার তাদের খুঁজে পায় না। কারণ একটাই, অনলাইনে তাদের কোনো অস্তিত্ব নেই।', ', the founder of Shafol. Walking the streets of Tangail, I saw it, our business owners work from morning to night, but customers cannot find them. For one reason only: they do not exist online.')}
               </p>
             </Reveal>
             <Reveal delay={360}>
               <p className="mt-4 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
-                {t('বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে, এটা দোকানির দোষ না। তাই সফল বানিয়েছি: সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা, ', 'A big agency charges lakhs of taka for a website, that is not the shopkeeper\'s fault. So I built Shafol: in simple Bengali, at a price you can afford, and best of all, ')}
+                {t('বড় এজেন্সির কাছে ওয়েবসাইট বানাতে লাখ টাকা লাগে, এটা ব্যবসায়ীর দোষ না। তাই সফল বানিয়েছি: সহজ বাংলায়, সাধ্যের দামে, আর সবচেয়ে বড় কথা, ', 'A big agency charges lakhs of taka for a website, that is not the business owner\'s fault. So I built Shafol: in simple Bengali, at a price you can afford, and best of all, ')}
                 <strong className="text-aqua-700 dark:text-aqua-300">{t('WhatsApp-এ কথা বলে শুরু করা যায়।', 'you can start just by talking on WhatsApp.')}</strong>
               </p>
             </Reveal>
@@ -85,7 +85,7 @@ export default function About() {
                 </p>
               )}
               <p className="mt-5 max-w-xs text-center text-sm leading-relaxed text-navy-900/70 dark:text-slate-400">
-                {t('"প্রযুক্তি শুধু বড় শহরের জন্য না, টাঙ্গাইলের প্রতিটি দোকানেরও অধিকার।"', '"Technology is not only for big cities, every shop in Tangail has a right to it too."')}
+                {t('"প্রযুক্তি শুধু বড় শহরের জন্য না, টাঙ্গাইলের প্রতিটি ব্র্যান্ডেরও অধিকার।"', '"Technology is not only for big cities, every brand in Tangail has a right to it too."')}
               </p>
             </div>
           </Reveal>
@@ -105,27 +105,27 @@ export default function About() {
                   <span className="text-6xl font-bold text-aqua-700 dark:text-aqua-300">
                     <CountUp end={249} />
                   </span>
-                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('দোকানে ওয়েবসাইট নেই', 'Shops have no website')}</p>
+                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('ব্যবসার ওয়েবসাইট নেই', 'Businesses have no website')}</p>
                 </div>
                 <span className="text-4xl text-navy-900/25 dark:text-slate-400">/</span>
                 <div>
                   <span className="text-6xl font-bold text-navy-900/70 dark:text-slate-300">
                     <CountUp end={300} />
                   </span>
-                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('দোকান যাচাই করেছি', 'Shops checked')}</p>
+                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('ব্যবসা যাচাই করেছি', 'Businesses checked')}</p>
                 </div>
               </div>
               <div className="mt-10 space-y-5 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
                 <p>
-                  {t(`২০২৫ সালে আমরা টাঙ্গাইল শহর ও টাঙ্গাইল সদরের ${num(300)}টি দোকান হাঁটতে হাঁটতে দেখেছি, ফ্যাশন হাউস, ফার্মেসি, বেকারি, ইলেকট্রনিক্স, মুদি দোকান। তার মধ্যে মাত্র ${num(51)}টি দোকানের কোনো না কোনো অনলাইন উপস্থিতি ছিল।`, `In 2025 we walked around Tangail town and Tangail Sadar and checked ${num(300)} shops, fashion houses, pharmacies, bakeries, electronics, grocery stores. Only ${num(51)} of them had any online presence at all.`)}
+                  {t(`২০২৫ সালে আমরা টাঙ্গাইল শহর ও টাঙ্গাইল সদরের ${num(300)}টি ব্যবসা হাঁটতে হাঁটতে দেখেছি, ফ্যাশন হাউস, ফার্মেসি, বেকারি, ইলেকট্রনিক্স, মুদি দোকান। তার মধ্যে মাত্র ${num(51)}টি ব্যবসার কোনো না কোনো অনলাইন উপস্থিতি ছিল।`, `In 2025 we walked around Tangail town and Tangail Sadar and checked ${num(300)} businesses, fashion houses, pharmacies, bakeries, electronics, grocery stores. Only ${num(51)} of them had any online presence at all.`)}
                 </p>
                 <p>
                   {t('বাকি ', 'The remaining ')}
-                  <strong className="text-aqua-700 dark:text-aqua-300">{t(`${num(249)}টি দোকান`, `${num(249)} shops`)}</strong>
-                  {t(' গুগলে খুঁজলে পাওয়াই যায় না। কাস্টমার জানেই না দোকানটা কোথায়, কী বিক্রি হয়, কখন খোলে। ফলে সেই কাস্টমার চলে যায় অনলাইনে আছে এমন বড় দোকানের কাছে।', ' cannot be found on Google at all. Customers do not know where the shop is, what it sells, or when it opens. So those customers go to the big shops that are online.')}
+                  <strong className="text-aqua-700 dark:text-aqua-300">{t(`${num(249)}টি ব্যবসা`, `${num(249)} businesses`)}</strong>
+                  {t(' গুগলে খুঁজলে পাওয়াই যায় না। কাস্টমার জানেই না ব্যবসাটা কোথায়, কী বিক্রি হয়, কখন খোলে। ফলে সেই কাস্টমার চলে যায় অনলাইনে আছে এমন বড় ব্র্যান্ডের কাছে।', ' cannot be found on Google at all. Customers do not know where the business is, what it sells, or when it opens. So those customers go to the big brands that are online.')}
                 </p>
                 <p className="font-semibold text-navy-900 dark:text-white">
-                  {t(`সফলের লক্ষ্য: এই ${num(249)}টি দোকানকে অনলাইনে আনা, একটা একটা করে, সহজ বাংলায়, সাধ্যের দামে।`, `Shafol's goal: bring these ${num(249)} shops online, one by one, in simple Bengali, at a price they can afford.`)}
+                  {t(`সফলের লক্ষ্য: এই ${num(249)}টি ব্র্যান্ডকে ইন্টারনেটে নিয়ে যাওয়া, একটা একটা করে, সহজ বাংলায়, সাধ্যের দামে।`, `Shafol's goal: bring these ${num(249)} brands onto the internet, one by one, in simple Bengali, at a price they can afford.`)}
                 </p>
               </div>
             </div>
@@ -141,18 +141,18 @@ export default function About() {
             {[
               {
                 icon: MapPin,
-                bn: { title: 'দোকানে যাই', desc: 'দোকানে গিয়ে দেখি, দোকানটা আসলেই আছে কিনা, কী বিক্রি হয়।' },
-                en: { title: 'We go to the shop', desc: 'We go to the shop and see it, whether it really exists, what it sells.' },
+                bn: { title: 'সরেজমিনে যাই', desc: 'ব্যবসার ঠিকানায় গিয়ে দেখি, ব্র্যান্ডটা আসলেই আছে কিনা, কী বিক্রি হয়।' },
+                en: { title: 'We visit in person', desc: 'We go to the business and see it, whether it really exists, what it sells.' },
               },
               {
                 icon: ClipboardCheck,
-                bn: { title: 'জিজ্ঞেস করি, যাচাই করি', desc: 'দোকানের নাম, ঠিকানা, ফোন নম্বর আর পণ্যের তালিকা হাতে লিখে নিই, নিজে যাচাই করি।' },
-                en: { title: 'We ask and check', desc: 'We write down the shop name, address, phone number and product list by hand, and check them ourselves.' },
+                bn: { title: 'জিজ্ঞেস করি, যাচাই করি', desc: 'ব্র্যান্ডের নাম, ঠিকানা, ফোন নম্বর আর পণ্যের তালিকা হাতে লিখে নিই, নিজে যাচাই করি।' },
+                en: { title: 'We ask and check', desc: 'We write down the brand name, address, phone number and product list by hand, and check them ourselves.' },
               },
               {
                 icon: Camera,
-                bn: { title: 'ছবি তুলি', desc: 'দোকান আর পণ্যের ছবি তুলি, যাতে ওয়েবসাইটে আসল ছবি থাকে।' },
-                en: { title: 'We take photos', desc: 'We photograph the shop and the products, so the website has real photos.' },
+                bn: { title: 'ছবি তুলি', desc: 'ব্যবসার জায়গা আর পণ্যের ছবি তুলি, যাতে ওয়েবসাইটে আসল ছবি থাকে।' },
+                en: { title: 'We take photos', desc: 'We photograph the business and the products, so the website has real photos.' },
               },
               {
                 icon: Eye,
@@ -185,8 +185,8 @@ export default function About() {
             {[
               {
                 icon: Target,
-                bn: { title: 'সহজ বাংলায় কথা', desc: 'কোনো ইংরেজি টেকনিক্যাল শব্দ না। দোকানি ভাই যেভাবে বোঝেন, সেভাবেই সব ব্যাখ্যা করি।' },
-                en: { title: 'Plain Bengali talk', desc: 'No English technical words. We explain everything the way shopkeepers understand it.' },
+                bn: { title: 'সহজ বাংলায় কথা', desc: 'কোনো ইংরেজি টেকনিক্যাল শব্দ না। ব্যবসায়ীরা যেভাবে বোঝেন, সেভাবেই সব ব্যাখ্যা করি।' },
+                en: { title: 'Plain Bengali talk', desc: 'No English technical words. We explain everything the way business owners understand it.' },
               },
               {
                 icon: HeartHandshake,
@@ -217,7 +217,7 @@ export default function About() {
       </section>
 
       <BigCTA
-        title={t('চলুন, আপনার দোকানের গল্পটাও অনলাইনে পৌঁছে দিই', "Come, let us take your shop's story online too")}
+        title={t('চলুন, আপনার ব্র্যান্ডকে ইন্টারনেটে নিয়ে যাই', "Come, let us take your brand onto the internet")}
         subtitle={t('WhatsApp-এ মেসেজ করুন বা ফর্মটি পূরণ করুন।', 'Message us on WhatsApp or fill in the form.')}
       />
     </>

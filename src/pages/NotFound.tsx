@@ -22,7 +22,7 @@ export default function NotFound() {
             {t('হোমে ফিরুন', 'Back to Home')}
           </Link>
           <a
-            href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
+            href={waLink(t('আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my brand.'))}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline rounded-2xl px-8 py-4 text-lg font-bold"
