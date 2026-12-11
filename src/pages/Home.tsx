@@ -1,43 +1,63 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, BadgeCheck, Eye, ArrowRight } from 'lucide-react';
+import { MessageCircle, BadgeCheck, Smartphone, ArrowRight, Pause, Play } from 'lucide-react';
+import CountUp from '@/components/CountUp';
 import SectionHeading from '@/components/SectionHeading';
-import RollingWebsites from '@/components/RollingWebsites';
+import DemoSamples from '@/components/DemoSamples';
+import RealSitesStrip from '@/components/RealSitesStrip';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
+import { waLink } from '@/constants';
 import { useLanguage } from '@/hooks/useLanguage';
 
 const STEPS = [
   {
     icon: MessageCircle,
-    bn: { title: 'WhatsApp-এ জানান', desc: 'আপনার ব্যবসার নাম আর কী বিক্রি করেন, শুধু এটুকু মেসেজ করুন। নম্বর ০১৫২১-৭৪৯৬৮৭।' },
-    en: { title: 'Tell us on WhatsApp', desc: 'Just message your business name and what you sell, to 01521-749687.' },
+    bn: { title: 'WhatsApp-এ জানান', desc: 'আপনার দোকানের নাম আর কী বিক্রি করেন, শুধু এটুকু মেসেজ করুন। ০১৫২১-৭৪৯৬৮৭ নম্বরে।' },
+    en: { title: 'Tell us on WhatsApp', desc: 'Just message your shop name and what you sell, to 01521-749687.' },
   },
   {
-    icon: Eye,
-    bn: { title: 'আমরা বানিয়ে লাইভ দেখাই', desc: 'আপনার ব্যবসার তথ্য দিয়ে ওয়েবসাইট বানিয়ে লাইভ লিংক পাঠাই। নিজের ফোনে খুলে ঘুরে দেখুন।' },
-    en: { title: 'We build it and show it live', desc: 'We build the website with your business details and send you the live link. Open it on your own phone and look around.' },
+    icon: Smartphone,
+    bn: { title: 'কথা বলে ডিজাইন ঠিক করি', desc: 'দোকানের নাম, পণ্য আর পছন্দের রং জানান, আমরা একসাথে ডিজাইন ঠিক করব।' },
+    en: { title: 'We agree the design together', desc: 'Tell us the shop name, products and your favourite colours, and we will settle the design together.' },
   },
   {
     icon: BadgeCheck,
-    bn: { title: 'দেখে সিদ্ধান্ত নিন', desc: 'পছন্দ হলে ওয়েবসাইট আপনার। পছন্দ না হলে নিতে হবে না, আগে দেখে তারপর সিদ্ধান্ত।' },
-    en: { title: 'Decide after seeing it', desc: 'If you like it, the website is yours. If not, you do not have to take it. See first, then decide.' },
+    bn: { title: 'ওয়েবসাইট বানিয়ে দিই', desc: 'প্যাকেজ বেছে নিলেই কাজ শুরু। দাম আগেই জানিয়ে দেওয়া হবে, পরে কোনো লুকানো খরচ নেই।' },
+    en: { title: 'We build the website', desc: 'Work starts once you pick a package. The price is told upfront, with no hidden cost later.' },
   },
+];
+
+const STATS = [
+  { value: 1316, bn: 'ব্যবসা যাচাই করেছি', en: 'Businesses checked' },
+  { value: 249, bn: 'টির কোনো ওয়েবসাইট নেই', en: 'have no website' },
+  { value: 5, bn: 'টি লাইভ ডেমো তৈরি', en: 'live demos made' },
 ];
 
 export default function Home() {
   const { t, num, price } = useLanguage();
+  const previewName = t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
+  // Video is in the first paint; it is hidden only for reduced motion or a slow
+  // connection (3G included). Otherwise the bright poster stays. A video error
+  // falls back to the poster too.
+  const [showVideo, setShowVideo] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoPaused, setVideoPaused] = useState(false);
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
+    const slow = conn ? ['slow-2g', '2g', '3g'].includes(conn.effectiveType ?? '') : false;
+    if (reduced || slow) setShowVideo(false);
+  }, []);
 
   return (
     <>
-      {/* ================= HERO (restored) ================= */}
-      {/* Previous hero, restored on top per user instruction: full-screen
-          abstract hero video (no humans, muted, no audio), dimmed
-          brightness-95, motto as the H1 in exactly two lines, Baloo Da 2
-          ExtraBold via font-hero, plain colours with drop-shadow only.
-          Never background-clip:text or text-stroke on Bengali, it breaks
-          combining marks. English motto capped at 52px on desktop in
-          index.css. Reduced motion: poster still, no video. */}
-      <section className="relative flex overflow-hidden bg-navy-950 text-white" style={{ minHeight: '100svh' }}>
+      {/* ================= HERO ================= */}
+      {/* Video hero: white wavy video bg + poster fallback + bottom scrim. Motto is the biggest message, navy text with a soft white glow, no box behind the text. */}
+      <section
+        className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-20 pt-24 md:pt-28"
+        style={{ minHeight: '100svh' }}
+      >
         <img
           src="/hero-video-poster.jpg"
           alt=""
@@ -45,63 +65,163 @@ export default function Home() {
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover brightness-95"
         />
-        <video
-          ref={(el) => {
-            if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-              el.muted = true;
-              el.play().catch(() => undefined);
-            }
-          }}
-          onCanPlay={(e) => {
-            e.currentTarget.muted = true;
-            e.currentTarget.play().catch(() => undefined);
-          }}
-          className="absolute inset-0 h-full w-full object-cover brightness-95 motion-reduce:hidden"
-          poster="/hero-video-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          aria-hidden="true"
-        >
-          <source media="(max-width: 767px)" src="/hero-video-mobile.mp4" type="video/mp4" />
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
+        {showVideo && (
+          <video
+            className="absolute inset-0 h-full w-full object-cover brightness-95"
+            poster="/hero-video-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            ref={(el) => {
+              videoRef.current = el;
+              if (el) el.muted = true;
+            }}
+            onError={(e) => {
+              // A <source> error (e.g. the mobile source skipped by its media
+              // query) is not a video failure. Hide only when the <video>
+              // itself errors, i.e. every source failed.
+              if (e.target === e.currentTarget) setShowVideo(false);
+            }}
+          >
+            <source src="/hero-video-mobile.mp4" media="(max-width: 768px)" type="video/mp4" />
+            <source src="/hero-video.mp4" type="video/mp4" />
+          </video>
+        )}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent dark:from-navy-950"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(2,12,27,0.55),rgba(2,12,27,0.22)_55%,transparent_100%)]"
           aria-hidden="true"
         />
-        <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-5 pb-24 pt-32 text-center lg:px-8">
-          <h1 className="font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.3] [filter:drop-shadow(0_4px_28px_rgba(0,25,47,0.55))]">
+        {showVideo && (
+          <button
+            type="button"
+            onClick={() => {
+              const v = videoRef.current;
+              if (!v) return;
+              if (v.paused) {
+                v.play();
+                setVideoPaused(false);
+              } else {
+                v.pause();
+                setVideoPaused(true);
+              }
+            }}
+            aria-label={videoPaused ? t('ভিডিও চালান', 'Play video') : t('ভিডিও থামান', 'Pause video')}
+            className="absolute bottom-5 left-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-navy-900 shadow-lg transition hover:bg-white active:scale-95"
+          >
+            {videoPaused ? <Play size={20} /> : <Pause size={20} />}
+          </button>
+        )}
+        <div className="relative mx-auto max-w-6xl px-3 text-center lg:px-8">
+          <h1 className="font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.2] [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))]">
             <span className="block text-white/90">{t('তুমি সফল হলে,', 'If you succeed,')}</span>
             <span className="block text-cyan-200/85">{t('সফল হবে বাংলাদেশ', 'Bangladesh will succeed')}</span>
           </h1>
-          <a
-            href="#rolling-websites"
-            aria-label={t('নিচে আমাদের কাজ দেখুন', 'Scroll down to see our work')}
-            className="mt-14 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/25 bg-white/5 text-cyan-100 backdrop-blur transition hover:border-aqua-400/60 hover:bg-aqua-400/10 active:scale-[0.97]"
-          >
-            <ArrowRight size={22} className="rotate-90" aria-hidden="true" />
-          </a>
+          <Reveal delay={360}>
+            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+              <Link
+                to="/work"
+                className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-lg font-bold"
+              >
+                {t('আমাদের কাজ দেখুন', 'See Our Work')}
+                <ArrowRight size={22} />
+              </Link>
+              <a
+                href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2.5 rounded-2xl border-2 border-white/70 px-8 py-4 text-lg font-bold text-white transition hover:bg-white/10 active:scale-[0.97]"
+              >
+                <MessageCircle size={22} className="text-[#25D366]" />
+                {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Rolling websites, right after the hero. */}
-      <RollingWebsites />
+      {/* ================= MOTTO STRIP ================= */}
+      <section className="bg-aqua-400 px-5 py-6 text-center md:py-8">
+        <Reveal direction="none">
+          <p className="font-display text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
+            {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
+          </p>
+        </Reveal>
+      </section>
 
-      {/* ================= HOW IT WORKS ================= */}
+      {/* ================= REAL SITES STRIP (B96) ================= */}
+      <RealSitesStrip />
+
+      {/* ================= STATS STRIP ================= */}
+      <section className="border-y border-slate-200 bg-slate-50 py-10 dark:border-white/10 dark:bg-navy-950">
+        <Reveal direction="none">
+          <div className="mx-auto grid max-w-7xl grid-cols-3 gap-4 px-5 text-center md:gap-8 lg:px-8">
+            {STATS.map((s) => (
+              <div key={s.bn}>
+                <p className="font-display text-3xl font-bold text-navy-900 dark:text-white md:text-5xl">{num(s.value)}</p>
+                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t(s.bn, s.en)}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ================= ০১ · THE PROBLEM ================= */}
+      <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
+        <div className="mx-auto max-w-4xl px-5 text-center">
+          <SectionHeading
+            eyebrow={t('০১', '01')}
+            title={t('আমরা যাচাই করা ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই', 'Of the 300 businesses we checked, 249 have no website at all')}
+            subtitle={t('টাঙ্গাইলের দোকানগুলো ভালো চলে, কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর দোকানে যায়।', "Tangail's shops do good business, but you cannot find them on Google. Today customers look online first, then visit the shop.")}
+          />
+          <Reveal delay={250}>
+            <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
+              <div>
+                <div className="font-display text-6xl font-bold text-aqua-600 md:text-8xl">
+                  <CountUp end={249} />
+                </div>
+                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t('ওয়েবসাইট নেই', 'No website')}</p>
+              </div>
+              <div className="pb-8 text-4xl font-bold text-navy-900/25 dark:text-white/25 md:text-6xl">/</div>
+              <div>
+                <div className="font-display text-6xl font-bold text-navy-900/70 dark:text-white/70 md:text-8xl">
+                  <CountUp end={300} />
+                </div>
+                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t('ব্যবসা যাচাই করেছি', 'Businesses checked')}</p>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={400}>
+            <div className="mx-auto mt-12 h-4 max-w-xl overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+              <div
+                className="h-full rounded-full bg-aqua-400"
+                style={{ width: `${(249 / 300) * 100}%` }}
+              />
+            </div>
+            <p className="mt-3 text-sm text-navy-900/70 dark:text-slate-400">
+              {t(`অর্থাৎ প্রতি ${num(100)}টি দোকানের মধ্যে ${num(83)}টি অনলাইনে খুঁজে পাওয়া যায় না`, `That means ${num(83)} out of every ${num(100)} shops cannot be found online`)}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================= ০২ · HOW IT WORKS ================= */}
       <section className="bg-slate-50 py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
-            title={t('কীভাবে কাজ করি', 'How we work')}
-            subtitle={t('টাঙ্গাইলে ১,৩১৬টি ব্যবসা আমরা নিজে হাতে যাচাই করেছি। বেশিরভাগেরই কোনো ওয়েবসাইট নেই, তাই আগে বানিয়ে লাইভ দেখাই, তারপর মালিক সিদ্ধান্ত নেন।', 'We hand-checked 1,316 businesses in Tangail. Most have no website, so we build first, show it live, and then the owner decides.')}
+            eyebrow={t('০২', '02')}
+            title={t('মাত্র ৩টি ধাপ, সহজ কথায়', 'Just 3 steps, in simple words')}
+            subtitle={t('কোনো ঝামেলা নেই, কোনো টেকনিক্যাল কথা নেই। আমরা সব কাজ করব, আপনি শুধু দেখে বলবেন।', 'No hassle, no technical talk. We do all the work, you just look and tell us.')}
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <Reveal key={s.bn.title} delay={i * 150}>
-                <div className="card-hover h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
+                <div className="card-hover relative h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
+                  <span className="font-display absolute right-6 top-4 text-6xl font-bold text-aqua-400/20">
+                    {num(i + 1)}
+                  </span>
                   <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
                     <s.icon size={28} />
                   </div>
@@ -115,12 +235,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= PRICING TEASER ================= */}
+      {/* ================= ০৩ · DEMO SAMPLES ================= */}
+      <DemoSamples siteName={previewName} eyebrow={t('০৩', '03')} />
+
+      {/* ================= ০৪ · PRICING TEASER ================= */}
       <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
-            title={t('প্যাকেজের দাম', 'Package prices')}
-            subtitle={t('তিনটি প্যাকেজ, দাম আগেই জানা। কোন প্যাকেজে কী আছে, প্যাকেজ পেজে বিস্তারিত দেওয়া আছে।', 'Three packages, prices known upfront. What each package includes is listed on the Pricing page.')}
+            eyebrow={t('০৪', '04')}
+            title={t('সবচেয়ে সাশ্রয়ী প্যাকেজ থেকে শুরু', 'Starting from the most affordable package')}
+            subtitle={t('একবারের খরচ, সারা বছরের সুবিধা। বিস্তারিত প্যাকেজ পেজে আছে।', 'A one-time cost, with benefits all year. Full details are on the Pricing page.')}
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-3">
             {[
@@ -130,12 +254,17 @@ export default function Home() {
             ].map((p, i) => (
               <Reveal key={p.name} delay={i * 120}>
                 <div
-                  className={`card-hover h-full rounded-3xl border p-7 text-center ${
+                  className={`card-hover relative h-full rounded-3xl border p-7 text-center ${
                     p.popular
                       ? 'border-aqua-400 bg-aqua-50 shadow-[0_16px_40px_rgba(0,180,216,0.12)] dark:bg-aqua-400/10'
                       : 'border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900'
                   }`}
                 >
+                  {p.popular && (
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-aqua-400 px-4 py-1 text-xs font-bold text-navy-950">
+                      {t('সবচেয়ে জনপ্রিয়', 'Most popular')}
+                    </span>
+                  )}
                   <p className="text-lg font-semibold text-navy-900/80 dark:text-slate-200">{p.name}</p>
                   <p className="font-display mt-3 text-4xl font-bold text-aqua-600">{price(p.price)}</p>
                   <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('একবারের খরচ', 'One-time cost')}</p>
@@ -153,10 +282,7 @@ export default function Home() {
         </div>
       </section>
 
-      <BigCTA
-        title={t('আপনার ব্যবসার ওয়েবসাইট দেখতে চান?', 'Want to see a website for your business?')}
-        subtitle={t('WhatsApp-এ ব্যবসার নামটা পাঠান। বানিয়ে লাইভ দেখাব, পছন্দ হলে তবেই সিদ্ধান্ত।', 'Send your business name on WhatsApp. We build it and show it live, you decide only if you like it.')}
-      />
+      <BigCTA showFacebook />
     </>
   );
 }

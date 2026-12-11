@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { MessageCircle, MapPin, Clock, Target, HeartHandshake, Eye, User, Facebook, ClipboardCheck, Camera } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import CountUp from '@/components/CountUp';
@@ -6,42 +5,6 @@ import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
-
-function LogoAnimation() {
-  const ref = useRef<HTMLVideoElement | null>(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) { v.muted = true; void v.play().catch(() => undefined); }
-          else v.pause();
-        });
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <section className="overflow-hidden bg-white py-14 transition-colors dark:bg-navy-950 md:py-20" aria-label="Shafol logo animation">
-      <div className="mx-auto max-w-3xl px-5 lg:px-8">
-        <video
-          ref={ref}
-          className="block aspect-video w-full rounded-3xl border border-slate-200 object-cover shadow-[0_24px_60px_rgba(10,25,47,0.16)] dark:border-white/10"
-          src="/shafol-logo-animation.mp4"
-          poster="/shafol-logo-animation-poster.jpg"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
-      </div>
-    </section>
-  );
-}
 
 export default function About() {
   const { t, num, lang } = useLanguage();
@@ -128,9 +91,6 @@ export default function About() {
           </Reveal>
         </div>
       </section>
-
-      <LogoAnimation />
-
 
       {/* The 249/300 story */}
       <section className="py-20 md:py-24">
