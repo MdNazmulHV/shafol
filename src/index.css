@@ -32,7 +32,7 @@ body {
 }
 
 /* Bengali typography, Unseen Bangladesh style: ONE typeface only,
-   Noto Sans Bengali Variable. Body 400, headings one step thicker
+   Hind Siliguri. Body 400, headings one step thicker
    (450), logo words 600 (Logo.tsx). English mode is untouched: the
    root is .font-inter there, so these rules never touch English.
    Bengali needs tall line-height (vowel signs above/below the matra)
@@ -51,31 +51,31 @@ body {
 .font-bengali h2,
 .font-bengali h3,
 .font-bengali .font-display {
-  font-family: 'Noto Sans Bengali Variable', sans-serif;
-  font-weight: 450;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 600;
 }
 
-/* Hero motto + H1 only: Baloo Da 2 ExtraBold (800), the display font
+/* Hero motto + H1 only: Hind Siliguri ExtraBold (800), the display font
    with character, NOT the site-wide display family, so section
-   headings, stats and prices stay Noto Sans Bengali 450. Placed
+   headings, stats and prices stay Hind Siliguri Sans Bengali 450. Placed
    after the 450 rule so it wins on equal specificity. The motto
    also gets its white-to-cyan gradient + drop-shadow from the
    markup (Home.tsx); this rule only sets family + weight. */
 .font-bengali .font-hero {
-  font-family: 'Baloo Da 2', sans-serif;
-  font-weight: 800;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
 }
 
 /* English mode: display/headline text stays Inter (the English font),
-   with Noto Sans Bengali Variable as fallback for any Bengali glyph
+   with Hind Siliguri as fallback for any Bengali glyph
    (e.g. the ৳ sign in prices). Without this, .font-display would
-   render English headlines in Noto, since the display family is
-   Noto for Bangla mode. Weight stays 700 via font-bold, as before. */
+   render English headlines in Hind Siliguri, since the display family is
+   Hind Siliguri for Bangla mode. Weight stays 700 via font-bold, as before. */
 .font-inter .font-display {
-  font-family: Inter, 'Noto Sans Bengali Variable', sans-serif;
+  font-family: Inter, 'Hind Siliguri', sans-serif;
 }
 
-/* English hero: motto + H1 stay Inter, never Baloo, Baloo's Latin
+/* English hero: motto + H1 stay Inter, never Hind Siliguri, Hind Siliguri's Latin
    is a rounded display face and the English hero must match the
    rest of the English site. Weight stays 800 via font-extrabold. */
 .font-inter .font-hero {
@@ -527,3 +527,68 @@ section {
     transition: none;
   }
 }
+
+/* DESIGN.md alignment, 2026-12-13. Light canvas, Hind Siliguri
+   Bengali, tight English headlines, mono section labels, aqua navy
+   white only. WhatsApp green stays on WhatsApp buttons only. */
+body {
+  background-color: #f7fafc;
+}
+.font-inter h1,
+.font-inter .font-hero {
+  letter-spacing: -0.04em;
+}
+.font-inter h2,
+.font-inter h3,
+.font-inter .font-display {
+  letter-spacing: -0.03em;
+}
+/* Bengali is never letter-spaced: tracking breaks the matra. */
+.font-bengali h1,
+.font-bengali h2,
+.font-bengali h3,
+.font-bengali .font-display,
+.font-bengali .font-hero {
+  letter-spacing: 0;
+}
+/* Extra colours reduced to aqua and navy. Solid WhatsApp green
+   buttons and the float button keep their green. */
+.text-\[\#25D366\] { color: #0077b6; }
+.text-\[\#1877F2\] { color: #0077b6; }
+.text-\[\#0B5ED7\] { color: #0077b6; }
+.text-\[\#075E54\] { color: #016a71; }
+.bg-\[\#25D366\]\/10 { background-color: rgba(0, 180, 216, 0.08); }
+.bg-\[\#25D366\]\/15 { background-color: rgba(0, 180, 216, 0.1); }
+.bg-\[\#25D366\]\/20 { background-color: rgba(0, 180, 216, 0.14); }
+.bg-\[\#1877F2\]\/10 { background-color: rgba(0, 180, 216, 0.08); }
+.bg-\[\#1877F2\]\/20 { background-color: rgba(0, 180, 216, 0.14); }
+.border-\[\#25D366\]\/30 { border-color: rgba(0, 180, 216, 0.3); }
+.border-\[\#25D366\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
+.border-\[\#1877F2\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
+.hover\:bg-\[\#25D366\]\/20:hover { background-color: rgba(0, 180, 216, 0.16); }
+.hover\:bg-\[\#1877F2\]\/20:hover { background-color: rgba(0, 180, 216, 0.16); }
+.dark .dark\:bg-\[\#25D366\]\/15 { background-color: rgba(0, 180, 216, 0.12); }
+.dark .dark\:border-\[\#25D366\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
+/* Process, pricing and start sections stay light stages in both
+   themes: white cards, navy text, hairline borders. */
+.dark #process,
+.dark #pricing-preview,
+.dark #start-project {
+  background-color: #f7fafc;
+  color: #0a192f;
+}
+.dark #process .dark\:text-white,
+.dark #pricing-preview .dark\:text-white,
+.dark #start-project .dark\:text-white { color: #0a192f; }
+.dark #process .dark\:text-slate-300,
+.dark #pricing-preview .dark\:text-slate-300,
+.dark #start-project .dark\:text-slate-300 { color: #475d65; }
+.dark #process .dark\:bg-navy-900,
+.dark #pricing-preview .dark\:bg-navy-900,
+.dark #start-project .dark\:bg-navy-900 { background-color: #ffffff; }
+.dark #process .dark\:bg-navy-800,
+.dark #pricing-preview .dark\:bg-navy-800,
+.dark #start-project .dark\:bg-navy-800 { background-color: #ffffff; }
+.dark #process .dark\:border-white\/10,
+.dark #pricing-preview .dark\:border-white\/10,
+.dark #start-project .dark\:border-white\/10 { border-color: #d7e6ec; }
