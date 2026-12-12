@@ -512,7 +512,7 @@ function Approach() {
   const [active, setActive] = useState(0);
   const stage = STAGES[active];
   return (
-    <section id="process" className="border-t border-[#E5EFF1] bg-[#F4FAFB] py-20 transition-colors dark:border-white/10 dark:bg-[#0D1E35] md:py-24">
+    <section id="process" className="border-t border-[#E5EFF1] bg-[#F7FAFC] py-20 transition-colors dark:border-[#D7E6EC] md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHead
           titleBn="প্রথম আলোচনা থেকে সম্পূর্ণ ওয়েবসাইট পর্যন্ত।"
@@ -690,7 +690,7 @@ const PACKAGES = [
 function PricingPreview() {
   const { t, price, num } = useLanguage();
   return (
-    <section className="border-t border-[#E5EFF1] bg-[#F4FAFB] py-20 transition-colors dark:border-white/10 dark:bg-[#0D1E35] md:py-24">
+    <section id="pricing-preview" className="border-t border-[#E5EFF1] bg-[#F7FAFC] py-20 transition-colors dark:border-[#D7E6EC] md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHead
           titleBn="কাজের পরিধি অনুযায়ী স্পষ্ট মূল্য।"
@@ -935,7 +935,7 @@ function ProjectStarter() {
   ];
 
   return (
-    <section id="start-project" className="border-t border-[#E5EFF1] bg-[#F4FAFB] py-20 transition-colors dark:border-white/10 dark:bg-[#0D1E35] md:py-24">
+    <section id="start-project" className="border-t border-[#E5EFF1] bg-[#F7FAFC] py-20 transition-colors dark:border-[#D7E6EC] md:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:px-8">
         <Reveal className="lg:col-span-5">
           <h2 className="text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
