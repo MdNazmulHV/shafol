@@ -325,3 +325,18 @@ section {
     animation: none;
   }
 }
+
+/* SHAFOL 2.0 design tokens. Light theme identity: white ground, soft
+   cool white alternate sections, Shafol aqua accent, deep navy type,
+   slate secondary text, light borders, soft aqua surfaces. Homepage
+   sections reference these values; dark variants stay navy based so
+   the theme toggle never breaks the light design language. */
+:root {
+  --shafol-bg: #ffffff;
+  --shafol-bg-soft: #f4fafb;
+  --shafol-aqua: #00b4d8;
+  --shafol-navy: #0a192f;
+  --shafol-slate: #697c8a;
+  --shafol-border: #e5eff1;
+  --shafol-aqua-surface: #eaf7f7;
+}
