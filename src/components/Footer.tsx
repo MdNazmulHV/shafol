@@ -7,18 +7,15 @@ import { waLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, ADDRESS, ADDRESS_EN, HOURS, 
 const LINKS = [
   { to: '/', bn: 'হোম', en: 'Home' },
   { to: '/services', bn: 'সেবা', en: 'Services' },
-  { to: '/pricing', bn: 'প্যাকেজ', en: 'Pricing' },
-  { to: '/enquiry', bn: 'ওয়েবসাইট বানাতে চান?', en: 'Want a website?' },
   { to: '/work', bn: 'আমাদের কাজ', en: 'Our Work' },
-  { to: '/about', bn: 'আমাদের কথা', en: 'About Us' },
-  { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
-  { to: '/tools', bn: 'টুলস', en: 'Tools' },
+  { to: '/pricing', bn: 'মূল্য', en: 'Pricing' },
+  { to: '/about', bn: 'আমাদের সম্পর্কে', en: 'About' },
   { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
 ];
 
 const LEGAL = [
   { to: '/privacy', bn: 'প্রাইভেসি পলিসি', en: 'Privacy Policy' },
-  { to: '/terms', bn: 'শর্তাবলি', en: 'Terms' },
+  { to: '/terms', bn: 'শর্তাবলি', en: 'Terms & Conditions' },
 ];
 
 export default function Footer() {
@@ -35,7 +32,10 @@ export default function Footer() {
           <div>
             <Logo size={46} />
             <p className="mt-4 max-w-xs text-base leading-relaxed text-navy-900/70 dark:text-slate-400">
-              {t('আমরা ওয়েবসাইট বানাই। আমাদের করা ওয়েবসাইটগুলো দেখুন।', 'We build websites. See the websites we have made.')}
+              {t(
+                'Shafol একটি Website Design & Development Studio। আমরা Personal, Professional, Business ও Organization Website তৈরি করি।',
+                'Shafol is a Website Design & Development Studio creating personal, professional, business, and organizational websites.',
+              )}
             </p>
             <a
               href={waLink(waMsg)}
@@ -111,7 +111,7 @@ export default function Footer() {
               ))}
             </ul>
             <div className="mt-6 rounded-3xl border border-aqua-200 bg-aqua-50 p-4 dark:border-aqua-400/25 dark:bg-aqua-400/10">
-              <p className="text-sm font-bold leading-relaxed text-navy-900 dark:text-white">
+              <p className="font-hero text-lg font-extrabold leading-relaxed text-aqua-700 dark:text-aqua-300">
                 {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
               </p>
             </div>
