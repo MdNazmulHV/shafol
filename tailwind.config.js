@@ -43,10 +43,17 @@ export default {
         lift: '0 16px 40px rgba(10,25,47,0.12)',
       },
       fontFamily: {
-        bengali: ['"Noto Sans Bengali Variable"', 'sans-serif'],
-        display: ['"Noto Sans Bengali Variable"', 'sans-serif'],
-        hero: ['"Baloo Da 2"', 'sans-serif'],
-        inter: ['Inter', '"Noto Sans Bengali Variable"', 'sans-serif'],
+        bengali: ['"Hind Siliguri"', 'sans-serif'],
+        display: ['"Hind Siliguri"', 'sans-serif'],
+        hero: ['"Hind Siliguri"', 'sans-serif'],
+        inter: ['Inter', '"Hind Siliguri"', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace'],
+      },
+      // DESIGN.md radius: cards 30px, stages 37px, pills stay full.
+      borderRadius: {
+        xl: '20px',
+        '2xl': '30px',
+        '3xl': '37px',
       },
       keyframes: {
         marquee: {
