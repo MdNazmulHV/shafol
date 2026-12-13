@@ -24,7 +24,7 @@ export default function RealSitesStrip() {
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={duplicate ? -1 : undefined}
-      className="relative w-[320px] shrink-0 overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-card transition hover:border-aqua-300 dark:border-white/10 dark:bg-navy-900 sm:w-[380px]"
+      className="relative w-[78vw] max-w-[320px] shrink-0 snap-start sm:w-[380px] sm:max-w-none overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-card transition hover:border-aqua-300 dark:border-white/10 dark:bg-navy-900 sm:w-[380px]"
       aria-label={t(`${d.name}-এর ডেমো ওয়েবসাইট খুলুন`, `Open the ${d.name} demo website`)}
     >
       <span className="absolute left-4 top-4 z-10 rounded-full bg-navy-900 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-white">
@@ -37,7 +37,7 @@ export default function RealSitesStrip() {
         height={990}
         loading="lazy"
         decoding="async"
-        className="block aspect-[4/3] w-full object-cover object-top"
+        className="block aspect-[16/11] w-full sm:aspect-[4/3] object-cover object-top"
       />
       <span className="block px-5 py-4">
         <span className="block font-semibold text-navy-900 dark:text-white">{d.name}</span>
@@ -62,19 +62,19 @@ export default function RealSitesStrip() {
                 {t('২৭টি ডেমো ওয়েবসাইট। প্রতিটিতে ক্লিক করে লাইভ দেখুন।', '27 demo websites. Click any card to see it live.')}
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-start">
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 aria-label={paused ? t('স্ক্রল চালান', 'Play scrolling') : t('স্ক্রল থামান', 'Pause scrolling')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#E5EFF1] bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-aqua-300 hover:text-aqua-600 active:scale-95 dark:border-white/20 dark:bg-navy-900 dark:text-white"
+                className="hidden min-h-[44px] items-center gap-1.5 rounded-full sm:inline-flex border border-[#E5EFF1] bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-aqua-300 hover:text-aqua-600 active:scale-95 dark:border-white/20 dark:bg-navy-900 dark:text-white"
               >
                 {paused ? <Play size={16} /> : <Pause size={16} />}
                 {paused ? t('চালান', 'Play') : t('থামান', 'Pause')}
               </button>
               <Link
                 to="/work"
-                className="group inline-flex items-center gap-1.5 text-base font-semibold text-aqua-700 hover:text-aqua-600 dark:text-aqua-300"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-aqua-700 hover:text-aqua-600 dark:text-aqua-300"
               >
                 {t('সব কাজ দেখুন', 'See all work')}
                 <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -84,10 +84,10 @@ export default function RealSitesStrip() {
         </Reveal>
       </div>
       <Reveal delay={120}>
-        <div className={`marquee mt-8 overflow-hidden pb-4 pt-2 ${paused ? 'marquee-paused' : ''}`}>
-          <div className="marquee-track flex w-max gap-4 pr-4">
+        <div className={`marquee mt-8 snap-x snap-mandatory overflow-x-auto pb-4 pt-2 md:snap-none md:overflow-hidden ${paused ? 'marquee-paused' : ''}`}>
+          <div className="marquee-track flex w-max gap-4 px-6 pr-6 md:px-0 md:pr-4">
             {DEMOS.map((d) => demoCard(d, `a-${d.name}`))}
-            <div aria-hidden="true" className="contents">
+            <div aria-hidden="true" className="hidden md:contents">
               {DEMOS.map((d) => demoCard(d, `b-${d.name}`, true))}
             </div>
           </div>

@@ -26,8 +26,8 @@ export default function Footer() {
   );
   return (
     <footer className="relative bg-[#F7FAFC] transition-colors dark:bg-navy-950">
-      <div className="mx-auto max-w-[1200px] px-6 pb-24 pt-14 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-[1200px] px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-14 lg:px-8">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-4">
           <div>
             <Logo size={46} />
             <p className="mt-4 max-w-xs text-base leading-relaxed text-[#475D65] dark:text-slate-400">
@@ -40,7 +40,7 @@ export default function Footer() {
               href={waLink(waMsg)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E5EFF1] bg-[#25D366]/10 px-4 py-3.5 font-semibold text-[#075E54] transition-colors hover:bg-[#25D366]/20 active:scale-[0.97]"
+              className="mt-5 flex w-full max-w-xs items-center justify-center gap-2 rounded-full border border-[#E5EFF1] bg-[#25D366]/10 px-4 py-3.5 font-semibold text-[#075E54] transition-colors hover:bg-[#25D366]/20 active:scale-[0.97]"
             >
               <MessageCircle size={18} />
               {WHATSAPP_DISPLAY}
@@ -49,7 +49,7 @@ export default function Footer() {
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#E5EFF1] bg-[#1877F2]/10 px-4 py-3.5 font-semibold text-[#0B5ED7] transition-colors hover:bg-[#1877F2]/20 active:scale-[0.97]"
+              className="mt-3 flex w-full max-w-xs items-center justify-center gap-2 rounded-full border border-[#E5EFF1] bg-[#1877F2]/10 px-4 py-3.5 font-semibold text-[#0B5ED7] transition-colors hover:bg-[#1877F2]/20 active:scale-[0.97]"
             >
               <Facebook size={18} />
               {t('ফেসবুক পেজ', 'Facebook Page')}
@@ -58,7 +58,7 @@ export default function Footer() {
 
           <div>
             <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('সব পেজ', 'All Pages')}</h3>
-            <ul className="mt-4 space-y-1">
+            <ul className="mt-4 space-y-0">
               {LINKS.map((l) => (
                 <li key={l.to}>
                   <Link
@@ -88,7 +88,7 @@ export default function Footer() {
 
           <div>
             <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('শর্তাবলি', 'Terms')}</h3>
-            <ul className="mt-4 space-y-1">
+            <ul className="mt-4 space-y-0">
               {LEGAL.map((l) => (
                 <li key={l.to}>
                   <Link
@@ -108,7 +108,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 dark:border-white/10 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-center dark:border-white/10 md:flex-row md:text-left">
           <p className="text-sm text-[#475D65] dark:text-slate-400">
             © {new Date().getFullYear()} {t('সফল Shafol, টাঙ্গাইল, বাংলাদেশ', 'Shafol, Tangail, Bangladesh')}
           </p>

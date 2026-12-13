@@ -66,7 +66,7 @@ export default function WhatsAppFloat() {
 
   return (
     <div
-      className={`fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 transition-all duration-500 ${
+      className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 sm:bottom-5 sm:right-5 flex flex-col items-end gap-3 transition-all duration-500 ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >
@@ -78,7 +78,7 @@ export default function WhatsAppFloat() {
           onPointerDown={() => {
             interactedRef.current = true;
           }}
-          className="wa-popup w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift dark:border-white/10 dark:bg-navy-900"
+          className="wa-popup w-[min(320px,calc(100vw-2rem))]" overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift dark:border-white/10 dark:bg-navy-900"
         >          <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
             <img
               src="/logo-mark.png"

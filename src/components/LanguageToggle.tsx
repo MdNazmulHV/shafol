@@ -3,7 +3,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 /** Compact language switch: EN first, Bangla second, plain text. */
 export default function LanguageToggle() {
   const { lang, setLang } = useLanguage();
-  const base = 'flex h-9 items-center rounded-full px-3 text-sm font-semibold transition-colors';
+  const base = 'flex h-11 min-w-[44px] items-center justify-center rounded-full px-3 text-sm font-semibold transition-colors';
   const active = 'bg-[#EAF7F7] text-navy-900 dark:bg-aqua-400/15 dark:text-white';
   const idle = 'text-[#475D65] hover:text-navy-900 dark:text-slate-300 dark:hover:text-white';
   return (

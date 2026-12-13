@@ -79,8 +79,8 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-[60] border-b border-[#E5EFF1] bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-navy-950/85">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-[72px] lg:px-8">
-        <Link to="/" aria-label={t('সফল হোম', 'Shafol home')} className="transition active:scale-[0.97]">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 md:h-[72px] lg:px-8">
+        <Link to="/" aria-label={t('সফল হোম', 'Shafol home')} className="flex min-h-[44px] items-center transition active:scale-[0.97]">
           <Logo size={40} />
         </Link>
 
@@ -104,7 +104,9 @@ export default function Header() {
 
         <div className="flex items-center gap-1.5">
           <LanguageToggle />
-          <ThemeToggle />
+          <span className="hidden sm:block">
+            <ThemeToggle />
+          </span>
           <a
             href={waLink(waMsg)}
             target="_blank"
@@ -136,11 +138,11 @@ export default function Header() {
         id="mobile-menu"
         ref={menuRef}
         aria-hidden={!open}
-        className={`fixed inset-0 top-16 z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 md:top-[72px] lg:hidden ${
+        className={`fixed inset-0 top-16 z-40 overflow-x-hidden bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 md:top-[72px] lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
-        <nav className="flex h-full flex-col gap-1 overflow-y-auto px-6 py-6" aria-label={t('মোবাইল মেনু', 'Mobile menu')}>
+        <nav className="flex h-full flex-col gap-1 overflow-x-hidden overflow-y-auto px-6 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]" aria-label={t('মোবাইল মেনু', 'Mobile menu')}>
           {NAV.map((n, i) => (
             <NavLink
               key={n.to}
@@ -160,7 +162,11 @@ export default function Header() {
               {t(n.bn, n.en)}
             </NavLink>
           ))}
-          <div className="mt-auto flex flex-col gap-3 pb-8">
+          <div className="mt-auto flex flex-col gap-3">
+            <div className="flex min-h-[44px] items-center justify-between rounded-[16px] border border-[#E5EFF1] px-4 py-2 dark:border-white/15">
+              <span className="font-semibold text-navy-900 dark:text-white">{t('থিম', 'Theme')}</span>
+              <ThemeToggle />
+            </div>
             <a
               href={waLink(waMsg)}
               target="_blank"

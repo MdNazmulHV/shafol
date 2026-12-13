@@ -45,10 +45,10 @@ export function StudioStatus() {
         aria-hidden="true"
         className={`h-2.5 w-2.5 shrink-0 rounded-full ${open ? 'status-dot-open bg-aqua-500' : 'bg-slate-400'}`}
       />
-      <span>
+      <span className="hidden sm:inline">
         {t('টাঙ্গাইল', 'Tangail')} · {clock}
       </span>
-      <span aria-hidden="true" className="text-navy-900/35 dark:text-white/35">
+      <span aria-hidden="true" className="hidden text-navy-900/35 dark:text-white/35 sm:inline">
         |
       </span>
       <span className={open ? 'text-aqua-700 dark:text-aqua-300' : undefined}>
