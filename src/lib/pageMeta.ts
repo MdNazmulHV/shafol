@@ -154,6 +154,7 @@ export function applyPageMeta(pathname: string, lang: Lang) {
   const meta = entry[lang];
   const url = SITE_URL + (pathname === '/' ? '/' : pathname);
   document.title = meta.title;
+  setMeta('robots', META[pathname] ? 'index, follow' : 'noindex');
   setMeta('description', meta.desc);
   setMeta('og:title', meta.title, 'property');
   setMeta('og:description', meta.desc, 'property');
