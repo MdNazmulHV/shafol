@@ -1,4 +1,5 @@
-export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61596330643656';
+export const FACEBOOK_URL = 'https://www.facebook.com/shafolbd';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/shafol';
 export const FACEBOOK_PAGE_NAME = 'সফল Shafol';
 
 export const WHATSAPP_NUMBER = '8801521749687';
