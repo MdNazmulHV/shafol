@@ -748,9 +748,9 @@ function PricingPreview() {
     <section id="pricing-preview" className="bg-white py-16 transition-colors dark:bg-navy-950 md:py-24">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <SectionHead
-          eyebrowBn=\"প্যাকেজ\"
-          eyebrowEn=\"PRICING\"
-          titleBn=\"কাজের পরিধি অনুযায়ী স্পষ্ট মূল্য।\"
+          eyebrowBn="প্যাকেজ"
+          eyebrowEn="PRICING"
+          titleBn="কাজের পরিধি অনুযায়ী স্পষ্ট মূল্য।"
           titleEn="Clear Pricing. Defined Scope."
           subBn="প্রতিটি ওয়েবসাইটের প্রয়োজন আলাদা। পেজের সংখ্যা, ডিজাইনের জটিলতা ও প্রয়োজনীয় ফিচার অনুযায়ী প্রজেক্টের মূল্য নির্ধারণ করা হয়।"
           subEn="Every website has different requirements. Pricing depends on the number of pages, design complexity, and functionality needed for your project."
