@@ -39,8 +39,8 @@ export default {
         // these; the three coloured accent glows (aqua toggle pill, aqua
         // popular card, green WhatsApp button) stay as intentional brand
         // values, they are glows, not neutral shadows.
-        card: '0 8px 24px rgba(10,25,47,0.08)',
-        lift: '0 16px 40px rgba(10,25,47,0.12)',
+        card: '0 1px 2px rgba(10,25,47,0.04), 0 12px 32px rgba(10,25,47,0.06)',
+        lift: '0 2px 4px rgba(10,25,47,0.05), 0 24px 48px rgba(0,119,182,0.12)',
       },
       fontFamily: {
         bengali: ['"Hind Siliguri"', 'sans-serif'],
