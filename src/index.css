@@ -492,3 +492,23 @@ body {
 .dark #start-project .dark\:bg-navy-950\/60 { background-color: #f4fafb; }
 .dark #start-project .dark\:text-slate-400 { color: #475d65; }
 .dark #start-project .dark\:bg-white\/5 { background-color: #f4fafb; }
+
+/* Mobile optimization pass, 2026-12-13. Prevent iOS input zoom and
+   turn the demo marquee into a touch snap scroller on phones. */
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  .marquee {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .marquee::-webkit-scrollbar {
+    display: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
