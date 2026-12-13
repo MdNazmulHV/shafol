@@ -12,7 +12,8 @@ const toAsciiDigits = (s: string) => s.replace(/[০-৯]/g, (d) => '০১২�
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
-  const [form, setForm] = useState({ name: '', phone: '', message: '' });
+  const [form, setForm] = useState({ name: '', phone: '', message: '', website: '' });
+  const [fieldError, setFieldError] = useState('');
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -26,6 +27,20 @@ export default function Contact() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setFieldError('');
+    // Honeypot filled: a bot. Fake success, write nothing.
+    if (form.website.trim()) {
+      setStatus('done');
+      return;
+    }
+    if (!form.name.trim() || !form.message.trim()) {
+      setFieldError(t('আপনার নাম আর কথাটা লিখুন।', 'Please write your name and your message.'));
+      return;
+    }
+    if (!/^01[3-9][0-9]{8}$/.test(toAsciiDigits(form.phone.trim()))) {
+      setFieldError(t('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 01521XXXXXX)।', 'Please write a correct 11-digit mobile number (e.g. 01521XXXXXX).'));
+      return;
+    }
     setStatus('sending');
     try {
       const { error } = await getSupabase().from('contact_messages').insert({
@@ -183,7 +198,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={() => {
-                        setForm({ name: '', phone: '', message: '' });
+                        setForm({ name: '', phone: '', message: '', website: '' });
                         setStatus('idle');
                       }}
                       className="btn-outline mt-4 inline-block rounded-2xl px-6 py-3 text-base font-bold"
@@ -196,7 +211,7 @@ export default function Contact() {
                 <Reveal delay={150} className="h-full">
                   <form
                     onSubmit={handleSubmit}
-                    className="flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
+                    className="relative flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
                   >
                     <h3 className="text-2xl font-bold dark:text-white">{t('মেসেজ পাঠান', 'Send a message')}</h3>
                     <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
@@ -246,6 +261,28 @@ export default function Contact() {
                           onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                           placeholder={t('যেমন: আমার ফ্যাশন হাউসের জন্য ওয়েবসাইট চাই। কত টাকা লাগবে?', 'e.g. I want a website for my fashion house. How much will it cost?')}
                           className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
+                        />
+                      </label>
+                    </div>
+
+                    {fieldError && (
+                      <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
+                        {fieldError}
+                      </p>
+                    )}
+
+                    {/* Honeypot: off-screen, hidden from screen readers and
+                        the keyboard. A bot that fills it never reaches Supabase. */}
+                    <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden">
+                      <label>
+                        Website
+                        <input
+                          type="text"
+                          name="website"
+                          autoComplete="off"
+                          tabIndex={-1}
+                          value={form.website}
+                          onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
                         />
                       </label>
                     </div>

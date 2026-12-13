@@ -116,6 +116,7 @@ export default function Tools() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={searchUrl || undefined}
+                  aria-disabled={!query}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => {
@@ -129,6 +130,7 @@ export default function Tools() {
                 </a>
                 <a
                   href={mapsUrl || undefined}
+                  aria-disabled={!query}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => {

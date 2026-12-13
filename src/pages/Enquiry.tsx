@@ -124,6 +124,7 @@ export default function Enquiry() {
                     width={1400}
                     height={990}
                     loading="lazy"
+                  decoding="async"
                     className="block h-auto w-full"
                   />
                 </picture>
