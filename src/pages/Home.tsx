@@ -235,7 +235,7 @@ function ExplorerPreview({ activeId }: { activeId: string }) {
   const { t } = useLanguage();
   const bar = 'rounded bg-[#E3F2F8] dark:bg-white/15';
   return (
-    <div key={activeId} className="explorer-in p-5 md:p-8" aria-hidden="true">
+    <div key={activeId} className="explorer-in w-full p-5 md:p-8" aria-hidden="true">
       {activeId === 'intro' && (
         <div>
           <p className="text-xs font-bold tracking-[0.18em] text-aqua-600 dark:text-aqua-300">{t('হ্যালো, আমি', 'HELLO, I AM')}</p>
@@ -409,7 +409,7 @@ function WebsiteExplorer() {
                 role="tabpanel"
                 id="explorer-panel"
                 aria-labelledby={`explorer-tab-${item.id}`}
-                className="min-h-[260px] bg-white dark:bg-navy-900 md:min-h-[320px] lg:min-h-[420px]"
+                className="flex min-h-[260px] items-center bg-white dark:bg-navy-900 md:min-h-[320px] lg:min-h-[360px]"
               >
                 <ExplorerPreview activeId={item.id} />
               </div>
@@ -510,13 +510,13 @@ function ElsCaseStudy() {
           )}
         />
         <Reveal delay={120}>
-          <article className="mt-10 grid grid-cols-1 items-center gap-8 rounded-[30px] border border-[#E5EFF1] bg-white p-5 shadow-card sm:p-7 md:mt-12 md:rounded-[37px] md:p-10 lg:grid-cols-12 lg:gap-10">
-            <div className="order-2 lg:order-1 lg:col-span-7">
+          <article className="mt-10 grid grid-cols-1 items-stretch gap-8 rounded-[30px] border border-[#E5EFF1] bg-white p-5 shadow-card sm:p-7 md:mt-12 md:rounded-[37px] md:p-10 lg:grid-cols-12 lg:gap-10">
+            <div className="order-2 flex flex-col lg:order-1 lg:col-span-7">
               <span className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-white">
                 <BadgeCheck size={15} aria-hidden="true" />
                 {t('আসল ওয়েবসাইট', 'REAL SITE')}
               </span>
-              <div className="mt-8 grid gap-8 sm:grid-cols-2">
+              <div className="mb-9 mt-8 grid gap-8 sm:grid-cols-2">
                 <div>
                   <h3 className="text-xl font-bold text-navy-900">{t('সমস্যা', 'The problem')}</h3>
                   <p className="mt-2 leading-relaxed text-[#475D65]">
@@ -540,7 +540,7 @@ function ElsCaseStudy() {
                 href="https://elsmbstu.qzz.io/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-aqua mt-9 flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold sm:inline-flex sm:w-auto"
+                className="btn-aqua mt-auto flex w-full items-center justify-center gap-2 self-start rounded-full px-6 py-3.5 font-bold sm:inline-flex sm:w-auto"
               >
                 {t('লাইভ ওয়েবসাইট দেখুন', 'Visit the live website')}
                 <ArrowRight size={18} aria-hidden="true" />
@@ -693,7 +693,7 @@ function OurPromise() {
               eyebrow={t('আমাদের অঙ্গীকার', 'OUR PROMISE')}
               title={t('যে কথাগুলো আমরা রাখি', 'The promises we keep')}
             />
-            <ul className="mt-6 max-w-3xl space-y-4 md:mt-8">
+            <ul className="mt-6 grid gap-x-10 gap-y-4 md:mt-8 lg:grid-cols-2">
               {promises.map((promise) => (
                 <li key={promise.en} className="flex items-start gap-3.5">
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF7F7] text-aqua-600">
@@ -863,7 +863,7 @@ function FaqSection() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(0);
   return (
-    <section className="bg-[#F7FAFC] py-16 transition-colors dark:bg-navy-950 md:py-24">
+    <section id="faq" className="scroll-mt-24 bg-[#F7FAFC] py-16 transition-colors dark:bg-navy-950 md:py-24">
       <div className="mx-auto grid grid-cols-1 max-w-[1200px] gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
