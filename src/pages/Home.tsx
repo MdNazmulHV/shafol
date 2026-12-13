@@ -53,7 +53,7 @@ function SectionHead({
 }) {
   const { t } = useLanguage();
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
       <Reveal className="lg:col-span-8">
         {eyebrowBn && eyebrowEn && (
           <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">
@@ -349,13 +349,13 @@ function WebsiteExplorer() {
           subEn="Explore the different sections that can make your website useful, informative, and personal to your goals."
         />
 
-        <div className="mt-10 grid gap-6 md:mt-14 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="order-1 lg:col-span-5">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:mt-14 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="order-1 min-w-0 lg:col-span-5">
             <div
               role="tablist"
               aria-label={t('ওয়েবসাইটের অংশসমূহ', 'Website sections')}
               onKeyDown={onKeyDown}
-              className="-mx-6 flex snap-x gap-2 overflow-x-auto px-6 pb-2 lg:mx-0 lg:grid lg:grid-cols-1 lg:overflow-visible lg:px-0 lg:pb-0"
+              className="-mx-6 flex max-w-[100vw] snap-x gap-2 overflow-x-auto px-6 pb-2 lg:mx-0 lg:max-w-none lg:grid lg:grid-cols-1 lg:overflow-visible lg:px-0 lg:pb-0"
             >
               {EXPLORER.map((s, i) => {
                 const selected = i === active;
@@ -388,12 +388,12 @@ function WebsiteExplorer() {
               })}
             </div>
           </Reveal>
-          <div className="order-3 border-l-2 border-aqua-400 pl-4 lg:col-span-5 lg:col-start-1" aria-live="polite">
+          <div className="order-3 min-w-0 border-l-2 border-aqua-400 pl-4 lg:col-span-5 lg:col-start-1" aria-live="polite">
             <p className="text-lg font-semibold leading-relaxed text-navy-900 dark:text-white">{t(item.descBn, item.descEn)}</p>
             <p className="mt-1.5 leading-relaxed text-[#475D65] dark:text-slate-300">{t(item.exBn, item.exEn)}</p>
           </div>
 
-          <Reveal delay={120} className="order-2 lg:col-span-7 lg:row-span-2">
+          <Reveal delay={120} className="order-2 min-w-0 lg:col-span-7 lg:row-span-2">
             <div className="h-full overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-card dark:border-white/10 dark:bg-navy-900">
               <div className="flex items-center gap-3 border-b border-[#E5EFF1] bg-[#F4FAFB] px-4 py-2.5 dark:border-white/10 dark:bg-navy-950/60">
                 <span className="flex gap-1.5" aria-hidden="true">
@@ -458,7 +458,7 @@ function WhyShafol() {
   const { t } = useLanguage();
   return (
     <section className="bg-[#F7FAFC] py-14 transition-colors dark:bg-navy-950 md:py-24">
-      <div className="mx-auto grid max-w-[1200px] gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      <div className="mx-auto grid grid-cols-1 max-w-[1200px] gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <Reveal className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('কেন Shafol', 'WHY SHAFOL')}</p>
@@ -510,7 +510,7 @@ function ElsCaseStudy() {
           )}
         />
         <Reveal delay={120}>
-          <article className="mt-10 grid items-center gap-8 rounded-[30px] border border-[#E5EFF1] bg-white p-5 shadow-card sm:p-7 md:mt-12 md:rounded-[37px] md:p-10 lg:grid-cols-12 lg:gap-10">
+          <article className="mt-10 grid grid-cols-1 items-center gap-8 rounded-[30px] border border-[#E5EFF1] bg-white p-5 shadow-card sm:p-7 md:mt-12 md:rounded-[37px] md:p-10 lg:grid-cols-12 lg:gap-10">
             <div className="order-2 lg:order-1 lg:col-span-7">
               <span className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-white">
                 <BadgeCheck size={15} aria-hidden="true" />
@@ -864,7 +864,7 @@ function FaqSection() {
   const [open, setOpen] = useState(0);
   return (
     <section className="bg-[#F7FAFC] py-16 transition-colors dark:bg-navy-950 md:py-24">
-      <div className="mx-auto grid max-w-[1200px] gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      <div className="mx-auto grid grid-cols-1 max-w-[1200px] gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('প্রশ্নোত্তর', 'FAQ')}</p>
@@ -989,7 +989,7 @@ function ProjectStarter() {
 
   return (
     <section id="start-project" className="bg-white py-16 transition-colors dark:bg-navy-950 md:py-24">
-      <div className="mx-auto grid max-w-[1200px] gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      <div className="mx-auto grid grid-cols-1 max-w-[1200px] gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <Reveal className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
           <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('প্রজেক্ট শুরু', 'START A PROJECT')}</p>
@@ -1222,7 +1222,7 @@ export default function Home() {
               'radial-gradient(ellipse 60% 50% at 85% 0%, rgba(0,180,216,0.14), transparent 65%), radial-gradient(ellipse 45% 40% at 0% 20%, rgba(0,119,182,0.08), transparent 65%)',
           }}
         />
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-6 lg:grid-cols-12 lg:px-8">
+        <div className="relative mx-auto grid grid-cols-1 max-w-[1200px] items-center gap-10 px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">
               {t('ওয়েবসাইট ডিজাইন স্টুডিও', 'WEBSITE DESIGN STUDIO')}
@@ -1304,7 +1304,7 @@ export default function Home() {
       {/* ================= THE PROBLEM: DATA FIELD ================= */}
       <section className="bg-[#F7FAFC] py-14 transition-colors dark:bg-navy-950 md:py-24">
         <div className="relative mx-auto max-w-[1200px] px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-5">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">
                 {t('টাঙ্গাইল, হাতে যাচাই করা গবেষণা', 'TANGAIL, HAND-VERIFIED RESEARCH')}
