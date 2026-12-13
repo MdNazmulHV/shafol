@@ -1,10 +1,10 @@
-import { MessageCircle, MapPin, Clock, Target, HeartHandshake, Eye, User, Facebook, ClipboardCheck, Camera } from 'lucide-react';
+import { MessageCircle, MapPin, Clock, Target, HeartHandshake, Eye, User, Facebook, Linkedin, ClipboardCheck, Camera } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import CountUp from '@/components/CountUp';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
 import { useLanguage } from '@/hooks/useLanguage';
-import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
+import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL, LINKEDIN_URL } from '@/constants';
 
 export default function About() {
   const { t, num, lang } = useLanguage();
@@ -67,6 +67,14 @@ export default function About() {
                   className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-aqua-700 dark:hover:text-aqua-300"
                 >
                   <Facebook size={18} className="text-[#1877F2]" /> {t('ফেসবুক পেজ: সফল Shafol', 'Facebook Page: Shafol')}
+                </a>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-aqua-700 dark:hover:text-aqua-300"
+                >
+                  <Linkedin size={18} className="text-[#0A66C2]" /> {t('লিংকডইন পেজ: Shafol', 'LinkedIn Page: Shafol')}
                 </a>
               </div>
             </Reveal>

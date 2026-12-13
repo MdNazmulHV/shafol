@@ -1,10 +1,10 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2, Facebook } from 'lucide-react';
+import { MessageCircle, MapPin, Clock, Phone, Send, CheckCircle2, Loader2, Facebook, Linkedin } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 import { getSupabase } from '@/lib/supabase';
 import { useLanguage } from '@/hooks/useLanguage';
-import { waLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL } from '@/constants';
+import { waLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL, LINKEDIN_URL } from '@/constants';
 
 type Status = 'idle' | 'sending' | 'done' | 'error';
 
@@ -118,6 +118,30 @@ export default function Contact() {
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
                     {t('আমাদের কাজের আপডেট আর নতুন ওয়েবসাইট দেখুন ফেসবুক পেজে।', 'See our work updates and new websites on the Facebook Page.')}
+                  </p>
+                </a>
+              </Reveal>
+
+              <Reveal delay={140}>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-hover block rounded-3xl border border-[#0A66C2]/40 bg-[#0A66C2]/10 p-7"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0A66C2]/20 text-[#0A66C2]">
+                      <Linkedin size={28} />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#0A66C2]">
+                        {t('লিংকডইন পেজ', 'LinkedIn Page')}
+                      </p>
+                      <p className="text-2xl font-bold text-navy-900 dark:text-white">Shafol</p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
+                    {t('আমাদের professional আপডেট দেখুন LinkedIn Page এ।', 'See our professional updates on the LinkedIn Page.')}
                   </p>
                 </a>
               </Reveal>
