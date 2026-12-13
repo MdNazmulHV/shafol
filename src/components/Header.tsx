@@ -47,6 +47,7 @@ export default function Header() {
   }, [location.pathname]);
 
   useEffect(() => {
+    if (menuRef.current) menuRef.current.inert = !open;
     if (open) {
       const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') setOpen(false);
@@ -64,6 +65,7 @@ export default function Header() {
           }
         }
       };
+      wasOpenRef.current = true;
       document.addEventListener('keydown', onKey);
       const t = setTimeout(() => menuRef.current?.querySelector('a')?.focus(), 60);
       return () => {
@@ -72,7 +74,7 @@ export default function Header() {
       };
     }
     if (wasOpenRef.current) menuBtnRef.current?.focus();
-    wasOpenRef.current = open;
+    wasOpenRef.current = false;
   }, [open]);
 
   useEffect(() => {
@@ -149,6 +151,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         ref={menuRef}
+        aria-hidden={!open}
         className={`fixed inset-0 top-16 z-40 bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 md:top-[72px] lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import Lenis from 'lenis';
 import { setLenis } from '@/lib/lenis';
 
 /**
@@ -13,18 +12,24 @@ export default function SmoothScroll() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
-    const lenis = new Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-      anchors: true,
-      autoRaf: true,
+    let lenis: InstanceType<typeof import('lenis').default> | null = null;
+    let cancelled = false;
+    import('lenis').then(({ default: Lenis }) => {
+      if (cancelled) return;
+      lenis = new Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+        anchors: true,
+        autoRaf: true,
+      });
+      setLenis(lenis);
+      // Lenis owns scrolling while active: the CSS scroll-behavior: smooth
+      // fallback must not fight it (double easing on anchors / skip link).
+      document.documentElement.classList.add('lenis-active');
     });
-    setLenis(lenis);
-    // Lenis owns scrolling while active: the CSS scroll-behavior: smooth
-    // fallback must not fight it (double easing on anchors / skip link).
-    document.documentElement.classList.add('lenis-active');
     return () => {
-      lenis.destroy();
+      cancelled = true;
+      lenis?.destroy();
       setLenis(null);
       document.documentElement.classList.remove('lenis-active');
     };

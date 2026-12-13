@@ -63,7 +63,8 @@ export default function CountUp({
     return () => cancelAnimationFrame(raf);
   }, [started, end, duration]);
 
-  const display = lang === 'bn' ? toBn(value) : String(value);
+  const grouped = value.toLocaleString('en-US');
+  const display = lang === 'bn' ? toBn(grouped) : grouped;
 
   return (
     <span ref={ref} className={className}>

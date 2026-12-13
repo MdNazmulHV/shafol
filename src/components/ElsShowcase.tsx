@@ -35,6 +35,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                   width={1400}
                   height={990}
                   loading="lazy"
+                  decoding="async"
                   className="block h-auto w-full"
                 />
               </picture>

@@ -20,12 +20,13 @@ export default function RealSitesStrip() {
   const { t } = useLanguage();
   const [paused, setPaused] = useState(false);
 
-  const elsCard = (key: string) => (
+  const elsCard = (key: string, duplicate = false) => (
     <a
       key={key}
       href={ELS_URL}
       target="_blank"
       rel="noopener noreferrer"
+      tabIndex={duplicate ? -1 : undefined}
       className="demo-tilt relative w-[340px] shrink-0 overflow-hidden rounded-3xl border-2 border-navy-900 bg-white dark:border-aqua-400 dark:bg-navy-900 sm:w-[460px]"
       aria-label={t('English Language Society-র লাইভ ওয়েবসাইট খুলুন', 'Open the live English Language Society website')}
     >
@@ -40,18 +41,20 @@ export default function RealSitesStrip() {
           width={1400}
           height={990}
           loading="lazy"
+          decoding="async"
           className="block h-auto w-full"
         />
       </picture>
     </a>
   );
 
-  const demoCard = (d: Demo, key: string, i: number) => (
+  const demoCard = (d: Demo, key: string, i: number, duplicate = false) => (
     <a
       key={key}
       href={d.url}
       target="_blank"
       rel="noopener noreferrer"
+      tabIndex={duplicate ? -1 : undefined}
       className={`demo-tilt relative shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 ${
         i % 4 === 1 ? 'w-[300px] sm:w-[440px]' : i % 4 === 3 ? 'w-[260px] sm:w-[300px]' : 'w-[300px] sm:w-[360px]'
       } ${i % 2 === 1 ? 'sm:translate-y-6' : ''}`}
@@ -68,6 +71,7 @@ export default function RealSitesStrip() {
         width={1400}
         height={990}
         loading="lazy"
+          decoding="async"
         className="block h-auto w-full"
       />
     </a>
@@ -114,8 +118,8 @@ export default function RealSitesStrip() {
             {DEMOS.map((d, i) => demoCard(d, `a-${d.name}`, i))}
             {/* Duplicated copy for the seamless loop; hidden from screen readers. */}
             <div aria-hidden="true" className="contents">
-              {elsCard('els-b')}
-              {DEMOS.map((d, i) => demoCard(d, `b-${d.name}`, i))}
+              {elsCard('els-b', true)}
+              {DEMOS.map((d, i) => demoCard(d, `b-${d.name}`, i, true))}
             </div>
           </div>
         </div>
