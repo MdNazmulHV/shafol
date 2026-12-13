@@ -107,7 +107,17 @@ body {
    focus rings and other colour/border changes a smooth 0.35s. Disabled
    for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  * {
+  body,
+  header,
+  main,
+  footer,
+  section,
+  article,
+  a,
+  button,
+  input,
+  textarea,
+  select {
     transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease,
       box-shadow 0.35s ease;
   }
@@ -592,3 +602,32 @@ body {
 .dark #process .dark\:border-white\/10,
 .dark #pricing-preview .dark\:border-white\/10,
 .dark #start-project .dark\:border-white\/10 { border-color: #d7e6ec; }
+
+/* ELS case study, Included and Promise are light stages too, and the
+   start-project form fields stay light inside the light stage. Dark
+   mode never turns these sections navy (DESIGN.md: light only). */
+.dark #els-case-study,
+.dark #included,
+.dark #promise {
+  background-color: #f7fafc;
+  color: #0a192f;
+}
+.dark #els-case-study .dark\:text-white,
+.dark #included .dark\:text-white,
+.dark #promise .dark\:text-white { color: #0a192f; }
+.dark #els-case-study .dark\:text-slate-300,
+.dark #included .dark\:text-slate-300,
+.dark #promise .dark\:text-slate-300 { color: #475d65; }
+.dark #els-case-study .dark\:text-aqua-300,
+.dark #included .dark\:text-aqua-300,
+.dark #promise .dark\:text-aqua-300,
+.dark #start-project .dark\:text-aqua-300 { color: #0077b6; }
+.dark #els-case-study .dark\:bg-navy-900,
+.dark #included .dark\:bg-navy-900,
+.dark #promise .dark\:bg-navy-900 { background-color: #ffffff; }
+.dark #els-case-study .dark\:border-white\/10,
+.dark #included .dark\:border-white\/10,
+.dark #promise .dark\:border-white\/10 { border-color: #d7e6ec; }
+.dark #start-project .dark\:bg-navy-950\/60 { background-color: #f4fafb; }
+.dark #start-project .dark\:text-slate-400 { color: #475d65; }
+.dark #start-project .dark\:bg-white\/5 { background-color: #f4fafb; }
