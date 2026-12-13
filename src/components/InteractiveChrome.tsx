@@ -38,7 +38,7 @@ export function StudioStatus() {
 
   return (
     <p
-      className="inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-navy-900/15 bg-white/70 px-5 py-2.5 text-sm font-semibold text-navy-900 shadow-card backdrop-blur-sm dark:border-white/20 dark:bg-navy-900/70 dark:text-white"
+      className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#475D65] dark:text-slate-300"
       aria-live="off"
     >
       <span

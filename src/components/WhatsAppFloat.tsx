@@ -27,8 +27,6 @@ const PAGE_MESSAGES: Record<string, { bn: string; en: string }> = {
 export default function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
-  const [greeted, setGreeted] = useState(false);
-  const [autoOpened, setAutoOpened] = useState(false);
   const [openedAt, setOpenedAt] = useState<Date | null>(null);
   const interactedRef = useRef(false);
   const floatBtnRef = useRef<HTMLButtonElement>(null);
@@ -46,32 +44,8 @@ export default function WhatsAppFloat() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!visible || greeted) return;
-    const t = setTimeout(() => {
-      setOpen(true);
-      setGreeted(true);
-      setAutoOpened(true);
-    }, 6000);
-    return () => clearTimeout(t);
-  }, [visible, greeted]);
-
-  // An auto-opened popup must never sit on top of content: close it after
-  // 8s unless the user touched it. A popup the user opened by hand stays.
-  useEffect(() => {
-    if (!autoOpened || !open) return;
-    const t = setTimeout(() => {
-      if (!interactedRef.current) {
-        setOpen(false);
-        setAutoOpened(false);
-      }
-    }, 8000);
-    return () => clearTimeout(t);
-  }, [autoOpened, open]);
-
   const closePopup = (returnFocus = false) => {
     setOpen(false);
-    setAutoOpened(false);
     if (returnFocus) floatBtnRef.current?.focus();
   };
 
@@ -141,7 +115,7 @@ export default function WhatsAppFloat() {
               href={chatLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-colors hover:bg-[#1eb856]"
+              className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-colors hover:bg-[#1eb856]"
             >
               <WhatsAppIcon size={22} />
               {t('WhatsApp-এ চ্যাট শুরু করুন', 'Start a WhatsApp chat')}
@@ -157,12 +131,11 @@ export default function WhatsAppFloat() {
           if (open) {
             closePopup(true);
           } else {
-            setAutoOpened(false);
-            setOpen(true);
+                    setOpen(true);
           }
         }}
         aria-label={t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-navy-950 shadow-[0_10px_28px_rgba(37,211,102,0.45)] transition-transform hover:scale-105 active:scale-95"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-navy-950 shadow-[0_6px_16px_rgba(37,211,102,0.3)] transition-transform hover:scale-105 active:scale-95"
       >
         {open ? <X size={26} /> : <WhatsAppIcon size={30} />}
       </button>

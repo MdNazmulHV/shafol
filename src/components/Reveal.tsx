@@ -43,12 +43,12 @@ export default function Reveal({
 
   const offset =
     direction === 'left'
-      ? 'translateX(-16px)'
+      ? 'translateX(-12px)'
       : direction === 'right'
         ? 'translateX(16px)'
         : direction === 'none'
           ? 'none'
-          : 'translateY(22px)';
+          : 'translateY(12px)';
 
   return (
     <div
@@ -60,7 +60,7 @@ export default function Reveal({
           : {
               opacity: shown ? 1 : 0,
               transform: shown || offset === 'none' ? undefined : offset,
-              transition: 'opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
+              transition: 'opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
               transitionDelay: `${delay}ms`,
             }
       }

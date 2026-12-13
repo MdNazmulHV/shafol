@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Home, Menu, X, MessageCircle } from 'lucide-react';
+import { Home, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
@@ -25,7 +25,6 @@ const NAV = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -35,12 +34,6 @@ export default function Header() {
     'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
     'Hello, I want a website for my brand.',
   );
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -84,18 +77,9 @@ export default function Header() {
     };
   }, [open]);
 
-  // Floating glass pill once scrolled (stays a full bar while the mobile menu is open).
-  const floating = scrolled && !open;
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-[60] transition-all duration-300 ${
-        floating
-          ? 'mx-2 mt-2 rounded-[24px] border border-slate-200/70 bg-white/85 shadow-lift backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-navy-950/85 sm:mx-4'
-          : 'bg-white dark:bg-navy-950'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[72px] lg:px-10">
+    <header className="fixed inset-x-0 top-0 z-[60] border-b border-[#E5EFF1] bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-navy-950/85">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-[72px] lg:px-8">
         <Link to="/" aria-label={t('সফল হোম', 'Shafol home')} className="transition active:scale-[0.97]">
           <Logo size={40} />
         </Link>
@@ -106,7 +90,7 @@ export default function Header() {
               key={n.to}
               to={n.to}
               className={({ isActive }) =>
-                `whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
+                `whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   isActive
                     ? 'bg-aqua-50 font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
                     : 'text-navy-900/70 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
@@ -125,14 +109,14 @@ export default function Header() {
             href={waLink(waMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-aqua hidden shrink-0 whitespace-nowrap rounded-2xl px-5 py-2.5 text-base font-semibold md:inline-flex"
+            className="btn-aqua hidden shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-base font-semibold md:inline-flex"
           >
             {t('মেসেজ করুন', 'Message Us')}
           </a>
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-navy-900 transition hover:bg-slate-100 active:scale-95 dark:border-white/15 dark:bg-navy-900 dark:text-white dark:hover:bg-white/10 lg:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-navy-900 transition hover:bg-slate-100 active:scale-95 dark:border-white/15 dark:bg-navy-900 dark:text-white dark:hover:bg-white/10 lg:hidden"
             aria-label={open ? t('মেনু বন্ধ করুন', 'Close menu') : t('মেনু খুলুন', 'Open menu')}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -163,7 +147,7 @@ export default function Header() {
               to={n.to}
               style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-2xl px-4 py-3.5 text-xl font-semibold transition-all duration-300 ${
+                `flex items-center gap-2.5 rounded-[16px] px-4 py-3.5 text-xl font-semibold transition-all duration-300 ${
                   open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
                 } ${
                   isActive
@@ -181,18 +165,9 @@ export default function Header() {
               href={waLink(waMsg)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-aqua rounded-2xl px-5 py-4 text-center text-lg font-bold"
+              className="btn-aqua rounded-full px-5 py-4 text-center text-lg font-bold"
             >
               {t('মেসেজ করুন', 'Message Us')}
-            </a>
-            <a
-              href={waLink(waMsg)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-2xl border border-[#25D366]/40 bg-[#25D366]/10 px-5 py-4 text-lg font-bold text-[#075E54]"
-            >
-              <MessageCircle size={22} />
-              WhatsApp: 01521-749687
             </a>
           </div>
         </nav>

@@ -1,8 +1,7 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
 import BrowserMockup from './BrowserMockup';
 import { useLanguage } from '@/hooks/useLanguage';
-import { waLink } from '@/constants';
 
 export const ELS_URL = 'https://elsmbstu.qzz.io';
 
@@ -17,7 +16,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
   const shownName = siteName ?? t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
   return (
     <Reveal delay={100}>
-      <div className="card-hover overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
+      <div className="overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-card dark:border-white/10 dark:bg-navy-900">
         <div className="grid items-center gap-8 p-6 md:p-8 lg:grid-cols-2">
           {/* Browser frame (shared component: whole frame links to the live site) */}
           <div>
@@ -62,7 +61,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                 href={ELS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-lg font-bold"
+                className="btn-aqua flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold"
               >
                 {t('লাইভ সাইট দেখুন', 'See the live site')}
                 <ArrowUpRight size={20} />
@@ -71,7 +70,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                 href={waLink(t('আমি ELS-এর মতো ওয়েবসাইট চাই।', 'I want a website like the ELS one.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-lg font-bold"
+                className="btn-outline flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-lg font-bold"
               >
                 <MessageCircle size={20} className="text-[#25D366]" />
                 {t('এমন ওয়েবসাইট চাই', 'I want a website like this')}

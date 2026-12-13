@@ -15,14 +15,8 @@ export default function SectionHeading({ badge, eyebrow, title, subtitle, align 
     <div className={align === 'center' ? 'text-center' : ''}>
       {eyebrow && (
         <Reveal>
-          <p
-            className={`mb-3 flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300 ${
-              align === 'center' ? 'justify-center' : ''
-            }`}
-          >
-            <span className="h-px w-8 bg-aqua-400/60" aria-hidden="true" />
+          <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">
             {eyebrow}
-            <span className="h-px w-8 bg-aqua-400/60" aria-hidden="true" />
           </p>
         </Reveal>
       )}
@@ -37,8 +31,8 @@ export default function SectionHeading({ badge, eyebrow, title, subtitle, align 
         <TitleTag
           className={
             as === 'h1'
-              ? 'text-[2.5rem] font-bold leading-snug tracking-tight text-navy-900 dark:text-white md:text-[3.375rem]'
-              : 'text-3xl font-bold leading-snug tracking-tight text-navy-900 dark:text-white md:text-4xl md:leading-[1.25]'
+              ? 'text-[clamp(36px,5vw,60px)] font-semibold leading-[1.05] tracking-tight text-navy-900 dark:text-white'
+              : 'text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900 dark:text-white'
           }
         >
           {title}
@@ -47,7 +41,7 @@ export default function SectionHeading({ badge, eyebrow, title, subtitle, align 
       {subtitle && (
         <Reveal delay={200}>
           <p
-            className={`mt-4 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300 ${
+            className={`mt-4 text-base leading-relaxed text-[#475D65] dark:text-slate-300 ${
               align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-2xl'
             }`}
           >

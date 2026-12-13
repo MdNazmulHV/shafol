@@ -18,8 +18,8 @@ export default function Logo({ size = 44 }: { size?: number }) {
         style={{ width: size, height: size }}
       />
       <span className="flex flex-col leading-none max-[380px]:hidden">
-        <span className="text-lg font-semibold text-navy-900 dark:text-white">সফল</span>
-        <span className="font-inter text-[10px] font-semibold tracking-[0.22em] text-aqua-600">SHAFOL</span>
+        <span className="font-inter text-lg font-semibold tracking-tight text-navy-900 dark:text-white">Shafol</span>
+        <span className="mt-0.5 text-[11px] font-medium text-[#475D65] dark:text-slate-400">সফল</span>
       </span>
     </span>
   );
