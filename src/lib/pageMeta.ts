@@ -13,7 +13,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'সফল Shafol একটি Website Design ও Development Studio। বাংলাদেশে Personal Portfolio, Professional Website, Business ও Organization Website তৈরি করি। তুমি সফল হলে, সফল হবে বাংলাদেশ।',
     },
     en: {
-      title: 'Shafol | Portfolio & Business Website Studio in Bangladesh',
+      title: 'Portfolio Website Design in Bangladesh | Shafol Studio',
       desc: 'Shafol is a web design and development studio in Bangladesh building fast personal portfolios, professional, business, and organization websites.',
     },
   },
@@ -23,7 +23,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'প্রতিটি সেবার বিস্তারিত নিচেই লেখা আছে। পছন্দ হলে WhatsApp-এ মেসেজ করুন।',
     },
     en: {
-      title: 'Website Design Services in Bangladesh | Shafol',
+      title: 'Website Design Services in Bangladesh | Shafol Studio',
       desc: 'Personal portfolio, professional, business and organization website design services in Bangladesh, with WhatsApp ordering, Google Maps setup and care.',
     },
   },
@@ -33,7 +33,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'একবারের খরচ, মাসে মাসে বড় কোনো বিল নেই।',
     },
     en: {
-      title: 'Website Pricing in Bangladesh | Shafol',
+      title: 'Portfolio Website Price in Bangladesh | Shafol Studio',
       desc: 'Website packages from Tk 3,999: Essential, Professional at Tk 6,999 and Custom at Tk 9,999. One-time cost for portfolio and business websites in Bangladesh.',
     },
   },
@@ -43,7 +43,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'আপনার ব্র্যান্ডের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।',
     },
     en: {
-      title: 'Start Your Website Enquiry | Shafol',
+      title: 'Project Enquiry & Website Order Form | Shafol Studio',
       desc: 'Tell Shafol about your brand, portfolio or organization and get a website plan on WhatsApp. Packages from Tk 3,999, built in Tangail, Bangladesh.',
     },
   },
@@ -53,7 +53,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'একটি আসল সাইট আর পাঁচটি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।',
     },
     en: {
-      title: 'Portfolio and Website Work | Shafol',
+      title: 'Portfolio Website Examples & Live Work | Shafol Studio',
       desc: 'See real websites and live demos by Shafol, a website design studio in Bangladesh: the English Language Society site plus portfolio and business demos.',
     },
   },
@@ -63,7 +63,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'টাঙ্গাইলের প্রতিটি ব্র্যান্ড অনলাইনে পাওয়া যাক, এটাই আমাদের স্বপ্ন।',
     },
     en: {
-      title: 'About Shafol Website Studio | Bangladesh',
+      title: 'About Shafol Studio | Web Design in Tangail Bangladesh',
       desc: 'Shafol is a website design and development studio in Tangail, Bangladesh, founded by Md. Nazmul Hasan Bhuiyan. If you succeed, Bangladesh will succeed.',
     },
   },
@@ -73,7 +73,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'যে প্রশ্নগুলো আমাদের কাছে সবচেয়ে বেশি আসে, সহজ উত্তরসহ। আপনার প্রশ্ন এখানে না থাকলে WhatsApp-এ জিজ্ঞেস করুন।',
     },
     en: {
-      title: 'Website Design FAQ & Pricing Guide | Shafol',
+      title: 'Website Design FAQ & Pricing in Bangladesh | Shafol',
       desc: 'Answers on portfolio website pricing in Bangladesh, domain and hosting ownership, delivery process, Bengali support, and international ordering.',
     },
   },
@@ -83,7 +83,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন, আমরাই আপনাকে খুঁজে নেব।',
     },
     en: {
-      title: 'Contact Shafol Website Studio | Tangail',
+      title: 'Contact Website Designer in Tangail | Shafol Studio',
       desc: 'Contact Shafol in Tangail, Bangladesh for a personal portfolio, professional or business website. WhatsApp 01521-749687, Monday to Friday 9 AM to 5 PM.',
     },
   },
@@ -113,10 +113,14 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'ব্র্যান্ডের জন্য দুটি ছোট টুল, কোনো তথ্য কোথাও পাঠানো হয় না।',
     },
     en: {
-      title: 'Free Website and Brand Tools | Shafol',
+      title: 'Free Website Planning & Portfolio Tools | Shafol Studio',
       desc: 'Free tools from Shafol for Bangladeshi brands: check if your business is on Google and get Bengali business name ideas. Nothing you type is sent anywhere.',
     },
   },
+  '/portfolio-website': { bn: { title: 'Personal Portfolio Website Design Bangladesh | Shafol', desc: 'Shafol personal portfolio website design in Tangail, Bangladesh for students, freelancers, and professionals. Packages 3,999 BDT, 6,999 BDT, and 9,999 BDT with clear scope.' }, en: { title: 'Personal Portfolio Website Design Bangladesh | Shafol', desc: 'Shafol personal portfolio website design in Tangail, Bangladesh for students, freelancers, and professionals. Packages 3,999 BDT, 6,999 BDT, and 9,999 BDT with clear scope.' } },
+  '/business-website': { bn: { title: 'Business & Organization Website Bangladesh | Shafol', desc: 'Shafol business and organization website design in Tangail, Bangladesh with services, proof, enquiry, and WhatsApp contact. Packages from 6,999 BDT, scope confirmed first.' }, en: { title: 'Business & Organization Website Bangladesh | Shafol', desc: 'Shafol business and organization website design in Tangail, Bangladesh with services, proof, enquiry, and WhatsApp contact. Packages from 6,999 BDT, scope confirmed first.' } },
+  '/landing-page': { bn: { title: 'Custom Landing Page Design Bangladesh | Shafol Studio', desc: 'Shafol custom landing page design in Tangail, Bangladesh for one offer, one audience, clear proof, pricing, and WhatsApp action. Fast mobile pages, scope confirmed first.' }, en: { title: 'Custom Landing Page Design Bangladesh | Shafol Studio', desc: 'Shafol custom landing page design in Tangail, Bangladesh for one offer, one audience, clear proof, pricing, and WhatsApp action. Fast mobile pages, scope confirmed first.' } },
+  '/website-designer-tangail': { bn: { title: 'Website Designer in Tangail Bangladesh | Shafol Studio', desc: 'Shafol is a website designer in Tangail, Bangladesh building portfolio, professional, business, and landing page websites from 3,999 BDT for Bangladesh and online clients.' }, en: { title: 'Website Designer in Tangail Bangladesh | Shafol Studio', desc: 'Shafol is a website designer in Tangail, Bangladesh building portfolio, professional, business, and landing page websites from 3,999 BDT for Bangladesh and online clients.' } },
 };
 
 const NOT_FOUND_META: { bn: PageMeta; en: PageMeta } = {

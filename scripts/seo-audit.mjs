@@ -15,7 +15,7 @@ const desc=(text.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"'
 const canon=(text.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)/i)||[])[1]?.trim()||'';
 const h1=(text.match(/<h1\b/gi)||[]).length;
 const words=text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split(' ').length;
-const ok=status===200&&title.length>=35&&title.length<=65&&!titles.has(title)&&desc.length>=120&&desc.length<=165&&!descs.has(desc)&&canon===url&&h1===1;
+const ok=status===200&&title.length>=50&&title.length<=60&&!titles.has(title)&&desc.length>=120&&desc.length<=165&&!descs.has(desc)&&canon===url&&h1===1;
 titles.add(title);descs.add(desc);record('ROUTE:'+route,ok,`HTTP=${status} title=${title.length}c desc=${desc.length}c canon=${canon===url} H1=${h1} words=${words}`)}
 const lf=await get(BASE+'/llms-full.txt');record('TASK-057',lf.status===200&&lf.text.includes('3999')&&lf.text.includes('Md. Nazmul Hasan Bhuiyan')&&lf.text.includes('Mon-Fri 9 AM-5 PM'),`llms-full HTTP=${lf.status}`);
 const home=await get(BASE+'/');record('TASK-058-059',home.text.includes('#organization')&&home.text.includes('#founder')&&home.text.includes('#offer-catalog')&&home.text.includes('facebook.com/shafolbd'),`JSON-LD graph present`);
@@ -25,4 +25,7 @@ record('TASK-044',/"@type":"FAQPage"/.test(faq.text)&&!/"@type":"FAQPage"/.test(
 record('TASK-042',/<table\b/i.test(pricing.text)&&/<ol\b/i.test(pricing.text)&&pricing.text.includes('3,999'),`pricing table and ol`);
 const qc=(faq.text.match(/<h3\b[^>]*>[\s\S]*?\?<\/h3>/gi)||[]).length;record('TASK-041',qc>=18,`faq questions=${qc}`);
 record('TASK-047-012',/ELS MBSTU/i.test(work.text)&&work.text.includes('27')&&/Demo/i.test(work.text)&&!work.text.includes('2018'),'work ELS 27 Demo no2018');
+for(const r of ['/services','/pricing','/work','/about','/faq']){const pg=await get(BASE+r);const w=pg.text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split(' ').length;record('TASK-029:'+r,pg.status===200&&w>=450,`words=${w}`)}
+const about=await get(BASE+'/about');record('TASK-051',about.text.includes('Md. Nazmul Hasan Bhuiyan')&&about.text.includes('github.com/MdNazmulHV')&&!about.text.includes('alumniOf'),'founder EEAT');
+for(const r of ['/portfolio-website','/business-website','/landing-page','/website-designer-tangail']){const pg=await get(BASE+r);const w=pg.text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split(' ').length;record('TASK-030:'+r,pg.status===200&&w>=700&&/"@type":"FAQPage"/.test(pg.text)&&pg.text.includes('8801521749687'),`words=${w}`)}
 console.log(out.join('\n'));console.log(`Summary: ${out.length-failures}/${out.length} passed`);process.exit(failures?1:0);

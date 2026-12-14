@@ -52,7 +52,7 @@ function buildPage(route) {
       '<meta name="robots" content="noindex, nofollow" />\n    <meta name="theme-color"',
     );
   }
-  if (route === '/faq') {
+  if (route === '/faq' || ['/portfolio-website','/business-website','/landing-page','/website-designer-tangail'].includes(route)) {
     const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.en.q, acceptedAnswer: { '@type': 'Answer', text: f.en.a } })) };
     html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
   }

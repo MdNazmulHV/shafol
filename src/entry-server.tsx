@@ -14,6 +14,7 @@ import Contact from '@/pages/Contact';
 import Privacy from '@/pages/Privacy';
 import Terms from '@/pages/Terms';
 import Tools from '@/pages/Tools';
+import Spoke from '@/pages/Spoke';
 import NotFound from '@/pages/NotFound';
 
 export { FAQS } from '@/data/faqs';
@@ -31,7 +32,7 @@ export const PRERENDER_ROUTES = [
   '/contact',
   '/privacy',
   '/terms',
-  '/tools',
+  '/tools','/portfolio-website','/business-website','/landing-page','/website-designer-tangail',
 ];
 
 /**
@@ -61,6 +62,10 @@ export function render(url: string): string {
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/tools" element={<Tools />} />
+            <Route path="/portfolio-website" element={<Spoke kind="portfolio" />} />
+            <Route path="/business-website" element={<Spoke kind="business" />} />
+            <Route path="/landing-page" element={<Spoke kind="landing" />} />
+            <Route path="/website-designer-tangail" element={<Spoke kind="tangail" />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
