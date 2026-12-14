@@ -5,6 +5,7 @@ import BrowserMockup from '@/components/BrowserMockup';
 import { ELS_URL } from '@/components/ElsShowcase';
 import Reveal from '@/components/Reveal';
 import { getSupabase } from '@/lib/supabase';
+import { backupLead, clearLeadBackup, formRateLimited } from '@/lib/formFallback';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '@/constants';
 
@@ -76,6 +77,11 @@ export default function Enquiry() {
       setFieldError(t('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 01521XXXXXX)।', 'Please write a valid phone number with country code if outside Bangladesh.'));
       return;
     }
+    if (formRateLimited()) {
+      setFieldError(t('একটু অপেক্ষা করে আবার চেষ্টা করুন, অথবা WhatsApp-এ মেসেজ করুন।', 'Please wait a little and try again, or message us on WhatsApp.'));
+      return;
+    }
+    backupLead({ shop_name: shop, owner_name: owner, phone, shop_type: form.shop_type, products: form.products.trim() });
     setStatus('sending');
     try {
       const { error } = await getSupabase().from('demo_requests').insert({
@@ -85,6 +91,7 @@ export default function Enquiry() {
         shop_type: form.shop_type,
         products: (form.products.trim()+' | Attribution: '+['utm_source','utm_medium','utm_campaign','fbclid','gclid'].map(k=>k+'='+(localStorage.getItem('shafol-'+k)||'')).join(' ')).trim(),
       });
+      if (!error) clearLeadBackup();
       setStatus(error ? 'error' : 'done');
     } catch {
       setStatus('error');
@@ -292,7 +299,7 @@ export default function Enquiry() {
 
                   {status === 'error' && (
                     <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
-                      {t('সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।', 'Something went wrong, please try again. If it still does not work, message us on WhatsApp.')}
+                      {t('সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।', 'Something went wrong, please try again. If it still does not work, message us on WhatsApp.')}{' '}<a href={waLink(successWaMsg)} target="_blank" rel="noopener noreferrer" className="font-bold underline">WhatsApp: {WHATSAPP_DISPLAY}</a>
                     </p>
                   )}
 

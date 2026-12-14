@@ -102,6 +102,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.shafol.dpdns.org"
+        }
+      ],
+      "destination": "https://shafol.dpdns.org/:path*",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {
