@@ -73,7 +73,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'যে প্রশ্নগুলো আমাদের কাছে সবচেয়ে বেশি আসে, সহজ উত্তরসহ। আপনার প্রশ্ন এখানে না থাকলে WhatsApp-এ জিজ্ঞেস করুন।',
     },
     en: {
-      title: 'Website FAQ | Shafol Bangladesh',
+      title: 'Website Design FAQ & Pricing Guide | Shafol',
       desc: 'Answers on portfolio website pricing in Bangladesh, domain and hosting ownership, delivery process, Bengali support, and international ordering.',
     },
   },
