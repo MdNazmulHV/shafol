@@ -91,6 +91,16 @@ const SECTIONS: Section[] = [
     ] },
   },
   {
+    bn: { title: 'ফুটার ক্রেডিট', body: [
+      'সফলের তৈরি প্রতিটি ওয়েবসাইটের হোমপেজের নিচে ছোট একটি ক্রেডিট লাইন থাকে: "Website by Shafol", সফলের ওয়েবসাইটের লিংকসহ। এটি ছোট ও পরিষ্কার, আপনার ডিজাইনের অংশ হিসেবেই থাকে।',
+      'ক্রেডিট লাইনটি রাখা প্যাকেজের শর্তের অংশ। Custom প্যাকেজে এটি সরানো যায়, অন্য প্যাকেজে সরাতে চাইলে আলাদা ফি প্রযোজ্য, কাজ শুরুর আগেই জানিয়ে দেওয়া হবে।',
+    ] },
+    en: { title: 'Footer credit', body: [
+      'Every website built by Shafol carries a small credit line at the bottom of the homepage: "Website by Shafol", linking to the Shafol website. It is small and clean, and sits as part of your design.',
+      'Keeping the credit line is part of the package terms. It can be removed in the Custom package; in other packages a separate fee applies, told upfront before work starts.',
+    ] },
+  },
+  {
     bn: { title: 'বাতিল বা বন্ধ করা', body: [
       'যেকোনো সময় মাসিক যত্ন বন্ধ করতে চাইলে আগে থেকে জানালেই হবে, কোনো জরিমানা নেই। বন্ধ করলেও আপনার ওয়েবসাইট চলবে, শুধু আপডেট আপনাকে নিজে সামলাতে হবে।',
       'আমরা অশালীন আচরণ, প্রতারণা বা আইনবিরুদ্ধ কাজের জন্য কাউকে সেবা দেওয়া বন্ধ করতে পারি।',
