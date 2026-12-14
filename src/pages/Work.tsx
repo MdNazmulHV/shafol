@@ -23,7 +23,7 @@ export default function Work() {
           <SectionHeading
             as="h1"
             title={t('আমাদের বানানো কাজ', 'Our built work')}
-            subtitle={t('একটি আসল সাইট আর সাতাশটি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।', 'One real site and twenty-seven live demos. All samples of our work.')}
+            subtitle={t('একটি আসল সাইট আর সাতাশটি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।', 'English Language Society of MBSTU (ELS MBSTU) is the verified real project. The other 27 websites are labelled concept demos built by Shafol.')}
           />
 
           <p className="mt-6 text-center text-sm font-semibold text-navy-900/70 dark:text-slate-400">
