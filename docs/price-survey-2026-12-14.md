@@ -1,5 +1,5 @@
 # Bangladesh Portfolio Website Price Survey 2026-12-14
-Sourced published prices, accessed 2026-12-14. Shafol 3999 6999 9999 BDT.
+Sourced published prices, accessed 2026-12-14. Shafol 3999 6999 14999 BDT.
 TSR Digital 2499 portfolio 2899 business https://www.tsrdigital.com/pricing/4a5b1d5e-2b12-45b4-9c68-4ec527000006
 Rahat Ahmed 5000 basic 15000 standard https://www.rahatahmed.site/en/order
 Abiflow Labs 5000 one-page 10000 business https://abiflowlabs.com/en/services/website

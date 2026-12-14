@@ -41,7 +41,7 @@ const SECTIONS: Section[] = [
       'ডোমেইন ও হোস্টিংয়ের বার্ষিক রিনিউ খরচ (২য় বছর থেকে, ৳১,২০০/বছর থেকে) আলাদা, এটা আগেই বলে জানানো হয়, লুকানো থাকে না।',
     ] },
     en: { title: 'Payment', body: [
-      'Package prices: Starter Tk 3,999, Popular Tk 6,999, Premium Tk 9,999 (one-time cost). Prices may change from time to time, but the price told before work starts is final.',
+      'Package prices: Starter Tk 3,999, Popular Tk 6,999, Premium Tk 14,999 (one-time cost). Prices may change from time to time, but the price told before work starts is final.',
       'The price is fixed before work starts, the price is not raised in the middle of the work.',
       '50% before work starts and the remaining 50% after work ends. Or all of it at once if you wish.',
       'The yearly domain and hosting renewal cost (from the 2nd year, from Tk 1,200/year) is separate, it is told upfront, it is not hidden.',
@@ -126,7 +126,7 @@ const SECTIONS: Section[] = [
       `If you have questions about the terms, WhatsApp: ${WHATSAPP_DISPLAY}, ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: Monday to Friday 9 AM to 5 PM, Saturday and Sunday closed.`,
     ] },
   },
-  { bn:{title:'মালিকানা, রেফারেল ও বিশেষ ছুটি',body:['চূড়ান্ত পরিশোধের পর ক্লায়েন্ট নিজের ডোমেইন ও ওয়েবসাইট কনটেন্টের মালিক। সফল পোর্টফোলিওতে কাজ দেখাতে পারে, ডেমো বিক্রির আগে সফলের নমুনা। রেফারেল ইনসেনটিভ শুধু লিখিতভাবে আগেই ঠিক হলে প্রযোজ্য। বিশেষ ছুটি: ১৬ ডিসেম্বর ২০২৬, ২৫ ডিসেম্বর ২০২৬, ২৩-২৪ জানুয়ারি ২০২৭ বন্ধ।']}, en:{title:'Ownership, referral and special hours',body:['After final payment, the client owns their domain and website content. Shafol may display the work in its portfolio, demos remain Shafol samples until sold. Referral incentive applies only if agreed in writing before introduction. Special hours closed: Victory Day 16 December 2026, Christmas Day 25 December 2026, Mid-Shaban 23-24 January 2027. Regular hours Mon-Fri 9 AM-5 PM, Sat-Sun closed.']} },
+  { bn:{title:'মালিকানা, রেফারেল ও বিশেষ ছুটি',body:['চূড়ান্ত পরিশোধের পর ক্লায়েন্ট নিজের ডোমেইন ও ওয়েবসাইট কনটেন্টের মালিক। সফল পোর্টফোলিওতে কাজ দেখাতে পারে, ডেমো বিক্রির আগে সফলের নমুনা। রেফারেল ইনসেনটিভ শুধু লিখিতভাবে আগেই ঠিক হলে প্রযোজ্য। বিশেষ ছুটি: ১৬ ডিসেম্বর ২০২৬, ২৫ ডিসেম্বর ২০২৬, ২৩-২৪ জানুয়ারি ২০২৭ বন্ধ।']}, en:{title:'Ownership, referral and special hours',body:['After final payment, the client owns their domain and website content. Shafol may display the work in its portfolio, demos remain Shafol samples until sold. Referral incentive applies only if agreed in writing before introduction. No special hours closure. Online every day 9 AM-5 PM, worldwide service.']} },
 ];
 
 export default function Terms() {

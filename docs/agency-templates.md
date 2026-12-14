@@ -5,7 +5,7 @@ TASK-109 to TASK-124. Internal templates and specs only.
 ## Shafol facts to use in every document
 
 - Shafol: website design and development studio, Tangail, Bangladesh.
-- Packages: Essential 3,999 BDT, Professional 6,999 BDT, Custom 9,999 BDT.
+- Packages: Essential 3,999 BDT, Professional 6,999 BDT, Custom 14,999 BDT.
 - Working hours: Monday to Friday, 9 AM to 5 PM.
 - Exact price for the agreed scope is confirmed in writing before work starts.
 - Domain and hosting are paid by the client in the client's own name. Setup help is included.
@@ -24,7 +24,7 @@ Use at the start of every new website project.
 
 - [ ] Client name: [ ]
 - [ ] Business or person name shown on site: [ ]
-- [ ] Package: Essential 3,999 BDT / Professional 6,999 BDT / Custom 9,999 BDT
+- [ ] Package: Essential 3,999 BDT / Professional 6,999 BDT / Custom 14,999 BDT
 - [ ] Exact agreed price in writing: [ ] BDT
 - [ ] Scope in writing: pages, features, exclusions
 - [ ] Domain owner confirmed as client: yes / no
@@ -143,7 +143,7 @@ Let a prospect preview a labelled Shafol demo with their own name, colour, and b
 - No real third party phone numbers in default demo content.
 - Entered data is not stored unless the prospect submits an enquiry and consents.
 - Preview must not collect payment.
-- Prices shown only as Shafol packages: 3,999 / 6,999 / 9,999 BDT.
+- Prices shown only as Shafol packages: 3,999 / 6,999 / 14,999 BDT.
 
 ### Acceptance checks
 
@@ -179,7 +179,7 @@ Help a prospect pick a likely package. The estimate is guidance, the exact price
 
 - Simple site within Essential scope: show Essential 3,999 BDT.
 - Larger site or more features within Professional scope: show Professional 6,999 BDT.
-- Shop, booking, custom features, or large scope: show Custom 9,999 BDT, exact price confirmed after review.
+- Shop, booking, custom features, or large scope: show Custom 14,999 BDT, exact price confirmed after review.
 - Always show: Domain and hosting are separate and paid in your name. Setup help is included.
 - Always show: This is an estimate. Shafol confirms the exact price in writing before work starts.
 - Call to action: Send this estimate to Shafol. Include answers in the enquiry.

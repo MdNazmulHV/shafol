@@ -733,7 +733,7 @@ const PACKAGES = [
   },
   {
     name: 'Custom Website',
-    price: 9999,
+    price: 14999,
     descBn: 'Advanced Features, E-commerce ও বিশেষ প্রয়োজনের ওয়েবসাইটের জন্য।',
     descEn: 'For projects requiring advanced functionality, e-commerce, or tailored solutions.',
     pointsBn: ['বিশেষ ফিচার ও কাঠামো', 'E-commerce ও ক্যাটালগ', 'প্রয়োজন অনুযায়ী পরিকল্পনা'],

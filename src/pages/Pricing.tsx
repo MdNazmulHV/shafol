@@ -87,7 +87,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Scope, timeline and cost agreed before work begins',
       ],
     },
-    price: 9999,
+    price: 14999,
     featured: false,
   },
 ];
@@ -269,7 +269,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <BigCTA
+      <section className="py-14"><div className="mx-auto max-w-4xl px-5"><h2 className="text-3xl font-bold dark:text-white">Revision and delivery policy</h2><p className="mt-4 text-lg">Essential 3,999 BDT includes 2 revision rounds, extra round 500 BDT. Professional 6,999 BDT includes 3 rounds, extra 750 BDT. Custom 14,999 BDT includes 5 rounds, extra 1,000 BDT. One round is consolidated feedback within scope. Bug fixes free 14 days after launch.</p><p className="mt-4 text-lg">Payment 50 percent advance, 50 percent before launch handover. Initial draft within 7 days after deal, content and advance final. Emergency draft 3 days with written confirmation. Customer referral gives 10 percent discount coupon. Shafol serves worldwide online every day 9 AM-5 PM, with Japan and Saudi experience.</p></div></section><BigCTA
         title={t('কোন প্যাকেজ আপনার জন্য ঠিক আছে বুঝতে পারছেন না?', 'Not sure which package is right for you?')}
         subtitle={t('আপনার প্রজেক্টের কথা WhatsApp-এ বলুন, আমরা দেখে বলব কোনটা আপনার জন্য সবচেয়ে ভালো।', 'Tell us about your project on WhatsApp and we will tell you which package suits you best.')}
       />
