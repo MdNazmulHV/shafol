@@ -74,7 +74,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
     },
     en: {
       title: 'Website FAQ | Shafol Bangladesh',
-      desc: 'The questions that come to us most, with simple answers. If your question is not here, ask us on WhatsApp.',
+      desc: 'Answers on portfolio website pricing in Bangladesh, domain and hosting ownership, delivery process, Bengali support, and international ordering.',
     },
   },
   '/contact': {
@@ -93,8 +93,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'সহজ বাংলায় লেখা, আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।',
     },
     en: {
-      title: 'Privacy Policy | Shafol',
-      desc: 'Written in simple language, as few complicated legal words as possible. Last updated: December 2026.',
+      title: 'Privacy Policy & Data Disclosure | Shafol Bangladesh',
+      desc: 'Read how Shafol collects, protects, and processes enquiry form details, WhatsApp contacts, and Google Analytics data on shafol.dpdns.org.',
     },
   },
   '/terms': {
@@ -103,8 +103,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'সহজ বাংলায় লেখা, সব স্পষ্ট, কোনো লুকানো শর্ত নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।',
     },
     en: {
-      title: 'Terms of Service | Shafol',
-      desc: 'Written in simple language, everything clear, nothing hidden. Last updated: December 2026.',
+      title: 'Terms of Service & Website Scope | Shafol Bangladesh',
+      desc: 'Review Shafol website design service terms, package scope boundaries, revision rules, domain ownership policy, and payment conditions in BDT.',
     },
   },
   '/tools': {

@@ -46,9 +46,10 @@ function buildPage(route) {
     `<link rel="canonical" href="${meta.url}" />`,
   );
   if (!meta.known) {
+    html = html.replace(/<link rel="canonical"[^>]*>\s*/, '');
     html = html.replace(
       '<meta name="theme-color"',
-      '<meta name="robots" content="noindex" />\n    <meta name="theme-color"',
+      '<meta name="robots" content="noindex, nofollow" />\n    <meta name="theme-color"',
     );
   }
   const appHtml = render(route);

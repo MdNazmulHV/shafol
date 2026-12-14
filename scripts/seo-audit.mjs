@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+const BASE=(process.argv[2]||'https://shafol.dpdns.org').replace(/\/$/,'');
+const TODAY=new Date().toISOString().slice(0,10);
+const ROUTES=['/','/services','/pricing','/work','/about','/faq','/contact','/enquiry','/tools','/privacy','/terms'];
+let failures=0;const out=[];
+const record=(id,ok,d)=>{if(!ok)failures++;out.push(`${ok?'PASS':'FAIL'} | ${id} | ${d} (${TODAY})`)};
+async function get(u){const r=await fetch(u,{redirect:'manual'});return{status:r.status,headers:r.headers,text:r.status===200||r.status===404?await r.text():''}}
+const robots=await get(BASE+'/robots.txt');record('TASK-020',robots.status===200&&/Sitemap:/i.test(robots.text),`robots HTTP ${robots.status}`);
+const llms=await get(BASE+'/llms.txt');record('TASK-056',llms.status===200&&llms.text.includes('Mon-Fri 9 AM-5 PM'),`llms HTTP ${llms.status}`);
+const nf=await get(BASE+'/non-existent-route-audit-check');record('TASK-023-404',nf.status===404&&!/<link[^>]+rel=["']canonical/i.test(nf.text),`404=${nf.status} canonical_absent=${!/<link[^>]+rel=["']canonical/i.test(nf.text)}`);
+const titles=new Set(),descs=new Set();
+for(const route of ROUTES){const url=BASE+(route==='/'?'/':route);const{status,text}=await get(url);
+const title=(text.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]?.trim()||'';
+const desc=(text.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)/i)||[])[1]?.trim()||'';
+const canon=(text.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)/i)||[])[1]?.trim()||'';
+const h1=(text.match(/<h1\b/gi)||[]).length;
+const words=text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split(' ').length;
+const ok=status===200&&title.length>=35&&title.length<=65&&!titles.has(title)&&desc.length>=120&&desc.length<=165&&!descs.has(desc)&&canon===url&&h1===1;
+titles.add(title);descs.add(desc);record('ROUTE:'+route,ok,`HTTP=${status} title=${title.length}c desc=${desc.length}c canon=${canon===url} H1=${h1} words=${words}`)}
+const lf=await get(BASE+'/llms-full.txt');record('TASK-057',lf.status===200&&lf.text.includes('3999')&&lf.text.includes('Md. Nazmul Hasan Bhuiyan')&&lf.text.includes('Mon-Fri 9 AM-5 PM'),`llms-full HTTP=${lf.status}`);
+const home=await get(BASE+'/');record('TASK-058-059',home.text.includes('#organization')&&home.text.includes('#founder')&&home.text.includes('#offer-catalog')&&home.text.includes('facebook.com/shafolbd'),`JSON-LD graph present`);
+record('TASK-060',!/every\s*day\s*9|9\s*AM\s*-\s*9\s*PM/i.test(home.text),`hours conflict absent`);
+console.log(out.join('\n'));console.log(`Summary: ${out.length-failures}/${out.length} passed`);process.exit(failures?1:0);

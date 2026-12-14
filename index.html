@@ -51,34 +51,144 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shafol.dpdns.org/logo.jpg">
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": ["ProfessionalService", "Organization"],
+      "@type": [
+        "ProfessionalService",
+        "Organization"
+      ],
+      "@id": "https://shafol.dpdns.org/#organization",
       "name": "Shafol",
-      "alternateName": "সফল",
-      "description": "Shafol is a web design and development studio in Bangladesh building fast personal portfolios, professional, business, and organization websites.",
+      "alternateName": "Shafol Website Design Studio",
       "url": "https://shafol.dpdns.org/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://shafol.dpdns.org/#logo",
+        "url": "https://shafol.dpdns.org/logo.jpg"
+      },
       "image": "https://shafol.dpdns.org/logo.jpg",
+      "description": "Shafol is a website design studio based in Tangail, Bangladesh, founded on 1 December 2026 by Md. Nazmul Hasan Bhuiyan, building fast portfolio, professional, business, and landing page websites starting at 3,999 BDT.",
+      "slogan": "তুমি সফল হলে, সফল হবে বাংলাদেশ",
+      "foundingDate": "2026-12-01",
+      "founder": {
+        "@id": "https://shafol.dpdns.org/#founder"
+      },
       "telephone": "+8801521749687",
-      "sameAs": ["https://www.facebook.com/shafolbd", "https://www.linkedin.com/company/shafol"],
+      "priceRange": "3999-9999 BDT",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Tangail",
         "addressCountry": "BD"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Bangladesh"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (Online)"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "knowsAbout": [
+        "Portfolio Website Design",
+        "Professional Websites",
+        "Business and Organization Websites",
+        "Landing Page Design",
+        "Technical SEO"
+      ],
+      "sameAs": [
+        "https://www.facebook.com/shafolbd",
+        "https://www.linkedin.com/company/shafol",
+        "https://github.com/MdNazmulHV"
+      ],
+      "hasOfferCatalog": {
+        "@id": "https://shafol.dpdns.org/#offer-catalog"
       }
-    }
-    </script>
-    <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://shafol.dpdns.org/#founder",
+      "name": "Md. Nazmul Hasan Bhuiyan",
+      "jobTitle": "Founder and Web Designer",
+      "worksFor": {
+        "@id": "https://shafol.dpdns.org/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tangail",
+        "addressCountry": "BD"
+      },
+      "sameAs": [
+        "https://github.com/MdNazmulHV"
+      ]
+    },
+    {
       "@type": "WebSite",
-      "name": "Shafol",
-      "alternateName": "সফল",
+      "@id": "https://shafol.dpdns.org/#website",
       "url": "https://shafol.dpdns.org/",
-      "inLanguage": ["en", "bn"],
-      "publisher": { "@type": "Organization", "name": "Shafol", "url": "https://shafol.dpdns.org/" }
+      "name": "Shafol",
+      "inLanguage": [
+        "en",
+        "bn"
+      ],
+      "publisher": {
+        "@id": "https://shafol.dpdns.org/#organization"
+      }
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": "https://shafol.dpdns.org/#offer-catalog",
+      "name": "Shafol Website Design Packages",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Essential Website Package",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "3999",
+            "priceCurrency": "BDT"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Professional Website Package",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "6999",
+            "priceCurrency": "BDT"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Custom Website Package",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "9999",
+            "priceCurrency": "BDT"
+          }
+        }
+      ]
     }
-    </script>
+  ]
+}
+</script>
     <script type="application/ld+json">
     {
           "@context": "https://schema.org",
