@@ -35,16 +35,16 @@ const SECTIONS: Section[] = [
   },
   {
     bn: { title: 'মূল্য পরিশোধ', body: [
-      'প্যাকেজের দাম: শুরু ৳৩,৯৯৯, জনপ্রিয় ৳৬,৯৯৯, প্রিমিয়াম ৳৯,৯৯৯ (একবারের খরচ)। দাম সময়ে সময়ে পরিবর্তন হতে পারে, তবে কাজ শুরুর আগে যে দাম বলা হবে, সেটাই চূড়ান্ত।',
+      'প্যাকেজের দাম: Essential ৳৩,৯৯৯, Professional ৳৬,৯৯৯, Custom ৳১৪,৯৯৯ (একবারের খরচ)। দাম সময়ে সময়ে পরিবর্তন হতে পারে, তবে কাজ শুরুর আগে যে দাম বলা হবে, সেটাই চূড়ান্ত।',
       'কাজ শুরুর আগে দাম চূড়ান্ত করা হয়, কাজের মাঝে দাম বাড়ানো হয় না।',
       'কাজ শুরুর আগে ৫০% এবং কাজ শেষে বাকি ৫০% দেওয়া যায়। অথবা ইচ্ছা করলে একবারে পুরোটা।',
-      'ডোমেইন ও হোস্টিংয়ের বার্ষিক রিনিউ খরচ (২য় বছর থেকে, ৳১,২০০/বছর থেকে) আলাদা, এটা আগেই বলে জানানো হয়, লুকানো থাকে না।',
+      'ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে। রিনিউ খরচও আপনার আলাদা খরচ।',
     ] },
     en: { title: 'Payment', body: [
-      'Package prices: Starter Tk 3,999, Popular Tk 6,999, Premium Tk 14,999 (one-time cost). Prices may change from time to time, but the price told before work starts is final.',
+      'Package prices: Essential Tk 3,999, Professional Tk 6,999, Custom Tk 14,999 (one-time cost). Prices may change from time to time, but the price told before work starts is final.',
       'The price is fixed before work starts, the price is not raised in the middle of the work.',
       '50% before work starts and the remaining 50% after work ends. Or all of it at once if you wish.',
-      'The yearly domain and hosting renewal cost (from the 2nd year, from Tk 1,200/year) is separate, it is told upfront, it is not hidden.',
+      'Domain and hosting are not included in the package price. You pay for them separately, in your own name. Renewal is also your separate cost.',
     ] },
     link: { to: '/pricing', bn: 'প্যাকেজের বিস্তারিত দেখুন', en: 'See the packages in detail' },
   },
@@ -58,12 +58,12 @@ const SECTIONS: Section[] = [
   },
   {
     bn: { title: 'পরিবর্তন (রিভিশন)', body: [
-      'ওয়েবসাইট হাতে পাওয়ার পর প্যাকেজ অনুযায়ী ফ্রি পরিবর্তন: শুরু ১ বার, জনপ্রিয় ৩ বার, প্রিমিয়াম ৬ বার।',
+      'প্যাকেজ অনুযায়ী রিভিশন রাউন্ড: Essential ২ বার, Professional ৩ বার, Custom ৫ বার।',
       'পরিবর্তন মানে: রং, লেখা, ছবির জায়গা, পণ্যের দাম হালনাগাদ ইত্যাদি। সম্পূর্ণ নতুন ডিজাইন বা নতুন ফিচার যোগ করা পরিবর্তনের মধ্যে পড়ে না, সেটার জন্য আলাদা খরচ হতে পারে, আগে বলা হবে।',
       'মাসিক যত্ন (৳৫০০/মাস থেকে) নিলে মাসে নিয়মিত আপডেট ফ্রি, আলাদা করে পরিবর্তন গোনা হয় না।',
     ] },
     en: { title: 'Changes (revisions)', body: [
-      'After you get the website, free changes by package: Starter 1 time, Popular 3 times, Premium 6 times.',
+      'Revision rounds by package: Essential 2 rounds, Professional 3 rounds, Custom 5 rounds.',
       'Change means: colours, text, photo places, product price updates and so on. A completely new design or adding a new feature is not part of a change, that may cost extra, and it will be told first.',
       'If you take monthly care (from Tk 500/month), regular monthly updates are free, changes are not counted separately.',
     ] },

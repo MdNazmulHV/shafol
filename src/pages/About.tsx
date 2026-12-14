@@ -164,8 +164,8 @@ export default function About() {
               },
               {
                 icon: Eye,
-                bn: { title: 'আগে বানাই, লাইভ দেখাই', desc: 'ওয়েবসাইট বানিয়ে লাইভ দেখাই, তারপর দামের কথা বলি।' },
-                en: { title: 'We build first, show it live', desc: 'We build the website and show it live, then talk about the price.' },
+                bn: { title: 'সমঝোতা ও অগ্রিমের পর প্রিভিউ', desc: 'আগে কাজের পরিধি ও দাম ঠিক করি। সমঝোতা ও ৫০% অগ্রিমের পর ওয়েবসাইট বানিয়ে প্রিভিউ দেখাই।' },
+                en: { title: 'Preview after agreement and deposit', desc: 'We agree the scope and price first. After the agreement and 50% deposit, we build the website and show you a preview.' },
               },
             ].map((s, i) => (
               <Reveal key={s.bn.title} delay={i * 120}>

@@ -16,7 +16,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'পরিচয়, দক্ষতা ও কাজের অংশ',
         'মোবাইল উপযোগী ডিজাইন',
         'যোগাযোগের লিংক',
-        'ডোমেইন আপনার নিজের নামে',
+        'ডোমেইন ও হোস্টিং আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
         'কাজের পরিধি, সময় ও মূল্য আগেই ঠিক করা হয়',
       ],
     },
@@ -27,7 +27,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Introduction, skills and work sections',
         'Mobile friendly design',
         'Contact links',
-        'Domain in your own name',
+        'Domain and hosting paid separately by you, in your own name',
         'Scope, timeline and cost agreed before work begins',
       ],
     },
@@ -43,7 +43,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'সেবা, প্রজেক্ট ও অভিজ্ঞতার জায়গা',
         'জিজ্ঞাসার ফর্ম ও যোগাযোগ',
         'মোবাইল উপযোগী ডিজাইন',
-        'ডোমেইন আপনার নিজের নামে',
+        'ডোমেইন ও হোস্টিং আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
         'কাজের পরিধি, সময় ও মূল্য আগেই ঠিক করা হয়',
       ],
     },
@@ -55,7 +55,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Room for services, projects and experience',
         'Enquiry form and contact',
         'Mobile friendly design',
-        'Domain in your own name',
+        'Domain and hosting paid separately by you, in your own name',
         'Scope, timeline and cost agreed before work begins',
       ],
     },
@@ -71,7 +71,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'E-commerce ও ক্যাটালগ',
         'প্রয়োজন অনুযায়ী পরিকল্পনা',
         'মোবাইল উপযোগী ডিজাইন',
-        'ডোমেইন আপনার নিজের নামে',
+        'ডোমেইন ও হোস্টিং আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
         'কাজের পরিধি, সময় ও মূল্য আগেই ঠিক করা হয়',
       ],
     },
@@ -83,7 +83,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'E-commerce and catalogue',
         'Planned around your requirements',
         'Mobile friendly design',
-        'Domain in your own name',
+        'Domain and hosting paid separately by you, in your own name',
         'Scope, timeline and cost agreed before work begins',
       ],
     },
@@ -98,7 +98,7 @@ const TABLE_ROWS: { label: LangText; values: (LangText | boolean)[] }[] = [
   { label: { bn: 'জিজ্ঞাসার ফর্ম', en: 'Enquiry form' }, values: [false, true, true] },
   { label: { bn: 'E-commerce ও ক্যাটালগ', en: 'E-commerce and catalogue' }, values: [false, false, true] },
   { label: { bn: 'মোবাইল উপযোগী ডিজাইন', en: 'Mobile friendly design' }, values: [true, true, true] },
-  { label: { bn: 'ডোমেইন আপনার নিজের নামে', en: 'Domain in your own name' }, values: [true, true, true] },
+  { label: { bn: 'ডোমেইন ও হোস্টিং আলাদাভাবে আপনার নিজের নামে কিনতে হবে', en: 'Domain and hosting paid separately by you, in your own name' }, values: [true, true, true] },
   { label: { bn: 'পরিধি, সময় ও মূল্য আগেই ঠিক', en: 'Scope, timeline and cost agreed first' }, values: [true, true, true] },
 ];
 
@@ -175,14 +175,14 @@ export default function Pricing() {
             <div className="mt-10 flex items-center justify-center gap-3 rounded-2xl border border-aqua-300/50 bg-aqua-50 dark:border-aqua-400/30 dark:bg-aqua-400/10 px-6 py-5 text-center">
               <ShieldCheck size={24} className="shrink-0 text-aqua-600 dark:text-aqua-300" />
               <p className="text-lg font-semibold text-navy-900/85 dark:text-slate-200">
-                {t('ডোমেইন আপনার নিজের নামে থাকবে। দ্বিতীয় বছর থেকে ডোমেইন ও হোস্টিং রিনিউ বছরে ১,২০০ টাকা থেকে, আগেই জানিয়ে দেওয়া হয়, কোনো লুকানো খরচ নেই।', 'The domain stays in your own name. From the second year, domain and hosting renewal starts at Tk 1,200 a year, told upfront with no hidden cost.')}
+                {t('ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে। সেটআপে আমরা সাহায্য করব, কোনো লুকানো খরচ নেই।', 'Domain and hosting are not included in the package price. You pay for them separately, in your own name. We help with setup, with no hidden cost.')}
               </p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="py-16"><div className="mx-auto max-w-5xl px-5 lg:px-8"><h2 className="text-3xl font-bold dark:text-white">{t('কাজের ধাপ','How Shafol builds your website')}</h2><p className="mt-4 text-lg text-navy-900/75 dark:text-slate-300">Shafol portfolio, professional, business, and landing page website design in Tangail, Bangladesh follows a clear process for Bangladesh and international online clients, with package scope, content needs, preview review, domain connection, and handover confirmed in writing before launch.</p><ol className="mt-8 list-decimal space-y-3 pl-6 text-lg text-navy-900/80 dark:text-slate-200"><li>Package and scope confirmation via WhatsApp or enquiry</li><li>Content and asset collection</li><li>Design, build, and prerendered SEO setup</li><li>Live preview review</li><li>Domain connection and handover</li></ol></div></section>{/* Comparison table */}
+      <section className="py-16"><div className="mx-auto max-w-5xl px-5 lg:px-8"><h2 className="text-3xl font-bold dark:text-white">{t('কাজের ধাপ','How Shafol builds your website')}</h2><p className="mt-4 text-lg text-navy-900/75 dark:text-slate-300">Shafol portfolio, professional, business, and landing page website design in Tangail, Bangladesh follows a clear process for Bangladesh and international online clients, with package scope, content needs, preview review, domain connection, and handover confirmed in writing before launch.</p><ol className="mt-8 list-decimal space-y-3 pl-6 text-lg text-navy-900/80 dark:text-slate-200"><li>Package, scope, agreement, and 50% deposit confirmation via WhatsApp or enquiry</li><li>Content and asset collection</li><li>Design, build, and prerendered SEO setup</li><li>Preview review</li><li>Domain connection and handover</li></ol></div></section>{/* Comparison table */}
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
@@ -255,7 +255,7 @@ export default function Pricing() {
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {[
                 { icon: Clock, bn: { title: 'সময়সীমা', desc: 'কাজের পরিধি, সময়সীমা ও মূল্য কাজ শুরুর আগেই আলোচনা করে ঠিক করা হয়।' }, en: { title: 'Timeline', desc: 'Scope, timeline, and cost are defined and agreed before development begins.' } },
-                { icon: ShieldCheck, bn: { title: 'ডোমেইন ও রিনিউ', desc: 'ডোমেইন আপনার নিজের নামে থাকবে। দ্বিতীয় বছর থেকে রিনিউ বছরে ১,২০০ টাকা থেকে, আগেই জানিয়ে দেওয়া হয়।' }, en: { title: 'Domain and renewal', desc: 'The domain stays in your own name. Renewal from the second year starts at Tk 1,200 a year, told upfront.' } },
+                { icon: ShieldCheck, bn: { title: 'ডোমেইন ও হোস্টিং', desc: 'ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে। সেটআপে আমরা সাহায্য করব।' }, en: { title: 'Domain and hosting', desc: 'Domain and hosting are not included in the package price. You pay for them separately, in your own name. We help with setup.' } },
                 { icon: RefreshCw, bn: { title: 'আপডেট ও রক্ষণাবেক্ষণ', desc: 'ওয়েবসাইট চালু হওয়ার পর আপডেট ও রক্ষণাবেক্ষণ প্রয়োজন অনুযায়ী আলোচনা করে ঠিক করা যায়।' }, en: { title: 'Updates and maintenance', desc: 'After launch, updates and maintenance can be arranged by agreement, based on your requirements.' } },
               ].map((c) => (
                 <div key={c.bn.title} className="card-hover rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
@@ -269,7 +269,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-14"><div className="mx-auto max-w-4xl px-5"><h2 className="text-3xl font-bold dark:text-white">Revision and delivery policy</h2><p className="mt-4 text-lg">Essential 3,999 BDT includes 2 revision rounds, extra round 500 BDT. Professional 6,999 BDT includes 3 rounds, extra 750 BDT. Custom 14,999 BDT includes 5 rounds, extra 1,000 BDT. One round is consolidated feedback within scope. Bug fixes free 14 days after launch.</p><p className="mt-4 text-lg">Payment 50 percent advance, 50 percent before launch handover. Initial draft within 7 days after deal, content and advance final. Emergency draft 3 days with written confirmation. Customer referral gives 10 percent discount coupon. Shafol serves worldwide online every day 9 AM-5 PM, with Japan and Saudi experience.</p></div></section><BigCTA
+      <section className="py-14"><div className="mx-auto max-w-4xl px-5"><h2 className="text-3xl font-bold dark:text-white">Revision and delivery policy</h2><p className="mt-4 text-lg">Essential 3,999 BDT includes 2 revision rounds, extra round 500 BDT. Professional 6,999 BDT includes 3 rounds, extra 750 BDT. Custom 14,999 BDT includes 5 rounds, extra 1,000 BDT. One round is consolidated feedback within scope. Bug fixes free 14 days after launch.</p><p className="mt-4 text-lg">Payment: 50% before work starts, 50% after work is complete. Initial draft within 7 days after deal, content and advance final. Emergency draft 3 days with written confirmation. Customer referral gives 10 percent discount coupon. Shafol serves worldwide online every day 9 AM-5 PM, with Japan and Saudi experience.</p></div></section><BigCTA
         title={t('কোন প্যাকেজ আপনার জন্য ঠিক আছে বুঝতে পারছেন না?', 'Not sure which package is right for you?')}
         subtitle={t('আপনার প্রজেক্টের কথা WhatsApp-এ বলুন, আমরা দেখে বলব কোনটা আপনার জন্য সবচেয়ে ভালো।', 'Tell us about your project on WhatsApp and we will tell you which package suits you best.')}
       />

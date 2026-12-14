@@ -605,17 +605,17 @@ function IncludedInEveryWebsite() {
     },
     {
       icon: BadgeCheck,
-      titleBn: 'নিরাপদ হোস্টিং',
-      titleEn: 'SSL-secured hosting',
-      descBn: 'SSL সুরক্ষাসহ হোস্টিং, যাতে ভিজিটর নিরাপদে আপনার ওয়েবসাইট খুলতে পারে।',
-      descEn: 'Hosting with SSL security, so visitors can open your website safely.',
+      titleBn: 'নিরাপদ সেটআপে সাহায্য',
+      titleEn: 'Secure setup help',
+      descBn: 'আপনার আলাদাভাবে কেনা হোস্টিং সংযোগে সাহায্য করি। আপনার হোস্টিং পরিকল্পনায় SSL থাকলে সেটআপেও সাহায্য করি।',
+      descEn: 'We help connect the hosting you pay for separately, including SSL setup where your hosting plan supports it.',
     },
     {
       icon: FileCheck2,
-      titleBn: 'ডোমেইন আপনার নিজের নামে',
-      titleEn: 'Domain in your own name',
-      descBn: `দ্বিতীয় বছর থেকে ডোমেইন ও হোস্টিং রিনিউ বছরে ${num(1200)} টাকা থেকে, আগেই জানিয়ে দেওয়া হয়।`,
-      descEn: 'From the second year, domain and hosting renewal starts at Tk 1,200 a year, told upfront.',
+      titleBn: 'ডোমেইন ও হোস্টিং আপনার নিজের নামে',
+      titleEn: 'Domain and hosting in your own name',
+      descBn: 'ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে।',
+      descEn: 'Domain and hosting are not included in the package price. You pay for them separately, in your own name.',
     },
     {
       icon: Layers,
@@ -671,8 +671,8 @@ function OurPromise() {
       en: 'Scope, timeline, and cost are defined before development begins.',
     },
     {
-      bn: `কোনো লুকানো খরচ নেই। দ্বিতীয় বছর থেকে রিনিউ বছরে ${num(1200)} টাকা থেকে, আগেই জানিয়ে দেওয়া হয়।`,
-      en: 'No hidden cost. Renewal from the second year starts at Tk 1,200 a year, told upfront.',
+      bn: 'কোনো লুকানো খরচ নেই। ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই, আলাদাভাবে আপনার নিজের নামে কিনতে হবে।',
+      en: 'No hidden cost. Domain and hosting are not included in the package price. You pay for them separately, in your own name.',
     },
     {
       bn: 'প্রজেক্টের প্রতিটি ধাপে পরিষ্কার যোগাযোগ থাকবে।',
@@ -802,8 +802,8 @@ function PricingPreview() {
         <Reveal delay={150}>
           <p className="mt-10 max-w-3xl leading-relaxed text-[#475D65] dark:text-slate-300">
             {t(
-              `ডোমেইন আপনার নিজের নামে থাকবে। দ্বিতীয় বছর থেকে ডোমেইন ও হোস্টিং রিনিউ বছরে ${num(1200)} টাকা থেকে, আগেই জানিয়ে দেওয়া হয়, কোনো লুকানো খরচ নেই। আপডেট ও রক্ষণাবেক্ষণ প্রয়োজন অনুযায়ী আলোচনা করে ঠিক করা যায়।`,
-              'The domain stays in your own name. From the second year, domain and hosting renewal starts at Tk 1,200 a year, told upfront with no hidden cost. Updates and maintenance can be arranged by agreement.',
+              'ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে, কোনো লুকানো খরচ নেই। আপডেট ও রক্ষণাবেক্ষণ প্রয়োজন অনুযায়ী আলোচনা করে ঠিক করা যায়।',
+              'Domain and hosting are not included in the package price. You pay for them separately, in your own name, with no hidden cost. Updates and maintenance can be arranged by agreement.',
             )}
           </p>
         </Reveal>
