@@ -1,11 +1,11 @@
 // Demo sites live on Netlify (verified public, HTTP 200, 9 Dec 2026).
 // Source files: ~/workspace/shafol-brand/demo-sites/<slug>/index.html
 // Screenshots taken 9 Dec 2026, when the Work page thumbnails were made.
-export const SADAIKHANA_URL = 'https://sadaikhana-demo.netlify.app';
-export const MAMUN_MOTORS_URL = 'https://mamun-motors-demo.netlify.app';
+export const SADAIKHANA_URL = 'https://sadaikhana-demo.vercel.app';
+export const MAMUN_MOTORS_URL = 'https://mamun-motors-demo.vercel.app';
 export const KACCHI_DINE_URL = 'https://kacchi-dine-demo.netlify.app';
-export const SUGANDHA_URL = 'https://sugandha-demo.netlify.app';
-export const RED_QUEEN_URL = 'https://red-queen-demo.netlify.app';
+export const SUGANDHA_URL = 'https://sugandha-demo.vercel.app';
+export const RED_QUEEN_URL = 'https://red-queen-demo-eight.vercel.app';
 export const FIZZHOUSE_URL = 'https://fizzhouse-demo.netlify.app';
 export const SHUFFLE_LABS_URL = 'https://shuffle-labs-md-nazmul-hasan-bhuiyan-s-projects.vercel.app/';
 export const KINETIQ_URL = 'https://kinetiq-three-delta.vercel.app/';
