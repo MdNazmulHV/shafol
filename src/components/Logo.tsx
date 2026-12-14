@@ -3,7 +3,7 @@ export default function Logo({ size = 44 }: { size?: number }) {
     <span className="flex shrink-0 select-none items-center gap-3">
       <img
         src="/logo-mark.png"
-        alt=""
+        alt="Shafol logo"
         width={size}
         height={size}
         className="dark:hidden"
@@ -11,7 +11,7 @@ export default function Logo({ size = 44 }: { size?: number }) {
       />
       <img
         src="/logo-mark-dark.png"
-        alt=""
+        alt="Shafol logo"
         width={size}
         height={size}
         className="hidden dark:block"
