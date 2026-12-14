@@ -17,10 +17,12 @@ export default function RealSitesStrip() {
   const { t } = useLanguage();
   const [paused, setPaused] = useState(false);
 
-  const demoCard = (d: Demo, key: string, duplicate = false) => (
-    <a
+  const demoCard = (d: Demo, key: string, duplicate = false) => {
+    const Tag = duplicate ? 'span' : 'a';
+    return (
+    <Tag
       key={key}
-      href={d.url}
+      {...(duplicate ? { 'aria-hidden': true } : { href: d.url })}
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={duplicate ? -1 : undefined}
@@ -43,8 +45,9 @@ export default function RealSitesStrip() {
         <span className="block font-semibold text-navy-900 dark:text-white">{d.name}</span>
         <span className="mt-0.5 block text-sm text-[#475D65] dark:text-slate-400">{t(d.typeBn, d.typeEn)}</span>
       </span>
-    </a>
-  );
+    </Tag>
+    );
+  };
 
   return (
     <section id="portfolio" className="scroll-mt-24 bg-white py-14 dark:bg-navy-950 md:py-20">
