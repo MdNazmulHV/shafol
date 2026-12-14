@@ -224,12 +224,11 @@ export default function Enquiry() {
                         required
                         type="tel"
                         autoComplete="tel"
-                        inputMode="numeric"
-                        maxLength={11}
-                        pattern="^\+?[0-9\s-]{7,18}$" autoComplete="tel" inputMode="tel" placeholder="+880 1XXX-XXXXXX or +1 555-0100"
+                        inputMode="tel"
+                        maxLength={18}
+                        pattern="^\+?[0-9\s-]{7,18}$" placeholder="+880 1XXX-XXXXXX or +1 555-0100"
                         value={form.phone}
                         onChange={(e) => setForm((f) => ({ ...f, phone: toAsciiDigits(e.target.value) }))}
-                        placeholder="01XXXXXXXXX"
                         className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
                       />
                     </label>
