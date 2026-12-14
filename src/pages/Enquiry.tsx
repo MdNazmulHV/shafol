@@ -72,8 +72,8 @@ export default function Enquiry() {
       setFieldError(t('ব্র্যান্ডের নাম আর আপনার নাম, দুটোই লিখুন।', 'Please write both the brand name and your name.'));
       return;
     }
-    if (!/^01[3-9][0-9]{8}$/.test(phone)) {
-      setFieldError(t('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 01521XXXXXX)।', 'Please write a correct 11-digit mobile number (e.g. 01521XXXXXX).'));
+    if (!/^\+?[0-9\s-]{7,18}$/.test(phone)) {
+      setFieldError(t('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 01521XXXXXX)।', 'Please write a valid phone number with country code if outside Bangladesh.'));
       return;
     }
     setStatus('sending');
@@ -83,7 +83,7 @@ export default function Enquiry() {
         owner_name: owner,
         phone,
         shop_type: form.shop_type,
-        products: form.products.trim() || null,
+        products: (form.products.trim()+' | Attribution: '+['utm_source','utm_medium','utm_campaign','fbclid','gclid'].map(k=>k+'='+(localStorage.getItem('shafol-'+k)||'')).join(' ')).trim(),
       });
       setStatus(error ? 'error' : 'done');
     } catch {

@@ -37,8 +37,8 @@ export default function Contact() {
       setFieldError(t('আপনার নাম আর কথাটা লিখুন।', 'Please write your name and your message.'));
       return;
     }
-    if (!/^01[3-9][0-9]{8}$/.test(toAsciiDigits(form.phone.trim()))) {
-      setFieldError(t('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 01521XXXXXX)।', 'Please write a correct 11-digit mobile number (e.g. 01521XXXXXX).'));
+    if (!/^\+?[0-9\s-]{7,18}$/.test(toAsciiDigits(form.phone.trim()))) {
+      setFieldError(t('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 01521XXXXXX)।', 'Please write a valid phone number with country code if outside Bangladesh.'));
       return;
     }
     setStatus('sending');
@@ -46,9 +46,9 @@ export default function Contact() {
       const { error } = await getSupabase().from('contact_messages').insert({
         name: form.name.trim(),
         phone: toAsciiDigits(form.phone.trim()),
-        message: form.message.trim(),
+        message: form.message.trim() + ' | Attribution: ' + ['utm_source','utm_medium','utm_campaign','fbclid','gclid'].map(k=>k+'='+(localStorage.getItem('shafol-'+k)||'')).join(' '),
       });
-      setStatus(error ? 'error' : 'done');
+      try{localStorage.setItem('shafol-last-lead',JSON.stringify({name:form.name,phone:form.phone,message:form.message,at:new Date().toISOString()}))}catch{} setStatus(error ? 'error' : 'done');
     } catch {
       setStatus('error');
     }
