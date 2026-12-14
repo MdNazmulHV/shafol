@@ -67,3 +67,6 @@
 - https://shafol.dpdns.org/landing-page
 
 - https://shafol.dpdns.org/website-designer-tangail
+
+Special hours closed: Victory Day 16 December 2026, Christmas Day 25 December 2026, Mid-Shaban 23-24 January 2027. Regular hours Mon-Fri 9 AM-5 PM, Sat-Sun closed.
+AI crawlers: allowed explicitly in robots.txt by owner decision 2026-12-14.
