@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 const BASE=(process.argv[2]||'https://shafol.dpdns.org').replace(/\/$/,'');
 const TODAY=new Date().toISOString().slice(0,10);
-const ROUTES=['/','/services','/pricing','/work','/about','/faq','/contact','/enquiry','/tools','/privacy','/terms'];
+const ROUTES=['/','/services','/pricing','/work','/about','/faq','/contact','/enquiry','/tools','/community','/privacy','/terms'];
 let failures=0;const out=[];
 const record=(id,ok,d)=>{if(!ok)failures++;out.push(`${ok?'PASS':'FAIL'} | ${id} | ${d} (${TODAY})`)};
 async function get(u){const r=await fetch(u,{redirect:'manual'});return{status:r.status,headers:r.headers,text:r.status===200||r.status===404?await r.text():''}}
