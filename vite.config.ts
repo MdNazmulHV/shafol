@@ -10,6 +10,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build:{rollupOptions:{output:{manualChunks:(id)=>id.includes('lucide')?'icons':id.includes('node_modules')?'vendor':undefined}}},
   optimizeDeps: {
     exclude: ['lucide-react'],
   },

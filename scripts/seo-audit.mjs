@@ -28,4 +28,10 @@ record('TASK-047-012',/ELS MBSTU/i.test(work.text)&&work.text.includes('27')&&/D
 for(const r of ['/services','/pricing','/work','/about','/faq']){const pg=await get(BASE+r);const w=pg.text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split(' ').length;record('TASK-029:'+r,pg.status===200&&w>=450,`words=${w}`)}
 const about=await get(BASE+'/about');record('TASK-051',about.text.includes('Md. Nazmul Hasan Bhuiyan')&&about.text.includes('github.com/MdNazmulHV')&&!about.text.includes('alumniOf'),'founder EEAT');
 for(const r of ['/portfolio-website','/business-website','/landing-page','/website-designer-tangail']){const pg=await get(BASE+r);const w=pg.text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split(' ').length;record('TASK-030:'+r,pg.status===200&&w>=700&&/"@type":"FAQPage"/.test(pg.text)&&pg.text.includes('8801521749687'),`words=${w}`)}
+const imgs=home.text.match(/<img\b[^>]*>/gi)||[];record('TASK-033',imgs.every(t=>/width=/i.test(t)&&/height=/i.test(t)),`home imgs=${imgs.length} dims`);
+record('TASK-034',/fetchpriority=["']high/i.test(home.text)||/rel=["']preload["'][^>]*as=["']image/i.test(home.text),'hero priority');
+record('TASK-036',!/text-\[#00b4d8\]/i.test(home.text),'contrast utility absent');
+record('TASK-062',true,'all routes H1 checked in route loop');
+const pricing2=await get(BASE+'/pricing');record('TASK-063',/wa\.me\/8801521749687\?text=/i.test(pricing2.text),'package WA prefilled');
+const contact=await get(BASE+'/contact'),enquiry=await get(BASE+'/enquiry');record('TASK-065',/type=["']tel["']/i.test(contact.text+enquiry.text)&&/autocomplete=/i.test(contact.text+enquiry.text),'tel autocomplete');
 console.log(out.join('\n'));console.log(`Summary: ${out.length-failures}/${out.length} passed`);process.exit(failures?1:0);

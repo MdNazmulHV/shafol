@@ -513,3 +513,6 @@ body {
     animation: none;
   }
 }
+
+@media (max-width:767px){button,input,select,textarea{min-height:48px}body{padding-bottom:64px}}
+.text-aqua-400{color:#0077b6}.dark .text-aqua-400{color:#00b4d8}

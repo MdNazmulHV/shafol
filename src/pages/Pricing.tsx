@@ -156,7 +156,7 @@ export default function Pricing() {
                       ))}
                     </ul>
                     <a
-                      href={waLink(t(`আমি "${p.bn.name}" প্যাকেজ (${price(p.price)}) নিতে চাই।`, `I want the "${p.en.name}" package (${price(p.price)}).`))}
+                      href={waLink(t(`আমি "${p.bn.name}" প্যাকেজ (${price(p.price)}) নিতে চাই।`, `Hi Shafol, I want to order the ${p.en.name} Package (${p.price.toLocaleString('en-US')} BDT).`))}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`mt-8 flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-lg font-bold transition-transform hover:scale-[1.03] active:scale-[0.97] ${

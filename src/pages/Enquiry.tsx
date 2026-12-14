@@ -226,7 +226,7 @@ export default function Enquiry() {
                         autoComplete="tel"
                         inputMode="numeric"
                         maxLength={11}
-                        pattern="^01[3-9][0-9]{8}$"
+                        pattern="^\+?[0-9\s-]{7,18}$" autoComplete="tel" inputMode="tel" placeholder="+880 1XXX-XXXXXX or +1 555-0100"
                         value={form.phone}
                         onChange={(e) => setForm((f) => ({ ...f, phone: toAsciiDigits(e.target.value) }))}
                         placeholder="01XXXXXXXXX"

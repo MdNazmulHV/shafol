@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -6,18 +6,18 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { applyPageMeta } from '@/lib/pageMeta';
 import Home from '@/pages/Home';
 
-import Services from '@/pages/Services';
-import Pricing from '@/pages/Pricing';
-import Enquiry from '@/pages/Enquiry';
-import Work from '@/pages/Work';
-import About from '@/pages/About';
-import Faq from '@/pages/Faq';
-import Contact from '@/pages/Contact';
-import Privacy from '@/pages/Privacy';
-import Terms from '@/pages/Terms';
-import Tools from '@/pages/Tools';
-import Spoke from '@/pages/Spoke';
-import NotFound from '@/pages/NotFound';
+const Services=lazy(()=>import('@/pages/Services'));
+const Pricing=lazy(()=>import('@/pages/Pricing'));
+const Enquiry=lazy(()=>import('@/pages/Enquiry'));
+const Work=lazy(()=>import('@/pages/Work'));
+const About=lazy(()=>import('@/pages/About'));
+const Faq=lazy(()=>import('@/pages/Faq'));
+const Contact=lazy(()=>import('@/pages/Contact'));
+const Privacy=lazy(()=>import('@/pages/Privacy'));
+const Terms=lazy(()=>import('@/pages/Terms'));
+const Tools=lazy(()=>import('@/pages/Tools'));
+const Spoke=lazy(()=>import('@/pages/Spoke'));
+const NotFound=lazy(()=>import('@/pages/NotFound'));
 
 export default function App() {
   const { lang } = useLanguage();
@@ -35,7 +35,7 @@ export default function App() {
       } bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900 dark:bg-navy-950 dark:text-white`}
     >
       <ScrollToTop />
-      <Routes>
+      <Suspense fallback={null}><Routes>
         <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
@@ -55,7 +55,7 @@ export default function App() {
             <Route path="/website-designer-tangail" element={<Spoke kind="tangail" />} />
             <Route path="*" element={<NotFound />} />
           </Route>
-      </Routes>
+      </Routes></Suspense>
     </div>
   );
 }

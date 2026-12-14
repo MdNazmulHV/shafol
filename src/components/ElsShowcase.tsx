@@ -30,7 +30,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
               <picture>
                 <source srcSet="/els-homepage.webp" type="image/webp" />
                 <img
-                  src="/els-homepage.jpg"
+                  src="/els-homepage.webp" srcSet="/els-homepage-mobile.webp 480w, /els-homepage.webp 1400w" sizes="(max-width: 640px) 100vw, 800px"
                   alt={t('English Language Society-র ওয়েবসাইটের হোমপেজ', 'Homepage of the English Language Society website')}
                   width={1400}
                   height={990}
