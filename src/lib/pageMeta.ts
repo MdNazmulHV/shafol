@@ -19,8 +19,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/services': {
     bn: {
-      title: 'সেবা | সফল Shafol',
-      desc: 'প্রতিটি সেবার বিস্তারিত নিচেই লেখা আছে। পছন্দ হলে WhatsApp-এ মেসেজ করুন।',
+      title: 'প্রফেশনাল ওয়েবসাইট ডেভেলপমেন্ট সেবা | সফল Shafol',
+      desc: 'সফল Shafol বাংলাদেশে পার্সোনাল পোর্টফোলিও, প্রফেশনাল, বিজনেস ও অর্গানাইজেশন ওয়েবসাইট ডিজাইন করে। WhatsApp-এ অর্ডার, Google Maps সেটআপ ও যত্নসহ।',
     },
     en: {
       title: 'Website Design Services in Bangladesh | Shafol Studio',
@@ -29,18 +29,18 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/pricing': {
     bn: {
-      title: 'প্যাকেজ | সফল Shafol',
-      desc: 'একবারের খরচ, মাসে মাসে বড় কোনো বিল নেই।',
+      title: 'ওয়েবসাইট ডিজাইন প্যাকেজ ও দাম | সফল Shafol',
+      desc: 'ওয়েবসাইট প্যাকেজ মাত্র 3,999 BDT থেকে: Essential, Professional 6,999 BDT, Custom 14,999 BDT। একবারের খরচ, মাসে মাসে বড় বিল নেই।',
     },
     en: {
-      title: 'Portfolio Website Price in Bangladesh | Shafol Studio',
+      title: 'Website Packages and Pricing in Bangladesh | Shafol',
       desc: 'Website packages from Tk 3,999: Essential, Professional at Tk 6,999 and Custom at Tk 14,999. One-time cost for portfolio and business websites in Bangladesh.',
     },
   },
   '/enquiry': {
     bn: {
-      title: 'ওয়েবসাইট বানাতে চান? | সফল Shafol',
-      desc: 'আপনার ব্র্যান্ডের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।',
+      title: 'নিজের ওয়েবসাইট বানাতে চান? জিজ্ঞেস করুন | সফল Shafol',
+      desc: 'আপনার ব্র্যান্ড, পোর্টফোলিও বা অর্গানাইজেশনের কথা সফল Shafol-কে লিখুন, WhatsApp-এ ওয়েবসাইটের প্ল্যান পান। প্যাকেজ শুরু 3,999 BDT থেকে।',
     },
     en: {
       title: 'Project Enquiry & Website Order Form | Shafol Studio',
@@ -49,8 +49,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/work': {
     bn: {
-      title: 'আমাদের কাজ | সফল Shafol',
-      desc: 'একটি আসল সাইট আর পাঁচটি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।',
+      title: 'ওয়েবসাইট পোর্টফোলিও ও লাইভ ডেমো | সফল Shafol',
+      desc: 'সফল Shafol-এর আসল ওয়েবসাইট ও 27টি লাইভ ডেমো দেখুন। English Language Society-এর সাইটসহ পোর্টফোলিও ও বিজনেস ওয়েবসাইটের নমুনা।',
     },
     en: {
       title: 'Portfolio Website Examples & Live Work | Shafol Studio',
@@ -59,8 +59,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/about': {
     bn: {
-      title: 'আমাদের কথা | সফল Shafol',
-      desc: 'টাঙ্গাইলের প্রতিটি ব্র্যান্ড অনলাইনে পাওয়া যাক, এটাই আমাদের স্বপ্ন।',
+      title: 'টাঙ্গাইল ভিত্তিক ওয়েবসাইট স্টুডিও | সফল Shafol',
+      desc: 'সফল Shafol টাঙ্গাইল, বাংলাদেশের ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট স্টুডিও, প্রতিষ্ঠাতা Md. Nazmul Hasan Bhuiyan। তুমি সফল হলে, সফল হবে বাংলাদেশ।',
     },
     en: {
       title: 'About Shafol Studio | Web Design in Tangail Bangladesh',
@@ -69,7 +69,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/faq': {
     bn: {
-      title: 'প্রশ্নোত্তর | সফল Shafol',
+      title: 'ওয়েবসাইট ডেভেলপমেন্ট প্রশ্নোত্তর | সফল Shafol',
       desc: 'যে প্রশ্নগুলো আমাদের কাছে সবচেয়ে বেশি আসে, সহজ উত্তরসহ। আপনার প্রশ্ন এখানে না থাকলে WhatsApp-এ জিজ্ঞেস করুন।',
     },
     en: {
@@ -79,7 +79,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/contact': {
     bn: {
-      title: 'যোগাযোগ | সফল Shafol',
+      title: 'ওয়েবসাইটের জন্য সফল Shafol-এ WhatsApp-এ যোগাযোগ করুন',
       desc: 'সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন, আমরাই আপনাকে খুঁজে নেব।',
     },
     en: {
@@ -89,8 +89,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/privacy': {
     bn: {
-      title: 'গোপনীয়তা নীতি | সফল Shafol',
-      desc: 'সহজ বাংলায় লেখা, আইনি জটিল শব্দ যত কম সম্ভব। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।',
+      title: 'আমাদের ওয়েবসাইট গোপনীয়তা নীতি | সফল Shafol',
+      desc: 'সফল Shafol কীভাবে enquiry form-এর তথ্য, WhatsApp যোগাযোগ ও Google Analytics data সংগ্রহ, সুরক্ষা ও প্রক্রিয়া করে, সহজ বাংলায় পড়ুন।',
     },
     en: {
       title: 'Privacy Policy & Data Disclosure | Shafol Bangladesh',
@@ -99,8 +99,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/terms': {
     bn: {
-      title: 'সেবার শর্তাবলি | সফল Shafol',
-      desc: 'সহজ বাংলায় লেখা, সব স্পষ্ট, কোনো লুকানো শর্ত নেই। সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬।',
+      title: 'আমাদের ওয়েবসাইট সেবার শর্তাবলি | সফল Shafol',
+      desc: 'সফল Shafol-এর ওয়েবসাইট ডিজাইন সেবার শর্ত, প্যাকেজের সীমা, revision নিয়ম, domain মালিকানা ও BDT-তে payment শর্ত সহজ বাংলায় পড়ুন।',
     },
     en: {
       title: 'Terms of Service & Website Scope | Shafol Bangladesh',
@@ -109,8 +109,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/tools': {
     bn: {
-      title: 'ফ্রি টুলস | সফল Shafol',
-      desc: 'ব্র্যান্ডের জন্য দুটি ছোট টুল, কোনো তথ্য কোথাও পাঠানো হয় না।',
+      title: 'ব্র্যান্ডের জন্য দুটি ফ্রি টুলস | সফল Shafol',
+      desc: 'বাংলাদেশি ব্র্যান্ডের জন্য সফল Shafol-এর দুটি ফ্রি টুল: ব্যবসা Google-এ আছে কিনা দেখুন, বাংলায় ব্যবসার নামের আইডিয়া নিন। তথ্য কোথাও পাঠানো হয় না।',
     },
     en: {
       title: 'Free Website Planning & Portfolio Tools | Shafol Studio',
@@ -145,9 +145,9 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/bn': { bn: { title: 'সফল Shafol পোর্টফোলিও ওয়েবসাইট ডিজাইন বাংলাদেশ', desc: 'সফল Shafol টাঙ্গাইল বাংলাদেশ ওয়েবসাইট ডিজাইন স্টুডিও। পোর্টফোলিও ও বিজনেস ওয়েবসাইট প্যাকেজ 3,999 BDT থেকে, সারা বিশ্বে সেবা, প্রতিদিন সকাল 9টা বিকাল 5টা।' }, en: { title: 'সফল Shafol পোর্টফোলিও ওয়েবসাইট ডিজাইন বাংলাদেশ', desc: 'সফল Shafol টাঙ্গাইল বাংলাদেশ ওয়েবসাইট ডিজাইন স্টুডিও। পোর্টফোলিও ও বিজনেস ওয়েবসাইট প্যাকেজ 3,999 BDT থেকে, সারা বিশ্বে সেবা, প্রতিদিন সকাল 9টা বিকাল 5টা।' } },
   '/bn/services': { bn: { title: 'সফল Shafol ওয়েবসাইট ডিজাইন সেবা বাংলাদেশ', desc: 'সফল Shafol পোর্টফোলিও, বিজনেস ও ল্যান্ডিং পেজ ওয়েবসাইট সেবা টাঙ্গাইল বাংলাদেশ। প্যাকেজ 3,999, 6,999, 14,999 BDT, WhatsApp order সুবিধা।' }, en: { title: 'সফল Shafol ওয়েবসাইট ডিজাইন সেবা বাংলাদেশ', desc: 'সফল Shafol পোর্টফোলিও, বিজনেস ও ল্যান্ডিং পেজ ওয়েবসাইট সেবা টাঙ্গাইল বাংলাদেশ। প্যাকেজ 3,999, 6,999, 14,999 BDT, WhatsApp order সুবিধা।' } },
   '/bn/pricing': { bn: { title: 'বাংলাদেশে ওয়েবসাইটের দাম সফল Shafol প্যাকেজ', desc: 'ওয়েবসাইট প্যাকেজ Essential 3,999 BDT, Professional 6,999 BDT, Custom 14,999 BDT। Payment 50% advance, referral discount 10%, সফল Shafol টাঙ্গাইল।' }, en: { title: 'বাংলাদেশে ওয়েবসাইটের দাম সফল Shafol প্যাকেজ', desc: 'ওয়েবসাইট প্যাকেজ Essential 3,999 BDT, Professional 6,999 BDT, Custom 14,999 BDT। Payment 50% advance, referral discount 10%, সফল Shafol টাঙ্গাইল।' } },
-  '/bn/work': { bn: { title: 'সফল Shafol কাজ ও Demo ওয়েবসাইট বাংলাদেশ', desc: 'ELS MBSTU যাচাই করা আসল কাজ, 27টি Demo নমুনা। সফল Shafol টাঙ্গাইল বাংলাদেশ ওয়েবসাইট ডিজাইন, প্যাকেজ শুরু 3,999 BDT।' }, en: { title: 'সফল Shafol কাজ ও Demo ওয়েবসাইট বাংলাদেশ', desc: 'ELS MBSTU যাচাই করা আসল কাজ, 27টি Demo নমুনা। সফল Shafol টাঙ্গাইল বাংলাদেশ ওয়েবসাইট ডিজাইন, প্যাকেজ শুরু 3,999 BDT।' } },
+  '/bn/work': { bn: { title: 'সফল Shafol কাজ ও Demo ওয়েবসাইট বাংলাদেশ', desc: 'ELS MBSTU যাচাই করা আসল কাজ, 27টি Demo নমুনা। সফল Shafol টাঙ্গাইল থেকে সারা বিশ্বে ওয়েবসাইট ডিজাইন, প্যাকেজ শুরু 3,999 BDT।' }, en: { title: 'সফল Shafol কাজ ও Demo ওয়েবসাইট বাংলাদেশ', desc: 'ELS MBSTU যাচাই করা আসল কাজ, 27টি Demo নমুনা। সফল Shafol টাঙ্গাইল থেকে সারা বিশ্বে ওয়েবসাইট ডিজাইন, প্যাকেজ শুরু 3,999 BDT।' } },
   '/bn/about': { bn: { title: 'সফল Shafol সম্পর্কে টাঙ্গাইল বাংলাদেশ স্টুডিও', desc: 'Md. Nazmul Hasan Bhuiyan প্রতিষ্ঠিত সফল Shafol, 1 December 2026, টাঙ্গাইল বাংলাদেশ। সারা বিশ্বে পোর্টফোলিও ও বিজনেস ওয়েবসাইট ডিজাইন।' }, en: { title: 'সফল Shafol সম্পর্কে টাঙ্গাইল বাংলাদেশ স্টুডিও', desc: 'Md. Nazmul Hasan Bhuiyan প্রতিষ্ঠিত সফল Shafol, 1 December 2026, টাঙ্গাইল বাংলাদেশ। সারা বিশ্বে পোর্টফোলিও ও বিজনেস ওয়েবসাইট ডিজাইন।' } },
-  '/bn/faq': { bn: { title: 'ওয়েবসাইট ডিজাইন প্রশ্ন উত্তর সফল Shafol বাংলাদেশ', desc: 'ওয়েবসাইট দাম, payment 50/50, draft 7 দিনে, revision 2 3 5 rounds। সফল Shafol টাঙ্গাইল বাংলাদেশ, প্যাকেজ 3,999 BDT থেকে।' }, en: { title: 'ওয়েবসাইট ডিজাইন প্রশ্ন উত্তর সফল Shafol বাংলাদেশ', desc: 'ওয়েবসাইট দাম, payment 50/50, draft 7 দিনে, revision 2 3 5 rounds। সফল Shafol টাঙ্গাইল বাংলাদেশ, প্যাকেজ 3,999 BDT থেকে।' } },
+  '/bn/faq': { bn: { title: 'ওয়েবসাইট ডিজাইন প্রশ্ন উত্তর সফল Shafol বাংলাদেশ', desc: 'ওয়েবসাইট দাম, payment 50/50, draft 7 দিনে, revision 2 3 5 rounds। সফল Shafol টাঙ্গাইল, সারা বিশ্বে অনলাইন, প্যাকেজ 3,999 BDT থেকে।' }, en: { title: 'ওয়েবসাইট ডিজাইন প্রশ্ন উত্তর সফল Shafol বাংলাদেশ', desc: 'ওয়েবসাইট দাম, payment 50/50, draft 7 দিনে, revision 2 3 5 rounds। সফল Shafol টাঙ্গাইল, সারা বিশ্বে অনলাইন, প্যাকেজ 3,999 BDT থেকে।' } },
   '/bn/contact': { bn: { title: 'সফল Shafol যোগাযোগ WhatsApp টাঙ্গাইল বাংলাদেশ', desc: 'WhatsApp +8801521749687 প্রতিদিন সকাল 9টা বিকাল 5টা। সফল Shafol টাঙ্গাইল বাংলাদেশ ওয়েবসাইট ডিজাইন, প্যাকেজ শুরু 3,999 BDT।' }, en: { title: 'সফল Shafol যোগাযোগ WhatsApp টাঙ্গাইল বাংলাদেশ', desc: 'WhatsApp +8801521749687 প্রতিদিন সকাল 9টা বিকাল 5টা। সফল Shafol টাঙ্গাইল বাংলাদেশ ওয়েবসাইট ডিজাইন, প্যাকেজ শুরু 3,999 BDT।' } },
 };
 
