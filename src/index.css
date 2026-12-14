@@ -516,3 +516,6 @@ body {
 
 @media (max-width:767px){button,input,select,textarea{min-height:48px}body{padding-bottom:64px}}
 .text-aqua-400{color:#0077b6}.dark .text-aqua-400{color:#00b4d8}
+
+@media print{header,footer,.fixed{display:none!important}body{padding:0!important}a{color:#0A192F;text-decoration:underline}}
+:focus-visible{outline:3px solid #0077b6;outline-offset:2px}

@@ -15,6 +15,7 @@ import Privacy from '@/pages/Privacy';
 import Terms from '@/pages/Terms';
 import Tools from '@/pages/Tools';
 import Spoke from '@/pages/Spoke';
+import Blog, { Accessibility } from '@/pages/Blog';
 import NotFound from '@/pages/NotFound';
 
 export { FAQS } from '@/data/faqs';
@@ -32,7 +33,7 @@ export const PRERENDER_ROUTES = [
   '/contact',
   '/privacy',
   '/terms',
-  '/tools','/portfolio-website','/business-website','/landing-page','/website-designer-tangail',
+  '/tools','/portfolio-website','/business-website','/landing-page','/website-designer-tangail','/blog','/accessibility','/blog/portfolio-website-price-bangladesh','/blog/student-portfolio-website','/blog/freelancer-portfolio-website','/blog/business-website-bangladesh','/blog/landing-page-vs-website','/blog/website-designer-tangail-guide','/blog/domain-hosting-ownership','/blog/portfolio-website-checklist',
 ];
 
 /**
@@ -66,7 +67,7 @@ export function render(url: string): string {
             <Route path="/business-website" element={<Spoke kind="business" />} />
             <Route path="/landing-page" element={<Spoke kind="landing" />} />
             <Route path="/website-designer-tangail" element={<Spoke kind="tangail" />} />
-                <Route path="*" element={<NotFound />} />
+                <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="/accessibility" element={<Accessibility />} /><Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
           </div>

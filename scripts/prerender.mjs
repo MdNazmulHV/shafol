@@ -8,7 +8,7 @@
 // crawlers and Seobility see full semantic HTML in the first response
 // instead of an empty <div id="root">. Vercel serves these files
 // directly (cleanUrls in vercel.json); the client then hydrates them.
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render, getRouteMeta, PRERENDER_ROUTES, FAQS } from '../dist-ssr/entry-server.js';
@@ -56,7 +56,10 @@ function buildPage(route) {
     const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.en.q, acceptedAnswer: { '@type': 'Answer', text: f.en.a } })) };
     html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
   }
+  if(route!=='/'&&meta.known){const parts=route.split('/').filter(Boolean);const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://shafol.dpdns.org/'},...parts.map((c,i)=>({'@type':'ListItem',position:i+2,name:c.replace(/-/g,' '),item:'https://shafol.dpdns.org/'+parts.slice(0,i+1).join('/')}))]};html=html.replace('</head>',`<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);}
+  if(route.startsWith('/blog/')){const schema={'@context':'https://schema.org','@type':'Article',headline:meta.title,datePublished:'2026-12-14',dateModified:'2026-12-14',author:{'@type':'Person',name:'Md. Nazmul Hasan Bhuiyan'},publisher:{'@id':'https://shafol.dpdns.org/#organization'}};html=html.replace('</head>',`<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);}
   const appHtml = render(route);
+  if(meta.known&&(!html.includes('<title>')||!html.includes('rel="canonical"')))throw new Error('prerender gate title canonical '+route);
   if (!appHtml.includes('<h1')) {
     throw new Error(`prerender: route ${route} rendered without an <h1>`);
   }
@@ -65,7 +68,7 @@ function buildPage(route) {
 
 for (const route of PRERENDER_ROUTES) {
   const file = route === '/' ? 'index.html' : `${route.slice(1)}.html`;
-  writeFileSync(join(dist, file), buildPage(route));
+  mkdirSync(dirname(join(dist,file)),{recursive:true});writeFileSync(join(dist, file), buildPage(route));
   console.log(`prerendered ${route} -> dist/${file}`);
 }
 
@@ -73,6 +76,7 @@ for (const route of PRERENDER_ROUTES) {
 // build time so no extra binary assets need to live in the repo.
 for (const icon of ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) {
   copyFileSync(join(dist, 'logo-mark.png'), join(dist, icon));
+copyFileSync(join(dist, 'logo-mark.png'), join(dist, 'favicon.ico'));
 }
 
 // True 404 page (Vercel serves dist/404.html with a 404 status for

@@ -1,0 +1,1 @@
+const routes=['/','/services','/pricing','/work','/about','/faq','/contact','/enquiry','/tools','/privacy','/terms','/portfolio-website','/business-website','/landing-page','/website-designer-tangail'];let bad=0;for(const r of routes){const res=await fetch('https://shafol.dpdns.org'+r);console.log(r,res.status);if(res.status!==200)bad++}process.exit(bad?1:0);
