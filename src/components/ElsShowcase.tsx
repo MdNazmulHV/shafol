@@ -51,7 +51,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
               <span className="status-dot-open h-2 w-2 rounded-full bg-aqua-400 dark:bg-navy-950" aria-hidden="true" />
               {t('আসল লাইভ সাইট, ডেমো নয়', 'REAL LIVE SITE, NOT A DEMO')}
             </span>
-            <h3 className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
+            <h2 className="sr-only">Verified real work</h2><h3 className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
               English Language Society of MBSTU
             </h3>
             <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">

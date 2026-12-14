@@ -56,7 +56,7 @@ export default function Services() {
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
                     <s.icon size={28} />
                   </div>
-                  <h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
+                  <h2 className="sr-only">Shafol services</h2><h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
                   <p className="mt-2 text-navy-900/60 dark:text-slate-300">{t(s.bn.short, s.en.short)}</p>
                   <p className="mt-4 flex-1 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">{t(s.bn.detail, s.en.detail)}</p>
                   <p className="mt-5 text-sm font-semibold text-aqua-600 dark:text-aqua-300">{t(s.bn.price, s.en.price)}</p>

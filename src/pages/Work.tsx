@@ -56,7 +56,7 @@ export default function Work() {
                   </BrowserMockup>
                   <div className="p-6">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-xl font-bold leading-snug text-navy-900 dark:text-white">{d.name}</h3>
+                      <h2 className="sr-only">Shafol work</h2><h3 className="text-xl font-bold leading-snug text-navy-900 dark:text-white">{d.name}</h3>
                       <span className="rounded-full bg-aqua-500/10 px-2.5 py-0.5 text-xs font-bold text-aqua-600 dark:text-aqua-400">
                         {t('ডেমো', 'Demo')}
                       </span>

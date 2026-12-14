@@ -143,7 +143,7 @@ export default function Pricing() {
                         {t('বেশিরভাগ প্রজেক্টের জন্য', 'For most projects')}
                       </span>
                     )}
-                    <h3 className="text-2xl font-bold dark:text-white">{t(p.bn.name, p.en.name)}</h3>
+                    <h2 className="sr-only">Shafol packages</h2><h3 className="text-2xl font-bold dark:text-white">{t(p.bn.name, p.en.name)}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70 dark:text-slate-400">{t(p.bn.tagline, p.en.tagline)}</p>
                     <p className="mt-6 text-5xl font-bold text-aqua-700 dark:text-aqua-300">{price(p.price)}</p>
                     <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('থেকে শুরু, কাজের পরিধি অনুযায়ী', 'Starting point, by project scope')}</p>

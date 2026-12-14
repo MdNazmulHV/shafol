@@ -29,7 +29,7 @@ export default function About() {
                 {t('টাঙ্গাইলের প্রতিটি ব্র্যান্ড ', 'Every brand in Tangail should be found ')}
                 <span className="text-aqua-700 dark:text-aqua-300">{t('অনলাইনে', 'online')}</span>
                 {t(' পাওয়া যাক, এটাই আমাদের স্বপ্ন', ', that is our dream')}
-              </h1>
+              </h1><h2 className="sr-only">About Shafol</h2>
             </Reveal>
             <Reveal delay={240}>
               <p className="mt-6 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">

@@ -102,7 +102,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('সব পেজ', 'All Pages')}</h3>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('সব পেজ', 'All Pages')}</p>
             <ul className="mt-4 space-y-1">
               {LINKS.map((l) => (
                 <li key={l.to}>
@@ -118,7 +118,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('যোগাযোগ', 'Contact')}</h3>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('যোগাযোগ', 'Contact')}</p>
             <ul className="mt-4 space-y-3.5 text-base text-[#475D65] dark:text-slate-400">
               <li className="flex items-start gap-2.5">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-aqua-600" />
@@ -132,7 +132,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('শর্তাবলি', 'Terms')}</h3>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">{t('শর্তাবলি', 'Terms')}</p>
             <ul className="mt-4 space-y-1">
               {LEGAL.map((l) => (
                 <li key={l.to}>
