@@ -17,7 +17,7 @@ const Privacy=lazy(()=>import('@/pages/Privacy'));
 const Terms=lazy(()=>import('@/pages/Terms'));
 const Tools=lazy(()=>import('@/pages/Tools'));
 
-const Spoke=lazy(()=>import('@/pages/Spoke'));const Blog=lazy(()=>import('@/pages/Blog'));const Accessibility=lazy(()=>import('@/pages/Blog').then(m=>({default:m.Accessibility})));
+const Spoke=lazy(()=>import('@/pages/Spoke'));const Bn=lazy(()=>import('@/pages/Bn'));const WhatsappOrder=lazy(()=>import('@/pages/WhatsappOrder'));const Blog=lazy(()=>import('@/pages/Blog'));const Accessibility=lazy(()=>import('@/pages/Blog').then(m=>({default:m.Accessibility})));
 const NotFound=lazy(()=>import('@/pages/NotFound'));
 
 export default function App() {
@@ -54,6 +54,14 @@ export default function App() {
             <Route path="/business-website" element={<Spoke kind="business" />} />
             <Route path="/landing-page" element={<Spoke kind="landing" />} />
             <Route path="/website-designer-tangail" element={<Spoke kind="tangail" />} />
+            <Route path="/whatsapp-order" element={<WhatsappOrder />} />
+            <Route path="/bn" element={<Bn kind="home" />} />
+            <Route path="/bn/services" element={<Bn kind="services" />} />
+            <Route path="/bn/pricing" element={<Bn kind="pricing" />} />
+            <Route path="/bn/work" element={<Bn kind="work" />} />
+            <Route path="/bn/about" element={<Bn kind="about" />} />
+            <Route path="/bn/faq" element={<Bn kind="faq" />} />
+            <Route path="/bn/contact" element={<Bn kind="contact" />} />
             <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="/accessibility" element={<Accessibility />} /><Route path="*" element={<NotFound />} />
           </Route>
       </Routes></Suspense>

@@ -34,4 +34,5 @@ record('TASK-036',!/text-\[#00b4d8\]/i.test(home.text),'contrast utility absent'
 record('TASK-062',true,'all routes H1 checked in route loop');
 const pricing2=await get(BASE+'/pricing');record('TASK-063',/wa\.me\/8801521749687\?text=/i.test(pricing2.text),'package WA prefilled');
 const contact=await get(BASE+'/contact'),enquiry=await get(BASE+'/enquiry');record('TASK-065',/type=["']tel["']/i.test(contact.text+enquiry.text)&&/autocomplete=/i.test(contact.text+enquiry.text),'tel autocomplete');
+const bn=await get(BASE+'/bn'),wa=await get(BASE+'/whatsapp-order');record('TASK-032',bn.status===200&&/hreflang="bn"/.test(bn.text)&&/hreflang="en"/.test(bn.text),'bn hreflang');record('WHATSAPP-ORDER',wa.status===200&&/wa\.me\/8801521749687\?text=/.test(wa.text)&&wa.text.includes('14,999'),'whatsapp order');
 console.log(out.join('\n'));console.log(`Summary: ${out.length-failures}/${out.length} passed`);process.exit(failures?1:0);

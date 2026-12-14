@@ -15,6 +15,8 @@ import Privacy from '@/pages/Privacy';
 import Terms from '@/pages/Terms';
 import Tools from '@/pages/Tools';
 import Spoke from '@/pages/Spoke';
+import Bn from '@/pages/Bn';
+import WhatsappOrder from '@/pages/WhatsappOrder';
 import Blog, { Accessibility } from '@/pages/Blog';
 import NotFound from '@/pages/NotFound';
 
@@ -33,7 +35,7 @@ export const PRERENDER_ROUTES = [
   '/contact',
   '/privacy',
   '/terms',
-  '/tools','/portfolio-website','/business-website','/landing-page','/website-designer-tangail','/blog','/accessibility','/blog/portfolio-website-price-bangladesh','/blog/student-portfolio-website','/blog/freelancer-portfolio-website','/blog/business-website-bangladesh','/blog/landing-page-vs-website','/blog/website-designer-tangail-guide','/blog/domain-hosting-ownership','/blog/portfolio-website-checklist',
+  '/tools','/portfolio-website','/business-website','/landing-page','/website-designer-tangail','/blog','/accessibility','/blog/portfolio-website-price-bangladesh','/blog/student-portfolio-website','/blog/freelancer-portfolio-website','/blog/business-website-bangladesh','/blog/landing-page-vs-website','/blog/website-designer-tangail-guide','/blog/domain-hosting-ownership','/blog/portfolio-website-checklist','/whatsapp-order','/bn','/bn/services','/bn/pricing','/bn/work','/bn/about','/bn/faq','/bn/contact',
 ];
 
 /**
@@ -67,6 +69,14 @@ export function render(url: string): string {
             <Route path="/business-website" element={<Spoke kind="business" />} />
             <Route path="/landing-page" element={<Spoke kind="landing" />} />
             <Route path="/website-designer-tangail" element={<Spoke kind="tangail" />} />
+            <Route path="/whatsapp-order" element={<WhatsappOrder />} />
+            <Route path="/bn" element={<Bn kind="home" />} />
+            <Route path="/bn/services" element={<Bn kind="services" />} />
+            <Route path="/bn/pricing" element={<Bn kind="pricing" />} />
+            <Route path="/bn/work" element={<Bn kind="work" />} />
+            <Route path="/bn/about" element={<Bn kind="about" />} />
+            <Route path="/bn/faq" element={<Bn kind="faq" />} />
+            <Route path="/bn/contact" element={<Bn kind="contact" />} />
                 <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="/accessibility" element={<Accessibility />} /><Route path="*" element={<NotFound />} />
               </Route>
             </Routes>

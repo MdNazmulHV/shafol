@@ -60,6 +60,11 @@ function buildPage(route) {
   if(route.startsWith('/blog/')){const schema={'@context':'https://schema.org','@type':'Article',headline:meta.title,datePublished:'2026-12-14',dateModified:'2026-12-14',author:{'@type':'Person',name:'Md. Nazmul Hasan Bhuiyan'},publisher:{'@id':'https://shafol.dpdns.org/#organization'}};html=html.replace('</head>',`<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);}
   if(route==='/work'){const schema={'@context':'https://schema.org','@type':'ItemList',name:'Shafol work and labelled demos',numberOfItems:28};html=html.replace('</head>',`<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);}
   if(route==='/'){const schema={'@context':'https://schema.org','@type':'VideoObject',name:'Shafol website design Tangail Bangladesh',description:'Shafol portfolio and business website design in Tangail, Bangladesh.',thumbnailUrl:'https://shafol.dpdns.org/hero-video-poster.jpg',contentUrl:'https://shafol.dpdns.org/hero-video.mp4',uploadDate:'2026-12-14'};html=html.replace('</head>',`<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);}
+  const pairs={'/':'/bn','/services':'/bn/services','/pricing':'/bn/pricing','/work':'/bn/work','/about':'/bn/about','/faq':'/bn/faq','/contact':'/bn/contact'};
+  const enRoute=route.startsWith('/bn')?(route==='/bn'?'/':route.slice(3)):route;
+  const bnRoute=pairs[enRoute];
+  if(bnRoute){html=html.replace('</head>',`<link rel="alternate" hreflang="en" href="https://shafol.dpdns.org${enRoute==='/'?'/':enRoute}" /><link rel="alternate" hreflang="bn" href="https://shafol.dpdns.org${bnRoute}" /><link rel="alternate" hreflang="x-default" href="https://shafol.dpdns.org${enRoute==='/'?'/':enRoute}" /></head>`);}
+  if(route.startsWith('/bn'))html=html.replace('<html lang="en">','<html lang="bn">');
   const appHtml = render(route);
   if(meta.known&&(!html.includes('<title>')||!html.includes('rel="canonical"')))throw new Error('prerender gate title canonical '+route);
   if (!appHtml.includes('<h1')) {
