@@ -23,8 +23,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'প্রতিটি সেবার বিস্তারিত নিচেই লেখা আছে। পছন্দ হলে WhatsApp-এ মেসেজ করুন।',
     },
     en: {
-      title: 'Services | Shafol',
-      desc: 'Every service is explained below. If you like one, message us on WhatsApp.',
+      title: 'Website Design Services in Bangladesh | Shafol',
+      desc: 'Personal portfolio, professional, business and organization website design services in Bangladesh, with WhatsApp ordering, Google Maps setup and care.',
     },
   },
   '/pricing': {
@@ -33,8 +33,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'একবারের খরচ, মাসে মাসে বড় কোনো বিল নেই।',
     },
     en: {
-      title: 'Pricing | Shafol',
-      desc: 'A one-time cost, no big monthly bills.',
+      title: 'Website Pricing in Bangladesh | Shafol',
+      desc: 'Website packages from Tk 3,999: Essential, Professional at Tk 6,999 and Custom at Tk 9,999. One-time cost for portfolio and business websites in Bangladesh.',
     },
   },
   '/enquiry': {
@@ -43,8 +43,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'আপনার ব্র্যান্ডের কথা লিখুন, আমরা WhatsApp-এ কথা বলবো।',
     },
     en: {
-      title: 'Want a website built? | Shafol',
-      desc: 'Write about your brand, and we will talk on WhatsApp.',
+      title: 'Start Your Website Enquiry | Shafol',
+      desc: 'Tell Shafol about your brand, portfolio or organization and get a website plan on WhatsApp. Packages from Tk 3,999, built in Tangail, Bangladesh.',
     },
   },
   '/work': {
@@ -53,8 +53,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'একটি আসল সাইট আর পাঁচটি লাইভ ডেমো। সবই আমাদের কাজের নমুনা।',
     },
     en: {
-      title: 'Our Work | Shafol',
-      desc: 'One real site and five live demos. All samples of our work.',
+      title: 'Portfolio and Website Work | Shafol',
+      desc: 'See real websites and live demos by Shafol, a website design studio in Bangladesh: the English Language Society site plus portfolio and business demos.',
     },
   },
   '/about': {
@@ -63,8 +63,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'টাঙ্গাইলের প্রতিটি ব্র্যান্ড অনলাইনে পাওয়া যাক, এটাই আমাদের স্বপ্ন।',
     },
     en: {
-      title: 'About Us | Shafol',
-      desc: 'Every brand in Tangail should be found online, that is our dream.',
+      title: 'About Shafol Website Studio | Bangladesh',
+      desc: 'Shafol is a website design and development studio in Tangail, Bangladesh, founded by Md. Nazmul Hasan Bhuiyan. If you succeed, Bangladesh will succeed.',
     },
   },
   '/faq': {
@@ -73,7 +73,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'যে প্রশ্নগুলো আমাদের কাছে সবচেয়ে বেশি আসে, সহজ উত্তরসহ। আপনার প্রশ্ন এখানে না থাকলে WhatsApp-এ জিজ্ঞেস করুন।',
     },
     en: {
-      title: 'FAQ | Shafol',
+      title: 'Website FAQ | Shafol Bangladesh',
       desc: 'The questions that come to us most, with simple answers. If your question is not here, ask us on WhatsApp.',
     },
   },
@@ -83,8 +83,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ করুন। অথবা নিচের ফর্মটি পূরণ করুন, আমরাই আপনাকে খুঁজে নেব।',
     },
     en: {
-      title: 'Contact | Shafol',
-      desc: 'For the fastest reply, message us on WhatsApp. Or fill in the form below, we will find you.',
+      title: 'Contact Shafol Website Studio | Tangail',
+      desc: 'Contact Shafol in Tangail, Bangladesh for a personal portfolio, professional or business website. WhatsApp 01521-749687, Monday to Friday 9 AM to 5 PM.',
     },
   },
   '/privacy': {
@@ -113,8 +113,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'ব্র্যান্ডের জন্য দুটি ছোট টুল, কোনো তথ্য কোথাও পাঠানো হয় না।',
     },
     en: {
-      title: 'Free Tools | Shafol',
-      desc: 'Two small tools for your brand, no information is sent anywhere.',
+      title: 'Free Website and Brand Tools | Shafol',
+      desc: 'Free tools from Shafol for Bangladeshi brands: check if your business is on Google and get Bengali business name ideas. Nothing you type is sent anywhere.',
     },
   },
 };

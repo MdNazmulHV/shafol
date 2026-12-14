@@ -1290,6 +1290,7 @@ export default function Home() {
                     width={1400}
                     height={990}
                     loading="eager"
+                    fetchPriority="high"
                     decoding="async"
                     className="block aspect-[4/3] w-full object-cover object-top"
                   />

@@ -206,7 +206,7 @@ export default function Contact() {
                 <Reveal className="h-full">
                   <div role="status" aria-live="polite" className="flex h-full flex-col items-center justify-center rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
                     <CheckCircle2 size={64} className="text-[#25D366]" />
-                    <h3 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold dark:text-white">{t('ধন্যবাদ!', 'Thank you!')}</h3>
+                    <h2 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold dark:text-white">{t('ধন্যবাদ!', 'Thank you!')}</h2>
                     <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">
                       {t('আপনার মেসেজ পেয়ে গেছি। আমরা যোগাযোগ করব।', 'We have got your message. We will get in touch.')}
                     </p>
@@ -237,7 +237,7 @@ export default function Contact() {
                     onSubmit={handleSubmit}
                     className="relative flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
                   >
-                    <h3 className="text-2xl font-bold dark:text-white">{t('মেসেজ পাঠান', 'Send a message')}</h3>
+                    <h2 className="text-2xl font-bold dark:text-white">{t('মেসেজ পাঠান', 'Send a message')}</h2>
                     <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
                       {t('নাম, ফোন আর কথাটা লিখুন, বাকিটা আমরা।', 'Write your name, phone and message, we will handle the rest.')}
                     </p>
