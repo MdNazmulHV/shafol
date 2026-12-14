@@ -13,7 +13,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'সফল Shafol একটি Website Design ও Development Studio। বাংলাদেশে Personal Portfolio, Professional Website, Business ও Organization Website তৈরি করি। তুমি সফল হলে, সফল হবে বাংলাদেশ।',
     },
     en: {
-      title: 'Portfolio Website Design in Bangladesh | Shafol Studio',
+      title: 'Shafol | Portfolio Website Design in Bangladesh',
       desc: 'Shafol is a web design and development studio in Bangladesh building fast personal portfolios, professional, business, and organization websites.',
     },
   },
