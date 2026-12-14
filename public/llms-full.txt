@@ -1,10 +1,12 @@
-# Shafol Full Knowledge Base
+# Shafol (সফল) Full Knowledge Base
 
 ## Identity and Canonical Facts
 
 Shafol is a website design studio based in Tangail, Bangladesh, founded on 1 December 2026 by Md. Nazmul Hasan Bhuiyan, building fast portfolio, professional, business, and landing page websites starting at 3,999 BDT.
 
 - Name: Shafol
+- Bengali name: সফল
+- Combined brand name: সফল Shafol
 - URL: https://shafol.dpdns.org/
 - Founder: Md. Nazmul Hasan Bhuiyan
 - Founded: 1 December 2026
