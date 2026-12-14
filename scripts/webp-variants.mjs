@@ -24,6 +24,7 @@ for (const file of files) {
   const name = basename(file, '.jpg');
   for (const width of [480, 800]) {
     await sharp(join('public', file)).resize({ width }).webp({ quality: 72 }).toFile(join('dist', `${name}-${width}.webp`));
+    await sharp(join('public', file)).resize({ width }).avif({ quality: 55 }).toFile(join('dist', `${name}-${width}.avif`));
   }
 }
 console.log(`WebP variants generated for ${files.length} images`);

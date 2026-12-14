@@ -177,6 +177,7 @@ export default function Terms() {
           </div>
         </Reveal>
 
+        <p className="mt-10 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">{t('আপনার তথ্য কীভাবে রাখা হয় তা জানতে প্রাইভেসি পলিসি পড়ুন। ওয়েবসাইট ব্যবহারে বাধা পেলে অ্যাক্সেসিবিলিটি বিবৃতিতে যোগাযোগের উপায় দেওয়া আছে।', 'To see how your information is kept, read the privacy policy. If anything on this website is hard to use, the accessibility statement explains how to tell us.')} <Link className="font-semibold text-aqua-600 underline hover:text-aqua-700 dark:text-aqua-300" to="/privacy">{t('প্রাইভেসি পলিসি', 'Privacy policy')}</Link> · <Link className="font-semibold text-aqua-600 underline hover:text-aqua-700 dark:text-aqua-300" to="/accessibility">{t('অ্যাক্সেসিবিলিটি বাধা জানান', 'How to report an accessibility barrier')}</Link></p>
         <Reveal delay={200}>
           <div className="mt-12 rounded-3xl border border-aqua-200 bg-aqua-50 p-8 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
             <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('শর্ত নিয়ে প্রশ্ন আছে?', 'Questions about the terms?')}</p>

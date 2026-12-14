@@ -875,6 +875,7 @@ function FaqSection() {
               {t('সব প্রশ্নোত্তর দেখুন', 'See all questions')}
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
+            <p className="mt-6 leading-relaxed text-navy-900/70 dark:text-slate-300">{t('নতুন হলে আগে সেবাগুলো দেখুন, সফলের পেছনের মানুষদের চিনুন, অথবা সিদ্ধান্তের আগে ব্লগের গাইডগুলো পড়ুন।', 'New here? Browse our services, meet the people behind Shafol, or read the blog guides before you decide.')} <Link className="font-bold text-aqua-600 underline dark:text-aqua-300" to="/services">{t('সেবাগুলো দেখুন', 'Browse our services')}</Link> · <Link className="font-bold text-aqua-600 underline dark:text-aqua-300" to="/about">{t('আমাদের সম্পর্কে জানুন', 'Meet the people behind Shafol')}</Link> · <Link className="font-bold text-aqua-600 underline dark:text-aqua-300" to="/blog">{t('ব্লগ গাইড পড়ুন', 'Read the blog guides')}</Link></p>
           </div>
         </Reveal>
         <Reveal delay={120} className="lg:col-span-8">

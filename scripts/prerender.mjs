@@ -12,6 +12,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render, getRouteMeta, PRERENDER_ROUTES, FAQS } from '../dist-ssr/entry-server.js';
+import { buildSitemap } from './sitemap-lastmod.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -78,6 +79,12 @@ for (const route of PRERENDER_ROUTES) {
   mkdirSync(dirname(join(dist,file)),{recursive:true});writeFileSync(join(dist, file), buildPage(route));
   console.log(`prerendered ${route} -> dist/${file}`);
 }
+
+// Sitemap from the same route list, with lastmod proven by Git
+// history per route source (scripts/sitemap-lastmod.mjs). This
+// overwrites the public/sitemap.xml copy Vite put in dist/.
+writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(PRERENDER_ROUTES));
+console.log(`sitemap.xml: ${PRERENDER_ROUTES.length} urls with git-derived lastmod`);
 
 // Touch/manifest icons are generated from the existing logo mark at
 // build time so no extra binary assets need to live in the repo.

@@ -22,6 +22,7 @@ const SECTIONS: Section[] = [
       'Shafol ("we", "us") makes websites for brands and businesses in Tangail. Your personal information matters to us. This policy says what information we take, how we use it and how we protect it.',
       'If you use this website or fill in a form, you agree to this policy.',
     ] },
+    link: { to: '/terms', bn: 'শর্তাবলি পড়ুন', en: 'Read the terms and conditions' },
   },
   {
     bn: { title: 'আমরা কী তথ্য নিই', body: [

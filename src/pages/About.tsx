@@ -3,6 +3,7 @@ import SectionHeading from '@/components/SectionHeading';
 import CountUp from '@/components/CountUp';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL, LINKEDIN_URL } from '@/constants';
 
@@ -323,7 +324,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16"><div className="mx-auto max-w-4xl px-5 lg:px-8"><h2 className="text-3xl font-bold dark:text-white">Founder and Studio Profile</h2><p className="mt-4 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">Md. Nazmul Hasan Bhuiyan is the founder of Shafol, a website design studio based in Tangail, Bangladesh, founded on 1 December 2026. Shafol motto is তুমি সফল হলে, সফল হবে বাংলাদেশ. Shafol verified real work includes English Language Society of MBSTU, ELS MBSTU, and Shafol labels 27 concept demos clearly as demos, not client projects.</p><p className="mt-4 text-lg"><a className="text-aqua-700 underline" href="https://github.com/MdNazmulHV">github.com/MdNazmulHV</a> · <a className="text-aqua-700 underline" href="https://www.linkedin.com/company/shafol">LinkedIn Shafol</a> · <a className="text-aqua-700 underline" href="https://www.facebook.com/shafolbd">Facebook Shafol</a></p></div></section><BigCTA
+      <section className="py-16"><div className="mx-auto max-w-4xl px-5 lg:px-8"><h2 className="text-3xl font-bold dark:text-white">Founder and Studio Profile</h2><p className="mt-4 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">Md. Nazmul Hasan Bhuiyan is the founder of Shafol, a website design studio based in Tangail, Bangladesh, founded on 1 December 2026. Shafol motto is তুমি সফল হলে, সফল হবে বাংলাদেশ. Shafol verified real work includes English Language Society of MBSTU, ELS MBSTU, and Shafol labels 27 concept demos clearly as demos, not client projects. Clubs, societies, and student organisations can also ask about our <Link className="text-aqua-700 underline dark:text-aqua-300" to="/community">community website program</Link> for their own pages.</p><p className="mt-4 text-lg"><a className="text-aqua-700 underline" href="https://github.com/MdNazmulHV">github.com/MdNazmulHV</a> · <a className="text-aqua-700 underline" href="https://www.linkedin.com/company/shafol">LinkedIn Shafol</a> · <a className="text-aqua-700 underline" href="https://www.facebook.com/shafolbd">Facebook Shafol</a></p></div></section><BigCTA
         title={t('চলুন, আপনার ব্র্যান্ডকে ইন্টারনেটে নিয়ে যাই', "Come, let us take your brand onto the internet")}
         subtitle={t('WhatsApp-এ মেসেজ করুন বা ফর্মটি পূরণ করুন।', 'Message us on WhatsApp or fill in the form.')}
       />

@@ -44,7 +44,7 @@ export default function Work() {
                     siteName={d.name}
                     linkLabel={t(`${d.name}-এর ডেমো ওয়েবসাইট খুলুন`, `Open the ${d.name} demo website`)}
                   >
-                    <img
+                    <picture><source type="image/avif" srcSet={`${d.shot.replace(/\.jpg$/, '-480.avif')} 480w, ${d.shot.replace(/\.jpg$/, '-800.avif')} 800w`} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" /><source type="image/webp" srcSet={`${d.shot.replace(/\.jpg$/, '-480.webp')} 480w, ${d.shot.replace(/\.jpg$/, '-800.webp')} 800w`} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" /><img
                       src={d.shot}
                       alt={t(d.shotAltBn, d.shotAltEn)}
                       width={1400}
@@ -52,7 +52,7 @@ export default function Work() {
                       loading="lazy"
                       decoding="async"
                       className="block h-auto w-full"
-                    />
+                    /></picture>
                   </BrowserMockup>
                   <div className="p-6">
                     <div className="flex flex-wrap items-center gap-2">

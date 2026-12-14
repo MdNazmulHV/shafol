@@ -32,7 +32,7 @@ export default function RealSitesStrip() {
       <span className="absolute left-4 top-4 z-10 rounded-full bg-navy-900 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-white">
         {t('ডেমো', 'DEMO')}
       </span>
-      <img
+      <picture><source type="image/avif" srcSet={`${d.shot.replace(/\.jpg$/, '-480.avif')} 480w, ${d.shot.replace(/\.jpg$/, '-800.avif')} 800w`} sizes="380px" /><source type="image/webp" srcSet={`${d.shot.replace(/\.jpg$/, '-480.webp')} 480w, ${d.shot.replace(/\.jpg$/, '-800.webp')} 800w`} sizes="380px" /><img
         src={d.shot}
         alt={t(d.shotAltBn, d.shotAltEn)}
         width={1400}
@@ -40,7 +40,7 @@ export default function RealSitesStrip() {
         loading="lazy"
         decoding="async"
         className="block aspect-[16/11] w-full sm:aspect-[4/3] object-cover object-top"
-      />
+      /></picture>
       <span className="block px-5 py-4">
         <span className="block font-semibold text-navy-900 dark:text-white">{d.name}</span>
         <span className="mt-0.5 block text-sm text-[#475D65] dark:text-slate-400">{t(d.typeBn, d.typeEn)}</span>

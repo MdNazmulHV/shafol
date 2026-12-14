@@ -167,6 +167,16 @@ export default function Faq() {
             })
           )}
 
+          <div className="mt-12 rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
+            <h2 className="text-xl font-bold dark:text-white">{t('Sources', 'Sources')}</h2>
+            <ul className="mt-4 space-y-2 text-navy-900/70 dark:text-slate-300">
+              <li><a className="underline" href="https://developers.google.com/search/docs/essentials" target="_blank" rel="noopener noreferrer">Google Search Essentials</a></li>
+              <li><a className="underline" href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener noreferrer">Google structured data introduction</a></li>
+              <li><a className="underline" href="https://www.w3.org/TR/wcag/" target="_blank" rel="noopener noreferrer">W3C Web Content Accessibility Guidelines</a></li>
+              <li><a className="underline" href="https://www.schema.org/FAQPage" target="_blank" rel="noopener noreferrer">Schema.org FAQPage</a></li>
+            </ul>
+          </div>
+
           <Reveal delay={200}>
             <div className="card-hover mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:border-[#25D366]/40 dark:bg-[#25D366]/15">
               <p className="text-lg font-semibold dark:text-white">{t('আরও প্রশ্ন আছে?', 'More questions?')}</p>
