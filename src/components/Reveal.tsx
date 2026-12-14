@@ -6,6 +6,8 @@ type RevealProps = {
   delay?: number;
   className?: string;
   direction?: 'up' | 'left' | 'right' | 'none';
+  /** Above-the-fold content: render visible immediately so LCP is not delayed. */
+  immediate?: boolean;
 };
 
 /**
@@ -25,8 +27,9 @@ export default function Reveal({
   delay = 0,
   className = '',
   direction = 'up',
+  immediate = false,
 }: RevealProps) {
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(immediate);
   const [reduced, setReduced] = useState(false);
   const ref = useReveal<HTMLDivElement>(() => setShown(true));
 

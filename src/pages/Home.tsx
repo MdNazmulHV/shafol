@@ -1265,7 +1265,7 @@ export default function Home() {
               <StudioStatus />
             </div>
           </div>
-          <Reveal delay={120} className="lg:col-span-6">
+          <Reveal immediate className="lg:col-span-6">
             <div className="rounded-[30px] border border-[#E5EFF1] bg-white p-2 shadow-card sm:p-3 md:rounded-[37px]">
               <div className="overflow-hidden rounded-[24px] border border-[#E5EFF1] bg-white md:rounded-[30px]">
                 <div className="flex items-center gap-2 border-b border-[#E5EFF1] bg-[#F7FAFC] px-4 py-3 md:px-5">
