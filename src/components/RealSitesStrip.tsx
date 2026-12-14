@@ -47,7 +47,7 @@ export default function RealSitesStrip() {
   );
 
   return (
-    <section className="bg-white py-14 dark:bg-navy-950 md:py-20">
+    <section id="portfolio" className="scroll-mt-24 bg-white py-14 dark:bg-navy-950 md:py-20">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-3">

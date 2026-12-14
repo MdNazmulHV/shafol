@@ -1,6 +1,8 @@
 import type { Lang } from '@/hooks/useLanguage';
 
-const SITE_URL = 'https://shafolbd.vercel.app';
+export const SITE_URL = (
+  (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://shafol.dpdns.org'
+).replace(/\/$/, '');
 
 export type PageMeta = { title: string; desc: string };
 
@@ -11,8 +13,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'সফল Shafol একটি Website Design ও Development Studio। বাংলাদেশে Personal Portfolio, Professional Website, Business ও Organization Website তৈরি করি। তুমি সফল হলে, সফল হবে বাংলাদেশ।',
     },
     en: {
-      title: 'Shafol | Personal Portfolio and Professional Websites in Bangladesh',
-      desc: 'Shafol is a Website Design and Development Studio in Bangladesh. Personal portfolio websites, professional websites, business and organization websites. Your Work Deserves a Website.',
+      title: 'Shafol | Portfolio & Business Website Studio in Bangladesh',
+      desc: 'Shafol is a web design and development studio in Bangladesh building fast personal portfolios, professional, business, and organization websites.',
     },
   },
   '/services': {
@@ -148,13 +150,23 @@ function setCanonical(url: string) {
   el.setAttribute('href', url);
 }
 
+/** Title, description and canonical URL for one route (used by the
+ *  build-time prerenderer and by applyPageMeta on the client). */
+export function getRouteMeta(pathname: string, lang: Lang) {
+  const entry = META[pathname] ?? NOT_FOUND_META;
+  return {
+    ...entry[lang],
+    url: SITE_URL + (pathname === '/' ? '/' : pathname),
+    known: Boolean(META[pathname]),
+  };
+}
+
 /** Set the title, description, OG/Twitter tags and canonical for one route. */
 export function applyPageMeta(pathname: string, lang: Lang) {
-  const entry = META[pathname] ?? NOT_FOUND_META;
-  const meta = entry[lang];
-  const url = SITE_URL + (pathname === '/' ? '/' : pathname);
+  const meta = getRouteMeta(pathname, lang);
+  const url = meta.url;
   document.title = meta.title;
-  setMeta('robots', META[pathname] ? 'index, follow' : 'noindex');
+  setMeta('robots', meta.known ? 'index, follow' : 'noindex');
   setMeta('description', meta.desc);
   setMeta('og:title', meta.title, 'property');
   setMeta('og:description', meta.desc, 'property');

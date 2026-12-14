@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -6,29 +6,17 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { applyPageMeta } from '@/lib/pageMeta';
 import Home from '@/pages/Home';
 
-const Services = lazy(() => import('@/pages/Services'));
-const Pricing = lazy(() => import('@/pages/Pricing'));
-const Enquiry = lazy(() => import('@/pages/Enquiry'));
-const Work = lazy(() => import('@/pages/Work'));
-const About = lazy(() => import('@/pages/About'));
-const Faq = lazy(() => import('@/pages/Faq'));
-const Contact = lazy(() => import('@/pages/Contact'));
-const Privacy = lazy(() => import('@/pages/Privacy'));
-const Terms = lazy(() => import('@/pages/Terms'));
-const Tools = lazy(() => import('@/pages/Tools'));
-const NotFound = lazy(() => import('@/pages/NotFound'));
-
-function PageFallback() {
-  return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-white dark:bg-navy-950">
-      <div
-        className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-aqua-500 dark:border-white/10 dark:border-t-aqua-400"
-        role="status"
-        aria-label="Loading"
-      />
-    </div>
-  );
-}
+import Services from '@/pages/Services';
+import Pricing from '@/pages/Pricing';
+import Enquiry from '@/pages/Enquiry';
+import Work from '@/pages/Work';
+import About from '@/pages/About';
+import Faq from '@/pages/Faq';
+import Contact from '@/pages/Contact';
+import Privacy from '@/pages/Privacy';
+import Terms from '@/pages/Terms';
+import Tools from '@/pages/Tools';
+import NotFound from '@/pages/NotFound';
 
 export default function App() {
   const { lang } = useLanguage();
@@ -44,10 +32,10 @@ export default function App() {
       className={`${
         lang === 'en' ? 'font-inter' : 'font-bengali'
       } bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900 dark:bg-navy-950 dark:text-white`}
-    >      <ScrollToTop />
-      <Suspense fallback={<PageFallback />}>
-        <Routes>
-          <Route element={<Layout />}>
+    >
+      <ScrollToTop />
+      <Routes>
+        <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
             <Route path="/pricing" element={<Pricing />} />
@@ -62,8 +50,7 @@ export default function App() {
             <Route path="/tools" element={<Tools />} />
             <Route path="*" element={<NotFound />} />
           </Route>
-        </Routes>
-      </Suspense>
+      </Routes>
     </div>
   );
 }

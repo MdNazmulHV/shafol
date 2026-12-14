@@ -79,15 +79,32 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shafolbd.vercel.app"
+        }
+      ],
+      "destination": "https://shafol.dpdns.org/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shafol-web.vercel.app"
+        }
+      ],
+      "destination": "https://shafol.dpdns.org/:path*",
+      "permanent": true
+    },
+    {
       "destination": "/enquiry",
       "permanent": true,
       "source": "/free-demo"
     }
   ],
-  "rewrites": [
-    {
-      "destination": "/index.html",
-      "source": "/(.*)"
-    }
-  ]
+  "cleanUrls": true
 }

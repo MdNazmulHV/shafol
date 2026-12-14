@@ -1,0 +1,71 @@
+import { renderToString } from 'react-dom/server';
+import { StaticRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Layout from '@/components/Layout';
+import { LanguageProvider } from '@/hooks/useLanguage';
+import { ThemeProvider } from '@/hooks/useTheme';
+import Home from '@/pages/Home';
+import Services from '@/pages/Services';
+import Pricing from '@/pages/Pricing';
+import Enquiry from '@/pages/Enquiry';
+import Work from '@/pages/Work';
+import About from '@/pages/About';
+import Faq from '@/pages/Faq';
+import Contact from '@/pages/Contact';
+import Privacy from '@/pages/Privacy';
+import Terms from '@/pages/Terms';
+import Tools from '@/pages/Tools';
+import NotFound from '@/pages/NotFound';
+
+export { getRouteMeta, SITE_URL } from '@/lib/pageMeta';
+
+/** Every public route that gets a prerendered HTML file at build time. */
+export const PRERENDER_ROUTES = [
+  '/',
+  '/services',
+  '/pricing',
+  '/enquiry',
+  '/work',
+  '/about',
+  '/faq',
+  '/contact',
+  '/privacy',
+  '/terms',
+  '/tools',
+];
+
+/**
+ * Build-time prerender entry (scripts/prerender.mjs). Renders the same
+ * tree the client hydrates, minus browser-only pieces (SmoothScroll /
+ * Lenis, lazy route chunks). Providers fall back to English + light in
+ * Node because localStorage is unavailable, which is exactly the
+ * default first paint the client hydrates against.
+ */
+export function render(url: string): string {
+  return renderToString(
+    <LanguageProvider>
+      <ThemeProvider>
+        <StaticRouter location={url}>
+          <div className="font-inter bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900 dark:bg-navy-950 dark:text-white">
+            <Routes>
+              <Route element={<Layout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/pricing" element={<Pricing />} />
+                <Route path="/enquiry" element={<Enquiry />} />
+                <Route path="/free-demo" element={<Navigate to="/enquiry" replace />} />
+                <Route path="/work" element={<Work />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/faq" element={<Faq />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/tools" element={<Tools />} />
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+          </div>
+        </StaticRouter>
+      </ThemeProvider>
+    </LanguageProvider>,
+  );
+}

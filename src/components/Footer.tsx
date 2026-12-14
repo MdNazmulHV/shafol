@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { MessageCircle, MapPin, Clock, Facebook, Linkedin } from 'lucide-react';
+import { useState } from 'react';
+import { MessageCircle, MapPin, Clock, Facebook, Linkedin, Github, Link2, Check } from 'lucide-react';
 import Logo from './Logo';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL, LINKEDIN_URL } from '@/constants';
@@ -10,7 +11,32 @@ const LINKS = [
   { to: '/work', bn: 'আমাদের কাজ', en: 'Our Work' },
   { to: '/pricing', bn: 'মূল্য', en: 'Pricing' },
   { to: '/about', bn: 'আমাদের সম্পর্কে', en: 'About' },
+  { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
+  { to: '/enquiry', bn: 'ওয়েবসাইটের জন্য আবেদন', en: 'Start a Website Enquiry' },
+  { to: '/tools', bn: 'ফ্রি টুলস', en: 'Free Tools' },
   { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
+];
+
+const SITE_URL = 'https://shafol.dpdns.org/';
+const SHARE_LINKS = [
+  {
+    labelBn: 'WhatsApp-এ শেয়ার করুন',
+    labelEn: 'Share on WhatsApp',
+    href: `https://wa.me/?text=${encodeURIComponent(`Shafol: Portfolio & Business Website Studio in Bangladesh ${SITE_URL}`)}`,
+    Icon: MessageCircle,
+  },
+  {
+    labelBn: 'Facebook-এ শেয়ার করুন',
+    labelEn: 'Share on Facebook',
+    href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}`,
+    Icon: Facebook,
+  },
+  {
+    labelBn: 'LinkedIn-এ শেয়ার করুন',
+    labelEn: 'Share on LinkedIn',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`,
+    Icon: Linkedin,
+  },
 ];
 
 const LEGAL = [
@@ -20,6 +46,7 @@ const LEGAL = [
 
 export default function Footer() {
   const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
   const waMsg = t(
     'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
     'Hello, I want a website for my brand.',
@@ -62,6 +89,15 @@ export default function Footer() {
             >
               <Linkedin size={18} />
               {t('লিংকডইন পেজ', 'LinkedIn Page')}
+            </a>
+            <a
+              href="https://github.com/MdNazmulHV/shafol"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#E5EFF1] bg-navy-900/5 px-4 py-3.5 font-semibold text-navy-900 transition-colors hover:bg-navy-900/10 active:scale-[0.97] dark:text-white"
+            >
+              <Github size={18} />
+              {t('GitHub-এ Shafol', 'Shafol on GitHub')}
             </a>
           </div>
 
@@ -117,8 +153,40 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 dark:border-white/10 md:flex-row">
-          <p className="text-sm text-[#475D65] dark:text-slate-400">
+        <div className="mt-12 flex flex-wrap items-center gap-2.5 border-t border-slate-200 pt-8 dark:border-white/10">
+          <span className="mr-1 text-sm font-semibold text-navy-900 dark:text-white">
+            {t('Shafol শেয়ার করুন', 'Share Shafol')}
+          </span>
+          {SHARE_LINKS.map(({ labelBn, labelEn, href, Icon }) => (
+            <a
+              key={labelEn}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t(labelBn, labelEn)}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E5EFF1] bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-aqua-400 hover:text-aqua-700 active:scale-[0.97] dark:border-white/15 dark:bg-navy-900 dark:text-white"
+            >
+              <Icon size={16} aria-hidden="true" />
+              {t(labelBn, labelEn)}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(SITE_URL).then(() => {
+                setCopied(true);
+                window.setTimeout(() => setCopied(false), 2000);
+              }).catch(() => {});
+            }}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E5EFF1] bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-aqua-400 hover:text-aqua-700 active:scale-[0.97] dark:border-white/15 dark:bg-navy-900 dark:text-white"
+          >
+            {copied ? <Check size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />}
+            {copied ? t('লিংক কপি হয়েছে', 'Link copied') : t('লিংক কপি করুন', 'Copy link')}
+          </button>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 md:flex-row">
+          <p className="text-sm text-[#475D65] dark:text-slate-400" suppressHydrationWarning>
             © {new Date().getFullYear()} {t('সফল Shafol, টাঙ্গাইল, বাংলাদেশ', 'Shafol, Tangail, Bangladesh')}
           </p>
           <p className="text-sm text-[#475D65] dark:text-slate-400">

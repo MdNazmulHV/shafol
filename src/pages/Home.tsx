@@ -338,7 +338,7 @@ function WebsiteExplorer() {
   };
 
   return (
-    <section className="bg-white py-16 transition-colors dark:bg-navy-950 md:py-24">
+    <section id="services" className="scroll-mt-24 bg-white py-16 transition-colors dark:bg-navy-950 md:py-24">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <SectionHead
           eyebrowBn="ওয়েবসাইটের অংশ"
@@ -1228,13 +1228,19 @@ export default function Home() {
               {t('ওয়েবসাইট ডিজাইন স্টুডিও', 'WEBSITE DESIGN STUDIO')}
             </p>
             <h1 className="font-hero mt-5 text-[clamp(40px,11vw,72px)] font-semibold leading-[1.08] tracking-tight">
+              <span className="sr-only">
+                {t(
+                  'সফল Shafol: বাংলাদেশে Personal Portfolio ও Professional Website Design Studio। ',
+                  'Shafol: Personal Portfolio & Professional Website Design Studio in Bangladesh. ',
+                )}
+              </span>
               <span className="block text-navy-900">{t('তুমি সফল হলে,', 'If you succeed,')}</span>
               <span className="block text-aqua-600">{t('সফল হবে বাংলাদেশ', 'Bangladesh will succeed')}</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#475D65] sm:mt-6 sm:text-lg">
               {t(
                 'শিক্ষার্থী, পেশাজীবী, ফ্রিল্যান্সার ও উদ্যোক্তাদের জন্য Personal Portfolio এবং Professional Website তৈরি করি। পাশাপাশি Business, Brand ও Organization Website নিয়েও কাজ করি।',
-                'We build Personal Portfolio and Professional Websites for students, professionals, freelancers and entrepreneurs, alongside Business, Brand and Organization websites.',
+                'Shafol is a website design and development studio in Bangladesh. We build personal portfolio websites and professional websites for students, professionals, freelancers and entrepreneurs, alongside business and organization websites.',
               )}
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -1346,7 +1352,7 @@ export default function Home() {
       </section>
 
       {/* ================= JOURNEY: INVISIBLE TO VISIBLE ================= */}
-      <section className="bg-white py-14 transition-colors dark:bg-navy-950 md:py-24">
+      <section id="process" className="scroll-mt-24 bg-white py-14 transition-colors dark:bg-navy-950 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
           <SectionHeading
             align="left"

@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import SmoothScroll from './components/SmoothScroll';
@@ -13,7 +13,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
+const app = (
   <StrictMode>
     <LanguageProvider>
       <ThemeProvider>
@@ -23,5 +23,25 @@ createRoot(document.getElementById('root')!).render(
         </BrowserRouter>
       </ThemeProvider>
     </LanguageProvider>
-  </StrictMode>,
+  </StrictMode>
 );
+
+// Pages are prerendered at build time in English + light (the default
+// first paint), so hydrate that HTML instead of re-rendering it.
+// Visitors who previously chose Bangla or dark mode would not match
+// the prerendered tree, so they get a clean client render instead.
+const rootEl = document.getElementById('root')!;
+let storedPreference = false;
+try {
+  storedPreference =
+    localStorage.getItem('shafol-lang-v2') === 'bn' ||
+    localStorage.getItem('shafol-theme') === 'dark';
+} catch {
+  storedPreference = false;
+}
+if (rootEl.hasChildNodes() && !storedPreference) {
+  hydrateRoot(rootEl, app);
+} else {
+  rootEl.innerHTML = '';
+  createRoot(rootEl).render(app);
+}

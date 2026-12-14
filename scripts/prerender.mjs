@@ -1,0 +1,76 @@
+// Build-time static prerendering for the Vite SPA.
+//
+// `npm run build` runs: vite build (client) -> vite build --ssr
+// src/entry-server.tsx (server bundle in dist-ssr/) -> this script.
+// For every public route it renders the real React tree to HTML and
+// writes a static file (dist/index.html, dist/services.html, ...) with
+// that route's title, description, canonical and OG/Twitter tags, so
+// crawlers and Seobility see full semantic HTML in the first response
+// instead of an empty <div id="root">. Vercel serves these files
+// directly (cleanUrls in vercel.json); the client then hydrates them.
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { render, getRouteMeta, PRERENDER_ROUTES } from '../dist-ssr/entry-server.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const template = readFileSync(join(dist, 'index.html'), 'utf8');
+
+if (!template.includes('<div id="root"></div>')) {
+  throw new Error('prerender: dist/index.html has no empty #root to inject into');
+}
+
+const escapeAttr = (s) =>
+  s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const escapeText = (s) => s.replace(/</g, '&lt;'); // & is valid raw in <title> text
+
+function setMeta(html, attr, name, content) {
+  const re = new RegExp(`(<meta ${attr}="${name}" content=")[^"]*(")`);
+  if (!re.test(html)) throw new Error(`prerender: meta ${name} missing from template`);
+  return html.replace(re, `$1${escapeAttr(content)}$2`);
+}
+
+function buildPage(route) {
+  const meta = getRouteMeta(route, 'en');
+  let html = template;
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeText(meta.title)}</title>`);
+  html = setMeta(html, 'name', 'description', meta.desc);
+  html = setMeta(html, 'property', 'og:title', meta.title);
+  html = setMeta(html, 'property', 'og:description', meta.desc);
+  html = setMeta(html, 'property', 'og:url', meta.url);
+  html = setMeta(html, 'name', 'twitter:title', meta.title);
+  html = setMeta(html, 'name', 'twitter:description', meta.desc);
+  html = html.replace(
+    /<link rel="canonical" href="[^"]*" \/>/,
+    `<link rel="canonical" href="${meta.url}" />`,
+  );
+  if (!meta.known) {
+    html = html.replace(
+      '<meta name="theme-color"',
+      '<meta name="robots" content="noindex" />\n    <meta name="theme-color"',
+    );
+  }
+  const appHtml = render(route);
+  if (!appHtml.includes('<h1')) {
+    throw new Error(`prerender: route ${route} rendered without an <h1>`);
+  }
+  return html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+}
+
+for (const route of PRERENDER_ROUTES) {
+  const file = route === '/' ? 'index.html' : `${route.slice(1)}.html`;
+  writeFileSync(join(dist, file), buildPage(route));
+  console.log(`prerendered ${route} -> dist/${file}`);
+}
+
+// Touch/manifest icons are generated from the existing logo mark at
+// build time so no extra binary assets need to live in the repo.
+for (const icon of ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) {
+  copyFileSync(join(dist, 'logo-mark.png'), join(dist, icon));
+}
+
+// True 404 page (Vercel serves dist/404.html with a 404 status for
+// unmatched paths now that the SPA catch-all rewrite is gone).
+writeFileSync(join(dist, '404.html'), buildPage('/404'));
+console.log('prerendered /404 -> dist/404.html');

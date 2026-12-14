@@ -28,17 +28,17 @@
 
 ## Pages
 
-- Home: https://shafolbd.vercel.app/ - What Shafol does, and the real websites it built.
-- Services: https://shafolbd.vercel.app/services - The six services: Website, WhatsApp Order, Photos and Product List, Google Map, Domain and Hosting, Monthly Care.
-- Pricing: https://shafolbd.vercel.app/pricing - The three packages and what each includes.
-- Enquiry: https://shafolbd.vercel.app/enquiry - The form to ask for a website (brand name, owner name, phone, business type, what is sold).
-- Work: https://shafolbd.vercel.app/work - One real site and five live demos, all samples of Shafol's work.
-- About: https://shafolbd.vercel.app/about - Why Shafol began, the founder, and the three promises.
-- FAQ: https://shafolbd.vercel.app/faq - Answers to the questions business owners ask most.
-- Contact: https://shafolbd.vercel.app/contact - WhatsApp, Facebook, place and hours.
-- Privacy: https://shafolbd.vercel.app/privacy - What information is collected and how it is used.
-- Terms: https://shafolbd.vercel.app/terms - Terms of taking the service.
-- Tools: https://shafolbd.vercel.app/tools - Two free tools for brands: a Google checker that teaches the visitor how to tell if their business is on Google, and a Bengali business-name idea tool. Both run in the browser, no information is sent anywhere.
+- Home: https://shafol.dpdns.org/ - What Shafol does, and the real websites it built.
+- Services: https://shafol.dpdns.org/services - The six services: Website, WhatsApp Order, Photos and Product List, Google Map, Domain and Hosting, Monthly Care.
+- Pricing: https://shafol.dpdns.org/pricing - The three packages and what each includes.
+- Enquiry: https://shafol.dpdns.org/enquiry - The form to ask for a website (brand name, owner name, phone, business type, what is sold).
+- Work: https://shafol.dpdns.org/work - One real site and five live demos, all samples of Shafol's work.
+- About: https://shafol.dpdns.org/about - Why Shafol began, the founder, and the three promises.
+- FAQ: https://shafol.dpdns.org/faq - Answers to the questions business owners ask most.
+- Contact: https://shafol.dpdns.org/contact - WhatsApp, Facebook, place and hours.
+- Privacy: https://shafol.dpdns.org/privacy - What information is collected and how it is used.
+- Terms: https://shafol.dpdns.org/terms - Terms of taking the service.
+- Tools: https://shafol.dpdns.org/tools - Two free tools for brands: a Google checker that teaches the visitor how to tell if their business is on Google, and a Bengali business-name idea tool. Both run in the browser, no information is sent anywhere.
 
 ## Real work
 
