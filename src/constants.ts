@@ -15,8 +15,8 @@ export const FOUNDER_NAME = 'মোঃ নাজমুল হাসান ভূ
 export const FOUNDER_NAME_EN = 'Md. Nazmul Hasan Bhuiyan';
 export const ADDRESS = 'টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ';
 export const ADDRESS_EN = 'Tangail Sadar, Tangail, Bangladesh';
-export const HOURS = 'প্রতিদিন সকাল ৯টা - রাত ৯টা';
-export const HOURS_EN = 'Every day 9am - 9pm';
+export const HOURS = 'সোমবার থেকে শুক্রবার সকাল ৯টা - বিকাল ৫টা, শনি ও রবিবার বন্ধ';
+export const HOURS_EN = 'Monday to Friday 9 AM to 5 PM, Saturday and Sunday closed';
 
 export const STAT_TOTAL = 300;
 export const STAT_NO_SITE = 249;

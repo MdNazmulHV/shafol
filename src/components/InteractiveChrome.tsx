@@ -7,7 +7,7 @@ import { getLenis } from '@/lib/lenis';
 /**
  * Live studio status pill for the hero. Tangail local time in the
  * Asia/Dhaka timezone, open state from the hours already published
- * in the footer (every day 9am to 9pm). Nothing is invented: the
+ * in the footer (Monday to Friday 9 AM to 5 PM, Saturday and Sunday closed). Nothing is invented: the
  * clock is real and the hours come from constants.
  */
 export function StudioStatus() {
@@ -24,10 +24,12 @@ export function StudioStatus() {
     hour: 'numeric',
     minute: '2-digit',
     hour12: false,
+    weekday: 'short',
   }).formatToParts(now);
   const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0') % 24;
   const minute = parts.find((p) => p.type === 'minute')?.value ?? '00';
-  const open = hour >= 9 && hour < 21;
+  const weekday = parts.find((p) => p.type === 'weekday')?.value ?? '';
+  const open = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday) && hour >= 9 && hour < 17;
 
   const hour12 = hour % 12 === 0 ? 12 : hour % 12;
   const meridiem = hour < 12 ? t('সকাল', 'AM') : hour < 17 ? t('দুপুর', 'PM') : t('রাত', 'PM');
