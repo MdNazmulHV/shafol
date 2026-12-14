@@ -124,7 +124,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
     },
     en: {
       title: 'Community Free Website Program Bangladesh | Shafol',
-      desc: 'Shafol community free website program for nonprofit clubs in Bangladesh and worldwide. Apply online, meet daily 9 AM-5 PM, provide assets, domain paid by organisation.',
+      desc: 'Shafol free website program for nonprofit clubs in Bangladesh and worldwide. Apply online daily 9 AM-5 PM, provide assets, domain paid by organisation.',
     },
   },
   '/portfolio-website': { bn: { title: 'Personal Portfolio Website Design Bangladesh | Shafol', desc: 'Shafol personal portfolio website design in Tangail, Bangladesh for students, freelancers, and professionals. Packages 3,999 BDT, 6,999 BDT, and 14,999 BDT with clear scope.' }, en: { title: 'Personal Portfolio Website Design Bangladesh | Shafol', desc: 'Shafol personal portfolio website design in Tangail, Bangladesh for students, freelancers, and professionals. Packages 3,999 BDT, 6,999 BDT, and 14,999 BDT with clear scope.' } },
