@@ -79,6 +79,28 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "shafolbd.vercel.app"
+        }
+      ],
+      "destination": "https://shafol.dpdns.org/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "shafol-web.vercel.app"
+        }
+      ],
+      "destination": "https://shafol.dpdns.org/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
