@@ -123,7 +123,7 @@ const SECTIONS: Section[] = [
       `শর্তাবলি নিয়ে প্রশ্ন থাকলে WhatsApp করুন: ${WHATSAPP_DISPLAY}, মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: সোমবার থেকে শুক্রবার সকাল ৯টা থেকে বিকাল ৫টা, শনি ও রবিবার বন্ধ।`,
     ] },
     en: { title: 'Contact', body: [
-      `If you have questions about the terms, WhatsApp: ${WHATSAPP_DISPLAY}, ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: Monday to Friday 9 AM to 5 PM, Saturday and Sunday closed.`,
+      `If you have questions about the terms, WhatsApp: ${WHATSAPP_DISPLAY}, ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: every day 9 AM to 5 PM.`,
     ] },
   },
   { bn:{title:'মালিকানা, রেফারেল ও বিশেষ ছুটি',body:['চূড়ান্ত পরিশোধের পর ক্লায়েন্ট নিজের ডোমেইন ও ওয়েবসাইট কনটেন্টের মালিক। সফল পোর্টফোলিওতে কাজ দেখাতে পারে, ডেমো বিক্রির আগে সফলের নমুনা। রেফারেল ইনসেনটিভ শুধু লিখিতভাবে আগেই ঠিক হলে প্রযোজ্য। বিশেষ ছুটি: ১৬ ডিসেম্বর ২০২৬, ২৫ ডিসেম্বর ২০২৬, ২৩-২৪ জানুয়ারি ২০২৭ বন্ধ।']}, en:{title:'Ownership, referral and special hours',body:['After final payment, the client owns their domain and website content. Shafol may display the work in its portfolio, demos remain Shafol samples until sold. Referral incentive applies only if agreed in writing before introduction. No special hours closure. Online every day 9 AM-5 PM, worldwide service.']} },

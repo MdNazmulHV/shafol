@@ -7,7 +7,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 /**
  * Real-sites strip (v2 Part 6): only real built websites, in browser frames,
  * with live links. The four invented shops are gone (v2 Fix set 3 item 13).
- * ELS is the one real site live so far; the five demo sites join once hosted.
+ * ELS is the verified real site; the 27 labelled demos are on the Work page.
  */
 export default function DemoSamples({ heading, showAllLink = true, siteName, eyebrow }: { heading?: string; showAllLink?: boolean; siteName?: string; eyebrow?: string }) {
   const { t } = useLanguage();

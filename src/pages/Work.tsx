@@ -8,8 +8,8 @@ import { DEMOS } from '@/lib/demos';
 import { useLanguage } from '@/hooks/useLanguage';
 
 /**
- * Work page (v2 Part 6): real sites only. ELS first, then the five client
- * demo sites plus one concept demo and one AI lab demo, each labelled honestly as a demo
+ * Work page (v2 Part 6): real sites only. ELS first, then the 27 labelled
+ * demo sites, each labelled honestly as a demo
  * website built for the business (or a concept demo of a fictional brand),
  * never claimed as the business's official live site.
  * No phone mockups anywhere.

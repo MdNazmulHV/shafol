@@ -95,7 +95,7 @@ const SECTIONS: Section[] = [
       `প্রাইভেসি সম্পর্কিত যেকোনো প্রশ্ন বা অনুরোধের জন্য WhatsApp করুন: ${WHATSAPP_DISPLAY}, মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: সোমবার থেকে শুক্রবার সকাল ৯টা থেকে বিকাল ৫টা, শনি ও রবিবার বন্ধ।`,
     ] },
     en: { title: 'Contact', body: [
-      `For any question or request about privacy, WhatsApp: ${WHATSAPP_DISPLAY}, ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: Monday to Friday 9 AM to 5 PM, Saturday and Sunday closed.`,
+      `For any question or request about privacy, WhatsApp: ${WHATSAPP_DISPLAY}, ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: every day 9 AM to 5 PM.`,
     ] },
   },
 ];

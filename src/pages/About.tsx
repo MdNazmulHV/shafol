@@ -210,7 +210,7 @@ export default function About() {
               roleEn: 'Finance Director',
               image: '/team/sidratul-muntaha-oishy.svg',
               alt: 'Animated placeholder portrait for Sidratul Muntaha Oishy, Finance Director at Shafol, real photo to be added',
-              links: [{ label: 'Facebook: Priya Chauhan', href: 'https://facebook.com/priya.chauhan.220572', Icon: Facebook }],
+              links: [],
             },
             {
               name: 'Priya Chauhan',
@@ -218,7 +218,7 @@ export default function About() {
               roleEn: 'Territory Manager',
               image: '/team/priya-chauhan.svg',
               alt: 'Portrait of Priya Chauhan, Territory Manager at Shafol (সফল), Tangail, Bangladesh',
-              links: [{ label: 'Facebook: Saraban Thahura Nidhi', href: 'https://facebook.com/saraban.thahura.nidhi', Icon: Facebook }],
+              links: [{ label: 'Facebook: Priya Chauhan', href: 'https://facebook.com/priya.chauhan.220572', Icon: Facebook }],
             },
             {
               name: 'Saraban Thahura Nidhi',
@@ -226,7 +226,7 @@ export default function About() {
               roleEn: 'Human Resources Manager',
               image: '/team/saraban-thahura-nidhi.svg',
               alt: 'Portrait of Saraban Thahura Nidhi, Human Resources Manager at Shafol (সফল), Tangail, Bangladesh',
-              links: [{ label: 'Facebook: Tajnuba Alam', href: 'https://facebook.com/tajnuba.alam.104', Icon: Facebook }],
+              links: [{ label: 'Facebook: Saraban Thahura Nidhi', href: 'https://facebook.com/saraban.thahura.nidhi', Icon: Facebook }],
             },
             {
               name: 'Tajnuba Alam',
@@ -234,7 +234,7 @@ export default function About() {
               roleEn: 'Customer Relations Manager',
               image: '/team/tajnuba-alam.svg',
               alt: 'Animated placeholder portrait for Tajnuba Alam, Customer Relations Manager at Shafol, real photo to be added',
-              links: [{ label: 'Facebook: Abida Sultana Lima', href: 'https://facebook.com/abidasultana.lima.5', Icon: Facebook }],
+              links: [{ label: 'Facebook: Tajnuba Alam', href: 'https://facebook.com/tajnuba.alam.104', Icon: Facebook }],
             },
             {
               name: 'Abida Sultana Lima',
@@ -242,7 +242,7 @@ export default function About() {
               roleEn: 'Marketing Director',
               image: '/team/abida-sultana-lima.svg',
               alt: 'Portrait of Abida Sultana Lima, Marketing Director at Shafol (সফল), Tangail, Bangladesh',
-              links: [],
+              links: [{ label: 'Facebook: Abida Sultana Lima', href: 'https://facebook.com/abidasultana.lima.5', Icon: Facebook }],
             }
             ].map((member, i) => (
               <Reveal key={member.name} delay={i * 100}>
