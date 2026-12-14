@@ -185,6 +185,105 @@ export default function About() {
         </div>
       </section>
 
+      {/* Team */}
+      <section className="bg-white py-20 transition-colors dark:bg-navy-900 md:py-24">
+        <div className="mx-auto max-w-6xl px-5 lg:px-8">
+          <SectionHeading title={t('সফল টিম', 'Meet the Shafol team')} />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+            {
+              name: 'MD Nazmul Hasan Bhuiyan',
+              roleBn: 'সিইও',
+              roleEn: 'CEO',
+              image: '/team/md-nazmul-hasan-bhuiyan.svg',
+              alt: 'Portrait of MD Nazmul Hasan Bhuiyan, CEO at Shafol (সফল), Tangail, Bangladesh',
+              links: [
+            { label: 'Facebook: MD Nazmul Hasan Bhuiyan', href: 'https://facebook.com/MdNazmulHV', Icon: Facebook },
+            { label: 'Facebook: Shafol', href: 'https://www.facebook.com/shafolbd', Icon: Facebook },
+            { label: 'LinkedIn: MD Nazmul Hasan Bhuiyan', href: 'https://www.linkedin.com/in/mdnazmulhv/', Icon: Linkedin },
+            { label: 'LinkedIn: Shafol', href: 'https://www.linkedin.com/company/shafol', Icon: Linkedin },
+          ],
+            },
+            {
+              name: 'Sidratul Muntaha Oishy',
+              roleBn: 'অর্থ পরিচালক',
+              roleEn: 'Finance Director',
+              image: '/team/sidratul-muntaha-oishy.svg',
+              alt: 'Animated placeholder portrait for Sidratul Muntaha Oishy, Finance Director at Shafol, real photo to be added',
+              links: [{ label: 'Facebook: Priya Chauhan', href: 'https://facebook.com/priya.chauhan.220572', Icon: Facebook }],
+            },
+            {
+              name: 'Priya Chauhan',
+              roleBn: 'টেরিটরি ম্যানেজার',
+              roleEn: 'Territory Manager',
+              image: '/team/priya-chauhan.svg',
+              alt: 'Portrait of Priya Chauhan, Territory Manager at Shafol (সফল), Tangail, Bangladesh',
+              links: [{ label: 'Facebook: Saraban Thahura Nidhi', href: 'https://facebook.com/saraban.thahura.nidhi', Icon: Facebook }],
+            },
+            {
+              name: 'Saraban Thahura Nidhi',
+              roleBn: 'মানবসম্পদ ব্যবস্থাপক',
+              roleEn: 'Human Resources Manager',
+              image: '/team/saraban-thahura-nidhi.svg',
+              alt: 'Portrait of Saraban Thahura Nidhi, Human Resources Manager at Shafol (সফল), Tangail, Bangladesh',
+              links: [{ label: 'Facebook: Tajnuba Alam', href: 'https://facebook.com/tajnuba.alam.104', Icon: Facebook }],
+            },
+            {
+              name: 'Tajnuba Alam',
+              roleBn: 'গ্রাহক সম্পর্ক ব্যবস্থাপক',
+              roleEn: 'Customer Relations Manager',
+              image: '/team/tajnuba-alam.svg',
+              alt: 'Animated placeholder portrait for Tajnuba Alam, Customer Relations Manager at Shafol, real photo to be added',
+              links: [{ label: 'Facebook: Abida Sultana Lima', href: 'https://facebook.com/abidasultana.lima.5', Icon: Facebook }],
+            },
+            {
+              name: 'Abida Sultana Lima',
+              roleBn: 'বিপণন পরিচালক',
+              roleEn: 'Marketing Director',
+              image: '/team/abida-sultana-lima.svg',
+              alt: 'Portrait of Abida Sultana Lima, Marketing Director at Shafol (সফল), Tangail, Bangladesh',
+              links: [],
+            }
+            ].map((member, i) => (
+              <Reveal key={member.name} delay={i * 100}>
+                <article className="card-hover h-full overflow-hidden rounded-3xl border border-slate-200 bg-white text-center dark:border-white/10 dark:bg-navy-950">
+                  <img
+                    src={member.image}
+                    alt={member.alt}
+                    width={400}
+                    height={400}
+                    loading="lazy"
+                    className="aspect-square w-full object-cover"
+                  />
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold text-navy-900 dark:text-white">{member.name}</h3>
+                    <p className="mt-2 font-semibold text-aqua-700 dark:text-aqua-300">{t(member.roleBn, member.roleEn)}</p>
+                    <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-300">{t('সফল, টাঙ্গাইল, বাংলাদেশ', 'Shafol, Tangail, Bangladesh')}</p>
+                    {member.links.length > 0 && (
+                      <div className="mt-4 flex justify-center gap-3">
+                        {member.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={link.label}
+                            title={link.label}
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-aqua-200 bg-aqua-50 text-aqua-700 transition-colors hover:bg-aqua-100 dark:border-aqua-400/30 dark:bg-aqua-400/10 dark:text-aqua-300"
+                          >
+                            <link.Icon size={20} />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Mission */}
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
