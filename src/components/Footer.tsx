@@ -11,6 +11,7 @@ const LINKS = [
   { to: '/work', bn: 'আমাদের কাজ', en: 'Our Work' },
   { to: '/pricing', bn: 'মূল্য', en: 'Pricing' },
   { to: '/about', bn: 'আমাদের সম্পর্কে', en: 'About' },
+  { to: '/community', bn: 'কমিউনিটি ওয়েবসাইট প্রোগ্রাম', en: 'Community Website Program' },
   { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
   { to: '/enquiry', bn: 'ওয়েবসাইটের জন্য আবেদন', en: 'Start a Website Enquiry' },
   { to: '/tools', bn: 'ফ্রি টুলস', en: 'Free Tools' },

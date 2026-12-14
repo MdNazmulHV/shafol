@@ -16,6 +16,7 @@ const Contact=lazy(()=>import('@/pages/Contact'));
 const Privacy=lazy(()=>import('@/pages/Privacy'));
 const Terms=lazy(()=>import('@/pages/Terms'));
 const Tools=lazy(()=>import('@/pages/Tools'));
+const Community=lazy(()=>import('@/pages/Community'));
 
 const Spoke=lazy(()=>import('@/pages/Spoke'));const Bn=lazy(()=>import('@/pages/Bn'));const WhatsappOrder=lazy(()=>import('@/pages/WhatsappOrder'));const Blog=lazy(()=>import('@/pages/Blog'));const Accessibility=lazy(()=>import('@/pages/Blog').then(m=>({default:m.Accessibility})));
 const NotFound=lazy(()=>import('@/pages/NotFound'));
@@ -50,6 +51,7 @@ export default function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/tools" element={<Tools />} />
+            <Route path="/community" element={<Community />} />
             <Route path="/portfolio-website" element={<Spoke kind="portfolio" />} />
             <Route path="/business-website" element={<Spoke kind="business" />} />
             <Route path="/landing-page" element={<Spoke kind="landing" />} />

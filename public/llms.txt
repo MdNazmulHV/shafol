@@ -53,6 +53,7 @@
 - Contact: https://shafol.dpdns.org/contact
 - Enquiry: https://shafol.dpdns.org/enquiry
 - Tools: https://shafol.dpdns.org/tools
+- Community Website Program: https://shafol.dpdns.org/community
 - Privacy: https://shafol.dpdns.org/privacy
 - Terms: https://shafol.dpdns.org/terms
 
@@ -88,3 +89,13 @@ Payment 50 percent advance, 50 percent before launch handover. Initial draft wit
 - https://shafol.dpdns.org/bn/faq
 
 - https://shafol.dpdns.org/bn/contact
+
+
+## Community Website Program
+
+- Free website by application for nonprofit organisations, clubs and community groups doing field work, offered according to capacity. Not charity, and applying does not guarantee a website.
+- Businesses are not eligible and use the paid packages instead.
+- Process: apply at https://shafol.dpdns.org/community, then a meeting, then the organisation provides logo, photos and text.
+- Included: agreed scope, basic pages, mobile friendly layout, placing provided assets. Not included: domain and hosting cost, paid services, logo or content creation unless agreed, shop or payment or custom software, maintenance unless agreed.
+- Domain and hosting are paid by the organisation in its own name. If it cannot pay now, Shafol still builds the free website and the organisation decides when and how to launch it.
+- Footer credit "Website by Shafol" stays on the website, agreed at application.

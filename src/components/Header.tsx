@@ -19,6 +19,7 @@ const NAV = [
   ...DESKTOP_NAV,
   { to: '/enquiry', bn: 'ওয়েবসাইট বানাতে চান?', en: 'Want a website?' },
   { to: '/about', bn: 'আমাদের কথা', en: 'About Us' },
+  { to: '/community', bn: 'কমিউনিটি প্রোগ্রাম', en: 'Community Program' },
   { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
   { to: '/tools', bn: 'টুলস', en: 'Tools' },
 ];

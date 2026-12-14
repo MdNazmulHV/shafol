@@ -117,6 +117,16 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'Free tools from Shafol for Bangladeshi brands: check if your business is on Google and get Bengali business name ideas. Nothing you type is sent anywhere.',
     },
   },
+  '/community': {
+    bn: {
+      title: 'কমিউনিটি ওয়েবসাইট প্রোগ্রাম | সফল Shafol',
+      desc: 'অলাভজনক সংগঠন, ক্লাব ও কমিউনিটি গ্রুপের জন্য আবেদনের মাধ্যমে বিনামূল্যে ওয়েবসাইট। সফল Shafol, টাঙ্গাইল, বাংলাদেশ।',
+    },
+    en: {
+      title: 'Community Website Program | Shafol',
+      desc: 'Free website by application for nonprofit organisations, clubs and community groups doing field work in Bangladesh. Apply, meet, provide your assets. Domain and hosting paid by the organisation.',
+    },
+  },
   '/portfolio-website': { bn: { title: 'Personal Portfolio Website Design Bangladesh | Shafol', desc: 'Shafol personal portfolio website design in Tangail, Bangladesh for students, freelancers, and professionals. Packages 3,999 BDT, 6,999 BDT, and 14,999 BDT with clear scope.' }, en: { title: 'Personal Portfolio Website Design Bangladesh | Shafol', desc: 'Shafol personal portfolio website design in Tangail, Bangladesh for students, freelancers, and professionals. Packages 3,999 BDT, 6,999 BDT, and 14,999 BDT with clear scope.' } },
   '/business-website': { bn: { title: 'Business & Organization Website Bangladesh | Shafol', desc: 'Shafol business and organization website design in Tangail, Bangladesh with services, proof, enquiry, and WhatsApp contact. Packages from 6,999 BDT, scope confirmed first.' }, en: { title: 'Business & Organization Website Bangladesh | Shafol', desc: 'Shafol business and organization website design in Tangail, Bangladesh with services, proof, enquiry, and WhatsApp contact. Packages from 6,999 BDT, scope confirmed first.' } },
   '/landing-page': { bn: { title: 'Custom Landing Page Design Bangladesh | Shafol Studio', desc: 'Shafol custom landing page design in Tangail, Bangladesh for one offer, one audience, clear proof, pricing, and WhatsApp action. Fast mobile pages, scope confirmed first.' }, en: { title: 'Custom Landing Page Design Bangladesh | Shafol Studio', desc: 'Shafol custom landing page design in Tangail, Bangladesh for one offer, one audience, clear proof, pricing, and WhatsApp action. Fast mobile pages, scope confirmed first.' } },
