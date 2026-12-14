@@ -16,6 +16,7 @@ import Terms from '@/pages/Terms';
 import Tools from '@/pages/Tools';
 import NotFound from '@/pages/NotFound';
 
+export { FAQS } from '@/data/faqs';
 export { getRouteMeta, SITE_URL } from '@/lib/pageMeta';
 
 /** Every public route that gets a prerendered HTML file at build time. */

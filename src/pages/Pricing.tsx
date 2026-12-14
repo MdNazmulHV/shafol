@@ -182,7 +182,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      {/* Comparison table */}
+      <section className="py-16"><div className="mx-auto max-w-5xl px-5 lg:px-8"><h2 className="text-3xl font-bold dark:text-white">{t('কাজের ধাপ','How Shafol builds your website')}</h2><p className="mt-4 text-lg text-navy-900/75 dark:text-slate-300">Shafol portfolio, professional, business, and landing page website design in Tangail, Bangladesh follows a clear process for Bangladesh and international online clients, with package scope, content needs, preview review, domain connection, and handover confirmed in writing before launch.</p><ol className="mt-8 list-decimal space-y-3 pl-6 text-lg text-navy-900/80 dark:text-slate-200"><li>Package and scope confirmation via WhatsApp or enquiry</li><li>Content and asset collection</li><li>Design, build, and prerendered SEO setup</li><li>Live preview review</li><li>Domain connection and handover</li></ol></div></section>{/* Comparison table */}
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
@@ -194,9 +194,9 @@ export default function Pricing() {
               <table className="w-full min-w-[560px] text-center">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-white/10">
-                    <th className="sticky left-0 bg-white p-4 text-left text-base font-semibold text-navy-900/70 dark:bg-navy-900 dark:text-slate-400">{t('সুবিধা', 'Feature')}</th>
+                    <th scope="col" className="sticky left-0 bg-white p-4 text-left text-base font-semibold text-navy-900/70 dark:bg-navy-900 dark:text-slate-400">{t('সুবিধা', 'Feature')}</th>
                     {PACKAGES.map((p) => (
-                      <th
+                      <th scope="col"
                         key={p.bn.name}
                         className={`p-4 text-base font-bold ${p.featured ? 'bg-aqua-50 text-aqua-700 underline decoration-2 underline-offset-4 dark:bg-aqua-400/10 dark:text-aqua-300' : 'text-navy-900/80 dark:text-slate-200'}`}
                       >
@@ -209,7 +209,7 @@ export default function Pricing() {
                 <tbody>
                   {TABLE_ROWS.map((row, ri) => (
                     <tr key={row.label.bn} className={ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}>
-                      <td className={`sticky left-0 p-4 text-left text-base text-navy-900/70 dark:text-slate-300 ${ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}`}>{t(row.label.bn, row.label.en)}</td>
+                      <th scope="row" className={`sticky left-0 p-4 text-left text-base text-navy-900/70 dark:text-slate-300 ${ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}`}>{t(row.label.bn, row.label.en)}</th>
                       {row.values.map((v, vi) => (
                         <td key={vi} className={`p-4 ${PACKAGES[vi].featured ? 'bg-aqua-50 dark:bg-aqua-400/10' : ''}`}>
                           <Cell v={v} />

@@ -20,4 +20,9 @@ titles.add(title);descs.add(desc);record('ROUTE:'+route,ok,`HTTP=${status} title
 const lf=await get(BASE+'/llms-full.txt');record('TASK-057',lf.status===200&&lf.text.includes('3999')&&lf.text.includes('Md. Nazmul Hasan Bhuiyan')&&lf.text.includes('Mon-Fri 9 AM-5 PM'),`llms-full HTTP=${lf.status}`);
 const home=await get(BASE+'/');record('TASK-058-059',home.text.includes('#organization')&&home.text.includes('#founder')&&home.text.includes('#offer-catalog')&&home.text.includes('facebook.com/shafolbd'),`JSON-LD graph present`);
 record('TASK-060',!/every\s*day\s*9|9\s*AM\s*-\s*9\s*PM/i.test(home.text),`hours conflict absent`);
+const faq=await get(BASE+'/faq'),pricing=await get(BASE+'/pricing'),work=await get(BASE+'/work'),privacy=await get(BASE+'/privacy');
+record('TASK-044',/"@type":"FAQPage"/.test(faq.text)&&!/"@type":"FAQPage"/.test(privacy.text),'FAQPage only on faq');
+record('TASK-042',/<table\b/i.test(pricing.text)&&/<ol\b/i.test(pricing.text)&&pricing.text.includes('3,999'),`pricing table and ol`);
+const qc=(faq.text.match(/<h3\b[^>]*>[\s\S]*?\?<\/h3>/gi)||[]).length;record('TASK-041',qc>=18,`faq questions=${qc}`);
+record('TASK-047-012',/ELS MBSTU/i.test(work.text)&&work.text.includes('27')&&/Demo/i.test(work.text)&&!work.text.includes('2018'),'work ELS 27 Demo no2018');
 console.log(out.join('\n'));console.log(`Summary: ${out.length-failures}/${out.length} passed`);process.exit(failures?1:0);

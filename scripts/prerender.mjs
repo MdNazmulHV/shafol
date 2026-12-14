@@ -11,7 +11,7 @@
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { render, getRouteMeta, PRERENDER_ROUTES } from '../dist-ssr/entry-server.js';
+import { render, getRouteMeta, PRERENDER_ROUTES, FAQS } from '../dist-ssr/entry-server.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -51,6 +51,10 @@ function buildPage(route) {
       '<meta name="theme-color"',
       '<meta name="robots" content="noindex, nofollow" />\n    <meta name="theme-color"',
     );
+  }
+  if (route === '/faq') {
+    const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.en.q, acceptedAnswer: { '@type': 'Answer', text: f.en.a } })) };
+    html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
   }
   const appHtml = render(route);
   if (!appHtml.includes('<h1')) {
