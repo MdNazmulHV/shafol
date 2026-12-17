@@ -67,6 +67,8 @@ for (const slug of [
   'ai-chat-whatsapp-inquiry-business-website-bangladesh',
   'mobile-first-business-website-bangladesh',
   'bangla-voice-search-website-optimization',
+  'garment-buying-house-website-bangladesh-trust-checklist',
+  'ecommerce-website-bkash-nagad-bangladesh',
 ]) ROUTE_SOURCES[`/blog/${slug}`] = ['src/pages/Blog.tsx'];
 
 function git(args) {
