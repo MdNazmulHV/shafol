@@ -90,17 +90,17 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/privacy': {
     bn: {
       title: 'আমাদের ওয়েবসাইট গোপনীয়তা নীতি | সফল Shafol',
-      desc: 'সফল Shafol কীভাবে enquiry form-এর তথ্য, WhatsApp যোগাযোগ ও Google Analytics data সংগ্রহ, সুরক্ষা ও প্রক্রিয়া করে, সহজ বাংলায় পড়ুন।',
+      desc: 'সফল Shafol কীভাবে enquiry form-এর তথ্য, WhatsApp যোগাযোগ ও Google Analytics data সংগ্রহ, সুরক্ষা ও প্রক্রিয়া করে, সহজ বাংলায় পড়ুন। বিস্তারিত আজই দেখুন।',
     },
     en: {
       title: 'Privacy Policy & Data Disclosure | Shafol Studio',
-      desc: 'Read how Shafol collects, protects, and processes enquiry form details, WhatsApp contacts, and Google Analytics data on shafol.dpdns.org.',
+      desc: 'Read how Shafol collects, protects, and processes enquiry form details, WhatsApp contacts, and Google Analytics data on shafol.dpdns.org. Read it today.',
     },
   },
   '/terms': {
     bn: {
       title: 'আমাদের ওয়েবসাইট সেবার শর্তাবলি | সফল Shafol',
-      desc: 'সফল Shafol-এর ওয়েবসাইট ডিজাইন সেবার শর্ত, প্যাকেজের সীমা, revision নিয়ম, domain মালিকানা ও BDT-তে payment শর্ত সহজ বাংলায় পড়ুন।',
+      desc: 'সফল Shafol-এর ওয়েবসাইট ডিজাইন সেবার শর্ত, প্যাকেজের সীমা, revision নিয়ম, domain মালিকানা ও BDT-তে payment শর্ত সহজ বাংলায় পড়ুন। বিস্তারিত আজই জানুন।',
     },
     en: {
       title: 'Terms of Service & Website Scope | Shafol Studio',

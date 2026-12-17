@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import { MessageCircle, MapPin, Clock, Facebook, Linkedin, Github, Link2, Check } from 'lucide-react';
 import Logo from './Logo';
@@ -19,26 +19,7 @@ const LINKS = [
 ];
 
 const SITE_URL = 'https://shafol.dpdns.org/';
-const SHARE_LINKS = [
-  {
-    labelBn: 'WhatsApp-এ শেয়ার করুন',
-    labelEn: 'Share on WhatsApp',
-    href: `https://wa.me/?text=${encodeURIComponent(`Shafol: Portfolio & Business Website Studio in Bangladesh ${SITE_URL}`)}`,
-    Icon: MessageCircle,
-  },
-  {
-    labelBn: 'Facebook-এ শেয়ার করুন',
-    labelEn: 'Share on Facebook',
-    href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}`,
-    Icon: Facebook,
-  },
-  {
-    labelBn: 'LinkedIn-এ শেয়ার করুন',
-    labelEn: 'Share on LinkedIn',
-    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`,
-    Icon: Linkedin,
-  },
-];
+
 
 const LEGAL = [
   { to: '/privacy', bn: 'প্রাইভেসি পলিসি', en: 'Privacy Policy' },
@@ -47,6 +28,13 @@ const LEGAL = [
 
 export default function Footer() {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
+  const pageUrl = SITE_URL.replace(/\/$/, '') + (pathname === '/' ? '/' : pathname);
+  const shareLinks = [
+    { labelBn: 'WhatsApp-এ শেয়ার করুন', labelEn: 'Share on WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`Shafol: ${pageUrl}`)}`, Icon: MessageCircle },
+    { labelBn: 'Facebook-এ শেয়ার করুন', labelEn: 'Share on Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`, Icon: Facebook },
+    { labelBn: 'LinkedIn-এ শেয়ার করুন', labelEn: 'Share on LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`, Icon: Linkedin },
+  ];
   const [copied, setCopied] = useState(false);
   const waMsg = t(
     'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
@@ -158,7 +146,7 @@ export default function Footer() {
           <span className="mr-1 text-sm font-semibold text-navy-900 dark:text-white">
             {t('Shafol শেয়ার করুন', 'Share Shafol')}
           </span>
-          {SHARE_LINKS.map(({ labelBn, labelEn, href, Icon }) => (
+          {shareLinks.map(({ labelBn, labelEn, href, Icon }) => (
             <a
               key={labelEn}
               href={href}
@@ -174,7 +162,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={() => {
-              navigator.clipboard?.writeText(SITE_URL).then(() => {
+              navigator.clipboard?.writeText(pageUrl).then(() => {
                 setCopied(true);
                 window.setTimeout(() => setCopied(false), 2000);
               }).catch(() => {});
