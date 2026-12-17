@@ -63,6 +63,8 @@ for (const slug of [
   'google-trends-category-keyword-research',
   'appear-in-chatgpt-gemini-answers-bangladesh-business',
   'student-portfolio-website-jobs-internships-bangladesh',
+  'portfolio-template-vs-custom-website-bangladesh',
+  'ai-chat-whatsapp-inquiry-business-website-bangladesh',
 ]) ROUTE_SOURCES[`/blog/${slug}`] = ['src/pages/Blog.tsx'];
 
 function git(args) {
