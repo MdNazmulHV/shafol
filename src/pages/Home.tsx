@@ -214,7 +214,7 @@ function WorkWall() {
     {
       name: 'Come For Road Child MBSTU',
       short: 'CRC MBSTU',
-      href: '/community',
+      href: 'https://come-for-road-child-mbstu-de-md-nazmul-hasan-bhuiyan-s-projects.vercel.app/',
       external: false,
     },
   ];
@@ -257,7 +257,7 @@ function WorkWall() {
                     to={site.href}
                     aria-label={t(
                       'Come For Road Child MBSTU কমিউনিটি প্রজেক্ট, কমিউনিটি প্রোগ্রাম দেখুন',
-                      'Come For Road Child MBSTU community project, see the community program',
+                      'Come For Road Child MBSTU community project, see the demo-labelled site',
                     )}
                     className={cls}
                   >

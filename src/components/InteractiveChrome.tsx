@@ -220,7 +220,7 @@ function useMobileStickyBar() {
 export function BackToTop() {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
-  useMobileStickyBar();
+  // Sticky bar hide/show lives in Layout.tsx next to the bar markup.
 
   useEffect(() => {
     let raf = 0;
