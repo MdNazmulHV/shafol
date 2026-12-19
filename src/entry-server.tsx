@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
@@ -47,6 +48,11 @@ export const PRERENDER_ROUTES = [
  * Lenis, lazy route chunks). Providers fall back to English + light in
  * Node because localStorage is unavailable, which is exactly the
  * default first paint the client hydrates against.
+ *
+ * The Suspense boundary must match App.tsx: without it the prerendered
+ * HTML has no boundary markers for the client tree to claim, and
+ * hydration fails with React errors #418 / #423 on English routes
+ * (Bangla routes client-render instead, so they never showed it).
  */
 export function render(url: string): string {
   return renderToString(
@@ -54,7 +60,7 @@ export function render(url: string): string {
       <ThemeProvider>
         <StaticRouter location={url}>
           <div className="font-inter bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900 dark:bg-navy-950 dark:text-white">
-            <Routes>
+            <Suspense fallback={null}><Routes>
               <Route element={<Layout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/services" element={<Services />} />
@@ -83,7 +89,7 @@ export function render(url: string): string {
             <Route path="/bn/contact" element={<Bn kind="contact" />} />
                 <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="/accessibility" element={<Accessibility />} /><Route path="*" element={<NotFound />} />
               </Route>
-            </Routes>
+            </Routes></Suspense>
           </div>
         </StaticRouter>
       </ThemeProvider>
