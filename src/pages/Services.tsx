@@ -57,7 +57,7 @@ export default function Services() {
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
                     <s.icon size={28} />
                   </div>
-                  <h2 className="sr-only">Shafol services</h2><h3 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
+                  <h2 className="mt-6 text-2xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h2>
                   <p className="mt-2 text-navy-900/60 dark:text-slate-300">{t(s.bn.short, s.en.short)}</p>
                   <p className="mt-4 flex-1 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">{t(s.bn.detail, s.en.detail)}</p>
                   <p className="mt-5 text-sm font-semibold text-aqua-600 dark:text-aqua-300">{t(s.bn.price, s.en.price)}</p>
@@ -65,7 +65,8 @@ export default function Services() {
                     href={waLink(t(`আমি "${s.bn.title}" সেবা সম্পর্কে জানতে চাই।`, `I want to know about the "${s.en.title}" service.`))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-transform hover:scale-[1.02] active:scale-[0.97]"
+                    aria-label={t(`${s.bn.title} সেবা সম্পর্কে WhatsApp-এ জিজ্ঞেস করুন`, `Ask on WhatsApp about the ${s.en.title} service`)}
+                    className="mt-4 flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-transform hover:scale-[1.02] active:scale-[0.97]"
                   >
                     <MessageCircle size={18} />
                     {t('WhatsApp-এ জিজ্ঞেস করুন', 'Ask on WhatsApp')}

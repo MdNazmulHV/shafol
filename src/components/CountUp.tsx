@@ -17,7 +17,8 @@ export default function CountUp({
   prefix = '',
   suffix = '',
 }: CountUpProps) {
-  const [value, setValue] = useState(0);
+  // Prerender and no-JS show the final value; animation replays from 0 on view.
+  const [value, setValue] = useState(end);
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const { lang } = useLanguage();
@@ -33,12 +34,14 @@ export default function CountUp({
       return;
     }
     if (typeof IntersectionObserver === 'undefined') {
+      setValue(0);
       setStarted(true);
       return;
     }
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
+          setValue(0);
           setStarted(true);
           obs.disconnect();
         }
@@ -66,8 +69,10 @@ export default function CountUp({
   const grouped = value.toLocaleString('en-US');
   const display = lang === 'bn' ? toBn(grouped) : grouped;
 
+  const finalGrouped = end.toLocaleString('en-US');
+  const finalDisplay = lang === 'bn' ? toBn(finalGrouped) : finalGrouped;
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} aria-label={`${prefix}${finalDisplay}${suffix}`}>
       {prefix}
       {display}
       {suffix}

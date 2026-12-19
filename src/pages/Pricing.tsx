@@ -17,7 +17,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'পরিচয়, দক্ষতা ও কাজের অংশ',
         'মোবাইল উপযোগী ডিজাইন',
         'যোগাযোগের লিংক',
-        'ডোমেইন ও হোস্টিং আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
+        'ডোমেইন ও হোস্টিং: প্যাকেজে নেই, আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
         'কাজের পরিধি, সময় ও মূল্য আগেই ঠিক করা হয়',
       ],
     },
@@ -28,7 +28,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Introduction, skills and work sections',
         'Mobile friendly design',
         'Contact links',
-        'Domain and hosting paid separately by you, in your own name',
+        'Domain and hosting: not included, paid separately by you, in your own name',
         'Scope, timeline and cost agreed before work begins',
       ],
     },
@@ -44,7 +44,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'সেবা, প্রজেক্ট ও অভিজ্ঞতার জায়গা',
         'জিজ্ঞাসার ফর্ম ও যোগাযোগ',
         'মোবাইল উপযোগী ডিজাইন',
-        'ডোমেইন ও হোস্টিং আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
+        'ডোমেইন ও হোস্টিং: প্যাকেজে নেই, আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
         'কাজের পরিধি, সময় ও মূল্য আগেই ঠিক করা হয়',
       ],
     },
@@ -56,7 +56,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Room for services, projects and experience',
         'Enquiry form and contact',
         'Mobile friendly design',
-        'Domain and hosting paid separately by you, in your own name',
+        'Domain and hosting: not included, paid separately by you, in your own name',
         'Scope, timeline and cost agreed before work begins',
       ],
     },
@@ -72,7 +72,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'E-commerce ও ক্যাটালগ',
         'প্রয়োজন অনুযায়ী পরিকল্পনা',
         'মোবাইল উপযোগী ডিজাইন',
-        'ডোমেইন ও হোস্টিং আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
+        'ডোমেইন ও হোস্টিং: প্যাকেজে নেই, আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
         'কাজের পরিধি, সময় ও মূল্য আগেই ঠিক করা হয়',
       ],
     },
@@ -84,7 +84,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'E-commerce and catalogue',
         'Planned around your requirements',
         'Mobile friendly design',
-        'Domain and hosting paid separately by you, in your own name',
+        'Domain and hosting: not included, paid separately by you, in your own name',
         'Scope, timeline and cost agreed before work begins',
       ],
     },
@@ -99,14 +99,16 @@ const TABLE_ROWS: { label: LangText; values: (LangText | boolean)[] }[] = [
   { label: { bn: 'জিজ্ঞাসার ফর্ম', en: 'Enquiry form' }, values: [false, true, true] },
   { label: { bn: 'E-commerce ও ক্যাটালগ', en: 'E-commerce and catalogue' }, values: [false, false, true] },
   { label: { bn: 'মোবাইল উপযোগী ডিজাইন', en: 'Mobile friendly design' }, values: [true, true, true] },
-  { label: { bn: 'ডোমেইন ও হোস্টিং আলাদাভাবে আপনার নিজের নামে কিনতে হবে', en: 'Domain and hosting paid separately by you, in your own name' }, values: [true, true, true] },
+  { label: { bn: 'ডোমেইন ও হোস্টিং', en: 'Domain and hosting' }, values: [{ bn: 'প্যাকেজে নেই, নিজের নামে আলাদা কিনতে হবে', en: 'Not included, paid separately in your own name' }, { bn: 'প্যাকেজে নেই, নিজের নামে আলাদা কিনতে হবে', en: 'Not included, paid separately in your own name' }, { bn: 'প্যাকেজে নেই, নিজের নামে আলাদা কিনতে হবে', en: 'Not included, paid separately in your own name' }] },
+  { label: { bn: 'রিভিশন রাউন্ড', en: 'Revision rounds included' }, values: [{ bn: '২ রাউন্ড, অতিরিক্ত ৫০০ টাকা', en: '2 rounds, extra Tk 500' }, { bn: '৩ রাউন্ড, অতিরিক্ত ৭৫০ টাকা', en: '3 rounds, extra Tk 750' }, { bn: '৫ রাউন্ড, অতিরিক্ত ১,০০০ টাকা', en: '5 rounds, extra Tk 1,000' }] },
+  { label: { bn: 'প্রথম ড্রাফট', en: 'First draft' }, values: [{ bn: 'পরিধি, কনটেন্ট ও অগ্রিম ঠিক হলে ৭ দিনে', en: 'Within 7 days after scope, content and advance are final' }, { bn: 'পরিধি, কনটেন্ট ও অগ্রিম ঠিক হলে ৭ দিনে', en: 'Within 7 days after scope, content and advance are final' }, { bn: 'পরিধি, কনটেন্ট ও অগ্রিম ঠিক হলে ৭ দিনে', en: 'Within 7 days after scope, content and advance are final' }] },
   { label: { bn: 'পরিধি, সময় ও মূল্য আগেই ঠিক', en: 'Scope, timeline and cost agreed first' }, values: [true, true, true] },
 ];
 
 function Cell({ v }: { v: LangText | boolean }) {
   const { t } = useLanguage();
-  if (v === true) return <Check size={20} className="mx-auto text-aqua-600 dark:text-aqua-300" />;
-  if (v === false) return <X size={18} className="mx-auto text-navy-900/40 dark:text-slate-400" />;
+  if (v === true) return <span className="inline-flex items-center justify-center gap-1.5 font-semibold text-aqua-700 dark:text-aqua-300"><Check size={18} aria-hidden="true" />{t('আছে', 'Included')}</span>;
+  if (v === false) return <span className="inline-flex items-center justify-center gap-1.5 font-medium text-navy-900/60 dark:text-slate-400"><X size={16} aria-hidden="true" />{t('নেই', 'Not included')}</span>;
   return <span className="text-base text-navy-900/80 dark:text-slate-200">{t(v.bn, v.en)}</span>;
 }
 
@@ -135,7 +137,7 @@ export default function Pricing() {
                   <div
                     className={`relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:border-aqua-400/60 ${
                       p.featured
-                        ? 'border-aqua-400 bg-aqua-50 shadow-lift dark:border-aqua-400/40 dark:bg-aqua-400/10 lg:scale-[1.04]'
+                        ? 'border-aqua-400 bg-aqua-50 shadow-lift ring-2 ring-aqua-400/60 dark:border-aqua-400/40 dark:bg-aqua-400/10 lg:-translate-y-2'
                         : 'border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900'
                     }`}
                   >
@@ -144,14 +146,14 @@ export default function Pricing() {
                         {t('বেশিরভাগ প্রজেক্টের জন্য', 'For most projects')}
                       </span>
                     )}
-                    <h2 className="sr-only">Shafol packages</h2><h3 className="text-2xl font-bold dark:text-white">{t(p.bn.name, p.en.name)}</h3>
+                    <h2 className="text-2xl font-bold dark:text-white">{t(p.bn.name, p.en.name)}</h2>
                     <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70 dark:text-slate-400">{t(p.bn.tagline, p.en.tagline)}</p>
                     <p className="mt-6 text-5xl font-bold text-aqua-700 dark:text-aqua-300">{price(p.price)}</p>
-                    <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('থেকে শুরু, কাজের পরিধি অনুযায়ী', 'Starting point, by project scope')}</p>
+                    <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('এই প্যাকেজের নির্দিষ্ট দাম, পরিধি লিখিতভাবে ঠিক করা হয়', 'Exact package price, scope agreed in writing')}</p>
                     <ul className="mt-7 flex-1 space-y-3">
                       {p.bn.features.map((f, fi) => (
                         <li key={f} className="flex items-start gap-2.5 text-base text-navy-900/75 dark:text-slate-300">
-                          <Check size={18} className="mt-0.5 shrink-0 text-aqua-600 dark:text-aqua-300" />
+                          {f.includes('ডোমেইন') ? <X size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-navy-900/50 dark:text-slate-400" /> : <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-aqua-600 dark:text-aqua-300" />}
                           {t(f, p.en.features[fi])}
                         </li>
                       ))}
@@ -160,7 +162,8 @@ export default function Pricing() {
                       href={waLink(t(`আমি "${p.bn.name}" প্যাকেজ (${price(p.price)}) নিতে চাই।`, `Hi Shafol, I want to order the ${p.en.name} Package (${p.price.toLocaleString('en-US')} BDT).`))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`mt-8 flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-lg font-bold transition-transform hover:scale-[1.03] active:scale-[0.97] ${
+                      aria-label={t(`WhatsApp-এ ${p.bn.name} প্যাকেজ (${price(p.price)}) অর্ডার করুন`, `Order the ${p.en.name} package (${price(p.price)}) on WhatsApp`)}
+                      className={`mt-8 flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-lg font-bold transition-transform hover:scale-[1.03] active:scale-[0.97] ${
                         p.featured ? 'btn-aqua' : 'btn-outline'
                       }`}
                     >
@@ -270,7 +273,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-14"><div className="mx-auto max-w-4xl px-5"><h2 className="text-3xl font-bold dark:text-white">Revision and delivery policy</h2><p className="mt-4 text-lg">Essential 3,999 BDT includes 2 revision rounds, extra round 500 BDT. Professional 6,999 BDT includes 3 rounds, extra 750 BDT. Custom 14,999 BDT includes 5 rounds, extra 1,000 BDT. One round is consolidated feedback within scope. Bug fixes free 14 days after launch.</p><p className="mt-4 text-lg">Payment: 50% before work starts, 50% after work is complete. Initial draft within 7 days after deal, content and advance final. Emergency draft 3 days with written confirmation. Customer referral gives 10 percent discount coupon. Shafol serves worldwide online every day 9 AM-5 PM, with Japan and Saudi experience.</p><p className="mt-4 text-lg">Prefer to skip the form? You can <Link className="text-aqua-700 underline dark:text-aqua-300" to="/whatsapp-order">order your package on WhatsApp</Link> with the message already filled in. Before ordering, please read our <Link className="text-aqua-700 underline dark:text-aqua-300" to="/terms">terms and conditions</Link> and <Link className="text-aqua-700 underline dark:text-aqua-300" to="/privacy">privacy policy</Link>.</p></div></section><BigCTA
+      <section className="py-14"><div className="mx-auto max-w-4xl px-5"><h2 className="text-3xl font-bold dark:text-white">Revision and delivery policy</h2><p className="mt-4 text-lg">Essential 3,999 BDT includes 2 revision rounds, extra round 500 BDT. Professional 6,999 BDT includes 3 rounds, extra 750 BDT. Custom 14,999 BDT includes 5 rounds, extra 1,000 BDT. One round is consolidated feedback within scope. Bug fixes free 14 days after launch.</p><p className="mt-4 text-lg">Payment: 50% before work starts, 50% after work is complete. Initial draft within 7 days after deal, content and advance final. Emergency draft 3 days with written confirmation. Customer referral gives 10 percent discount coupon. Shafol serves worldwide online every day 9 AM-5 PM.</p><p className="mt-4 text-lg">Prefer to skip the form? You can <Link className="text-aqua-700 underline dark:text-aqua-300" to="/whatsapp-order">order your package on WhatsApp</Link> with the message already filled in. Before ordering, please read our <Link className="text-aqua-700 underline dark:text-aqua-300" to="/terms">terms and conditions</Link> and <Link className="text-aqua-700 underline dark:text-aqua-300" to="/privacy">privacy policy</Link>.</p></div></section><BigCTA
         title={t('কোন প্যাকেজ আপনার জন্য ঠিক আছে বুঝতে পারছেন না?', 'Not sure which package is right for you?')}
         subtitle={t('আপনার প্রজেক্টের কথা WhatsApp-এ বলুন, আমরা দেখে বলব কোনটা আপনার জন্য সবচেয়ে ভালো।', 'Tell us about your project on WhatsApp and we will tell you which package suits you best.')}
       />

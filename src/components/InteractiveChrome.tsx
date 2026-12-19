@@ -6,30 +6,40 @@ import { getLenis } from '@/lib/lenis';
 
 /**
  * Live studio status pill for the hero. Tangail local time in the
- * Asia/Dhaka timezone, open state from the hours already published
- * in the footer (Monday to Friday 9 AM to 5 PM, Saturday and Sunday closed). Nothing is invented: the
- * clock is real and the hours come from constants.
+ * Asia/Dhaka timezone, open every day 9 AM to 5 PM, matching the
+ * published hours. Prerender shows only the hours, never a stale
+ * open or closed state baked in at build time.
  */
 export function StudioStatus() {
   const { t, lang } = useLanguage();
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
+    setNow(new Date());
     const id = window.setInterval(() => setNow(new Date()), 30000);
     return () => window.clearInterval(id);
   }, []);
+
+  if (!now) {
+    return (
+      <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#475D65] dark:text-slate-300">
+        <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-aqua-500" />
+        <span>{t('টাঙ্গাইল', 'Tangail')}</span>
+        <span aria-hidden="true" className="text-navy-900/35 dark:text-white/35">|</span>
+        <span>{t(HOURS, HOURS_EN)}</span>
+      </p>
+    );
+  }
 
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Dhaka',
     hour: 'numeric',
     minute: '2-digit',
     hour12: false,
-    weekday: 'short',
-  }).formatToParts(now);
+      }).formatToParts(now);
   const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0') % 24;
   const minute = parts.find((p) => p.type === 'minute')?.value ?? '00';
-  const weekday = parts.find((p) => p.type === 'weekday')?.value ?? '';
-  const open = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday) && hour >= 9 && hour < 17;
+  const open = hour >= 9 && hour < 17;
 
   const hour12 = hour % 12 === 0 ? 12 : hour % 12;
   const meridiem = hour < 12 ? t('সকাল', 'AM') : hour < 17 ? t('দুপুর', 'PM') : t('রাত', 'PM');

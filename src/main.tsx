@@ -15,7 +15,7 @@ import './index.css';
 
 const app = (
   <StrictMode>
-    <LanguageProvider>
+    <LanguageProvider initialLang={window.location.pathname.startsWith('/bn') ? 'bn' : undefined}>
       <ThemeProvider>
         <BrowserRouter>
           <SmoothScroll />
@@ -34,6 +34,7 @@ const rootEl = document.getElementById('root')!;
 let storedPreference = false;
 try {
   storedPreference =
+    window.location.pathname.startsWith('/bn') ||
     localStorage.getItem('shafol-lang-v2') === 'bn' ||
     localStorage.getItem('shafol-theme') === 'dark';
 } catch {

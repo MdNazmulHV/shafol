@@ -30,7 +30,7 @@ export default function About() {
                 {t('টাঙ্গাইলের প্রতিটি ব্র্যান্ড ', 'Every brand in Tangail should be found ')}
                 <span className="text-aqua-700 dark:text-aqua-300">{t('অনলাইনে', 'online')}</span>
                 {t(' পাওয়া যাক, এটাই আমাদের স্বপ্ন', ', that is our dream')}
-              </h1><h2 className="sr-only">About Shafol</h2>
+              </h1>
             </Reveal>
             <Reveal delay={240}>
               <p className="mt-6 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
@@ -101,40 +101,45 @@ export default function About() {
         </div>
       </section>
 
-      {/* The 249/300 story */}
+      {/* Hand-verified research story. Only the verified 1,316 count
+          is published; the no-website proportion is pending owner
+          decision and stays off the site until confirmed. */}
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHeading
-            title={t('২৪৯/৩০০, এই সংখ্যাটাই সফল শুরু করার কারণ', '249/300, this number is why Shafol began')}
+            title={t('১,৩১৬টি ব্যবসা একে একে যাচাই, এই অভিজ্ঞতাই সফল শুরু করার কারণ', '1,316 businesses verified one by one, this is why Shafol began')}
           />
           <Reveal delay={200}>
             <div className="card-hover mt-12 rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-12">
               <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-center sm:gap-10">
                 <div>
-                  <span className="text-6xl font-bold text-aqua-700 dark:text-aqua-300">
-                    <CountUp end={249} />
+                  <span className="text-6xl font-bold tabular-nums text-aqua-700 dark:text-aqua-300">
+                    <CountUp end={1316} />
                   </span>
-                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('ব্যবসার ওয়েবসাইট নেই', 'Businesses have no website')}</p>
+                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('টাঙ্গাইল সদরে ব্যবসা হাতে যাচাই করা', 'Tangail Sadar businesses hand-verified')}</p>
                 </div>
-                <span className="text-4xl text-navy-900/25 dark:text-slate-400">/</span>
+                <span className="text-4xl text-navy-900/25 dark:text-slate-400" aria-hidden="true">+</span>
                 <div>
-                  <span className="text-6xl font-bold text-navy-900/70 dark:text-slate-300">
-                    <CountUp end={300} />
+                  <span className="text-6xl font-bold tabular-nums text-navy-900/70 dark:text-slate-300">
+                    <CountUp end={27} />
                   </span>
-                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('ব্যবসা যাচাই করেছি', 'Businesses checked')}</p>
+                  <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('লেবেল করা ডেমো ওয়েবসাইট, আর ১টি আসল লাইভ প্রজেক্ট', 'Labelled demo websites, plus 1 real live project')}</p>
                 </div>
               </div>
               <div className="mt-10 space-y-5 text-lg leading-relaxed text-navy-900/70 dark:text-slate-300">
                 <p>
-                  {t(`২০২৫ সালে আমরা টাঙ্গাইল শহর ও টাঙ্গাইল সদরের ${num(300)}টি ব্যবসা হাঁটতে হাঁটতে দেখেছি, ফ্যাশন হাউস, ফার্মেসি, বেকারি, ইলেকট্রনিক্স, মুদি দোকান। তার মধ্যে মাত্র ${num(51)}টি ব্যবসার কোনো না কোনো অনলাইন উপস্থিতি ছিল।`, `In 2025 we walked around Tangail town and Tangail Sadar and checked ${num(300)} businesses, fashion houses, pharmacies, bakeries, electronics, grocery stores. Only ${num(51)} of them had any online presence at all.`)}
+                  {t(`আমরা টাঙ্গাইল সদরের ${num(1316)}টি ব্যবসা একে একে যাচাই করেছি, ফ্যাশন হাউস, ফার্মেসি, বেকারি, ইলেকট্রনিক্স, মুদি দোকানসহ নানা ধরনের ব্র্যান্ড। সরেজমিনে গিয়ে দেখেছি, ভালো কাজ থাকলেও অনেক ব্র্যান্ডকে অনলাইনে খুঁজে পাওয়া কঠিন।`, `We verified ${num(1316)} Tangail Sadar businesses one by one, from fashion houses and pharmacies to bakeries, electronics and grocery stores. Visiting in person, we saw that even with good work, many brands are hard to find online.`)}
                 </p>
                 <p>
-                  {t('বাকি ', 'The remaining ')}
-                  <strong className="text-aqua-700 dark:text-aqua-300">{t(`${num(249)}টি ব্যবসা`, `${num(249)} businesses`)}</strong>
-                  {t(' গুগলে খুঁজলে পাওয়াই যায় না। কাস্টমার জানেই না ব্যবসাটা কোথায়, কী বিক্রি হয়, কখন খোলে। ফলে সেই কাস্টমার চলে যায় অনলাইনে আছে এমন বড় ব্র্যান্ডের কাছে।', ' cannot be found on Google at all. Customers do not know where the business is, what it sells, or when it opens. So those customers go to the big brands that are online.')}
+                  {t('কাস্টমার যখন গুগলে খুঁজে ব্যবসাটা পায় না, তখন সে জানেই না ব্যবসাটা কোথায়, কী বিক্রি হয়, কখন খোলে। ফলে সেই কাস্টমার চলে যায় অনলাইনে আছে এমন বড় ব্র্যান্ডের কাছে।', 'When a customer cannot find a business on Google, they do not know where it is, what it sells, or when it opens. So that customer goes to the big brands that are online.')}
                 </p>
                 <p className="font-semibold text-navy-900 dark:text-white">
-                  {t(`সফলের লক্ষ্য: এই ${num(249)}টি ব্র্যান্ডকে ইন্টারনেটে নিয়ে যাওয়া, একটা একটা করে, সহজ বাংলায়, সাধ্যের দামে।`, `Shafol's goal: bring these ${num(249)} brands onto the internet, one by one, in simple Bengali, at a price they can afford.`)}
+                  {t('সফলের লক্ষ্য: এই ব্র্যান্ডগুলোকে ইন্টারনেটে নিয়ে যাওয়া, একটা একটা করে, সহজ বাংলায়, সাধ্যের দামে।', "Shafol's goal: bring these brands onto the internet, one by one, in simple Bengali, at a price they can afford.")}
+                </p>
+                <p>
+                  <Link to="/work" className="inline-flex min-h-[44px] items-center font-semibold text-aqua-700 underline decoration-aqua-400 decoration-2 underline-offset-4 hover:text-aqua-600 dark:text-aqua-300">
+                    {t('২৭টি ডেমো আর আসল ELS ওয়েবসাইট দেখুন', 'See the 27 demos and the real ELS website')}
+                  </Link>
                 </p>
               </div>
             </div>
@@ -324,7 +329,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16"><div className="mx-auto max-w-4xl px-5 lg:px-8"><h2 className="text-3xl font-bold dark:text-white">Founder and Studio Profile</h2><p className="mt-4 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">Md. Nazmul Hasan Bhuiyan is the founder of Shafol, a website design studio based in Tangail, Bangladesh, founded on 1 December 2026. Shafol motto is তুমি সফল হলে, সফল হবে বাংলাদেশ. Shafol verified real work includes English Language Society of MBSTU, ELS MBSTU, and Shafol labels 27 concept demos clearly as demos, not client projects. Clubs, societies, and student organisations can also ask about our <Link className="text-aqua-700 underline dark:text-aqua-300" to="/community">community website program</Link> for their own pages.</p><p className="mt-4 text-lg"><a className="text-aqua-700 underline" href="https://github.com/MdNazmulHV">github.com/MdNazmulHV</a> · <a className="text-aqua-700 underline" href="https://www.linkedin.com/company/shafol">LinkedIn Shafol</a> · <a className="text-aqua-700 underline" href="https://www.facebook.com/shafolbd">Facebook Shafol</a></p></div></section><BigCTA
+      <section className="py-16"><div className="mx-auto max-w-4xl px-5 lg:px-8"><h2 className="text-3xl font-bold dark:text-white">Founder and Studio Profile</h2><p className="mt-4 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">Md. Nazmul Hasan Bhuiyan is the founder of Shafol, a website design studio based in Tangail, Bangladesh, founded on 1 December 2026. Shafol motto is তুমি সফল হলে, সফল হবে বাংলাদেশ. Shafol verified real work includes English Language Society of MBSTU, ELS MBSTU, and Shafol labels 27 concept demos clearly as demos, not client projects. Clubs, societies, and student organisations can also ask about our <Link className="text-aqua-700 underline dark:text-aqua-300" to="/community">community website program</Link> for their own pages.</p><p className="mt-4 text-lg"><a className="text-aqua-700 underline" href="https://www.linkedin.com/company/shafol">LinkedIn Shafol</a> · <a className="text-aqua-700 underline" href="https://www.facebook.com/shafolbd">Facebook Shafol</a></p></div></section><BigCTA
         title={t('চলুন, আপনার ব্র্যান্ডকে ইন্টারনেটে নিয়ে যাই', "Come, let us take your brand onto the internet")}
         subtitle={t('WhatsApp-এ মেসেজ করুন বা ফর্মটি পূরণ করুন।', 'Message us on WhatsApp or fill in the form.')}
       />

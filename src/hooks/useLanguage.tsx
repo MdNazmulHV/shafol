@@ -33,8 +33,8 @@ type LanguageValue = {
 const LanguageContext = createContext<LanguageValue | null>(null);
 
 /** English is the default. Choice persists in localStorage, like the theme. */
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => readStored());
+export function LanguageProvider({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(() => initialLang ?? readStored());
 
   // Title and meta description are owned by the per-page meta effect in
   // App.tsx (src/lib/pageMeta.ts), which knows the current route.

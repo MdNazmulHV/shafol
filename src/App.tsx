@@ -27,7 +27,7 @@ export default function App() {
 
   // Per-page title, description, OG/Twitter tags and canonical (B79).
   useEffect(() => {
-    applyPageMeta(pathname, lang);
+    applyPageMeta(pathname, pathname.startsWith('/bn') ? 'bn' : lang);
   }, [pathname, lang]);
 
   return (

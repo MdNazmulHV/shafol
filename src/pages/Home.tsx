@@ -80,11 +80,10 @@ function SectionHead({
 
 
 /**
- * The 300-unit data field. Every dot is one sampled business:
- * 249 aqua units had no website, 51 pale units had one. Dots light
- * up in a wave when the field scrolls into view, once. Reduced
- * motion shows the final field immediately. Graphics carry the
- * finding, the label beside it stays one line.
+ * Proof field: 28 tiles, one for each labelled demo (27, aqua) and
+ * the one real live project (navy, ELS MBSTU). Only verified counts,
+ * no sampled proportion. Tiles light up once in view, reduced
+ * motion shows the final field immediately.
  */
 function DataField() {
   const { t } = useLanguage();
@@ -119,22 +118,24 @@ function DataField() {
       ref={ref}
       role="img"
       aria-label={t(
-        '৩০০টি ব্যবসার মধ্যে ২৪৯টির ওয়েবসাইট নেই, ৫১টির আছে',
-        '249 of 300 sampled businesses had no website, 51 had one',
+        '২৭টি লেবেল করা ডেমো ওয়েবসাইট আর ১টি আসল লাইভ প্রজেক্ট',
+        '27 labelled demo websites and 1 real live project',
       )}
-      className="grid grid-cols-[repeat(20,1fr)] gap-1 sm:gap-[7px]"
+      className="grid grid-cols-7 gap-2 sm:gap-3"
     >
-      {Array.from({ length: 300 }, (_, i) => (
+      {Array.from({ length: 28 }, (_, i) => (
         <span
           key={i}
           aria-hidden="true"
-          className={`data-dot aspect-square rounded-[3px] ${
-            (i * 73) % 300 < 249
-              ? 'bg-aqua-500 dark:bg-aqua-400'
-              : 'bg-slate-200 dark:bg-white/15'
+          className={`data-dot flex aspect-square items-center justify-center rounded-[14px] text-[10px] font-bold uppercase tracking-wide sm:text-xs ${
+            i === 0
+              ? 'bg-navy-900 text-white'
+              : 'bg-aqua-50 text-aqua-700 ring-1 ring-inset ring-aqua-200 dark:bg-aqua-400/10 dark:text-aqua-300'
           } ${visible ? 'data-dot-on' : ''}`}
-          style={{ transitionDelay: visible ? `${Math.min(i * 4, 1100)}ms` : '0ms' }}
-        />
+          style={{ transitionDelay: visible ? `${Math.min(i * 45, 1100)}ms` : '0ms' }}
+        >
+          {i === 0 ? t('আসল', 'Real') : t('ডেমো', 'Demo')}
+        </span>
       ))}
     </div>
   );
@@ -762,7 +763,7 @@ function PricingPreview() {
               <article
                 className={`relative flex h-full flex-col rounded-[30px] border p-6 md:p-8 ${
                   p.featured
-                    ? 'border-aqua-400 bg-white shadow-card dark:bg-navy-900'
+                    ? 'border-aqua-400 bg-white shadow-lift ring-2 ring-aqua-400/60 dark:bg-navy-900 lg:-translate-y-2'
                     : 'border-[#E5EFF1] bg-white dark:border-white/10 dark:bg-navy-900'
                 }`}
               >
@@ -774,7 +775,7 @@ function PricingPreview() {
                 <h3 className="text-xl font-bold text-navy-900 dark:text-white">{p.name}</h3>
                 <p className={`font-display mt-4 text-5xl font-bold tabular-nums ${p.featured ? 'text-aqua-600 dark:text-aqua-300' : 'text-navy-900 dark:text-white'}`}>{price(p.price)}</p>
                 <p className="mt-1 text-sm font-semibold text-[#475D65] dark:text-slate-400">
-                  {t('থেকে শুরু, কাজের পরিধি অনুযায়ী', 'Starting point, by project scope')}
+                  {t('এই প্যাকেজের নির্দিষ্ট দাম, পরিধি লিখিতভাবে ঠিক করা হয়', 'Exact package price, scope agreed in writing')}
                 </p>
                 <p className="mt-4 leading-relaxed text-[#475D65] dark:text-slate-300">{t(p.descBn, p.descEn)}</p>
                 <ul className="mb-7 mt-5 space-y-2.5">
@@ -787,6 +788,7 @@ function PricingPreview() {
                 </ul>
                 <Link
                   to="/pricing"
+                  aria-label={t(`${p.name} প্যাকেজের বিস্তারিত ও দাম দেখুন`, `See ${p.name} package details and pricing`)}
                   className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold ${
                     p.featured ? 'btn-aqua' : 'btn-outline'
                   }`}
@@ -1217,7 +1219,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-[#F7FAFC] pb-12 pt-24 md:pb-20 md:pt-36">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="hero-mesh pointer-events-none absolute inset-0"
           style={{
             background:
               'radial-gradient(ellipse 60% 50% at 85% 0%, rgba(0,180,216,0.14), transparent 65%), radial-gradient(ellipse 45% 40% at 0% 20%, rgba(0,119,182,0.08), transparent 65%)',
@@ -1265,6 +1267,28 @@ export default function Home() {
             <div className="mt-8">
               <StudioStatus />
             </div>
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[#D7E6EC] pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+              {[
+                { valueBn: '২৭', valueEn: '27', labelBn: 'লেবেল করা ডেমো', labelEn: 'labelled demos', to: '/work', ariaBn: 'সফলের ২৭টি লেবেল করা ডেমো ওয়েবসাইট দেখুন', ariaEn: 'See the 27 labelled Shafol demo websites' },
+                { valueBn: '১', valueEn: '1', labelBn: 'আসল লাইভ প্রজেক্ট', labelEn: 'real live project', to: '/work', ariaBn: 'সফলের আসল লাইভ প্রজেক্ট English Language Society of MBSTU দেখুন', ariaEn: 'See the real live Shafol project, English Language Society of MBSTU' },
+                { valueBn: '৳৩,৯৯৯', valueEn: 'Tk 3,999', labelBn: 'থেকে প্যাকেজ', labelEn: 'packages from', to: '/pricing', ariaBn: 'সফলের ওয়েবসাইট প্যাকেজের দাম দেখুন, ৩,৯৯৯ টাকা থেকে', ariaEn: 'See Shafol website package pricing from Tk 3,999' },
+                { valueBn: '৭ দিন', valueEn: '7 days', labelBn: 'পরিধি, কনটেন্ট ও অগ্রিম ঠিক হলে প্রথম ড্রাফট', labelEn: 'first draft after scope, content and advance are final', to: '/pricing', ariaBn: 'সফলের ড্রাফট ও প্যাকেজের শর্ত দেখুন', ariaEn: 'See Shafol draft timeline and package terms' },
+              ].map((item) => (
+                <div key={item.labelEn}>
+                  <dt className="sr-only">{t(item.labelBn, item.labelEn)}</dt>
+                  <dd>
+                    <Link to={item.to} aria-label={t(item.ariaBn, item.ariaEn)} className="group block min-h-[44px]">
+                      <span className="font-display block whitespace-nowrap text-[clamp(22px,2.6vw,30px)] font-semibold leading-none tabular-nums tracking-tight text-navy-900 group-hover:text-aqua-700">{t(item.valueBn, item.valueEn)}</span>
+                      <span className="mt-1.5 block text-[13px] font-medium leading-snug text-[#475D65]">{t(item.labelBn, item.labelEn)}</span>
+                    </Link>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <a href="#portfolio" className="mt-6 hidden min-h-[44px] items-center gap-2 text-sm font-semibold text-aqua-700 hover:text-aqua-600 md:inline-flex">
+              {t('নিচে লাইভ কাজ দেখুন', 'Scroll to live work')}
+              <ArrowRight size={16} aria-hidden="true" className="rotate-90" />
+            </a>
           </div>
           <Reveal immediate className="lg:col-span-6">
             <div className="rounded-[30px] border border-[#E5EFF1] bg-white p-2 shadow-card sm:p-3 md:rounded-[37px]">
@@ -1291,7 +1315,6 @@ export default function Home() {
                     width={1400}
                     height={990}
                     loading="eager"
-                    fetchPriority="high"
                     decoding="async"
                     className="block aspect-[4/3] w-full object-cover object-top"
                   />
@@ -1318,15 +1341,15 @@ export default function Home() {
                 {t('টাঙ্গাইল, হাতে যাচাই করা গবেষণা', 'TANGAIL, HAND-VERIFIED RESEARCH')}
               </p>
               <div className="font-display mt-4 text-[clamp(72px,10vw,112px)] font-semibold leading-none tabular-nums tracking-tight text-navy-900 dark:text-white">
-                {t('৮৩%', '83%')}
+                <CountUp end={1316} />
               </div>
               <h2 className="mt-4 max-w-md text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900 dark:text-white">
                 {t('ভালো কাজ, কিন্তু অনলাইনে অদৃশ্য।', 'Good work, invisible online.')}
               </h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-[#475D65] dark:text-slate-300">
                 {t(
-                  'আমরা যাচাই করা প্রতি ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই। কাস্টমার আগে অনলাইনে দেখে, তারপর কিনতে যায়।',
-                  'Of every 300 businesses we checked, 249 have no website at all. Customers look online first, then buy.',
+                  'টাঙ্গাইল সদরের ব্যবসাগুলো একে একে হাতে যাচাই করেছি। ভালো কাজ থাকলেও অনেক ব্র্যান্ডকে অনলাইনে খুঁজে পাওয়া কঠিন। কাস্টমার আগে অনলাইনে দেখে, তারপর সিদ্ধান্ত নেয়।',
+                  'We verified Tangail Sadar businesses one by one, by hand. Even with good work, many brands are hard to find online. Customers look online first, then decide.',
                 )}
               </p>
               <div className="mt-8">
@@ -1343,8 +1366,8 @@ export default function Home() {
                 <DataField />
                 <figcaption className="mt-6 text-[13px] font-medium text-[#475D65] dark:text-slate-300 md:text-sm md:font-semibold">
                   {t(
-                    'প্রতিটি ঘর একটি ব্যবসা: ২৪৯টির ওয়েবসাইট নেই, ৫১টির আছে। নমুনা ৩০০টি, টাঙ্গাইলে হাতে যাচাই করা।',
-                    'Each unit is one business: 249 with no website, 51 with one. Sample of 300, hand-verified in Tangail.',
+                    'প্রতিটি ঘর একটি ওয়েবসাইট: ২৭টি লেবেল করা ডেমো, আর গাঢ় ঘরটি আসল লাইভ প্রজেক্ট, English Language Society of MBSTU।',
+                    'Each tile is one website: 27 labelled demos, and the navy tile is the real live project, English Language Society of MBSTU.',
                   )}
                 </figcaption>
               </figure>
@@ -1376,8 +1399,8 @@ export default function Home() {
                   </div>
                   <p className="mt-6 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300">
                     {t(
-                      ['কথোপকথন', 'ডেমো দেখে সিদ্ধান্ত', 'লাইভ ওয়েবসাইট'][i],
-                      ['CONVERSATION', 'SEE THE DEMO, DECIDE', 'LIVE WEBSITE'][i],
+                      ['কথোপকথন', 'ডিজাইনের দিক ঠিক করা', 'লাইভ ওয়েবসাইট'][i],
+                      ['CONVERSATION', 'DESIGN DIRECTION', 'LIVE WEBSITE'][i],
                     )}
                   </p>
                   <h3 className="mt-2 text-[22px] font-semibold leading-snug text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>

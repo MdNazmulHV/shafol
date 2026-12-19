@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
-import { MessageCircle, MapPin, Clock, Facebook, Linkedin, Github, Link2, Check } from 'lucide-react';
+import { MessageCircle, MapPin, Clock, Facebook, Linkedin, Link2, Check } from 'lucide-react';
 import Logo from './Logo';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink, WHATSAPP_DISPLAY, ADDRESS, ADDRESS_EN, HOURS, HOURS_EN, FACEBOOK_URL, LINKEDIN_URL } from '@/constants';
@@ -16,6 +16,10 @@ const LINKS = [
   { to: '/enquiry', bn: 'ওয়েবসাইটের জন্য আবেদন', en: 'Start a Website Enquiry' },
   { to: '/tools', bn: 'ফ্রি টুলস', en: 'Free Tools' },
   { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
+  { to: '/portfolio-website', bn: 'পোর্টফোলিও ওয়েবসাইট ডিজাইন', en: 'Portfolio Website Design' },
+  { to: '/business-website', bn: 'বিজনেস ওয়েবসাইট ডিজাইন', en: 'Business Website Design' },
+  { to: '/landing-page', bn: 'ল্যান্ডিং পেজ ডিজাইন', en: 'Landing Page Design' },
+  { to: '/blog', bn: 'ওয়েবসাইট গাইড ও ব্লগ', en: 'Website Guides and Blog' },
 ];
 
 const SITE_URL = 'https://shafol.dpdns.org/';
@@ -78,15 +82,6 @@ export default function Footer() {
             >
               <Linkedin size={18} />
               {t('লিংকডইন পেজ', 'LinkedIn Page')}
-            </a>
-            <a
-              href="https://github.com/MdNazmulHV/shafol"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#E5EFF1] bg-navy-900/5 px-4 py-3.5 font-semibold text-navy-900 transition-colors hover:bg-navy-900/10 active:scale-[0.97] dark:text-white"
-            >
-              <Github size={18} />
-              {t('GitHub-এ Shafol', 'Shafol on GitHub')}
             </a>
           </div>
 

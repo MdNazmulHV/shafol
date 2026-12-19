@@ -51,9 +51,9 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
               <span className="status-dot-open h-2 w-2 rounded-full bg-aqua-400 dark:bg-navy-950" aria-hidden="true" />
               {t('আসল লাইভ সাইট, ডেমো নয়', 'REAL LIVE SITE, NOT A DEMO')}
             </span>
-            <h2 className="sr-only">Verified real work</h2><h3 className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
+            <h2 className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
               English Language Society of MBSTU
-            </h3>
+            </h2>
             <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
               {t('মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের ইংলিশ ক্লাবের ওয়েবসাইট। ফ্রি লেসন, ইভেন্ট আর কমিটি, সব এক জায়গায়।', 'The website of the English club of Mawlana Bhashani Science and Technology University. free lessons, events and committee, all in one place.')}
             </p>
@@ -62,6 +62,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                 href={ELS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={t('English Language Society of MBSTU-এর আসল লাইভ ওয়েবসাইট খুলুন', 'Open the real live English Language Society of MBSTU website')}
                 className="btn-aqua flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold"
               >
                 {t('লাইভ সাইট দেখুন', 'See the live site')}

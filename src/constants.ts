@@ -18,8 +18,6 @@ export const ADDRESS_EN = 'Tangail Sadar, Tangail, Bangladesh';
 export const HOURS = 'প্রতিদিন সকাল ৯টা - বিকাল ৫টা, সারা বিশ্বে অনলাইন সেবা';
 export const HOURS_EN = 'Every day 9 AM to 5 PM, online worldwide';
 
-export const STAT_TOTAL = 300;
-export const STAT_NO_SITE = 249;
 
 export function toBn(n: number | string): string {
   const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];

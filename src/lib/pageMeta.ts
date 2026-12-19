@@ -213,6 +213,8 @@ export function applyPageMeta(pathname: string, lang: Lang) {
   setMeta('og:title', meta.title, 'property');
   setMeta('og:description', meta.desc, 'property');
   setMeta('og:url', url, 'property');
+  setMeta('og:locale', lang === 'bn' ? 'bn_BD' : 'en_US', 'property');
+  setMeta('og:locale:alternate', lang === 'bn' ? 'en_US' : 'bn_BD', 'property');
   setMeta('twitter:title', meta.title);
   setMeta('twitter:description', meta.desc);
   setCanonical(url);

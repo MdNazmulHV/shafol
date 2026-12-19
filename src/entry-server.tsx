@@ -22,6 +22,7 @@ import Blog, { Accessibility } from '@/pages/Blog';
 import NotFound from '@/pages/NotFound';
 
 export { FAQS } from '@/data/faqs';
+export { DEMOS } from '@/lib/demos';
 export { getRouteMeta, SITE_URL } from '@/lib/pageMeta';
 
 /** Every public route that gets a prerendered HTML file at build time. */
@@ -49,7 +50,7 @@ export const PRERENDER_ROUTES = [
  */
 export function render(url: string): string {
   return renderToString(
-    <LanguageProvider>
+    <LanguageProvider initialLang={url.startsWith('/bn') ? 'bn' : 'en'}>
       <ThemeProvider>
         <StaticRouter location={url}>
           <div className="font-inter bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900 dark:bg-navy-950 dark:text-white">

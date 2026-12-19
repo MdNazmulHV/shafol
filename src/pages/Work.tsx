@@ -34,10 +34,24 @@ export default function Work() {
             <ElsShowcase />
           </div>
 
+          <h2 className="mt-14 text-center text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900 dark:text-white">
+            {t('২৭টি লেবেল করা ডেমো ওয়েবসাইট', '27 labelled demo websites')}
+          </h2>
+          <nav aria-label={t('ডেমো ওয়েবসাইটের তালিকা', 'Demo website index')} className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-2">
+            {DEMOS.map((d) => (
+              <a
+                key={d.name}
+                href={`#demo-${d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2 text-sm font-semibold text-navy-900 transition hover:border-aqua-400 hover:text-aqua-700 dark:border-white/15 dark:bg-navy-900 dark:text-white"
+              >
+                {d.name} {t('ডেমো', 'demo')}
+              </a>
+            ))}
+          </nav>
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {DEMOS.map((d, i) => (
               <Reveal key={d.name} delay={100 + (i % 3) * 100}>
-                <article className="card-hover h-full overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
+                <article id={`demo-${d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="work-card card-hover h-full scroll-mt-28 overflow-hidden rounded-[30px] border border-[#D7E6EC] bg-white shadow-card dark:border-white/10 dark:bg-navy-900">
                   <BrowserMockup
                     url={d.url}
                     href={d.url}
@@ -56,9 +70,9 @@ export default function Work() {
                   </BrowserMockup>
                   <div className="p-6">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="sr-only">Shafol work</h2><h3 className="text-xl font-bold leading-snug text-navy-900 dark:text-white">{d.name}</h3>
-                      <span className="rounded-full bg-aqua-500/10 px-2.5 py-0.5 text-xs font-bold text-aqua-600 dark:text-aqua-400">
-                        {t('ডেমো', 'Demo')}
+                      <h3 className="text-xl font-bold leading-snug text-navy-900 dark:text-white">{d.name}</h3>
+                      <span className="rounded-full bg-navy-900 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+                        {t('ডেমো', 'DEMO')}
                       </span>
                     </div>
                     <p className="mt-1 text-sm font-semibold text-navy-900/60 dark:text-slate-400">
@@ -76,7 +90,8 @@ export default function Work() {
                       href={d.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-aqua mt-5 flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-lg font-bold"
+                      aria-label={t(`${d.name}-এর লাইভ ডেমো ওয়েবসাইট খুলুন`, `Open the live ${d.name} demo website`)}
+                      className="btn-aqua mt-5 flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-6 py-3 text-lg font-bold"
                     >
                       {t('লাইভ ডেমো দেখুন', 'See the live demo')}
                       <ArrowUpRight size={20} />

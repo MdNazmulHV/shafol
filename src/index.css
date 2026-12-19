@@ -519,3 +519,35 @@ body {
 
 @media print{header,footer,.fixed{display:none!important}body{padding:0!important}a{color:#0A192F;text-decoration:underline}}
 :focus-visible{outline:3px solid #0077b6;outline-offset:2px}
+
+/* Premium patch 2026-12-19: light hero mesh drift, fine-pointer card
+   lift, all transform and opacity only, reduced motion stops it. */
+@keyframes hero-mesh-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1.04); }
+  to { transform: translate3d(1.5%, 1.5%, 0) scale(1.08); }
+}
+.hero-mesh {
+  animation: hero-mesh-drift 11s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 2px 4px rgba(10, 25, 47, 0.05), 0 24px 48px rgba(0, 119, 182, 0.12);
+  }
+  .work-card .shot-zoom img {
+    transition: transform 0.45s ease;
+  }
+  .work-card:hover .shot-zoom img {
+    transform: scale(1.035);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mesh {
+    animation: none;
+  }
+  .work-card:hover,
+  .work-card:hover .shot-zoom img {
+    transform: none;
+  }
+}
