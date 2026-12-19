@@ -3,8 +3,9 @@ import Reveal from './Reveal';
 import BrowserMockup from './BrowserMockup';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink } from '@/constants';
+import { ELS_URL } from '@/lib/demos';
 
-export const ELS_URL = 'https://elsmbstu.qzz.io';
+export { ELS_URL };
 
 /**
  * The one real built website we show: the English Language Society of MBSTU
@@ -12,8 +13,16 @@ export const ELS_URL = 'https://elsmbstu.qzz.io';
  * inside, and a mini site header strip that shows the typed shop name when
  * a siteName is passed (hero shop-name preview).
  */
-export default function ElsShowcase({ siteName }: { siteName?: string }) {
+export default function ElsShowcase({
+  siteName,
+  headingLevel = 'h2',
+}: {
+  siteName?: string;
+  /** h3 when a section heading (Work page Community projects) sits above it. */
+  headingLevel?: 'h2' | 'h3';
+}) {
   const { t } = useLanguage();
+  const Heading = headingLevel;
   const shownName = siteName ?? t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
   return (
     <Reveal delay={100}>
@@ -36,7 +45,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                   height={990}
                   loading="lazy"
                   decoding="async"
-                  className="block h-auto w-full"
+                  className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               </picture>
             </BrowserMockup>
@@ -49,11 +58,11 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold tracking-wide text-white dark:bg-aqua-400 dark:text-navy-950">
               <span className="status-dot-open h-2 w-2 rounded-full bg-aqua-400 dark:bg-navy-950" aria-hidden="true" />
-              {t('আসল লাইভ সাইট, ডেমো নয়', 'REAL LIVE SITE, NOT A DEMO')}
+              {t('কমিউনিটি প্রজেক্ট, আসল লাইভ সাইট, ডেমো নয়', 'COMMUNITY PROJECT, REAL LIVE SITE, NOT A DEMO')}
             </span>
-            <h2 className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
+            <Heading className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
               English Language Society of MBSTU
-            </h2>
+            </Heading>
             <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
               {t('মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের ইংলিশ ক্লাবের ওয়েবসাইট। ফ্রি লেসন, ইভেন্ট আর কমিটি, সব এক জায়গায়।', 'The website of the English club of Mawlana Bhashani Science and Technology University. free lessons, events and committee, all in one place.')}
             </p>
@@ -63,7 +72,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('English Language Society of MBSTU-এর আসল লাইভ ওয়েবসাইট খুলুন', 'Open the real live English Language Society of MBSTU website')}
-                className="btn-aqua flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold"
+                className="btn-aqua flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 {t('লাইভ সাইট দেখুন', 'See the live site')}
                 <ArrowUpRight size={20} />
@@ -72,7 +81,7 @@ export default function ElsShowcase({ siteName }: { siteName?: string }) {
                 href={waLink(t('আমি ELS-এর মতো ওয়েবসাইট চাই।', 'I want a website like the ELS one.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-lg font-bold"
+                className="btn-outline flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3.5 text-lg font-bold transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <MessageCircle size={20} className="text-[#25D366]" />
                 {t('এমন ওয়েবসাইট চাই', 'I want a website like this')}

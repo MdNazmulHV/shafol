@@ -39,9 +39,24 @@ export default function WhatsAppFloat() {
   );
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 300);
+    let raf = 0;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      setVisible(window.scrollY > 300);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        raf = requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   const closePopup = (returnFocus = false) => {
@@ -64,10 +79,16 @@ export default function WhatsAppFloat() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  // Mobile already has the sticky WhatsApp Chat + View Packages bar
+  // (Layout.tsx, driven by useMobileStickyBar in InteractiveChrome),
+  // so this float is desktop only. Two WhatsApp buttons stacked on a
+  // phone would cover content for no gain.
+  const shown = visible || open;
   return (
     <div
-      className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 sm:bottom-5 sm:right-5 flex flex-col items-end gap-3 transition-all duration-500 ${
-        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
+      aria-hidden={!shown}
+      className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 hidden flex-col items-end gap-3 transition-[transform,opacity] duration-500 motion-reduce:transition-none md:flex md:bottom-5 md:right-5 ${
+        shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >
       {open && (
@@ -115,7 +136,7 @@ export default function WhatsAppFloat() {
               href={chatLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-colors hover:bg-[#1eb856]"
+              className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-[transform,opacity] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <WhatsAppIcon size={22} />
               {t('WhatsApp-এ চ্যাট শুরু করুন', 'Start a WhatsApp chat')}
@@ -135,7 +156,9 @@ export default function WhatsAppFloat() {
           }
         }}
         aria-label={t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-navy-950 shadow-[0_6px_16px_rgba(37,211,102,0.3)] transition-transform hover:scale-105 active:scale-95"
+        aria-expanded={open}
+        tabIndex={shown ? 0 : -1}
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-navy-950 shadow-[0_6px_16px_rgba(37,211,102,0.3)] transition-transform duration-200 hover:scale-105 active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
       >
         {open ? <X size={26} /> : <WhatsAppIcon size={30} />}
       </button>

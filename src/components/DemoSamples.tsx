@@ -18,7 +18,7 @@ export default function DemoSamples({ heading, showAllLink = true, siteName, eye
         <SectionHeading
           eyebrow={eyebrow}
           title={shownHeading}
-          subtitle={t('আসল ওয়েবসাইট। লাইভ দেখুন।', 'A real website. See it live.')}
+          subtitle={t('কমিউনিটি প্রজেক্ট, আসল লাইভ সাইট। নিজে খুলে দেখুন।', 'A community project and a real live site. Open it and see.')}
         />
         <div className="mt-12">
           <ElsShowcase siteName={siteName} />
@@ -28,7 +28,7 @@ export default function DemoSamples({ heading, showAllLink = true, siteName, eye
             <div className="mt-10 text-center">
               <Link
                 to="/work"
-                className="btn-outline inline-block rounded-full px-8 py-3.5 text-base font-semibold"
+                className="btn-outline inline-flex min-h-[48px] items-center justify-center rounded-full px-8 py-3.5 text-base font-semibold transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 {t('আমাদের কাজ দেখুন →', 'See our work →')}
               </Link>

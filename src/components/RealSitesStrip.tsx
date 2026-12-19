@@ -26,7 +26,7 @@ export default function RealSitesStrip() {
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={duplicate ? -1 : undefined}
-      className="relative w-[78vw] max-w-[320px] shrink-0 snap-start sm:w-[380px] sm:max-w-none overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-card transition hover:border-aqua-300 dark:border-white/10 dark:bg-navy-900 sm:w-[380px]"
+      className="group relative w-[78vw] max-w-[320px] shrink-0 snap-start overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-card transition-[transform,opacity] duration-300 hover:-translate-y-1 hover:border-aqua-300 focus-visible:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/10 dark:bg-navy-900 sm:w-[380px] sm:max-w-none"
       aria-label={t(`${d.name}-এর ডেমো ওয়েবসাইট খুলুন`, `Open the ${d.name} demo website`)}
     >
       <span className="absolute left-4 top-4 z-10 rounded-full bg-navy-900 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-white">
@@ -39,7 +39,7 @@ export default function RealSitesStrip() {
         height={990}
         loading="lazy"
         decoding="async"
-        className="block aspect-[16/11] w-full sm:aspect-[4/3] object-cover object-top"
+        className="block aspect-[16/11] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:aspect-[4/3]"
       /></picture>
       <span className="block px-5 py-4">
         <span className="block font-semibold text-navy-900 dark:text-white">{d.name}</span>
@@ -70,17 +70,17 @@ export default function RealSitesStrip() {
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 aria-label={paused ? t('স্ক্রল চালান', 'Play scrolling') : t('স্ক্রল থামান', 'Pause scrolling')}
-                className="hidden min-h-[44px] items-center gap-1.5 rounded-full sm:inline-flex border border-[#E5EFF1] bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-aqua-300 hover:text-aqua-600 active:scale-95 dark:border-white/20 dark:bg-navy-900 dark:text-white"
+                className="hidden min-h-[44px] items-center gap-1.5 rounded-full border border-[#E5EFF1] bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:border-aqua-300 hover:text-aqua-600 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 dark:border-white/20 dark:bg-navy-900 dark:text-white sm:inline-flex"
               >
                 {paused ? <Play size={16} /> : <Pause size={16} />}
                 {paused ? t('চালান', 'Play') : t('থামান', 'Pause')}
               </button>
               <Link
                 to="/work"
-                className="group inline-flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-aqua-700 hover:text-aqua-600 dark:text-aqua-300"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-aqua-700 transition-[transform,opacity] duration-200 hover:text-aqua-600 motion-reduce:transition-none dark:text-aqua-300"
               >
                 {t('সব কাজ দেখুন', 'See all work')}
-                <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight size={18} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
               </Link>
             </div>
           </div>

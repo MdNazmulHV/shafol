@@ -29,6 +29,29 @@ export const CODEBASE_URL = 'https://codebase-gray-iota.vercel.app/';
 export const ARTBOARD_URL = 'https://artboard-bay.vercel.app/';
 export const STAYNEST_URL = 'https://staynest-blond.vercel.app/';
 
+/**
+ * Community projects, kept separate from DEMOS so every count stays
+ * honest: DEMOS is exactly the 27 labelled demo projects, and the
+ * Work page ItemList total is COMMUNITY_PROJECTS.length + DEMOS.length
+ * (2 + 27 = 29). ELS MBSTU is a real live site. Come For Road Child
+ * MBSTU is a community project whose linked site is demo-labelled,
+ * never presented as that organisation's official live website.
+ */
+export const ELS_URL = 'https://elsmbstu.qzz.io';
+export const COME_FOR_ROAD_CHILD_URL =
+  'https://come-for-road-child-mbstu-de-md-nazmul-hasan-bhuiyan-s-projects.vercel.app/';
+
+export type CommunityProject = {
+  name: string;
+  url: string;
+  status: 'real-live' | 'demo-labelled';
+};
+
+export const COMMUNITY_PROJECTS: CommunityProject[] = [
+  { name: 'English Language Society of MBSTU', url: ELS_URL, status: 'real-live' },
+  { name: 'Come For Road Child MBSTU', url: COME_FOR_ROAD_CHILD_URL, status: 'demo-labelled' },
+];
+
 export type Demo = {
   name: string;
   typeBn: string;
