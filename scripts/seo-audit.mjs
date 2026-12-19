@@ -24,7 +24,7 @@ const faq=await get(BASE+'/faq'),pricing=await get(BASE+'/pricing'),work=await g
 record('TASK-044',/"@type":"FAQPage"/.test(faq.text)&&!/"@type":"FAQPage"/.test(privacy.text),'FAQPage only on faq');
 record('TASK-042',/<table\b/i.test(pricing.text)&&/<ol\b/i.test(pricing.text)&&pricing.text.includes('3,999'),`pricing table and ol`);
 const qc=(faq.text.match(/<h3\b[^>]*>[\s\S]*?\?<\/h3>/gi)||[]).length;record('TASK-041',qc>=18,`faq questions=${qc}`);
-record('TASK-047-012',/ELS MBSTU/i.test(work.text)&&work.text.includes('27')&&/Demo/i.test(work.text)&&!work.text.includes('2018'),'work ELS 27 Demo no2018');
+record('TASK-047-012',/ELS/i.test(work.text)&&/Come For Road Child/i.test(work.text)&&work.text.includes('27')&&/Demo/i.test(work.text),'work community ELS CRC 27 Demo');
 for(const r of ['/services','/pricing','/work','/about','/faq']){const pg=await get(BASE+r);const w=pg.text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split(' ').length;record('TASK-029:'+r,pg.status===200&&w>=450,`words=${w}`)}
 const about=await get(BASE+'/about');record('TASK-051',about.text.includes('Md. Nazmul Hasan Bhuiyan')&&!about.text.includes('github.com')&&about.text.includes('facebook.com/shafolbd')&&about.text.includes('linkedin.com/company/shafol')&&!about.text.includes('alumniOf'),'founder EEAT');
 for(const r of ['/portfolio-website','/business-website','/landing-page','/website-designer-tangail']){const pg=await get(BASE+r);const w=pg.text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split(' ').length;record('TASK-030:'+r,pg.status===200&&w>=700&&/"@type":"FAQPage"/.test(pg.text)&&pg.text.includes('8801521749687'),`words=${w}`)}
