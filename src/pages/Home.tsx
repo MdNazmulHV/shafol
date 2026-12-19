@@ -1352,14 +1352,15 @@ export default function Home() {
                   'We verified Tangail Sadar businesses one by one, by hand. Even with good work, many brands are hard to find online. Customers look online first, then decide.',
                 )}
               </p>
-              <div className="mt-8">
-                <p className="font-display text-4xl font-semibold tabular-nums text-navy-900 dark:text-white">
-                  <CountUp end={1316} />
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#475D65] dark:text-slate-400">
-                  {t('ব্যবসা একে একে যাচাই করা', 'Businesses verified one by one')}
-                </p>
-              </div>
+              <p className="mt-3 text-sm font-semibold text-[#475D65] dark:text-slate-400">
+                {t('টাঙ্গাইল সদরে ব্যবসা একে একে যাচাই করা', 'Tangail Sadar businesses verified one by one')}
+              </p>
+              <p className="mt-6">
+                <Link to="/work" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-aqua-700 underline decoration-aqua-400 decoration-2 underline-offset-4 hover:text-aqua-600 dark:text-aqua-300">
+                  {t('২৭টি ডেমো আর ১টি আসল সাইট দেখুন', 'See the 27 demos and 1 real site')}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </p>
             </Reveal>
             <Reveal delay={120} className="lg:col-span-7">
               <figure className="rounded-[30px] border border-[#E5EFF1] bg-white p-5 shadow-card dark:border-white/10 dark:bg-navy-900 md:rounded-[37px] md:p-9">
