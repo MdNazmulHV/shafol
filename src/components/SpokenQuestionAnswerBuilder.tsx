@@ -47,11 +47,11 @@ export default function SpokenQuestionAnswerBuilder() {
   const reset = () => {
     setQuestion(''); setService(''); setPrice(''); setTime(''); setArea(''); setPhone(''); setLanguage('both'); setCopied('');
   };
-  const inputClass = 'mt-2 min-h-[48px] w-full rounded-2xl border border-aqua-200 bg-white px-4 py-2 text-lg text-navy-900 dark:bg-navy-950 dark:text-white';
+  const inputClass = 'mt-2 min-h-[48px] w-full rounded-2xl border border-aqua-200 bg-white px-4 py-2 text-lg text-navy-900';
 
   return (
-    <section id="spoken-question-answer-builder" aria-label="Spoken question answer builder" className="mt-10 rounded-3xl border border-aqua-200 bg-aqua-50 p-5 dark:border-white/10 dark:bg-navy-900 sm:p-7">
-      <h2 className="text-2xl font-bold dark:text-white">Spoken Question Answer Builder</h2>
+    <section id="spoken-question-answer-builder" aria-label="Spoken question answer builder" className="mt-10 rounded-3xl border border-aqua-200 bg-aqua-50 p-5 sm:p-7">
+      <h2 className="text-2xl font-bold">Spoken Question Answer Builder</h2>
       <p className="mt-3 text-lg leading-relaxed">Turn one real customer question into a ready FAQ block. No account, no submission, and no data leaves your phone. Nothing is invented: only what you type is used.</p>
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <div className="grid gap-4">
@@ -82,9 +82,9 @@ export default function SpokenQuestionAnswerBuilder() {
           </label>
         </div>
         <div>
-          <div aria-live="polite" className="rounded-2xl bg-white p-5 dark:bg-navy-950 lg:sticky lg:top-24">
+          <div aria-live="polite" className="rounded-2xl bg-white p-5 lg:sticky lg:top-24">
             {isExample && <p className="text-base font-semibold">Example preview. Type your own question to replace it.</p>}
-            <h3 className="mt-2 text-xl font-bold dark:text-white">{heading}</h3>
+            <h3 className="mt-2 text-xl font-bold">{heading}</h3>
             <p className="mt-2 text-lg leading-relaxed">{answer || 'Your direct answer will appear here as you type.'}</p>
             <p className="mt-3 text-base">Answer length: {words} words.{words > 60 ? ' Long answer. Try to answer in the first two or three sentences, then add detail below.' : ''}</p>
             {!isExample && !price.trim() && <p className="mt-2 text-base">No starting price added. Customers ask koto taka first. Add a starting price if you can.</p>}
@@ -93,15 +93,15 @@ export default function SpokenQuestionAnswerBuilder() {
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" onClick={copy} className="min-h-[48px] rounded-full bg-navy-900 px-5 py-2 font-semibold text-white active:scale-[0.97]">Copy draft</button>
-            <a className="inline-flex min-h-[48px] items-center rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97] dark:bg-navy-950 dark:text-white" href={`https://wa.me/8801521749687?text=${encodeURIComponent(waText)}`} target="_blank" rel="noreferrer">WhatsApp this draft to Shafol</a>
-            <Link className="inline-flex min-h-[48px] items-center rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97] dark:bg-navy-950 dark:text-white" to="/pricing">See packages</Link>
-            <button type="button" onClick={reset} className="min-h-[48px] rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97] dark:bg-navy-950 dark:text-white">Reset builder</button>
+            <a className="inline-flex min-h-[48px] items-center rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97]" href={`https://wa.me/8801521749687?text=${encodeURIComponent(waText)}`} target="_blank" rel="noreferrer">WhatsApp this draft to Shafol</a>
+            <Link className="inline-flex min-h-[48px] items-center rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97]" to="/pricing">See packages</Link>
+            <button type="button" onClick={reset} className="min-h-[48px] rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97]">Reset builder</button>
           </div>
           {copied && <p role="status" aria-live="polite" className="mt-3 text-lg">{copied}</p>}
         </div>
       </div>
       <noscript>
-        <div className="mt-5 rounded-2xl bg-white p-4 text-lg leading-relaxed dark:bg-navy-950">
+        <div className="mt-5 rounded-2xl bg-white p-4 text-lg leading-relaxed">
           <p>Without JavaScript, use Sections 2 and 4 above: write the customer question as a heading, then answer with starting price, time, area and contact in the first two or three sentences.</p>
         </div>
       </noscript>

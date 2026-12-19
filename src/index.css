@@ -20,12 +20,9 @@ html.lenis-active {
   scroll-behavior: auto;
 }
 
-html.dark {
-  color-scheme: dark;
-}
 
 body {
-  @apply bg-white text-navy-900 dark:bg-navy-950 dark:text-white;
+  @apply bg-white text-navy-900;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -95,7 +92,7 @@ body {
 /* Theme changes cross-fade every surface, not just <body> and the header.
    Specificity 0-0-0: any element with its own transition rule keeps it
    (theme pill, buttons, cards, menu); this only fills in the surfaces
-   that would otherwise snap on light/dark switch. It also gives form
+   that would otherwise snap on layout switch. It also gives form
    focus rings and other colour/border changes a smooth 0.35s. Disabled
    for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -135,12 +132,6 @@ body {
   background: #00b4d8;
   border-radius: 8px;
   border: 2px solid #f1f5f9;
-}
-html.dark ::-webkit-scrollbar-track {
-  background: #0a192f;
-}
-html.dark ::-webkit-scrollbar-thumb {
-  border-color: #0a192f;
 }
 
 section {
@@ -250,15 +241,6 @@ section {
   color: #0a192f;
   transform: translateY(-1px);
 }
-.dark .btn-outline {
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #fff;
-  background: transparent;
-}
-.dark .btn-outline:hover {
-  background: rgba(0, 180, 216, 0.14);
-  color: #fff;
-}
 .btn-outline:active {
   transform: scale(0.97);
 }
@@ -303,7 +285,7 @@ section {
 /* SHAFOL 2.0 design tokens. Light theme identity: white ground, soft
    cool white alternate sections, Shafol aqua accent, deep navy type,
    slate secondary text, light borders, soft aqua surfaces. Homepage
-   sections reference these values; dark variants stay navy based so
+   sections reference these values; variants stay navy based so
    the theme toggle never breaks the light design language. */
 :root {
   --shafol-bg: #ffffff;
@@ -439,60 +421,12 @@ body {
 .border-\[\#1877F2\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
 .hover\:bg-\[\#25D366\]\/20:hover { background-color: rgba(0, 180, 216, 0.16); }
 .hover\:bg-\[\#1877F2\]\/20:hover { background-color: rgba(0, 180, 216, 0.16); }
-.dark .dark\:bg-\[\#25D366\]\/15 { background-color: rgba(0, 180, 216, 0.12); }
-.dark .dark\:border-\[\#25D366\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
 /* Process, pricing and start sections stay light stages in both
    themes: white cards, navy text, hairline borders. */
-.dark #process,
-.dark #pricing-preview,
-.dark #start-project {
-  background-color: #f7fafc;
-  color: #0a192f;
-}
-.dark #process .dark\:text-white,
-.dark #pricing-preview .dark\:text-white,
-.dark #start-project .dark\:text-white { color: #0a192f; }
-.dark #process .dark\:text-slate-300,
-.dark #pricing-preview .dark\:text-slate-300,
-.dark #start-project .dark\:text-slate-300 { color: #475d65; }
-.dark #process .dark\:bg-navy-900,
-.dark #pricing-preview .dark\:bg-navy-900,
-.dark #start-project .dark\:bg-navy-900 { background-color: #ffffff; }
-.dark #process .dark\:bg-navy-800,
-.dark #pricing-preview .dark\:bg-navy-800,
-.dark #start-project .dark\:bg-navy-800 { background-color: #ffffff; }
-.dark #process .dark\:border-white\/10,
-.dark #pricing-preview .dark\:border-white\/10,
-.dark #start-project .dark\:border-white\/10 { border-color: #d7e6ec; }
 
 /* ELS case study, Included and Promise are light stages too, and the
    start-project form fields stay light inside the light stage. Dark
    mode never turns these sections navy (DESIGN.md: light only). */
-.dark #els-case-study,
-.dark #included,
-.dark #promise {
-  background-color: #f7fafc;
-  color: #0a192f;
-}
-.dark #els-case-study .dark\:text-white,
-.dark #included .dark\:text-white,
-.dark #promise .dark\:text-white { color: #0a192f; }
-.dark #els-case-study .dark\:text-slate-300,
-.dark #included .dark\:text-slate-300,
-.dark #promise .dark\:text-slate-300 { color: #475d65; }
-.dark #els-case-study .dark\:text-aqua-300,
-.dark #included .dark\:text-aqua-300,
-.dark #promise .dark\:text-aqua-300,
-.dark #start-project .dark\:text-aqua-300 { color: #0077b6; }
-.dark #els-case-study .dark\:bg-navy-900,
-.dark #included .dark\:bg-navy-900,
-.dark #promise .dark\:bg-navy-900 { background-color: #ffffff; }
-.dark #els-case-study .dark\:border-white\/10,
-.dark #included .dark\:border-white\/10,
-.dark #promise .dark\:border-white\/10 { border-color: #d7e6ec; }
-.dark #start-project .dark\:bg-navy-950\/60 { background-color: #f4fafb; }
-.dark #start-project .dark\:text-slate-400 { color: #475d65; }
-.dark #start-project .dark\:bg-white\/5 { background-color: #f4fafb; }
 
 /* Mobile optimization pass, 2026-12-13. Prevent iOS input zoom and
    turn the demo marquee into a touch snap scroller on phones. */
@@ -515,7 +449,7 @@ body {
 }
 
 @media (max-width:767px){button,input,select,textarea{min-height:48px}body{padding-bottom:64px}}
-.text-aqua-400{color:#0077b6}.dark .text-aqua-400{color:#00b4d8}
+.text-aqua-400{color:#0077b6}
 
 @media print{header,footer,.fixed{display:none!important}body{padding:0!important}a{color:#0A192F;text-decoration:underline}}
 :focus-visible{outline:3px solid #0077b6;outline-offset:2px}
@@ -550,4 +484,26 @@ body {
   .work-card:hover .shot-zoom img {
     transform: none;
   }
+}
+
+/* Inner-page hero patterns: each page its own quiet geometry, light only. */
+.hero-pattern{position:absolute;inset:0;pointer-events:none}
+.hero-pattern-dots{background-image:radial-gradient(circle,rgba(0,119,182,.16) 1.5px,transparent 1.6px);background-size:26px 26px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.hero-pattern-grid{background-image:linear-gradient(rgba(0,119,182,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,119,182,.09) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.hero-pattern-diagonal{background-image:repeating-linear-gradient(135deg,rgba(0,180,216,.10) 0 2px,transparent 2px 22px);mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.hero-pattern-rings{background-image:repeating-radial-gradient(circle at 88% -10%,rgba(0,119,182,.13) 0 2px,transparent 2px 34px);mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.hero-pattern-arc{background-image:radial-gradient(ellipse 90% 55% at 50% 115%,rgba(0,180,216,.20),transparent 70%)}
+.hero-pattern-band{background:linear-gradient(180deg,#EEF6F9 0,#EEF6F9 46%,transparent 46.2%)}
+html{scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
+@media (max-width:767px){body{overscroll-behavior-y:none}img{max-width:100%}}
+
+/* Mobile scroll polish: transform/opacity only, reduced motion safe. */
+@media (max-width:767px){
+  .card-hover{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
+  .card-hover:active{transform:scale(.985)}
+  section{scroll-margin-top:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-mesh,.marquee-track{animation:none!important}
+  .card-hover:active{transform:none}
 }

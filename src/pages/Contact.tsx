@@ -58,12 +58,7 @@ export default function Contact() {
   return (
     <>
       <section className="relative overflow-hidden pb-20 pt-28">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.18), transparent 70%)',
-          }}
-        />
+        <div aria-hidden="true" className="hero-pattern hero-pattern-grid" />
         <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
@@ -89,11 +84,11 @@ export default function Contact() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#075E54]">
                         {t('সবচেয়ে দ্রুত', 'Fastest')}
                       </p>
-                      <p className="text-2xl font-bold text-navy-900 dark:text-white">WhatsApp</p>
+                      <p className="text-2xl font-bold text-navy-900">WhatsApp</p>
                     </div>
                   </div>
                   <p className="mt-4 text-xl font-bold text-[#075E54]">{WHATSAPP_DISPLAY}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
+                  <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70">
                     {t('ব্র্যান্ডের নাম বললেই আমরা বাকিটা বুঝে নেব।', 'Tell us your brand name and we will understand the rest.')}
                   </p>
                 </a>
@@ -114,10 +109,10 @@ export default function Contact() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#0B5ED7]">
                         {t('ফেসবুক পেজ', 'Facebook Page')}
                       </p>
-                      <p className="text-2xl font-bold text-navy-900 dark:text-white">সফল Shafol</p>
+                      <p className="text-2xl font-bold text-navy-900">সফল Shafol</p>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
+                  <p className="mt-4 text-sm leading-relaxed text-navy-900/70">
                     {t('আমাদের কাজের আপডেট আর নতুন ওয়েবসাইট দেখুন ফেসবুক পেজে।', 'See our work updates and new websites on the Facebook Page.')}
                   </p>
                 </a>
@@ -138,55 +133,55 @@ export default function Contact() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#0A66C2]">
                         {t('লিংকডইন পেজ', 'LinkedIn Page')}
                       </p>
-                      <p className="text-2xl font-bold text-navy-900 dark:text-white">Shafol</p>
+                      <p className="text-2xl font-bold text-navy-900">Shafol</p>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
+                  <p className="mt-4 text-sm leading-relaxed text-navy-900/70">
                     {t('আমাদের professional আপডেট দেখুন LinkedIn Page এ।', 'See our professional updates on the LinkedIn Page.')}
                   </p>
                 </a>
               </Reveal>
 
               <Reveal delay={160}>
-                  <div className="card-hover rounded-3xl border border-aqua-200 bg-white p-7 dark:border-aqua-400/25 dark:bg-navy-900">
+                  <div className="card-hover rounded-3xl border border-aqua-200 bg-white p-7">
                     <div className="flex items-start gap-4">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700">
                         <MapPin size={24} />
                       </span>
                       <div>
-                        <p className="font-bold text-navy-900 dark:text-white">{t('ঠিকানা', 'Address')}</p>
-                        <p className="mt-1 leading-relaxed text-navy-900/70 dark:text-slate-300">
+                        <p className="font-bold text-navy-900">{t('ঠিকানা', 'Address')}</p>
+                        <p className="mt-1 leading-relaxed text-navy-900/70">
                           {t(ADDRESS, ADDRESS_EN)}
                         </p>
                       </div>
                     </div>
-                    <div className="mt-5 flex items-start gap-4 border-t border-slate-200 pt-5 dark:border-white/10">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
+                    <div className="mt-5 flex items-start gap-4 border-t border-slate-200 pt-5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700">
                         <Clock size={24} />
                       </span>
                       <div>
-                        <p className="font-bold text-navy-900 dark:text-white">{t('সময়', 'Hours')}</p>
-                        <p className="mt-1 leading-relaxed text-navy-900/70 dark:text-slate-300">
+                        <p className="font-bold text-navy-900">{t('সময়', 'Hours')}</p>
+                        <p className="mt-1 leading-relaxed text-navy-900/70">
                           {t(HOURS, HOURS_EN)}
                         </p>
                       </div>
                     </div>
-                    <div className="mt-5 flex items-start gap-4 border-t border-slate-200 pt-5 dark:border-white/10">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
+                    <div className="mt-5 flex items-start gap-4 border-t border-slate-200 pt-5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700">
                         <Phone size={24} />
                       </span>
                       <div>
-                        <p className="font-bold text-navy-900 dark:text-white">{t('ফোন / WhatsApp', 'Phone / WhatsApp')}</p>
-                        <p className="mt-1 text-navy-900/70 dark:text-slate-300"><a href={`tel:+${WHATSAPP_NUMBER}`} className="min-h-[44px] inline-flex items-center transition-colors hover:text-aqua-600">{WHATSAPP_DISPLAY}</a></p>
+                        <p className="font-bold text-navy-900">{t('ফোন / WhatsApp', 'Phone / WhatsApp')}</p>
+                        <p className="mt-1 text-navy-900/70"><a href={`tel:+${WHATSAPP_NUMBER}`} className="min-h-[44px] inline-flex items-center transition-colors hover:text-aqua-600">{WHATSAPP_DISPLAY}</a></p>
                       </div>
                     </div>
                   </div>
               </Reveal>
 
               <Reveal delay={200}>
-                <div className="card-hover rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
-                  <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('ব্র্যান্ডের ওয়েবসাইট চান?', 'Want a website for your brand?')}</p>
-                  <p className="mt-2 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+                <div className="card-hover rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center">
+                  <p className="text-lg font-semibold text-navy-900">{t('ব্র্যান্ডের ওয়েবসাইট চান?', 'Want a website for your brand?')}</p>
+                  <p className="mt-2 text-base leading-relaxed text-navy-900/70">
                     {t('ফর্ম পূরণ না করেও সরাসরি WhatsApp-এ মেসেজ করতে পারেন।', 'You can message us on WhatsApp directly, without filling in the form.')}
                   </p>
                   <a
@@ -207,8 +202,8 @@ export default function Contact() {
                 <Reveal className="h-full">
                   <div role="status" aria-live="polite" className="flex h-full flex-col items-center justify-center rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
                     <CheckCircle2 size={64} className="text-[#25D366]" />
-                    <h2 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold dark:text-white">{t('ধন্যবাদ!', 'Thank you!')}</h2>
-                    <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">
+                    <h2 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold">{t('ধন্যবাদ!', 'Thank you!')}</h2>
+                    <p className="mt-3 text-lg leading-relaxed text-navy-900/75">
                       {t('আপনার মেসেজ পেয়ে গেছি। আমরা যোগাযোগ করব।', 'We have got your message. We will get in touch.')}
                     </p>
                     <a
@@ -236,16 +231,16 @@ export default function Contact() {
                 <Reveal delay={150} className="h-full">
                   <form
                     onSubmit={handleSubmit}
-                    className="relative flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
+                    className="relative flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 md:p-10"
                   >
-                    <h2 className="text-2xl font-bold dark:text-white">{t('মেসেজ পাঠান', 'Send a message')}</h2>
-                    <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
+                    <h2 className="text-2xl font-bold">{t('মেসেজ পাঠান', 'Send a message')}</h2>
+                    <p className="mt-2 text-base text-navy-900/70">
                       {t('নাম, ফোন আর কথাটা লিখুন, বাকিটা আমরা।', 'Write your name, phone and message, we will handle the rest.')}
                     </p>
                     <div className="mt-8 space-y-5">
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                          {t('আপনার নাম', 'Your name')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                          {t('আপনার নাম', 'Your name')} <span aria-hidden="true" className="text-aqua-600">*</span>
                         </span>
                         <input
                           required
@@ -254,12 +249,12 @@ export default function Contact() {
                           value={form.name}
                           onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                           placeholder={t('যেমন: মোঃ করিম মিয়া', 'e.g. Md. Karim Mia')}
-                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
+                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
                         />
                       </label>
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                          {t('ফোন / WhatsApp নম্বর', 'Phone / WhatsApp number')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                          {t('ফোন / WhatsApp নম্বর', 'Phone / WhatsApp number')} <span aria-hidden="true" className="text-aqua-600">*</span>
                         </span>
                         <input
                           required
@@ -270,12 +265,12 @@ export default function Contact() {
                           pattern="^\+?[0-9\s-]{7,18}$" placeholder="+880 1XXX-XXXXXX or +1 555-0100"
                           value={form.phone}
                           onChange={(e) => setForm((f) => ({ ...f, phone: toAsciiDigits(e.target.value) }))}
-                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
+                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
                         />
                       </label>
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                          {t('আপনার কথা', 'Your message')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                        <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                          {t('আপনার কথা', 'Your message')} <span aria-hidden="true" className="text-aqua-600">*</span>
                         </span>
                         <textarea
                           required
@@ -284,13 +279,13 @@ export default function Contact() {
                           value={form.message}
                           onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                           placeholder={t('যেমন: আমার ফ্যাশন হাউসের জন্য ওয়েবসাইট চাই। কত টাকা লাগবে?', 'e.g. I want a website for my fashion house. How much will it cost?')}
-                          className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
+                          className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
                         />
                       </label>
                     </div>
 
                     {fieldError && (
-                      <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
+                      <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600">
                         {fieldError}
                       </p>
                     )}
@@ -312,7 +307,7 @@ export default function Contact() {
                     </div>
 
                     {status === 'error' && (
-                      <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
+                      <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600">
                         {t('সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।', 'Something went wrong, please try again. If it still does not work, message us on WhatsApp.')}
                       </p>
                     )}
@@ -341,8 +336,8 @@ export default function Contact() {
           </div>
 
           <div className="mx-auto mt-16 max-w-3xl">
-            <h2 className="text-2xl font-bold text-navy-900 dark:text-white">{t('যোগাযোগের আগে যা জানা ভালো', 'Good to know before you contact us')}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">{t('সফল Shafol টাঙ্গাইল, বাংলাদেশ ভিত্তিক ওয়েবসাইট ডিজাইন স্টুডিও, প্রতিষ্ঠাতা Md. Nazmul Hasan Bhuiyan, প্রতিষ্ঠা 1 December 2026। আমরা সারা বিশ্বে অনলাইনে কাজ করি, প্রতিদিন সকাল 9টা থেকে বিকাল 5টা, weekend বন্ধ নেই। প্যাকেজ Essential 3,999 BDT, Professional 6,999 BDT, Custom 14,999 BDT। মেসেজে আপনার নাম, পেশা বা ব্যবসা, পছন্দের প্যাকেজ আর কয়টি পেজ লাগবে লিখলে scope ও দাম দ্রুত নিশ্চিত করা যায়। Payment: কাজ শুরুর আগে 50%, কাজ শেষে বাকি 50%, deal ও content final হলে 7 দিনে initial draft। আমাদের যাচাই করা আসল কাজ English Language Society of MBSTU, আর 27টি Demo নমুনা হিসেবে চিহ্নিত।', 'Shafol is a website design studio based in Tangail, Bangladesh, founded on 1 December 2026 by Md. Nazmul Hasan Bhuiyan. We serve clients worldwide online, every day from 9 AM to 5 PM, with no weekend closure. Packages are Essential 3,999 BDT, Professional 6,999 BDT, and Custom 14,999 BDT. In your message, include your name, profession or business, the package you are considering, and how many pages you need, so scope and price can be confirmed quickly. Payment is 50% before work starts and 50% after work is complete, with an initial draft within 7 days after the deal, content, and advance are final. Our verified real work is the English Language Society of MBSTU website, and 27 demos are clearly labelled as demos.')}</p><p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">{t('প্যাকেজ ঠিক থাকলে সরাসরি WhatsApp অর্ডার পেজ থেকে অর্ডার করতে পারেন। ওয়েবসাইট ব্যবহারে কোনো বাধা পেলে আমাদের অ্যাক্সেসিবিলিটি বিবৃতি দেখুন।', 'If you already know your package, you can order straight from the WhatsApp order page. If anything on this website is hard to use, see our accessibility statement.')} <Link className="text-aqua-700 underline dark:text-aqua-300" to="/whatsapp-order">{t('WhatsApp অর্ডার পেজ', 'WhatsApp order page')}</Link> · <Link className="text-aqua-700 underline dark:text-aqua-300" to="/accessibility">{t('অ্যাক্সেসিবিলিটি বিবৃতি', 'Accessibility statement')}</Link></p>
+            <h2 className="text-2xl font-bold text-navy-900">{t('যোগাযোগের আগে যা জানা ভালো', 'Good to know before you contact us')}</h2>
+            <p className="mt-3 text-lg leading-relaxed text-navy-900/75">{t('সফল Shafol টাঙ্গাইল, বাংলাদেশ ভিত্তিক ওয়েবসাইট ডিজাইন স্টুডিও, প্রতিষ্ঠাতা Md. Nazmul Hasan Bhuiyan, প্রতিষ্ঠা 1 December 2026। আমরা সারা বিশ্বে অনলাইনে কাজ করি, প্রতিদিন সকাল 9টা থেকে বিকাল 5টা, weekend বন্ধ নেই। প্যাকেজ Essential 3,999 BDT, Professional 6,999 BDT, Custom 14,999 BDT। মেসেজে আপনার নাম, পেশা বা ব্যবসা, পছন্দের প্যাকেজ আর কয়টি পেজ লাগবে লিখলে scope ও দাম দ্রুত নিশ্চিত করা যায়। Payment: কাজ শুরুর আগে 50%, কাজ শেষে বাকি 50%, deal ও content final হলে 7 দিনে initial draft। আমাদের যাচাই করা আসল কাজ English Language Society of MBSTU, আর 27টি Demo নমুনা হিসেবে চিহ্নিত।', 'Shafol is a website design studio based in Tangail, Bangladesh, founded on 1 December 2026 by Md. Nazmul Hasan Bhuiyan. We serve clients worldwide online, every day from 9 AM to 5 PM, with no weekend closure. Packages are Essential 3,999 BDT, Professional 6,999 BDT, and Custom 14,999 BDT. In your message, include your name, profession or business, the package you are considering, and how many pages you need, so scope and price can be confirmed quickly. Payment is 50% before work starts and 50% after work is complete, with an initial draft within 7 days after the deal, content, and advance are final. Our verified real work is the English Language Society of MBSTU website, and 27 demos are clearly labelled as demos.')}</p><p className="mt-3 text-lg leading-relaxed text-navy-900/75">{t('প্যাকেজ ঠিক থাকলে সরাসরি WhatsApp অর্ডার পেজ থেকে অর্ডার করতে পারেন। ওয়েবসাইট ব্যবহারে কোনো বাধা পেলে আমাদের অ্যাক্সেসিবিলিটি বিবৃতি দেখুন।', 'If you already know your package, you can order straight from the WhatsApp order page. If anything on this website is hard to use, see our accessibility statement.')} <Link className="text-aqua-700 underline" to="/whatsapp-order">{t('WhatsApp অর্ডার পেজ', 'WhatsApp order page')}</Link> · <Link className="text-aqua-700 underline" to="/accessibility">{t('অ্যাক্সেসিবিলিটি বিবৃতি', 'Accessibility statement')}</Link></p>
           </div>
         </div>
       </section>

@@ -101,12 +101,7 @@ export default function Enquiry() {
   return (
     <>
       <section className="relative overflow-hidden pb-20 pt-28">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.18), transparent 70%)',
-          }}
-        />
+        <div aria-hidden="true" className="hero-pattern hero-pattern-diagonal" />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
@@ -136,7 +131,7 @@ export default function Enquiry() {
                   />
                 </picture>
               </BrowserMockup>
-              <p className="mt-4 text-center text-sm font-semibold text-navy-900/70 dark:text-slate-300">{t('এমন দেখতে হবে আপনার ব্র্যান্ডের ওয়েবসাইট', 'Your brand website will look like this')}</p>
+              <p className="mt-4 text-center text-sm font-semibold text-navy-900/70">{t('এমন দেখতে হবে আপনার ব্র্যান্ডের ওয়েবসাইট', 'Your brand website will look like this')}</p>
             </div>
           </Reveal>
 
@@ -146,17 +141,17 @@ export default function Enquiry() {
               <Reveal>
                 <div role="status" aria-live="polite" className="rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
                   <CheckCircle2 size={64} className="mx-auto text-[#25D366]" />
-                  <h2 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold dark:text-white">{t('ধন্যবাদ!', 'Thank you!')}</h2>
-                  <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">
+                  <h2 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold">{t('ধন্যবাদ!', 'Thank you!')}</h2>
+                  <p className="mt-3 text-lg leading-relaxed text-navy-900/75">
                     {t('আপনার মেসেজ পেয়ে গেছি। আমরা WhatsApp-এ কথা বলবো।', 'We have got your message. We will talk on WhatsApp.')}
                   </p>
-                  <p className="mt-1.5 text-sm text-navy-900/70 dark:text-slate-300">
+                  <p className="mt-1.5 text-sm text-navy-900/70">
                     {t('জরুরি হলে সরাসরি মেসেজ করুন:', 'If it is urgent, message us directly:')}{' '}
-                    <a href={waLink(successWaMsg)} target="_blank" rel="noopener noreferrer" className="font-bold text-[#075E54] underline dark:text-[#25D366]">
+                    <a href={waLink(successWaMsg)} target="_blank" rel="noopener noreferrer" className="font-bold text-[#075E54] underline">
                       {WHATSAPP_DISPLAY}
                     </a>{' '}
                     {t('অথবা', 'or')}{' '}
-                    <a href={`tel:+${WHATSAPP_NUMBER}`} className="font-bold text-[#075E54] underline dark:text-[#25D366]">
+                    <a href={`tel:+${WHATSAPP_NUMBER}`} className="font-bold text-[#075E54] underline">
                       {t('কল করুন', 'call us')}
                     </a>
                   </p>
@@ -187,17 +182,17 @@ export default function Enquiry() {
               <Reveal delay={300}>
                 <form
                   onSubmit={handleSubmit}
-                  className="relative rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
+                  className="relative rounded-3xl border border-aqua-200 bg-white p-8 md:p-10"
                 >
-                  <h2 className="text-2xl font-bold dark:text-white">{t('আপনার ব্র্যান্ডের কথা লিখুন', 'Write about your brand')}</h2>
-                  <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
+                  <h2 className="text-2xl font-bold">{t('আপনার ব্র্যান্ডের কথা লিখুন', 'Write about your brand')}</h2>
+                  <p className="mt-2 text-base text-navy-900/70">
                     {t('যতটুকু পারেন লিখুন, বাকিটা আমরা WhatsApp-এ জেনে নেব।', 'Write as much as you can, we will ask the rest on WhatsApp.')}
                   </p>
 
                   <div className="mt-8 grid gap-5 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                        {t('ব্র্যান্ডের নাম', 'Brand name')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                        {t('ব্র্যান্ডের নাম', 'Brand name')} <span aria-hidden="true" className="text-aqua-600">*</span>
                       </span>
                       <input
                         required
@@ -206,12 +201,12 @@ export default function Enquiry() {
                         value={form.shop_name}
                         onChange={set('shop_name')}
                         placeholder={t('আপনার ব্র্যান্ডের নাম', 'Your brand name')}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2:text-slate-500"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                        {t('আপনার নাম', 'Your name')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                        {t('আপনার নাম', 'Your name')} <span aria-hidden="true" className="text-aqua-600">*</span>
                       </span>
                       <input
                         required
@@ -220,12 +215,12 @@ export default function Enquiry() {
                         value={form.owner_name}
                         onChange={set('owner_name')}
                         placeholder={t('যেমন: মোঃ করিম মিয়া', 'e.g. Md. Karim Mia')}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2:text-slate-500"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                        {t('ফোন / WhatsApp নম্বর', 'Phone / WhatsApp number')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                        {t('ফোন / WhatsApp নম্বর', 'Phone / WhatsApp number')} <span aria-hidden="true" className="text-aqua-600">*</span>
                       </span>
                       <input
                         required
@@ -236,18 +231,18 @@ export default function Enquiry() {
                         pattern="^\+?[0-9\s-]{7,18}$" placeholder="+880 1XXX-XXXXXX or +1 555-0100"
                         value={form.phone}
                         onChange={(e) => setForm((f) => ({ ...f, phone: toAsciiDigits(e.target.value) }))}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2:text-slate-500"
                       />
                     </label>
                     <label className="relative block">
-                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
-                        {t('ব্যবসার ধরন', 'Business type')} <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">*</span>
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
+                        {t('ব্যবসার ধরন', 'Business type')} <span aria-hidden="true" className="text-aqua-600">*</span>
                       </span>
                       <select
                         required
                         value={form.shop_type}
                         onChange={set('shop_type')}
-                        className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-navy-900 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white"
+                        className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-navy-900 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
                       >
                         <option value="" disabled className="bg-white">
                           {t('বেছে নিন...', 'Choose...')}
@@ -258,10 +253,10 @@ export default function Enquiry() {
                           </option>
                         ))}
                       </select>
-                      <ChevronDown size={20} className="pointer-events-none absolute bottom-3.5 right-4 text-navy-900/50 dark:text-slate-400" />
+                      <ChevronDown size={20} className="pointer-events-none absolute bottom-3.5 right-4 text-navy-900/50" />
                     </label>
                     <label className="block sm:col-span-2">
-                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300">
+                      <span className="mb-1.5 block text-sm font-semibold text-navy-900/70">
                         {t('আপনি কী কী বিক্রি করেন?', 'What do you sell?')}
                       </span>
                       <textarea
@@ -270,13 +265,13 @@ export default function Enquiry() {
                         value={form.products}
                         onChange={set('products')}
                         placeholder={t('যেমন: পাঞ্জাবি, শাড়ি, থ্রি-পিস, লুঙ্গি, দাম ৩০০ থেকে ৫০০০ টাকা', 'e.g. Panjabi, saree, three-piece, lungi, prices from Tk 300 to Tk 5,000')}
-                        className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2:text-slate-500"
                       />
                     </label>
                   </div>
 
                   {fieldError && (
-                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
+                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600">
                       {fieldError}
                     </p>
                   )}
@@ -298,7 +293,7 @@ export default function Enquiry() {
                   </div>
 
                   {status === 'error' && (
-                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
+                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600">
                       {t('সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে WhatsApp-এ মেসেজ করুন।', 'Something went wrong, please try again. If it still does not work, message us on WhatsApp.')}{' '}<a href={waLink(successWaMsg)} target="_blank" rel="noopener noreferrer" className="font-bold underline">WhatsApp: {WHATSAPP_DISPLAY}</a>
                     </p>
                   )}
@@ -317,7 +312,7 @@ export default function Enquiry() {
                       t('মেসেজ পাঠান', 'Send message')
                     )}
                   </button>
-                  <p className="mt-4 text-center text-sm text-navy-900/70 dark:text-slate-300">
+                  <p className="mt-4 text-center text-sm text-navy-900/70">
                     {t('আপনার তথ্য শুধু আপনার সাথে কথা বলার জন্য ব্যবহার হবে। কাউকে বিক্রি করা হবে না।', 'Your information will only be used to talk to you. It will not be sold to anyone.')}
                   </p>
                 </form>
@@ -326,8 +321,8 @@ export default function Enquiry() {
           </div>
 
           <div className="mx-auto mt-16 max-w-3xl">
-            <h2 className="text-2xl font-bold text-navy-900 dark:text-white">{t('Enquiry পাঠানোর পর যা হবে', 'What happens after you send an enquiry')}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">{t('Enquiry পেলে আমরা WhatsApp 01521-749687 থেকে যোগাযোগ করে scope, পেজ সংখ্যা আর প্যাকেজ নিশ্চিত করি। প্যাকেজ Essential 3,999 BDT, Professional 6,999 BDT, Custom 14,999 BDT, revision যথাক্রমে 2, 3 ও 5 rounds। Scope নিশ্চিত হলে 50% advance দিয়ে কাজ শুরু, deal, content ও advance final হলে 7 দিনে initial draft, কাজ শেষে বাকি 50%। Domain ও hosting আপনার নিজের নামে আলাদা, setup এ সাহায্য করা হয়। সফল Shafol টাঙ্গাইল, বাংলাদেশ থেকে সারা বিশ্বে অনলাইনে কাজ করে, প্রতিদিন সকাল 9টা থেকে বিকাল 5টা, weekend বন্ধ নেই।', 'After your enquiry, we contact you on WhatsApp 01521-749687 to confirm scope, page count, and package. Packages are Essential 3,999 BDT, Professional 6,999 BDT, and Custom 14,999 BDT, with 2, 3, and 5 revision rounds respectively. Once scope is confirmed, work starts with 50% advance, the initial draft arrives within 7 days after the deal, content, and advance are final, and the remaining 50% is due after work is complete. Domain and hosting stay separate in your own name, with setup help from us. Shafol works from Tangail, Bangladesh for clients worldwide online, every day from 9 AM to 5 PM, with no weekend closure.')}</p>
+            <h2 className="text-2xl font-bold text-navy-900">{t('Enquiry পাঠানোর পর যা হবে', 'What happens after you send an enquiry')}</h2>
+            <p className="mt-3 text-lg leading-relaxed text-navy-900/75">{t('Enquiry পেলে আমরা WhatsApp 01521-749687 থেকে যোগাযোগ করে scope, পেজ সংখ্যা আর প্যাকেজ নিশ্চিত করি। প্যাকেজ Essential 3,999 BDT, Professional 6,999 BDT, Custom 14,999 BDT, revision যথাক্রমে 2, 3 ও 5 rounds। Scope নিশ্চিত হলে 50% advance দিয়ে কাজ শুরু, deal, content ও advance final হলে 7 দিনে initial draft, কাজ শেষে বাকি 50%। Domain ও hosting আপনার নিজের নামে আলাদা, setup এ সাহায্য করা হয়। সফল Shafol টাঙ্গাইল, বাংলাদেশ থেকে সারা বিশ্বে অনলাইনে কাজ করে, প্রতিদিন সকাল 9টা থেকে বিকাল 5টা, weekend বন্ধ নেই।', 'After your enquiry, we contact you on WhatsApp 01521-749687 to confirm scope, page count, and package. Packages are Essential 3,999 BDT, Professional 6,999 BDT, and Custom 14,999 BDT, with 2, 3, and 5 revision rounds respectively. Once scope is confirmed, work starts with 50% advance, the initial draft arrives within 7 days after the deal, content, and advance are final, and the remaining 50% is due after work is complete. Domain and hosting stay separate in your own name, with setup help from us. Shafol works from Tangail, Bangladesh for clients worldwide online, every day from 9 AM to 5 PM, with no weekend closure.')}</p>
           </div>
         </div>
       </section>

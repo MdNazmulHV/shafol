@@ -39,15 +39,15 @@ export default function InquiryFlowBuilder() {
     catch { setCopied('Copy failed in this browser. Select the message text and copy it manually.'); }
   };
   const clear = () => { setBusinessType(BUSINESS_TYPES[0]); setService(''); setArea(''); setGoal(GOALS[0]); setContact(CONTACTS[0]); setCopied(''); };
-  const selectClass = 'mt-2 min-h-[48px] w-full rounded-2xl border border-aqua-200 bg-white px-4 py-2 text-lg text-navy-900 dark:bg-navy-950 dark:text-white';
+  const selectClass = 'mt-2 min-h-[48px] w-full rounded-2xl border border-aqua-200 bg-white px-4 py-2 text-lg text-navy-900';
   const inputClass = selectClass;
 
   return (
-    <section id="inquiry-flow-builder" aria-label="Inquiry flow builder and AI readiness checker" className="mt-10 rounded-3xl border border-aqua-200 bg-aqua-50 p-5 dark:border-white/10 dark:bg-navy-900 sm:p-7">
-      <h2 className="text-2xl font-bold dark:text-white">Build your inquiry flow</h2>
+    <section id="inquiry-flow-builder" aria-label="Inquiry flow builder and AI readiness checker" className="mt-10 rounded-3xl border border-aqua-200 bg-aqua-50 p-5 sm:p-7">
+      <h2 className="text-2xl font-bold">Build your inquiry flow</h2>
       <p className="mt-3 text-lg leading-relaxed">Build a clean WhatsApp pre-filled message, then check whether AI chat is ready to launch. This tool only creates text on your device. It does not send a message and does not collect your data.</p>
 
-      <h3 className="mt-7 text-xl font-bold dark:text-white">Part A: WhatsApp message builder</h3>
+      <h3 className="mt-7 text-xl font-bold">Part A: WhatsApp message builder</h3>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <label className="block text-base font-semibold" htmlFor="inquiry-business-type">Business type
           <select id="inquiry-business-type" value={businessType} onChange={(e) => setBusinessType(e.target.value)} className={selectClass}>{BUSINESS_TYPES.map((o) => <option key={o}>{o}</option>)}</select>
@@ -66,20 +66,20 @@ export default function InquiryFlowBuilder() {
         </label>
       </div>
       <label className="mt-5 block text-base font-semibold" htmlFor="inquiry-message">Generated message preview</label>
-      <textarea id="inquiry-message" readOnly value={message} rows={4} className="mt-2 w-full rounded-2xl border border-aqua-200 bg-white p-4 text-lg leading-relaxed text-navy-900 dark:bg-navy-950 dark:text-white" />
+      <textarea id="inquiry-message" readOnly value={message} rows={4} className="mt-2 w-full rounded-2xl border border-aqua-200 bg-white p-4 text-lg leading-relaxed text-navy-900" />
       <p className="mt-2 text-base leading-relaxed">Check the number before sending on WhatsApp. Example text only, no message is sent from here.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={copy} className="min-h-[48px] rounded-full bg-navy-900 px-5 py-2 font-semibold text-white active:scale-[0.97]">Copy message</button>
-        <button type="button" onClick={clear} className="min-h-[48px] rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97] dark:bg-navy-950 dark:text-white">Clear fields</button>
+        <button type="button" onClick={clear} className="min-h-[48px] rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97]">Clear fields</button>
       </div>
       {copied && <p role="status" aria-live="polite" className="mt-3 text-lg">{copied}</p>}
 
-      <h3 className="mt-8 text-xl font-bold dark:text-white">Part B: AI chat readiness checker</h3>
+      <h3 className="mt-8 text-xl font-bold">Part B: AI chat readiness checker</h3>
       <p className="mt-2 text-lg leading-relaxed">Tick yes for each item that is already true.</p>
       <ol className="mt-4 space-y-3">
         {CHECKS.map((label, i) => (
           <li key={label}>
-            <label className="flex min-h-[48px] cursor-pointer items-start gap-3 rounded-2xl bg-white p-4 text-lg leading-relaxed dark:bg-navy-950">
+            <label className="flex min-h-[48px] cursor-pointer items-start gap-3 rounded-2xl bg-white p-4 text-lg leading-relaxed">
               <input type="checkbox" checked={done[i]} onChange={() => { setDone(done.map((v, j) => (j === i ? !v : v))); setScored(false); }} className="mt-1 h-6 w-6 shrink-0 accent-[#0077B6]" />
               <span className={done[i] ? 'line-through opacity-60' : ''}>{label}</span>
             </label>
@@ -88,17 +88,17 @@ export default function InquiryFlowBuilder() {
       </ol>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={() => { setScored(true); requestAnimationFrame(() => resultRef.current?.focus()); }} className="min-h-[48px] rounded-full bg-navy-900 px-5 py-2 font-semibold text-white active:scale-[0.97]">Show readiness result</button>
-        <button type="button" onClick={() => { setDone(Array(CHECKS.length).fill(false)); setScored(false); }} className="min-h-[48px] rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97] dark:bg-navy-950 dark:text-white">Reset checker</button>
+        <button type="button" onClick={() => { setDone(Array(CHECKS.length).fill(false)); setScored(false); }} className="min-h-[48px] rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97]">Reset checker</button>
       </div>
       {scored && (
-        <div role="status" aria-live="polite" className="mt-5 rounded-2xl bg-white p-5 dark:bg-navy-950">
-          <h4 ref={resultRef} tabIndex={-1} className="text-xl font-bold dark:text-white">Readiness score: {score} of 8</h4>
+        <div role="status" aria-live="polite" className="mt-5 rounded-2xl bg-white p-5">
+          <h4 ref={resultRef} tabIndex={-1} className="text-xl font-bold">Readiness score: {score} of 8</h4>
           <p className="mt-2 text-lg leading-relaxed">{result}</p>
           <p className="mt-3 text-lg leading-relaxed">Plan your website inquiry flow with Shafol: <a className="font-bold underline" href="tel:+8801521749687">01521-749687</a> or <a className="font-bold underline" href="https://shafol.dpdns.org">shafol.dpdns.org</a>. <Link className="font-bold underline" to="/contact">Contact Shafol</Link>.</p>
         </div>
       )}
       <noscript>
-        <div className="mt-5 rounded-2xl bg-white p-4 text-lg leading-relaxed dark:bg-navy-950">
+        <div className="mt-5 rounded-2xl bg-white p-4 text-lg leading-relaxed">
           <p>Without JavaScript, use the message templates in Section 5 and the readiness checklist in Section 8 as static text.</p>
         </div>
       </noscript>

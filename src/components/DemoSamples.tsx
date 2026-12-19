@@ -13,7 +13,7 @@ export default function DemoSamples({ heading, showAllLink = true, siteName, eye
   const { t } = useLanguage();
   const shownHeading = heading ?? t('আমাদের বানানো কাজ', 'Our built work');
   return (
-    <section className="bg-white py-16 transition-colors dark:bg-navy-950 md:py-24">
+    <section className="bg-white py-16 transition-colors md:py-24">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <SectionHeading
           eyebrow={eyebrow}

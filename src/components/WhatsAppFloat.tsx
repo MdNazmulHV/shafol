@@ -99,7 +99,7 @@ export default function WhatsAppFloat() {
           onPointerDown={() => {
             interactedRef.current = true;
           }}
-          className="wa-popup w-[min(320px,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift dark:border-white/10 dark:bg-navy-900"
+          className="wa-popup w-[min(320px,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift"
         >          <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
             <img
               src="/logo-mark.png"
@@ -121,11 +121,11 @@ export default function WhatsAppFloat() {
               <X size={18} />
             </button>
           </div>
-          <div className="bg-[#ECE5DD] px-4 py-4 dark:bg-navy-950">
-            <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-base leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
+          <div className="bg-[#ECE5DD] px-4 py-4">
+            <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-base leading-relaxed text-navy-900 shadow-sm">
               {t('আসসালামু আলাইকুম! আপনার ব্র্যান্ডের নামটা লিখে পাঠান।', 'Hello! Send us your brand name.')}
             </div>
-            <p className="mt-2 text-right text-xs text-navy-900/70 dark:text-slate-400">
+            <p className="mt-2 text-right text-xs text-navy-900/70">
               {openedAt
                 ? openedAt.toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-BD', { hour: '2-digit', minute: '2-digit' })
                 : ''}

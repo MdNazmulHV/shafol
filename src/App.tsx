@@ -34,7 +34,7 @@ export default function App() {
     <div
       className={`${
         lang === 'en' ? 'font-inter' : 'font-bengali'
-      } bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900 dark:bg-navy-950 dark:text-white`}
+      } bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900`}
     >
       <ScrollToTop />
       <Suspense fallback={null}><Routes>

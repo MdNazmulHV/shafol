@@ -6,7 +6,7 @@ export default function Logo({ size = 44 }: { size?: number }) {
         alt="সফল Shafol logo"
         width={size}
         height={size}
-        className="dark:hidden"
+        className=""
         style={{ width: size, height: size }}
       />
       <img
@@ -14,12 +14,12 @@ export default function Logo({ size = 44 }: { size?: number }) {
         alt="সফল Shafol logo"
         width={size}
         height={size}
-        className="hidden dark:block"
+        className="hidden"
         style={{ width: size, height: size }}
       />
       <span className="flex flex-col leading-none max-[380px]:hidden">
-        <span className="font-inter text-lg font-semibold tracking-tight text-navy-900 dark:text-white">Shafol</span>
-        <span className="mt-0.5 text-[11px] font-medium text-[#475D65] dark:text-slate-400">সফল</span>
+        <span className="font-inter text-lg font-semibold tracking-tight text-navy-900">Shafol</span>
+        <span className="mt-0.5 text-[11px] font-medium text-[#475D65]">সফল</span>
       </span>
     </span>
   );

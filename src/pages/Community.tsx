@@ -32,10 +32,10 @@ const ORG_TYPES = [
 ];
 
 const INPUT =
-  'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500';
-const LABEL = 'mb-1.5 block text-sm font-semibold text-navy-900/70 dark:text-slate-300';
+  'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2:text-slate-500';
+const LABEL = 'mb-1.5 block text-sm font-semibold text-navy-900/70';
 const REQ = (
-  <span aria-hidden="true" className="text-aqua-600 dark:text-aqua-300">
+  <span aria-hidden="true" className="text-aqua-600">
     *
   </span>
 );
@@ -215,12 +215,7 @@ export default function Community() {
   return (
     <>
       <section className="relative overflow-hidden pb-20 pt-28">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.18), transparent 70%)',
-          }}
-        />
+        <div aria-hidden="true" className="hero-pattern hero-pattern-rings" />
         <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
           <SectionHeading
             as="h1"
@@ -233,28 +228,28 @@ export default function Community() {
           />
 
           <Reveal delay={150}>
-            <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-aqua-200 bg-aqua-50 p-6 dark:border-aqua-400/25 dark:bg-aqua-400/10 md:p-8">
+            <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-aqua-200 bg-aqua-50 p-6 md:p-8">
               <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-aqua-700 dark:bg-navy-900 dark:text-aqua-300">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-aqua-700">
                   <HeartHandshake size={26} />
                 </span>
                 <div>
-                  <h2 className="text-xl font-bold text-navy-900 dark:text-white">
+                  <h2 className="text-xl font-bold text-navy-900">
                     {t('কারা আবেদন করতে পারবে?', 'Who can apply?')}
                   </h2>
-                  <p className="mt-2 leading-relaxed text-navy-900/75 dark:text-slate-300">
+                  <p className="mt-2 leading-relaxed text-navy-900/75">
                     {t(
                       'শুধু অলাভজনক সংগঠন, ক্লাব ও কমিউনিটি গ্রুপ। যেমন পথশিশুদের নিয়ে কাজ করা বা ক্যাম্পাস পরিষ্কার রাখা ধরনের উদ্যোগ, যাদের মাঠের কাজ আছে কিন্তু অনলাইনে উপস্থিতি কম।',
                       'Only nonprofit organisations, clubs and community groups. For example, initiatives working with street children or keeping a campus clean, groups with real field work but low online visibility.',
                     )}
                   </p>
-                  <p className="mt-3 leading-relaxed text-navy-900/75 dark:text-slate-300">
+                  <p className="mt-3 leading-relaxed text-navy-900/75">
                     {t('ব্যবসার জন্য এই প্রোগ্রাম নয়। ব্যবসা ও ব্যক্তিগত ওয়েবসাইটের জন্য আমাদের পেইড প্যাকেজ দেখুন:', 'This program is not for businesses. For business and personal websites, see our paid packages:')}{' '}
-                    <Link to="/pricing" className="font-bold text-aqua-700 underline dark:text-aqua-300">
+                    <Link to="/pricing" className="font-bold text-aqua-700 underline">
                       {t('প্যাকেজ', 'Pricing')}
                     </Link>{' '}
                     {t('অথবা', 'or')}{' '}
-                    <Link to="/enquiry" className="font-bold text-aqua-700 underline dark:text-aqua-300">
+                    <Link to="/enquiry" className="font-bold text-aqua-700 underline">
                       {t('ওয়েবসাইটের জন্য আবেদন করুন', 'start a website enquiry')}
                     </Link>
                     .
@@ -267,12 +262,12 @@ export default function Community() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <Reveal key={s.enT} delay={i * 100}>
-                <div className="card-hover h-full rounded-3xl border border-aqua-200 bg-white p-6 dark:border-aqua-400/25 dark:bg-navy-900">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
+                <div className="card-hover h-full rounded-3xl border border-aqua-200 bg-white p-6">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700">
                     <s.Icon size={24} />
                   </span>
-                  <h3 className="mt-4 text-lg font-bold text-navy-900 dark:text-white">{t(s.bnT, s.enT)}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">{t(s.bn, s.en)}</p>
+                  <h3 className="mt-4 text-lg font-bold text-navy-900">{t(s.bnT, s.enT)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-900/70">{t(s.bn, s.en)}</p>
                 </div>
               </Reveal>
             ))}
@@ -280,15 +275,15 @@ export default function Community() {
 
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             <Reveal>
-              <div className="h-full rounded-3xl border border-aqua-200 bg-white p-7 dark:border-aqua-400/25 dark:bg-navy-900">
-                <h3 className="flex items-center gap-2 text-xl font-bold text-navy-900 dark:text-white">
-                  <CheckCircle2 size={22} className="text-aqua-600 dark:text-aqua-300" />
+              <div className="h-full rounded-3xl border border-aqua-200 bg-white p-7">
+                <h3 className="flex items-center gap-2 text-xl font-bold text-navy-900">
+                  <CheckCircle2 size={22} className="text-aqua-600" />
                   {t('যা থাকবে', 'What is included')}
                 </h3>
                 <ul className="mt-4 space-y-3">
                   {included.map((x) => (
-                    <li key={x.en} className="flex items-start gap-2.5 leading-relaxed text-navy-900/75 dark:text-slate-300">
-                      <CheckCircle2 size={18} className="mt-1 shrink-0 text-aqua-600 dark:text-aqua-300" />
+                    <li key={x.en} className="flex items-start gap-2.5 leading-relaxed text-navy-900/75">
+                      <CheckCircle2 size={18} className="mt-1 shrink-0 text-aqua-600" />
                       {t(x.bn, x.en)}
                     </li>
                   ))}
@@ -296,15 +291,15 @@ export default function Community() {
               </div>
             </Reveal>
             <Reveal delay={120}>
-              <div className="h-full rounded-3xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900">
-                <h3 className="flex items-center gap-2 text-xl font-bold text-navy-900 dark:text-white">
-                  <XCircle size={22} className="text-navy-900/50 dark:text-slate-400" />
+              <div className="h-full rounded-3xl border border-slate-200 bg-white p-7">
+                <h3 className="flex items-center gap-2 text-xl font-bold text-navy-900">
+                  <XCircle size={22} className="text-navy-900/50" />
                   {t('যা থাকবে না', 'What is not included')}
                 </h3>
                 <ul className="mt-4 space-y-3">
                   {notIncluded.map((x) => (
-                    <li key={x.en} className="flex items-start gap-2.5 leading-relaxed text-navy-900/75 dark:text-slate-300">
-                      <XCircle size={18} className="mt-1 shrink-0 text-navy-900/40 dark:text-slate-500" />
+                    <li key={x.en} className="flex items-start gap-2.5 leading-relaxed text-navy-900/75">
+                      <XCircle size={18} className="mt-1 shrink-0 text-navy-900/40" />
                       {t(x.bn, x.en)}
                     </li>
                   ))}
@@ -314,19 +309,19 @@ export default function Community() {
           </div>
 
           <Reveal delay={100}>
-            <div className="mt-10 rounded-3xl border border-aqua-200 bg-white p-7 dark:border-aqua-400/25 dark:bg-navy-900 md:p-8">
-              <h3 className="flex items-center gap-2 text-xl font-bold text-navy-900 dark:text-white">
-                <Users size={22} className="text-aqua-600 dark:text-aqua-300" />
+            <div className="mt-10 rounded-3xl border border-aqua-200 bg-white p-7 md:p-8">
+              <h3 className="flex items-center gap-2 text-xl font-bold text-navy-900">
+                <Users size={22} className="text-aqua-600" />
                 {t('ডোমেইন ও হোস্টিং', 'Domain and hosting')}
               </h3>
-              <p className="mt-3 leading-relaxed text-navy-900/75 dark:text-slate-300">
+              <p className="mt-3 leading-relaxed text-navy-900/75">
                 {t(
                   'ডোমেইন ও হোস্টিংয়ের খরচ সংগঠন নিজের নামে দেবে, যাতে ওয়েবসাইটের মালিকানা সংগঠনের কাছেই থাকে। এখন খরচ দিতে না পারলেও আমরা বিনামূল্যে ওয়েবসাইটটি বানিয়ে দেব। তারপর সংগঠন ঠিক করবে কখন ও কীভাবে সেটা চালু করবে।',
                   'The organisation pays for its domain and hosting in its own name, so ownership stays with the organisation. If you cannot pay right now, we will still build the free website. Your organisation then decides when and how to launch it.',
                 )}
               </p>
-              <p className="mt-3 flex items-start gap-2.5 leading-relaxed text-navy-900/75 dark:text-slate-300">
-                <ShieldCheck size={20} className="mt-0.5 shrink-0 text-aqua-600 dark:text-aqua-300" />
+              <p className="mt-3 flex items-start gap-2.5 leading-relaxed text-navy-900/75">
+                <ShieldCheck size={20} className="mt-0.5 shrink-0 text-aqua-600" />
                 {t(
                   'ওয়েবসাইটের ফুটারে "Website by Shafol" ক্রেডিট থাকবে, সফল Shafol-এর ওয়েবসাইটে লিংকসহ। আবেদনের সময় এতে সম্মতি দিতে হবে।',
                   'The website footer will carry a "Website by Shafol" credit, linking to the Shafol website. You agree to this when you apply.',
@@ -340,10 +335,10 @@ export default function Community() {
               <Reveal>
                 <div role="status" aria-live="polite" className="rounded-3xl border border-[#25D366]/40 bg-[#25D366]/10 p-10 text-center">
                   <CheckCircle2 size={64} className="mx-auto text-[#25D366]" />
-                  <h3 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold dark:text-white">
+                  <h3 ref={successHeadingRef} tabIndex={-1} className="mt-5 text-2xl font-bold">
                     {t('আবেদন পেয়ে গেছি, ধন্যবাদ!', 'Application received, thank you!')}
                   </h3>
-                  <p className="mt-3 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">
+                  <p className="mt-3 text-lg leading-relaxed text-navy-900/75">
                     {t(
                       'যোগ্য মনে হলে মিটিংয়ের জন্য আমরা যোগাযোগ করব। সক্ষমতা অনুযায়ী বেছে নেওয়া হয়, তাই সব আবেদনে ওয়েবসাইট করা সম্ভব নাও হতে পারে।',
                       'If it looks eligible, we will contact you for a meeting. Selection depends on capacity, so a website may not be possible for every application.',
@@ -381,21 +376,21 @@ export default function Community() {
               <Reveal>
                 <form
                   onSubmit={handleSubmit}
-                  className="relative rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
+                  className="relative rounded-3xl border border-aqua-200 bg-white p-8 md:p-10"
                 >
-                  <h3 className="text-2xl font-bold dark:text-white">
+                  <h3 className="text-2xl font-bold">
                     {t('আবেদন ফর্ম', 'Application form')}
                   </h3>
-                  <div className="mt-4 rounded-2xl border border-aqua-200 bg-aqua-50 px-4 py-3 text-base leading-relaxed text-navy-900/80 dark:border-aqua-400/25 dark:bg-aqua-400/10 dark:text-slate-200">
+                  <div className="mt-4 rounded-2xl border border-aqua-200 bg-aqua-50 px-4 py-3 text-base leading-relaxed text-navy-900/80">
                     {t(
                       'যোগ্যতা: শুধু অলাভজনক সংগঠন, ক্লাব ও কমিউনিটি গ্রুপ এই ফর্মে আবেদন করতে পারবে। ব্যবসা হলে ',
                       'Eligibility: only nonprofit organisations, clubs and community groups can apply with this form. If you are a business, please use ',
                     )}
-                    <Link to="/pricing" className="font-bold text-aqua-700 underline dark:text-aqua-300">
+                    <Link to="/pricing" className="font-bold text-aqua-700 underline">
                       {t('পেইড প্যাকেজ', 'the paid packages')}
                     </Link>
                     {t(' অথবা ', ' or ')}
-                    <Link to="/enquiry" className="font-bold text-aqua-700 underline dark:text-aqua-300">
+                    <Link to="/enquiry" className="font-bold text-aqua-700 underline">
                       {t('ওয়েবসাইটের আবেদন ফর্ম', 'the website enquiry form')}
                     </Link>
                     {t(' ব্যবহার করুন।', '.')}
@@ -430,8 +425,8 @@ export default function Community() {
                           </option>
                         ))}
                       </select>
-                      <ChevronDown size={20} className="pointer-events-none absolute bottom-3.5 right-4 text-navy-900/50 dark:text-slate-400" />
-                      <span className="mt-1.5 block text-sm text-navy-900/60 dark:text-slate-400">
+                      <ChevronDown size={20} className="pointer-events-none absolute bottom-3.5 right-4 text-navy-900/50" />
+                      <span className="mt-1.5 block text-sm text-navy-900/60">
                         {t(
                           'শুধু অলাভজনক সংগঠন, ক্লাব ও কমিউনিটি গ্রুপ। ব্যবসা এই প্রোগ্রামে পড়ে না।',
                           'Nonprofit organisations, clubs and community groups only. Businesses are not eligible for this program.',
@@ -523,7 +518,7 @@ export default function Community() {
                         ).map(([k, bn, en]) => (
                           <label
                             key={k}
-                            className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 py-3 text-navy-900 dark:border-white/20 dark:text-white"
+                            className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 py-3 text-navy-900"
                           >
                             <input
                               type="checkbox"
@@ -551,7 +546,7 @@ export default function Community() {
                         ).map(([v, bn, en]) => (
                           <label
                             key={v}
-                            className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 py-3 text-navy-900 dark:border-white/20 dark:text-white"
+                            className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 py-3 text-navy-900"
                           >
                             <input
                               type="radio"
@@ -566,7 +561,7 @@ export default function Community() {
                           </label>
                         ))}
                       </div>
-                      <span className="mt-1.5 block text-sm text-navy-900/60 dark:text-slate-400">
+                      <span className="mt-1.5 block text-sm text-navy-900/60">
                         {t(
                           'এখন না পারলেও আবেদন করুন। ওয়েবসাইট বানিয়ে দেওয়া হবে, চালুর সিদ্ধান্ত আপনাদের।',
                           'Apply even if you cannot pay now. The website will still be built, and the launch decision stays yours.',
@@ -585,7 +580,7 @@ export default function Community() {
                       />
                     </label>
 
-                    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-aqua-200 bg-aqua-50 px-4 py-4 dark:border-aqua-400/25 dark:bg-aqua-400/10 sm:col-span-2">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-aqua-200 bg-aqua-50 px-4 py-4 sm:col-span-2">
                       <input
                         type="checkbox"
                         required
@@ -593,7 +588,7 @@ export default function Community() {
                         onChange={setCheck('consent_credit')}
                         className="mt-1 h-5 w-5 shrink-0 accent-[#00B4D8]"
                       />
-                      <span className="leading-relaxed text-navy-900/85 dark:text-slate-200">
+                      <span className="leading-relaxed text-navy-900/85">
                         {t(
                           'আমি সম্মত যে ওয়েবসাইটের ফুটারে "Website by Shafol" ক্রেডিট থাকবে, সফল Shafol-এর ওয়েবসাইটে লিংকসহ।',
                           'I agree that the website footer will carry a "Website by Shafol" credit, linking to the Shafol website.',
@@ -611,12 +606,12 @@ export default function Community() {
                   </div>
 
                   {fieldError && (
-                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
+                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600">
                       {fieldError}
                     </p>
                   )}
                   {status === 'error' && (
-                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
+                    <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600">
                       {t(
                         'সমস্যা হয়েছে, আবার চেষ্টা করুন। কাজ না করলে নিচের WhatsApp বাটনে আবেদন পাঠান।',
                         'Something went wrong, please try again. If it still does not work, send the application with the WhatsApp button below.',
@@ -642,12 +637,12 @@ export default function Community() {
                     href={waLink(summary)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 flex w-full items-center justify-center gap-2.5 rounded-2xl border border-[#25D366]/40 bg-[#25D366]/10 px-6 py-4 text-lg font-bold text-[#075E54] transition hover:bg-[#25D366]/20 dark:text-[#25D366]"
+                    className="mt-3 flex w-full items-center justify-center gap-2.5 rounded-2xl border border-[#25D366]/40 bg-[#25D366]/10 px-6 py-4 text-lg font-bold text-[#075E54] transition hover:bg-[#25D366]/20"
                   >
                     <MessageCircle size={22} />
                     {t('WhatsApp-এ আবেদন পাঠান', 'Send application on WhatsApp')} ({WHATSAPP_DISPLAY})
                   </a>
-                  <p className="mt-4 text-center text-sm text-navy-900/70 dark:text-slate-300">
+                  <p className="mt-4 text-center text-sm text-navy-900/70">
                     {t(
                       'আপনার তথ্য শুধু আবেদন যাচাই ও যোগাযোগের জন্য ব্যবহার হবে। কাউকে বিক্রি করা হবে না।',
                       'Your information will only be used to review the application and contact you. It will not be sold to anyone.',

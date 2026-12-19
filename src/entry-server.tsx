@@ -3,7 +3,6 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import { LanguageProvider } from '@/hooks/useLanguage';
-import { ThemeProvider } from '@/hooks/useTheme';
 import Home from '@/pages/Home';
 import Services from '@/pages/Services';
 import Pricing from '@/pages/Pricing';
@@ -57,9 +56,9 @@ export const PRERENDER_ROUTES = [
 export function render(url: string): string {
   return renderToString(
     <LanguageProvider initialLang={url.startsWith('/bn') ? 'bn' : 'en'}>
-      <ThemeProvider>
+      
         <StaticRouter location={url}>
-          <div className="font-inter bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900 dark:bg-navy-950 dark:text-white">
+          <div className="font-inter bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900">
             <Suspense fallback={null}><Routes>
               <Route element={<Layout />}>
                 <Route path="/" element={<Home />} />
@@ -92,7 +91,7 @@ export function render(url: string): string {
             </Routes></Suspense>
           </div>
         </StaticRouter>
-      </ThemeProvider>
+      
     </LanguageProvider>,
   );
 }

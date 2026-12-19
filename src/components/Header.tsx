@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Home, Menu, X } from 'lucide-react';
 import Logo from './Logo';
-import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
 import { useLanguage } from '@/hooks/useLanguage';
 import { waLink } from '@/constants';
@@ -79,7 +78,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60] border-b border-[#E5EFF1] bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-navy-950/85">
+    <header className="fixed inset-x-0 top-0 z-[60] border-b border-[#E5EFF1] bg-white">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 md:h-[72px] lg:px-8">
         <Link to="/" aria-label={t('সফল হোম', 'Shafol home')} className="flex min-h-[44px] items-center transition active:scale-[0.97]">
           <Logo size={40} />
@@ -93,8 +92,8 @@ export default function Header() {
               className={({ isActive }) =>
                 `whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   isActive
-                    ? 'bg-aqua-50 font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
-                    : 'text-navy-900/70 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
+                    ? 'bg-aqua-50 font-bold text-aqua-700'
+                    : 'text-navy-900/70 hover hover:text-navy-900:bg-white'
                 }`
               }
             >
@@ -105,9 +104,6 @@ export default function Header() {
 
         <div className="flex items-center gap-1.5">
           <LanguageToggle />
-          <span className="hidden sm:block">
-            <ThemeToggle />
-          </span>
           <a
             href={waLink(waMsg)}
             target="_blank"
@@ -119,7 +115,7 @@ export default function Header() {
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-navy-900 transition hover:bg-slate-100 active:scale-95 dark:border-white/15 dark:bg-navy-900 dark:text-white dark:hover:bg-white/10 lg:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-navy-900 transition hover active:scale-95 lg:hidden"
             aria-label={open ? t('মেনু বন্ধ করুন', 'Close menu') : t('মেনু খুলুন', 'Open menu')}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -139,7 +135,7 @@ export default function Header() {
         id="mobile-menu"
         ref={menuRef}
         aria-hidden={!open}
-        className={`fixed inset-0 top-16 z-40 overflow-x-hidden bg-white/95 backdrop-blur-xl transition-all duration-300 dark:bg-navy-950/95 md:top-[72px] lg:hidden ${
+        className={`fixed inset-0 top-16 z-40 overflow-x-hidden bg-white transition-all duration-300 md:top-[72px] lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
@@ -154,8 +150,8 @@ export default function Header() {
                   open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
                 } ${
                   isActive
-                    ? 'bg-aqua-50 font-semibold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300'
-                    : 'text-navy-900/80 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10'
+                    ? 'bg-aqua-50 font-semibold text-aqua-700'
+                    : 'text-navy-900/80 hover:bg-slate-100'
                 }`
               }
             >
@@ -164,10 +160,6 @@ export default function Header() {
             </NavLink>
           ))}
           <div className="mt-auto flex flex-col gap-3">
-            <div className="flex min-h-[44px] items-center justify-between rounded-[16px] border border-[#E5EFF1] px-4 py-2 dark:border-white/15">
-              <span className="font-semibold text-navy-900 dark:text-white">{t('থিম', 'Theme')}</span>
-              <ThemeToggle />
-            </div>
             <a
               href={waLink(waMsg)}
               target="_blank"

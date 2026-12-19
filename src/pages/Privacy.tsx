@@ -105,12 +105,7 @@ export default function Privacy() {
   const { t } = useLanguage();
   return (
     <section className="relative overflow-hidden pb-20 pt-28">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.15), transparent 70%)',
-        }}
-      />
+      <div aria-hidden="true" className="hero-pattern hero-pattern-grid" />
       <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
         <SectionHeading
           as="h1"
@@ -121,22 +116,22 @@ export default function Privacy() {
         <div className="mt-14 space-y-4">
           {SECTIONS.map((s, i) => (
             <Reveal key={s.bn.title} delay={i * 50}>
-              <div className="rounded-3xl border border-slate-200 bg-white p-7 dark:border-white/10 dark:bg-navy-900">
-                <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900 dark:text-white">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-100 text-sm font-bold text-aqua-700 dark:bg-aqua-400/15 dark:text-aqua-300">
+              <div className="rounded-3xl border border-slate-200 bg-white p-7">
+                <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-aqua-100 text-sm font-bold text-aqua-700">
                     {i + 1}
                   </span>
                   {t(s.bn.title, s.en.title)}
                 </h2>
                 <div className="mt-4 space-y-3 pl-0 sm:pl-11">
                   {s.bn.body.map((p, pi) => (
-                    <p key={pi} className="text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+                    <p key={pi} className="text-base leading-relaxed text-navy-900/70">
                       {t(p, s.en.body[pi])}
                     </p>
                   ))}
                   {s.link && (
                     <p>
-                      <Link to={s.link.to} className="font-semibold text-aqua-600 underline hover:text-aqua-700 dark:text-aqua-300 dark:hover:text-aqua-200">
+                      <Link to={s.link.to} className="font-semibold text-aqua-600 underline hover:text-aqua-700:text-aqua-200">
                         {t(s.link.bn, s.link.en)}
                       </Link>
                     </p>
@@ -148,8 +143,8 @@ export default function Privacy() {
         </div>
 
         <Reveal delay={200}>
-          <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:bg-[#25D366]/15">
-            <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('প্রাইভেসি নিয়ে প্রশ্ন আছে?', 'Questions about privacy?')}</p>
+          <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center">
+            <p className="text-lg font-semibold text-navy-900">{t('প্রাইভেসি নিয়ে প্রশ্ন আছে?', 'Questions about privacy?')}</p>
             <a
               href={waLink(t('আমার প্রাইভেসি সম্পর্কে একটি প্রশ্ন আছে।', 'I have a question about privacy.'))}
               target="_blank"

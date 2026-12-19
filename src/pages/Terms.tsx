@@ -132,13 +132,8 @@ const SECTIONS: Section[] = [
 export default function Terms() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-slate-50 pb-20 pt-28 dark:bg-navy-950">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.15), transparent 70%)',
-        }}
-      />
+    <section className="relative overflow-hidden bg-slate-50 pb-20 pt-28">
+      <div aria-hidden="true" className="hero-pattern hero-pattern-diagonal" />
       <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
         <SectionHeading
           as="h1"
@@ -149,24 +144,24 @@ export default function Terms() {
         {/* One document panel with dividers (B111): Privacy uses separate
             numbered cards, Terms reads as a single document. */}
         <Reveal delay={100}>
-          <div className="mt-14 divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-navy-900">
+          <div className="mt-14 divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200 bg-white">
             {SECTIONS.map((s, i) => (
               <div key={s.bn.title} className="p-7 md:p-8">
-                <h2 className="flex items-baseline gap-3 text-xl font-bold text-navy-900 dark:text-white">
-                  <span className="font-inter shrink-0 text-sm font-bold text-aqua-600 dark:text-aqua-300">
+                <h2 className="flex items-baseline gap-3 text-xl font-bold text-navy-900">
+                  <span className="font-inter shrink-0 text-sm font-bold text-aqua-600">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   {t(s.bn.title, s.en.title)}
                 </h2>
                 <div className="mt-4 space-y-3 pl-0 sm:pl-11">
                   {s.bn.body.map((p, pi) => (
-                    <p key={pi} className="text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+                    <p key={pi} className="text-base leading-relaxed text-navy-900/70">
                       {t(p, s.en.body[pi])}
                     </p>
                   ))}
                   {s.link && (
                     <p>
-                      <Link to={s.link.to} className="font-semibold text-aqua-600 underline hover:text-aqua-700 dark:text-aqua-300 dark:hover:text-aqua-200">
+                      <Link to={s.link.to} className="font-semibold text-aqua-600 underline hover:text-aqua-700:text-aqua-200">
                         {t(s.link.bn, s.link.en)}
                       </Link>
                     </p>
@@ -177,10 +172,10 @@ export default function Terms() {
           </div>
         </Reveal>
 
-        <p className="mt-10 text-lg leading-relaxed text-navy-900/75 dark:text-slate-300">{t('আপনার তথ্য কীভাবে রাখা হয় তা জানতে প্রাইভেসি পলিসি পড়ুন। ওয়েবসাইট ব্যবহারে বাধা পেলে অ্যাক্সেসিবিলিটি বিবৃতিতে যোগাযোগের উপায় দেওয়া আছে।', 'To see how your information is kept, read the privacy policy. If anything on this website is hard to use, the accessibility statement explains how to tell us.')} <Link className="font-semibold text-aqua-600 underline hover:text-aqua-700 dark:text-aqua-300" to="/privacy">{t('প্রাইভেসি পলিসি', 'Privacy policy')}</Link> · <Link className="font-semibold text-aqua-600 underline hover:text-aqua-700 dark:text-aqua-300" to="/accessibility">{t('অ্যাক্সেসিবিলিটি বাধা জানান', 'How to report an accessibility barrier')}</Link></p>
+        <p className="mt-10 text-lg leading-relaxed text-navy-900/75">{t('আপনার তথ্য কীভাবে রাখা হয় তা জানতে প্রাইভেসি পলিসি পড়ুন। ওয়েবসাইট ব্যবহারে বাধা পেলে অ্যাক্সেসিবিলিটি বিবৃতিতে যোগাযোগের উপায় দেওয়া আছে।', 'To see how your information is kept, read the privacy policy. If anything on this website is hard to use, the accessibility statement explains how to tell us.')} <Link className="font-semibold text-aqua-600 underline hover:text-aqua-700" to="/privacy">{t('প্রাইভেসি পলিসি', 'Privacy policy')}</Link> · <Link className="font-semibold text-aqua-600 underline hover:text-aqua-700" to="/accessibility">{t('অ্যাক্সেসিবিলিটি বাধা জানান', 'How to report an accessibility barrier')}</Link></p>
         <Reveal delay={200}>
-          <div className="mt-12 rounded-3xl border border-aqua-200 bg-aqua-50 p-8 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
-            <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('শর্ত নিয়ে প্রশ্ন আছে?', 'Questions about the terms?')}</p>
+          <div className="mt-12 rounded-3xl border border-aqua-200 bg-aqua-50 p-8 text-center">
+            <p className="text-lg font-semibold text-navy-900">{t('শর্ত নিয়ে প্রশ্ন আছে?', 'Questions about the terms?')}</p>
             <a
               href={waLink(t('আমার শর্তাবলি সম্পর্কে একটি প্রশ্ন আছে।', 'I have a question about the terms.'))}
               target="_blank"

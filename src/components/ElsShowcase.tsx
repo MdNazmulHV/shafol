@@ -26,7 +26,7 @@ export default function ElsShowcase({
   const shownName = siteName ?? t('ইংলিশ ল্যাঙ্গুয়েজ সোসাইটি', 'English Language Society');
   return (
     <Reveal delay={100}>
-      <div className="overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-card dark:border-white/10 dark:bg-navy-900">
+      <div className="overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-card">
         <div className="grid items-center gap-8 p-6 md:p-8 lg:grid-cols-2">
           {/* Browser frame (shared component: whole frame links to the live site) */}
           <div>
@@ -49,21 +49,21 @@ export default function ElsShowcase({
                 />
               </picture>
             </BrowserMockup>
-            <p className="mt-3 text-center text-xs text-navy-900/70 dark:text-slate-400">
+            <p className="mt-3 text-center text-xs text-navy-900/70">
               {t('স্ক্রিনশট: ৭ ডিসেম্বর ২০২৬', 'Screenshot: 7 December 2026')}
             </p>
           </div>
 
           {/* Text */}
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold tracking-wide text-white dark:bg-aqua-400 dark:text-navy-950">
-              <span className="status-dot-open h-2 w-2 rounded-full bg-aqua-400 dark:bg-navy-950" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold tracking-wide text-white">
+              <span className="status-dot-open h-2 w-2 rounded-full bg-aqua-400" aria-hidden="true" />
               {t('কমিউনিটি প্রজেক্ট, আসল লাইভ সাইট, ডেমো নয়', 'COMMUNITY PROJECT, REAL LIVE SITE, NOT A DEMO')}
             </span>
-            <Heading className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
+            <Heading className="mt-4 text-2xl font-bold leading-snug text-navy-900 md:text-3xl">
               English Language Society of MBSTU
             </Heading>
-            <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+            <p className="mt-3 text-base leading-relaxed text-navy-900/70">
               {t('মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের ইংলিশ ক্লাবের ওয়েবসাইট। ফ্রি লেসন, ইভেন্ট আর কমিটি, সব এক জায়গায়।', 'The website of the English club of Mawlana Bhashani Science and Technology University. free lessons, events and committee, all in one place.')}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">

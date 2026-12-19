@@ -33,25 +33,25 @@ export default function MobileFirstCheck() {
   };
 
   return (
-    <section id="mobile-first-check" aria-label="Mobile first check, five minute self test" className="mt-10 rounded-3xl border border-aqua-200 bg-aqua-50 p-5 dark:border-white/10 dark:bg-navy-900 sm:p-7">
-      <h2 className="text-2xl font-bold dark:text-white">Mobile First Check: five minute self test</h2>
+    <section id="mobile-first-check" aria-label="Mobile first check, five minute self test" className="mt-10 rounded-3xl border border-aqua-200 bg-aqua-50 p-5 sm:p-7">
+      <h2 className="text-2xl font-bold">Mobile First Check: five minute self test</h2>
       <p className="mt-3 text-lg leading-relaxed">Open your site, or a demo, on your phone and answer yes or no for each check. No account, no form submission, and no data leaves your phone.</p>
       <p className="mt-4 text-base font-semibold" aria-live="polite">{answered === 0 ? 'Answer the 8 checks to see your score.' : `Score so far: ${score} of 8 (${answered} answered)`}</p>
-      <div className="mt-2 h-3 overflow-hidden rounded-full bg-white dark:bg-navy-950" aria-hidden="true"><div className="h-full rounded-full bg-[#00B4D8] transition-all duration-300" style={{ width: `${(answered / CHECKS.length) * 100}%` }} /></div>
+      <div className="mt-2 h-3 overflow-hidden rounded-full bg-white" aria-hidden="true"><div className="h-full rounded-full bg-[#00B4D8] transition-all duration-300" style={{ width: `${(answered / CHECKS.length) * 100}%` }} /></div>
       <div className="mt-5 grid gap-3 md:grid-cols-2">
         {CHECKS.map((check, i) => (
-          <div key={check.label} className="rounded-2xl bg-white p-4 dark:bg-navy-950">
+          <div key={check.label} className="rounded-2xl bg-white p-4">
             <p className="text-lg font-semibold leading-relaxed">{i + 1}. {check.label}</p>
             <div className="mt-3 flex gap-2">
-              <button type="button" aria-pressed={answers[i] === true} onClick={() => choose(i, true)} className={`min-h-[48px] flex-1 rounded-full px-5 py-2 font-semibold active:scale-[0.97] ${answers[i] === true ? 'bg-navy-900 text-white' : 'border border-aqua-300 bg-white text-navy-900 dark:bg-navy-900 dark:text-white'}`}>Yes</button>
-              <button type="button" aria-pressed={answers[i] === false} onClick={() => choose(i, false)} className={`min-h-[48px] flex-1 rounded-full px-5 py-2 font-semibold active:scale-[0.97] ${answers[i] === false ? 'bg-navy-900 text-white' : 'border border-aqua-300 bg-white text-navy-900 dark:bg-navy-900 dark:text-white'}`}>No</button>
+              <button type="button" aria-pressed={answers[i] === true} onClick={() => choose(i, true)} className={`min-h-[48px] flex-1 rounded-full px-5 py-2 font-semibold active:scale-[0.97] ${answers[i] === true ? 'bg-navy-900 text-white' : 'border border-aqua-300 bg-white text-navy-900'}`}>Yes</button>
+              <button type="button" aria-pressed={answers[i] === false} onClick={() => choose(i, false)} className={`min-h-[48px] flex-1 rounded-full px-5 py-2 font-semibold active:scale-[0.97] ${answers[i] === false ? 'bg-navy-900 text-white' : 'border border-aqua-300 bg-white text-navy-900'}`}>No</button>
             </div>
           </div>
         ))}
       </div>
       {complete && (
-        <div role="status" aria-live="polite" className="mt-5 rounded-2xl bg-white p-5 dark:bg-navy-950">
-          <h3 className="text-xl font-bold dark:text-white">Your result: {score} of 8</h3>
+        <div role="status" aria-live="polite" className="mt-5 rounded-2xl bg-white p-5">
+          <h3 className="text-xl font-bold">Your result: {score} of 8</h3>
           <p className="mt-2 text-lg leading-relaxed">{band}</p>
           {failed.length > 0 && (
             <ul className="mt-3 list-disc space-y-2 pl-6 text-lg leading-relaxed">
@@ -62,11 +62,11 @@ export default function MobileFirstCheck() {
       )}
       <div className="mt-5 flex flex-wrap gap-2">
         <a className="inline-flex min-h-[48px] items-center rounded-full bg-navy-900 px-5 py-2 font-semibold text-white active:scale-[0.97]" href={`https://wa.me/8801521749687?text=${encodeURIComponent(waText)}`} target="_blank" rel="noreferrer">WhatsApp my result to Shafol</a>
-        <Link className="inline-flex min-h-[48px] items-center rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97] dark:bg-navy-950 dark:text-white" to="/pricing">See packages</Link>
-        <button type="button" onClick={() => setAnswers(Array(CHECKS.length).fill(null))} className="min-h-[48px] rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97] dark:bg-navy-950 dark:text-white">Reset check</button>
+        <Link className="inline-flex min-h-[48px] items-center rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97]" to="/pricing">See packages</Link>
+        <button type="button" onClick={() => setAnswers(Array(CHECKS.length).fill(null))} className="min-h-[48px] rounded-full border border-aqua-300 bg-white px-5 py-2 font-semibold text-navy-900 active:scale-[0.97]">Reset check</button>
       </div>
       <noscript>
-        <div className="mt-5 rounded-2xl bg-white p-4 text-lg leading-relaxed dark:bg-navy-950">
+        <div className="mt-5 rounded-2xl bg-white p-4 text-lg leading-relaxed">
           <p>Without JavaScript, use the eight checks in Section 7 above as a plain list and write down every point that fails. That list is your repair list, in order.</p>
         </div>
       </noscript>

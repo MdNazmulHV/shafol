@@ -23,10 +23,10 @@ export function StudioStatus() {
 
   if (!now) {
     return (
-      <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#475D65] dark:text-slate-300">
+      <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#475D65]">
         <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-aqua-500" />
         <span>{t('টাঙ্গাইল', 'Tangail')}</span>
-        <span aria-hidden="true" className="text-navy-900/35 dark:text-white/35">|</span>
+        <span aria-hidden="true" className="text-navy-900/35">|</span>
         <span>{t(HOURS, HOURS_EN)}</span>
       </p>
     );
@@ -51,7 +51,7 @@ export function StudioStatus() {
 
   return (
     <p
-      className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#475D65] dark:text-slate-300"
+      className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#475D65]"
       aria-live="off"
     >
       <span
@@ -61,18 +61,18 @@ export function StudioStatus() {
       <span className="hidden sm:inline" suppressHydrationWarning>
         {t('টাঙ্গাইল', 'Tangail')} · {clock}
       </span>
-      <span aria-hidden="true" className="hidden text-navy-900/35 dark:text-white/35 sm:inline">
+      <span aria-hidden="true" className="hidden text-navy-900/35 sm:inline">
         |
       </span>
-      <span className={open ? 'text-aqua-700 dark:text-aqua-300' : undefined} suppressHydrationWarning>
+      <span className={open ? 'text-aqua-700' : undefined} suppressHydrationWarning>
         {open
           ? t('স্টুডিও এখন খোলা', 'Studio open now')
           : t('স্টুডিও এখন বন্ধ, সকাল ৯টায় খুলবে', 'Studio closed, opens at 9am')}
       </span>
-      <span aria-hidden="true" className="hidden text-navy-900/35 dark:text-white/35 sm:inline">
+      <span aria-hidden="true" className="hidden text-navy-900/35 sm:inline">
         |
       </span>
-      <span className="hidden text-navy-900/70 dark:text-slate-300 sm:inline">{t(HOURS, HOURS_EN)}</span>
+      <span className="hidden text-navy-900/70 sm:inline">{t(HOURS, HOURS_EN)}</span>
     </p>
   );
 }
@@ -260,7 +260,7 @@ export function BackToTop() {
       aria-label={t('উপরে ফিরে যান', 'Back to top')}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`back-to-top fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-navy-900 shadow-lift backdrop-blur-sm transition-[transform,opacity] duration-300 hover:bg-aqua-400 hover:text-navy-950 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 dark:border-white/15 dark:bg-navy-900/90 dark:text-white md:bottom-5 md:left-5 ${
+      className={`back-to-top fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-lift transition-[transform,opacity] duration-300 hover:bg-aqua-400 hover:text-navy-950 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 md:bottom-5 md:left-5 ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >

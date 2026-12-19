@@ -10,7 +10,7 @@
 // The two viewport-based caps in WhatsAppFloat (popup width, message width)
 // are not layout containers and stay as they are.
 export default {
-  darkMode: 'class',
+  darkMode: false, // light only
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {

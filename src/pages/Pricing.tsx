@@ -107,9 +107,9 @@ const TABLE_ROWS: { label: LangText; values: (LangText | boolean)[] }[] = [
 
 function Cell({ v }: { v: LangText | boolean }) {
   const { t } = useLanguage();
-  if (v === true) return <span className="inline-flex items-center justify-center gap-1.5 font-semibold text-aqua-700 dark:text-aqua-300"><Check size={18} aria-hidden="true" />{t('আছে', 'Included')}</span>;
-  if (v === false) return <span className="inline-flex items-center justify-center gap-1.5 font-medium text-navy-900/60 dark:text-slate-400"><X size={16} aria-hidden="true" />{t('নেই', 'Not included')}</span>;
-  return <span className="text-base text-navy-900/80 dark:text-slate-200">{t(v.bn, v.en)}</span>;
+  if (v === true) return <span className="inline-flex items-center justify-center gap-1.5 font-semibold text-aqua-700"><Check size={18} aria-hidden="true" />{t('আছে', 'Included')}</span>;
+  if (v === false) return <span className="inline-flex items-center justify-center gap-1.5 font-medium text-navy-900/60"><X size={16} aria-hidden="true" />{t('নেই', 'Not included')}</span>;
+  return <span className="text-base text-navy-900/80">{t(v.bn, v.en)}</span>;
 }
 
 export default function Pricing() {
@@ -117,12 +117,7 @@ export default function Pricing() {
   return (
     <>
       <section className="relative overflow-hidden pb-20 pt-28">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,180,216,0.18), transparent 70%)',
-          }}
-        />
+        <div aria-hidden="true" className="hero-pattern hero-pattern-band" />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
@@ -137,8 +132,8 @@ export default function Pricing() {
                   <div
                     className={`relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:border-aqua-400/60 ${
                       p.featured
-                        ? 'border-aqua-400 bg-aqua-50 shadow-lift ring-2 ring-aqua-400/60 dark:border-aqua-400/40 dark:bg-aqua-400/10 lg:-translate-y-2'
-                        : 'border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900'
+                        ? 'border-aqua-400 bg-aqua-50 shadow-lift ring-2 ring-aqua-400/60 lg:-translate-y-2'
+                        : 'border-slate-200 bg-white'
                     }`}
                   >
                     {p.featured && (
@@ -146,14 +141,14 @@ export default function Pricing() {
                         {t('বেশিরভাগ প্রজেক্টের জন্য', 'For most projects')}
                       </span>
                     )}
-                    <h2 className="text-2xl font-bold dark:text-white">{t(p.bn.name, p.en.name)}</h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70 dark:text-slate-400">{t(p.bn.tagline, p.en.tagline)}</p>
-                    <p className="mt-6 text-5xl font-bold text-aqua-700 dark:text-aqua-300">{price(p.price)}</p>
-                    <p className="mt-1 text-sm text-navy-900/70 dark:text-slate-400">{t('এই প্যাকেজের নির্দিষ্ট দাম, পরিধি লিখিতভাবে ঠিক করা হয়', 'Exact package price, scope agreed in writing')}</p>
+                    <h2 className="text-2xl font-bold">{t(p.bn.name, p.en.name)}</h2>
+                    <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70">{t(p.bn.tagline, p.en.tagline)}</p>
+                    <p className="mt-6 text-5xl font-bold text-aqua-700">{price(p.price)}</p>
+                    <p className="mt-1 text-sm text-navy-900/70">{t('এই প্যাকেজের নির্দিষ্ট দাম, পরিধি লিখিতভাবে ঠিক করা হয়', 'Exact package price, scope agreed in writing')}</p>
                     <ul className="mt-7 flex-1 space-y-3">
                       {p.bn.features.map((f, fi) => (
-                        <li key={f} className="flex items-start gap-2.5 text-base text-navy-900/75 dark:text-slate-300">
-                          {f.includes('ডোমেইন') ? <X size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-navy-900/50 dark:text-slate-400" /> : <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-aqua-600 dark:text-aqua-300" />}
+                        <li key={f} className="flex items-start gap-2.5 text-base text-navy-900/75">
+                          {f.includes('ডোমেইন') ? <X size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-navy-900/50" /> : <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-aqua-600" />}
                           {t(f, p.en.features[fi])}
                         </li>
                       ))}
@@ -176,9 +171,9 @@ export default function Pricing() {
           </div>
 
           <Reveal delay={200}>
-            <div className="mt-10 flex items-center justify-center gap-3 rounded-2xl border border-aqua-300/50 bg-aqua-50 dark:border-aqua-400/30 dark:bg-aqua-400/10 px-6 py-5 text-center">
-              <ShieldCheck size={24} className="shrink-0 text-aqua-600 dark:text-aqua-300" />
-              <p className="text-lg font-semibold text-navy-900/85 dark:text-slate-200">
+            <div className="mt-10 flex items-center justify-center gap-3 rounded-2xl border border-aqua-300/50 bg-aqua-50 px-6 py-5 text-center">
+              <ShieldCheck size={24} className="shrink-0 text-aqua-600" />
+              <p className="text-lg font-semibold text-navy-900/85">
                 {t('ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে। সেটআপে আমরা সাহায্য করব, কোনো লুকানো খরচ নেই।', 'Domain and hosting are not included in the package price. You pay for them separately, in your own name. We help with setup, with no hidden cost.')}
               </p>
             </div>
@@ -186,7 +181,23 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-16"><div className="mx-auto max-w-5xl px-5 lg:px-8"><h2 className="text-3xl font-bold dark:text-white">{t('কাজের ধাপ','How Shafol builds your website')}</h2><p className="mt-4 text-lg text-navy-900/75 dark:text-slate-300">Shafol portfolio, professional, business, and landing page website design in Tangail, Bangladesh follows a clear process for Bangladesh and international online clients, with package scope, content needs, preview review, domain connection, and handover confirmed in writing before launch.</p><ol className="mt-8 list-decimal space-y-3 pl-6 text-lg text-navy-900/80 dark:text-slate-200"><li>Package, scope, agreement, and 50% deposit confirmation via WhatsApp or enquiry</li><li>Content and asset collection</li><li>Design, build, and prerendered SEO setup</li><li>Preview review</li><li>Domain connection and handover</li></ol></div></section>{/* Comparison table */}
+      <section className="py-16 md:py-20"><div className="mx-auto max-w-6xl px-5 lg:px-8">
+        <h2 className="text-center text-3xl font-bold text-navy-900">{t('কাজের ধাপ','How Shafol builds your website')}</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-navy-900/65">{t('পোর্টফোলিও, প্রফেশনাল, ব্যবসা বা ল্যান্ডিং পেজ, ধাপ একই। সব লিখিতভাবে ঠিক করে তবেই শুরু।','Portfolio, professional, business or landing page, the steps stay the same. Everything is agreed in writing first.')}</p>
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            t('প্যাকেজ, পরিধি, সমঝোতা, ৫০% অগ্রিম','Package, scope, agreement, 50% deposit'),
+            t('লেখা ও ছবি সংগ্রহ','Content and photos collected'),
+            t('ডিজাইন, বিল্ড, SEO সেটআপ','Design, build, SEO setup'),
+            t('প্রিভিউ দেখে মতামত','Preview review'),
+            t('ডোমেইন সংযোগ ও হস্তান্তর','Domain connection and handover'),
+          ].map((step,i)=>(
+            <li key={step} className="card-hover rounded-3xl border border-slate-200 bg-white p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-aqua-50 text-lg font-bold text-aqua-700">{i+1}</span>
+              <p className="mt-4 font-semibold leading-relaxed text-navy-900">{step}</p>
+            </li>))}
+        </ol>
+      </div></section>{/* Comparison table */}
       <section className="py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <SectionHeading
@@ -194,28 +205,28 @@ export default function Pricing() {
           />
           <Reveal delay={150}>
             <div className="relative mt-12">
-              <div className="hidden overflow-x-auto rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900 md:block">
+              <div className="hidden overflow-x-auto rounded-3xl border border-slate-200 bg-white md:block">
               <table className="w-full min-w-[560px] text-center">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-white/10">
-                    <th scope="col" className="sticky left-0 bg-white p-4 text-left text-base font-semibold text-navy-900/70 dark:bg-navy-900 dark:text-slate-400">{t('সুবিধা', 'Feature')}</th>
+                  <tr className="border-b border-slate-200">
+                    <th scope="col" className="sticky left-0 bg-white p-4 text-left text-base font-semibold text-navy-900/70">{t('সুবিধা', 'Feature')}</th>
                     {PACKAGES.map((p) => (
                       <th scope="col"
                         key={p.bn.name}
-                        className={`p-4 text-base font-bold ${p.featured ? 'bg-aqua-50 text-aqua-700 underline decoration-2 underline-offset-4 dark:bg-aqua-400/10 dark:text-aqua-300' : 'text-navy-900/80 dark:text-slate-200'}`}
+                        className={`p-4 text-base font-bold ${p.featured ? 'bg-aqua-50 text-aqua-700 underline decoration-2 underline-offset-4' : 'text-navy-900/80'}`}
                       >
                         {t(p.bn.name, p.en.name)}
-                        <p className="mt-1 text-sm font-semibold text-navy-900/70 dark:text-slate-400">{price(p.price)}</p>
+                        <p className="mt-1 text-sm font-semibold text-navy-900/70">{price(p.price)}</p>
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {TABLE_ROWS.map((row, ri) => (
-                    <tr key={row.label.bn} className={ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}>
-                      <th scope="row" className={`sticky left-0 p-4 text-left text-base text-navy-900/70 dark:text-slate-300 ${ri % 2 === 0 ? 'bg-white dark:bg-navy-900' : 'bg-slate-50 dark:bg-navy-950'}`}>{t(row.label.bn, row.label.en)}</th>
+                    <tr key={row.label.bn} className={ri % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
+                      <th scope="row" className={`sticky left-0 p-4 text-left text-base text-navy-900/70 ${ri % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}>{t(row.label.bn, row.label.en)}</th>
                       {row.values.map((v, vi) => (
-                        <td key={vi} className={`p-4 ${PACKAGES[vi].featured ? 'bg-aqua-50 dark:bg-aqua-400/10' : ''}`}>
+                        <td key={vi} className={`p-4 ${PACKAGES[vi].featured ? 'bg-aqua-50' : ''}`}>
                           <Cell v={v} />
                         </td>
                       ))}
@@ -231,18 +242,18 @@ export default function Pricing() {
                     key={p.bn.name}
                     className={`card-hover rounded-3xl border p-5 ${
                       p.featured
-                        ? 'border-aqua-300 bg-aqua-50/60 dark:border-aqua-400/40 dark:bg-aqua-400/10'
-                        : 'border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900'
+                        ? 'border-aqua-300 bg-aqua-50/60'
+                        : 'border-slate-200 bg-white'
                     }`}
                   >
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-lg font-bold text-navy-900 dark:text-white">{t(p.bn.name, p.en.name)}</h3>
-                      <p className="shrink-0 text-lg font-bold text-aqua-700 dark:text-aqua-300">{price(p.price)}</p>
+                      <h3 className="text-lg font-bold text-navy-900">{t(p.bn.name, p.en.name)}</h3>
+                      <p className="shrink-0 text-lg font-bold text-aqua-700">{price(p.price)}</p>
                     </div>
-                    <ul className="mt-3 divide-y divide-slate-100 dark:divide-white/10">
+                    <ul className="mt-3 divide-y divide-slate-100">
                       {TABLE_ROWS.map((row) => (
                         <li key={row.label.bn} className="flex items-center justify-between gap-4 py-3">
-                          <span className="text-base text-navy-900/70 dark:text-slate-300">{t(row.label.bn, row.label.en)}</span>
+                          <span className="text-base text-navy-900/70">{t(row.label.bn, row.label.en)}</span>
                           <span className="shrink-0">
                             <Cell v={row.values[pi]} />
                           </span>
@@ -262,10 +273,10 @@ export default function Pricing() {
                 { icon: ShieldCheck, bn: { title: 'ডোমেইন ও হোস্টিং', desc: 'ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে। সেটআপে আমরা সাহায্য করব।' }, en: { title: 'Domain and hosting', desc: 'Domain and hosting are not included in the package price. You pay for them separately, in your own name. We help with setup.' } },
                 { icon: RefreshCw, bn: { title: 'আপডেট ও রক্ষণাবেক্ষণ', desc: 'ওয়েবসাইট চালু হওয়ার পর আপডেট ও রক্ষণাবেক্ষণ প্রয়োজন অনুযায়ী আলোচনা করে ঠিক করা যায়।' }, en: { title: 'Updates and maintenance', desc: 'After launch, updates and maintenance can be arranged by agreement, based on your requirements.' } },
               ].map((c) => (
-                <div key={c.bn.title} className="card-hover rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
-                  <c.icon size={28} className="text-aqua-600 dark:text-aqua-300" />
-                  <h3 className="mt-3 text-lg font-bold dark:text-white">{t(c.bn.title, c.en.title)}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">{t(c.bn.desc, c.en.desc)}</p>
+                <div key={c.bn.title} className="card-hover rounded-3xl border border-slate-200 bg-white p-6">
+                  <c.icon size={28} className="text-aqua-600" />
+                  <h3 className="mt-3 text-lg font-bold">{t(c.bn.title, c.en.title)}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-navy-900/70">{t(c.bn.desc, c.en.desc)}</p>
                 </div>
               ))}
             </div>
@@ -273,7 +284,28 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="py-14"><div className="mx-auto max-w-4xl px-5"><h2 className="text-3xl font-bold dark:text-white">Revision and delivery policy</h2><p className="mt-4 text-lg">Essential 3,999 BDT includes 2 revision rounds, extra round 500 BDT. Professional 6,999 BDT includes 3 rounds, extra 750 BDT. Custom 14,999 BDT includes 5 rounds, extra 1,000 BDT. One round is consolidated feedback within scope. Bug fixes free 14 days after launch.</p><p className="mt-4 text-lg">Payment: 50% before work starts, 50% after work is complete. Initial draft within 7 days after deal, content and advance final. Emergency draft 3 days with written confirmation. Customer referral gives 10 percent discount coupon. Shafol serves worldwide online every day 9 AM-5 PM.</p><p className="mt-4 text-lg">Prefer to skip the form? You can <Link className="text-aqua-700 underline dark:text-aqua-300" to="/whatsapp-order">order your package on WhatsApp</Link> with the message already filled in. Before ordering, please read our <Link className="text-aqua-700 underline dark:text-aqua-300" to="/terms">terms and conditions</Link> and <Link className="text-aqua-700 underline dark:text-aqua-300" to="/privacy">privacy policy</Link>.</p></div></section><BigCTA
+      <section className="py-14 md:py-16"><div className="mx-auto max-w-6xl px-5 lg:px-8">
+        <h2 className="text-center text-3xl font-bold text-navy-900">{t('রিভিশন ও ডেলিভারি','Revision and delivery policy')}</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {[
+            {n:'Essential',p:'Tk 3,999',d:t('২ রাউন্ড রিভিশন, বাড়তি রাউন্ড ৫০০ টাকা','2 revision rounds, extra round Tk 500')},
+            {n:'Professional',p:'Tk 6,999',d:t('৩ রাউন্ড রিভিশন, বাড়তি রাউন্ড ৭৫০ টাকা','3 revision rounds, extra round Tk 750')},
+            {n:'Custom',p:'Tk 14,999',d:t('৫ রাউন্ড রিভিশন, বাড়তি রাউন্ড ১,০০০ টাকা','5 revision rounds, extra round Tk 1,000')},
+          ].map(x=>(
+            <div key={x.n} className="card-hover rounded-3xl border border-slate-200 bg-white p-6 text-center">
+              <p className="font-bold text-navy-900">{x.n}</p><p className="mt-1 text-2xl font-bold text-aqua-700">{x.p}</p><p className="mt-2 text-navy-900/65">{x.d}</p>
+            </div>))}
+        </div>
+        <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2 text-sm font-medium text-navy-900/80">
+          {[t('লঞ্চের পর ১৪ দিন ফ্রি বাগ ফিক্স','Free bug fixes 14 days after launch'),t('৫০% আগে, ৫০% কাজ শেষে','50% before, 50% after completion'),t('ড্রাফট ৭ দিনে, জরুরি হলে ৩ দিনে','Draft in 7 days, 3 days if urgent'),t('রেফারেলে ১০% ছাড়','10% referral discount'),t('প্রতিদিন ৯টা-৫টা, অনলাইনে সারা বিশ্বে','Every day 9 AM-5 PM, online worldwide')].map(c=>(
+            <li key={c} className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-3.5 py-2">{c}</li>))}
+        </ul>
+        <p className="mt-6 text-center text-navy-900/65">
+          <Link className="font-semibold text-aqua-700 underline" to="/whatsapp-order">{t('WhatsApp-এ অর্ডার করুন','Order on WhatsApp')}</Link>
+          {' · '}<Link className="font-semibold text-aqua-700 underline" to="/terms">{t('শর্তাবলি','Terms')}</Link>
+          {' · '}<Link className="font-semibold text-aqua-700 underline" to="/privacy">{t('গোপনীয়তা','Privacy')}</Link>
+        </p>
+      </div></section><BigCTA
         title={t('কোন প্যাকেজ আপনার জন্য ঠিক আছে বুঝতে পারছেন না?', 'Not sure which package is right for you?')}
         subtitle={t('আপনার প্রজেক্টের কথা WhatsApp-এ বলুন, আমরা দেখে বলব কোনটা আপনার জন্য সবচেয়ে ভালো।', 'Tell us about your project on WhatsApp and we will tell you which package suits you best.')}
       />

@@ -40,7 +40,7 @@ export default function BuilderVsDesigner(){
   </div>
 
   <div className="rounded-3xl border border-[#00B4D8] p-5 sm:p-7">
-   <h2 className="text-2xl font-bold dark:text-white">First year cost estimator</h2>
+   <h2 className="text-2xl font-bold">First year cost estimator</h2>
    <p className="mt-2 text-lg">Move the sliders with your own builder quote. Shafol package prices are fixed below.</p>
    {([['Builder monthly fee (BDT)',monthly,setMonthly,0,5000,100],['Domain per year (BDT)',domain,setDomain,0,5000,100],['Hosting per year, designer site (BDT)',hosting,setHosting,0,10000,250]] as const).map(([label,val,set,min,max,step])=>
     <label key={label} className="mt-5 block text-lg font-bold">{label}: {val.toLocaleString()} BDT
@@ -55,7 +55,7 @@ export default function BuilderVsDesigner(){
   </div>
 
   <div>
-   <h2 className="text-2xl font-bold dark:text-white">Comparison table</h2>
+   <h2 className="text-2xl font-bold">Comparison table</h2>
    <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Comparison view">
     {(['table','builder','designer'] as const).map(v=><button key={v} type="button" aria-pressed={view===v} onClick={()=>setView(v)} className={btn(view===v)}>{v==='table'?'Side by side':v==='builder'?'Builder only':'Designer only'}</button>)}
    </div>

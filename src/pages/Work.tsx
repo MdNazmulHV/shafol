@@ -25,7 +25,7 @@ export default function Work() {
 
   return (
     <>
-      <section className="bg-white pb-20 pt-28 dark:bg-navy-950">
+      <section className="bg-white pb-20 pt-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             as="h1"
@@ -36,23 +36,23 @@ export default function Work() {
             )}
           />
 
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-navy-900/70 dark:text-slate-400">
-            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2 dark:border-white/15 dark:bg-navy-900">
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-navy-900/70">
+            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2">
               {t('২টি কমিউনিটি প্রজেক্ট', '2 community projects')}
             </li>
-            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2 dark:border-white/15 dark:bg-navy-900">
+            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2">
               {t('২৭টি লেবেল করা ডেমো', '27 labelled demos')}
             </li>
-            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2 dark:border-white/15 dark:bg-navy-900">
+            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2">
               {t('বাণিজ্যিক প্রজেক্ট: এখনো নেই', 'Commercial projects: none yet')}
             </li>
           </ul>
 
           {/* 1. Community projects */}
-          <h2 className="mt-14 text-center text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900 dark:text-white">
+          <h2 className="mt-14 text-center text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900">
             {t('কমিউনিটি প্রজেক্ট', 'Community projects')}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+          <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-navy-900/70">
             {t(
               'আসল কমিউনিটির জন্য বানানো কাজ। প্রতিটি কার্ডে লেখা আছে সাইটটি আসল লাইভ, নাকি ডেমো হিসেবে চিহ্নিত।',
               'Work built for real communities. Each card says whether the site is real and live, or labelled as a demo.',
@@ -65,7 +65,7 @@ export default function Work() {
 
           {crc && (
             <Reveal delay={80}>
-              <article className="work-card card-hover mt-8 overflow-hidden rounded-[30px] border border-[#D7E6EC] bg-white shadow-card dark:border-white/10 dark:bg-navy-900">
+              <article className="work-card card-hover mt-8 overflow-hidden rounded-[30px] border border-[#D7E6EC] bg-white shadow-card">
                 <div className="grid items-center gap-8 p-6 md:p-8 lg:grid-cols-2">
                   <BrowserMockup
                     url="come-for-road-child-mbstu demo"
@@ -81,15 +81,15 @@ export default function Work() {
                         fake or borrowed image. */}
                     <div
                       aria-hidden="true"
-                      className="flex h-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#EAF7F7] via-white to-[#E5EFF1] p-8 text-center dark:from-navy-900 dark:via-navy-900 dark:to-navy-950"
+                      className="flex h-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#EAF7F7] via-white to-[#E5EFF1] p-8 text-center"
                     >
                       <span className="rounded-full bg-navy-900 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
                         {t('ডেমো হিসেবে চিহ্নিত', 'DEMO-LABELLED')}
                       </span>
-                      <span className="text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
+                      <span className="text-2xl font-bold leading-snug text-navy-900 md:text-3xl">
                         Come For Road Child MBSTU
                       </span>
-                      <span className="text-sm font-semibold text-aqua-700 dark:text-aqua-300">
+                      <span className="text-sm font-semibold text-aqua-700">
                         {t('কমিউনিটি প্রজেক্ট', 'Community project')}
                       </span>
                     </div>
@@ -97,17 +97,17 @@ export default function Work() {
 
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-aqua-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-aqua-700 dark:text-aqua-300">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-aqua-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-aqua-700">
                         {t('কমিউনিটি প্রজেক্ট', 'COMMUNITY PROJECT')}
                       </span>
                       <span className="rounded-full bg-navy-900 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
                         {t('ডেমো হিসেবে চিহ্নিত সাইট', 'DEMO-LABELLED SITE')}
                       </span>
                     </div>
-                    <h3 className="mt-4 text-2xl font-bold leading-snug text-navy-900 dark:text-white md:text-3xl">
+                    <h3 className="mt-4 text-2xl font-bold leading-snug text-navy-900 md:text-3xl">
                       Come For Road Child MBSTU
                     </h3>
-                    <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+                    <p className="mt-3 text-base leading-relaxed text-navy-900/70">
                       {t(
                         'MBSTU-এর একটি কমিউনিটি সংগঠনের জন্য বানানো প্রজেক্ট। লিংকের সাইটটি ডেমো হিসেবে চিহ্নিত, তাই এটিকে সংগঠনের অফিসিয়াল লাইভ ওয়েবসাইট হিসেবে দেখানো হচ্ছে না।',
                         'A project built for a community organisation at MBSTU. The linked site is labelled as a demo, so it is not presented as the official live website of the organisation.',
@@ -133,10 +133,10 @@ export default function Work() {
           )}
 
           {/* 2. Demo projects */}
-          <h2 className="mt-16 text-center text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900 dark:text-white">
+          <h2 className="mt-16 text-center text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900">
             {t('ডেমো প্রজেক্ট: ২৭টি লেবেল করা ডেমো', 'Demo projects: 27 labelled demos')}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+          <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-navy-900/70">
             {t(
               'প্রতিটি ডেমোতে DEMO লেবেল আছে। এগুলো আমাদের ডিজাইন আর কাজের নমুনা, কোনো ব্যবসার অফিসিয়াল সাইট বা ক্লায়েন্টের কাজ নয়।',
               'Every demo carries a DEMO label. These are samples of our design and build, not the official site of a business and not client work.',
@@ -147,7 +147,7 @@ export default function Work() {
               <a
                 key={d.name}
                 href={`#demo-${d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                className="inline-flex min-h-[44px] items-center rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2 text-sm font-semibold text-navy-900 transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:border-aqua-400 hover:text-aqua-700 focus-visible:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/15 dark:bg-navy-900 dark:text-white"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2 text-sm font-semibold text-navy-900 transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:border-aqua-400 hover:text-aqua-700 focus-visible:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 {d.name} {t('ডেমো', 'demo')}
               </a>
@@ -156,7 +156,7 @@ export default function Work() {
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {DEMOS.map((d, i) => (
               <Reveal key={d.name} delay={(i % 3) * 60}>
-                <article id={`demo-${d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="work-card card-hover h-full scroll-mt-28 overflow-hidden rounded-[30px] border border-[#D7E6EC] bg-white shadow-card dark:border-white/10 dark:bg-navy-900">
+                <article id={`demo-${d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="work-card card-hover h-full scroll-mt-28 overflow-hidden rounded-[30px] border border-[#D7E6EC] bg-white shadow-card">
                   <BrowserMockup
                     url={d.url}
                     href={d.url}
@@ -175,19 +175,19 @@ export default function Work() {
                   </BrowserMockup>
                   <div className="p-6">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-xl font-bold leading-snug text-navy-900 dark:text-white">{d.name}</h3>
+                      <h3 className="text-xl font-bold leading-snug text-navy-900">{d.name}</h3>
                       <span className="rounded-full bg-navy-900 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
                         {t('ডেমো', 'DEMO')}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm font-semibold text-navy-900/60 dark:text-slate-400">
+                    <p className="mt-1 text-sm font-semibold text-navy-900/60">
                       {t(d.typeBn, d.typeEn)}
                     </p>
-                    <p className="mt-3 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+                    <p className="mt-3 text-base leading-relaxed text-navy-900/70">
                       {t(d.noteBn ?? 'এই ব্যবসার জন্য বানানো ডেমো ওয়েবসাইট।', d.noteEn ?? 'Demo website built for this business.')}
                     </p>
                     {d.phone && d.tel && (
-                      <p className="mt-3 text-sm font-semibold text-navy-900 dark:text-white">
+                      <p className="mt-3 text-sm font-semibold text-navy-900">
                         <a href={`tel:${d.tel}`}>{d.phone}</a>
                       </p>
                     )}
@@ -208,15 +208,15 @@ export default function Work() {
           </div>
 
           {/* 3. Commercial projects */}
-          <h2 className="mt-16 text-center text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900 dark:text-white">
+          <h2 className="mt-16 text-center text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900">
             {t('বাণিজ্যিক প্রজেক্ট', 'Commercial projects')}
           </h2>
           <Reveal delay={60}>
-            <div className="mx-auto mt-8 max-w-3xl rounded-[30px] border border-[#D7E6EC] bg-[#F7FAFC] p-6 text-center shadow-card dark:border-white/10 dark:bg-navy-900 md:p-10">
-              <p className="text-xl font-bold leading-snug text-navy-900 dark:text-white">
+            <div className="mx-auto mt-8 max-w-3xl rounded-[30px] border border-[#D7E6EC] bg-[#F7FAFC] p-6 text-center shadow-card md:p-10">
+              <p className="text-xl font-bold leading-snug text-navy-900">
                 {t('এই জায়গাটি আমাদের প্রথম বাণিজ্যিক লঞ্চের জন্য রাখা।', 'This space is reserved for our first commercial launch.')}
               </p>
-              <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
+              <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-navy-900/70">
                 {t(
                   'এখনো কোনো বাণিজ্যিক ক্লায়েন্টের প্রজেক্ট তালিকায় নেই। কোনো পেইড ক্লায়েন্টের সাইট লাইভ হলে এবং ক্লায়েন্ট দেখাতে রাজি হলে, আসল নাম আর লাইভ লিংকসহ এখানেই আসবে। ততদিন উপরের কমিউনিটি আর ডেমো কাজ ঠিক যেমন, তেমনই লেবেল করা থাকবে।',
                   'No commercial client project is listed yet. When a paid client site goes live and the client agrees to be shown, it will appear here with its real name and live link. Until then, the community and demo work above stays labelled for exactly what it is.',
@@ -224,7 +224,7 @@ export default function Work() {
               </p>
               <Link
                 to="/pricing"
-                className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-aqua-300 bg-white px-6 py-3 font-bold text-navy-900 transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:border-aqua-400 hover:text-aqua-700 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/20 dark:bg-navy-950 dark:text-white"
+                className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-aqua-300 bg-white px-6 py-3 font-bold text-navy-900 transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:border-aqua-400 hover:text-aqua-700 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 {t('প্যাকেজ দেখুন', 'View packages')}
                 <ArrowUpRight size={18} aria-hidden="true" />

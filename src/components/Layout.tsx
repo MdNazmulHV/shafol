@@ -21,7 +21,7 @@ export default function Layout() {
   const choose=(val:string)=>{if(val==='granted')loadClarity();try{localStorage.setItem('shafol-consent',val)}catch{};setConsent(val);const w=window as any;w.dataLayer=w.dataLayer||[];w.dataLayer.push({event:'consent_update',consent:val});};
   const crumbs=pathname.split('/').filter(Boolean);
   return (
-    <div className="relative min-h-screen bg-white transition-colors dark:bg-navy-950">
+    <div className="relative min-h-screen bg-white transition-colors">
       <ScrollProgress />
       <a
         href="#main-content"
@@ -40,7 +40,7 @@ export default function Layout() {
       </main>
       <Footer />
       <WhatsAppFloat />
-      <div aria-hidden={barHidden} className={`fixed inset-x-0 bottom-0 z-50 grid min-h-[52px] grid-cols-2 gap-2 bg-white p-2 pb-[env(safe-area-inset-bottom)] shadow-lg transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden dark:bg-navy-900 ${barHidden?'translate-y-full pointer-events-none':'translate-y-0'}`}><a tabIndex={barHidden?-1:undefined} className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#25D366] font-bold text-navy-950" href="https://wa.me/8801521749687?text=Hi%20Shafol%2C%20I%20want%20a%20website." target="_blank" rel="noopener noreferrer">WhatsApp Chat</a><Link tabIndex={barHidden?-1:undefined} className="flex min-h-[48px] items-center justify-center rounded-xl bg-navy-900 font-bold text-white" to="/pricing">View Packages</Link></div>
+      <div aria-hidden={barHidden} className={`fixed inset-x-0 bottom-0 z-50 grid min-h-[52px] grid-cols-2 gap-2 bg-white p-2 pb-[env(safe-area-inset-bottom)] shadow-lg transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden ${barHidden?'translate-y-full pointer-events-none':'translate-y-0'}`}><a tabIndex={barHidden?-1:undefined} className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#25D366] font-bold text-navy-950" href="https://wa.me/8801521749687?text=Hi%20Shafol%2C%20I%20want%20a%20website." target="_blank" rel="noopener noreferrer">WhatsApp Chat</a><Link tabIndex={barHidden?-1:undefined} className="flex min-h-[48px] items-center justify-center rounded-xl bg-navy-900 font-bold text-white" to="/pricing">View Packages</Link></div>
       {!consent&&<div role="dialog" aria-label="Cookie consent" className="fixed bottom-20 left-4 right-4 z-[60] rounded-2xl bg-navy-950 p-5 text-white shadow-xl md:left-auto md:max-w-md"><p>Shafol uses Google Analytics and Microsoft Clarity to understand visits. Accept or reject analytics cookies.</p><div className="mt-4 flex gap-2"><button className="min-h-[48px] flex-1 rounded-xl bg-aqua-600 font-bold" onClick={()=>choose('granted')}>Accept</button><button className="min-h-[48px] flex-1 rounded-xl bg-white font-bold text-navy-950" onClick={()=>choose('denied')}>Reject</button></div></div>}
       <BackToTop />
     </div>
