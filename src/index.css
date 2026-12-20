@@ -507,3 +507,47 @@ html{scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
   .hero-mesh,.marquee-track{animation:none!important}
   .card-hover:active{transform:none}
 }
+
+/* Visual restore 2026-12-20: saturated colour fields, layered depth,
+   big type. Light base stays; aqua and navy carry whole stages so the
+   decluttered layout reads bold instead of pale. Transform and
+   opacity motion only, reduced motion stops it. */
+.field-aqua{background:linear-gradient(135deg,#00B4D8 0%,#0096C7 55%,#0077B6 100%)}
+.field-navy{background:radial-gradient(ellipse 60% 80% at 85% 0%,rgba(0,180,216,.35),transparent 60%),radial-gradient(ellipse 45% 60% at 0% 100%,rgba(0,119,182,.30),transparent 65%),#0A192F}
+.field-mesh{background:radial-gradient(ellipse 55% 50% at 90% 0%,rgba(0,180,216,.34),transparent 65%),radial-gradient(ellipse 45% 45% at 0% 30%,rgba(0,119,182,.20),transparent 65%),linear-gradient(180deg,#EAF7FB 0%,#F7FAFC 78%)}
+.ghost-word{position:absolute;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(0,119,182,.16);pointer-events:none;user-select:none;white-space:nowrap}
+.disc-aqua{background:linear-gradient(140deg,#48CAE4,#00B4D8 45%,#0077B6);box-shadow:0 30px 70px rgba(0,119,182,.35)}
+.frame-lift{box-shadow:0 2px 6px rgba(10,25,47,.08),0 32px 64px rgba(0,119,182,.22)}
+.card-deep{box-shadow:0 2px 6px rgba(10,25,47,.06),0 20px 44px rgba(10,25,47,.10)}
+.card-deep:hover{box-shadow:0 4px 10px rgba(10,25,47,.08),0 28px 56px rgba(0,119,182,.20)}
+.shot-rich img{filter:saturate(1.12) contrast(1.03)}
+@keyframes ticker-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-track{animation:ticker-left 30s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes float-slow{0%,100%{transform:translateY(0) rotate(var(--tilt,0deg))}50%{transform:translateY(-8px) rotate(var(--tilt,0deg))}}
+.float-slow{animation:float-slow 7s ease-in-out infinite}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;background:#0A192F;color:#fff;padding:.4rem .9rem;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.title-accent{position:relative}
+.title-accent::after{content:"";position:absolute;left:0;bottom:-14px;height:6px;width:72px;border-radius:9999px;background:linear-gradient(90deg,#00B4D8,#0077B6)}
+/* Inner heroes: same geometry, stronger presence. */
+.hero-pattern-dots{background-image:radial-gradient(circle,rgba(0,119,182,.30) 1.8px,transparent 1.9px)}
+.hero-pattern-grid{background-image:linear-gradient(rgba(0,119,182,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,119,182,.16) 1px,transparent 1px)}
+.hero-pattern-diagonal{background-image:repeating-linear-gradient(135deg,rgba(0,180,216,.20) 0 3px,transparent 3px 24px)}
+.hero-pattern-rings{background-image:repeating-radial-gradient(circle at 88% -10%,rgba(0,119,182,.24) 0 2px,transparent 2px 36px)}
+.hero-pattern-arc{background-image:radial-gradient(ellipse 90% 60% at 50% 118%,rgba(0,180,216,.38),transparent 72%)}
+.hero-pattern-band{background:linear-gradient(180deg,#DFF3FA 0,#DFF3FA 46%,transparent 46.2%)}
+.card-hover:hover{box-shadow:0 4px 10px rgba(10,25,47,.07),0 24px 48px rgba(0,119,182,.16)}
+/* Navy footer stage. */
+.site-footer{background:radial-gradient(ellipse 55% 70% at 90% 0%,rgba(0,180,216,.28),transparent 60%),#0A192F;color:#fff}
+.site-footer p,.site-footer li,.site-footer span{color:rgba(255,255,255,.78)}
+.site-footer a{color:rgba(255,255,255,.85)}
+.site-footer a:hover{color:#48CAE4}
+.site-footer .font-mono{color:#48CAE4}
+.site-footer .font-hero{color:#48CAE4}
+.site-footer .bg-white{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important;color:#fff}
+.site-footer button{color:#fff}
+@media (prefers-reduced-motion:reduce){.ticker-track,.float-slow{animation:none!important}}
+/* Inner pages share the saturated standard: mesh hero field behind
+   every patterned hero, deeper cards, solid aqua icon tiles. */
+section:has(>.hero-pattern){background:radial-gradient(ellipse 55% 50% at 92% 0%,rgba(0,180,216,.30),transparent 65%),radial-gradient(ellipse 45% 45% at 0% 25%,rgba(0,119,182,.18),transparent 65%),linear-gradient(180deg,#EAF7FB 0%,#FFFFFF 82%)}
+.card-hover{box-shadow:0 2px 6px rgba(10,25,47,.05),0 16px 38px rgba(10,25,47,.08)}

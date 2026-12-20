@@ -34,20 +34,20 @@ export default function Services() {
           <div className="mt-14 grid gap-6 sm:grid-cols-2">
             {SERVICES.map((s, i) => (
               <Reveal key={s.en.title} delay={(i % 2) * 120}>
-                <article className={`card-hover flex h-full flex-col rounded-3xl border bg-white p-8 ${s.featured ? 'border-aqua-300 shadow-lift' : 'border-slate-200'}`}>
+                <article className={`card-hover flex h-full flex-col rounded-3xl border p-8 ${i === 0 ? 'field-aqua border-transparent' : i === 1 ? 'field-navy border-transparent' : 'border-[#D7E6EC] bg-white'}`}>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700"><s.icon size={28} /></div>
-                    {s.featured && <span className="rounded-full bg-aqua-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-aqua-700">{t('মূল সেবা', 'Core service')}</span>}
+                    <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${s.featured ? 'bg-white text-aqua-700' : 'bg-aqua-400 text-navy-950'}`}><s.icon size={28} /></div>
+                    {s.featured && <span className="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy-900">{t('মূল সেবা', 'Core service')}</span>}
                   </div>
-                  <h2 className="mt-6 text-2xl font-bold text-navy-900">{t(s.bn.title, s.en.title)}</h2>
-                  <p className="mt-2 text-navy-900/65">{t(s.bn.short, s.en.short)}</p>
+                  <h2 className={`mt-6 text-[clamp(26px,3vw,34px)] font-bold leading-tight ${s.featured ? 'text-white' : 'text-navy-900'}`}>{t(s.bn.title, s.en.title)}</h2>
+                  <p className={`mt-2 ${s.featured ? 'text-white/90' : 'text-navy-900/65'}`}>{t(s.bn.short, s.en.short)}</p>
                   <ul className="mt-5 flex flex-1 flex-wrap content-start gap-2">
                     {(lang === 'bn' ? s.bn.chips : s.en.chips).map((c) => (
-                      <li key={c} className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-3 py-1.5 text-sm font-medium text-navy-900/80">{c}</li>
+                      <li key={c} className={`rounded-full px-3 py-1.5 text-sm font-semibold ${s.featured ? 'bg-white/20 text-white' : 'border border-[#D7E6EC] bg-[#F7FAFC] text-navy-900/80'}`}>{c}</li>
                     ))}
                   </ul>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <Link to={s.to} className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-aqua-300 px-4 py-3 font-bold text-aqua-700 transition hover:bg-aqua-50">
+                    <Link to={s.to} className={`inline-flex min-h-[48px] items-center gap-2 rounded-2xl px-4 py-3 font-bold transition ${s.featured ? 'bg-white text-navy-900 hover:bg-[#EEF6F9]' : 'border border-aqua-300 text-aqua-700 hover:bg-aqua-50'}`}>
                       {t('বিস্তারিত দেখুন', 'See details')} <ArrowRight size={18} />
                     </Link>
                     <a href={waLink(t(`আমি "${s.bn.title}" সম্পর্কে জানতে চাই।`, `I want to know about "${s.en.title}".`))} target="_blank" rel="noopener noreferrer" aria-label={t(`${s.bn.title} সম্পর্কে WhatsApp-এ জিজ্ঞেস করুন`, `Ask on WhatsApp about ${s.en.title}`)} className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-transform hover:scale-[1.02] active:scale-[0.97]">
@@ -59,7 +59,7 @@ export default function Services() {
             ))}
           </div>
           <Reveal delay={150}>
-            <div className="mt-10 grid gap-4 rounded-3xl border border-[#D7E6EC] bg-[#F7FAFC] p-6 sm:grid-cols-3 sm:p-8">
+            <div className="field-navy mt-10 grid gap-4 rounded-3xl p-6 sm:grid-cols-3 sm:p-8">
               {[
                 { bn: 'প্যাকেজ', en: 'Packages', value: 'Tk 3,999 · 6,999 · 14,999', to: '/pricing' },
                 { bn: 'কাজ দেখুন', en: 'See the work', value: t('কমিউনিটি ২ · ডেমো ২৭ · কমার্শিয়াল ০', 'Community 2 · Demos 27 · Commercial 0'), to: '/work' },
@@ -70,9 +70,9 @@ export default function Services() {
                   <span className="mt-2 block font-semibold text-navy-900">{x.value}</span>
                 </Link>
               ))}
-              <p className="text-sm text-navy-900/65 sm:col-span-3">
+              <p className="text-sm text-white/85 sm:col-span-3">
                 {t('ডোমেইন ও হোস্টিং প্যাকেজের বাইরে, আপনার নিজের নামে। সেটআপে সাহায্য সফলের। বিস্তারিত গাইড পড়ুন ', 'Domain and hosting stay separate, in your own name. Shafol helps with setup. Read the detailed guides on the ')}
-                <Link className="font-semibold text-aqua-700 underline" to="/blog">{t('ব্লগে', 'blog')}</Link>{t('।', '.')}
+                <Link className="font-semibold text-aqua-300 underline" to="/blog">{t('ব্লগে', 'blog')}</Link>{t('।', '.')}
               </p>
             </div>
           </Reveal>

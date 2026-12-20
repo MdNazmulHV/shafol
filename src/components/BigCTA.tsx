@@ -21,12 +21,12 @@ export default function BigCTA({ title, subtitle }: Props) {
   return (
     <section className="bg-white py-16 md:py-24">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-        <div className="rounded-[37px] border border-[#E5EFF1] bg-[#EEF6F9] px-5 py-12 md:px-6 text-center transition-colors md:py-16">
+        <div className="field-navy frame-lift relative overflow-hidden rounded-[37px] px-5 py-14 md:px-6 text-center md:py-20"><span aria-hidden="true" className="ghost-word -bottom-8 left-1/2 -translate-x-1/2 text-[8rem] md:text-[11rem]" style={{ WebkitTextStrokeColor: 'rgba(72,202,228,0.35)' }}>সফল</span><div className="relative">
           <Reveal>
-            <h2 className="mx-auto max-w-2xl text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900">{shownTitle}</h2>
+            <h2 className="mx-auto max-w-2xl text-[clamp(34px,5vw,54px)] font-semibold leading-[1.08] tracking-tight text-white">{shownTitle}</h2>
           </Reveal>
           <Reveal delay={150}>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#475D65]">{shownSubtitle}</p>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85">{shownSubtitle}</p>
           </Reveal>
           <Reveal delay={300}>
             <div className="mt-9 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
@@ -41,13 +41,14 @@ export default function BigCTA({ title, subtitle }: Props) {
               </a>
               <Link
                 to="/enquiry"
-                className="btn-outline flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 sm:w-auto text-base font-semibold"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-4 sm:w-auto text-base font-semibold text-navy-900 transition hover:bg-[#EEF6F9]"
               >
                 <Send size={20} />
                 {t('ওয়েবসাইট বানাতে চান?', 'Want a website?')}
               </Link>
             </div>
           </Reveal>
+        </div>
         </div>
       </div>
     </section>

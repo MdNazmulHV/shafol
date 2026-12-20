@@ -43,8 +43,8 @@ const WALL_DEMOS = pickDemos([
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">
-      {children}
+    <p>
+      <span className="eyebrow-pill">{children}</span>
     </p>
   );
 }
@@ -62,10 +62,10 @@ function SectionTitle({
 }) {
   return (
     <Reveal>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-4">
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-3 text-[clamp(30px,4vw,44px)] font-semibold leading-[1.1] tracking-tight text-navy-900">
+          <h2 className="title-accent mt-5 text-[clamp(36px,5vw,58px)] font-semibold leading-[1.05] tracking-tight text-navy-900">
             {title}
           </h2>
         </div>
@@ -113,7 +113,7 @@ function DemoCard({ demo, eager = false }: { demo: Demo; eager?: boolean }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t(`${demo.name} ডেমো ওয়েবসাইট খুলুন`, `Open the ${demo.name} demo website`)}
-      className="group block overflow-hidden rounded-[24px] border border-[#E5EFF1] bg-white shadow-card transition duration-300 hover:border-aqua-300 motion-safe:hover:-translate-y-1"
+      className="card-deep shot-rich group block overflow-hidden rounded-[24px] border border-[#D7E6EC] bg-white transition duration-300 hover:border-aqua-400 motion-safe:hover:-translate-y-1.5"
     >
       <span className="relative block overflow-hidden">
         <img
@@ -162,21 +162,21 @@ function ProofStrip() {
     },
   ];
   return (
-    <section aria-label={t('প্রমাণ সংখ্যায়', 'Proof in numbers')} className="bg-white">
+    <section aria-label={t('প্রমাণ সংখ্যায়', 'Proof in numbers')} className="field-navy">
       <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-px overflow-hidden px-6 py-10 sm:py-12 lg:grid-cols-4 lg:px-8">
         {tiles.map((tile) => {
           const inner = (
             <>
-              <span className="font-display block text-[clamp(44px,6vw,64px)] font-semibold leading-none tabular-nums tracking-tight text-navy-900">
+              <span className="font-display block text-[clamp(52px,7vw,76px)] font-semibold leading-none tabular-nums tracking-tight text-white">
                 {tile.value}
               </span>
-              <span className="mt-2 block text-sm font-semibold text-[#475D65]">
+              <span className="mt-3 block text-sm font-semibold text-aqua-200">
                 {t(tile.labelBn, tile.labelEn)}
               </span>
             </>
           );
           const cls =
-            'block rounded-[24px] px-4 py-5 transition hover:bg-[#EEF6F9] sm:px-6';
+            'block rounded-[24px] px-4 py-6 transition hover:bg-white/10 sm:px-6';
           return tile.to ? (
             <Link key={tile.labelEn} to={tile.to} className={cls}>
               {inner}
@@ -187,11 +187,11 @@ function ProofStrip() {
             </div>
           );
         })}
-        <div className="block rounded-[24px] px-4 py-5 sm:px-6">
-          <span className="font-display block text-[clamp(44px,6vw,64px)] font-semibold leading-none tabular-nums tracking-tight text-aqua-600">
+        <div className="block rounded-[24px] px-4 py-6 sm:px-6">
+          <span className="font-display block text-[clamp(52px,7vw,76px)] font-semibold leading-none tabular-nums tracking-tight text-aqua-300">
             <CountUp end={1316} />
           </span>
-          <span className="mt-2 block text-sm font-semibold text-[#475D65]">
+          <span className="mt-3 block text-sm font-semibold text-aqua-200">
             {t('টাঙ্গাইলের ব্যবসা, হাতে যাচাই', 'Tangail businesses, hand-checked')}
           </span>
         </div>
@@ -233,19 +233,20 @@ function WorkWall() {
             const inner = (
               <>
                 <span className="flex items-center justify-between gap-3">
-                  <span className="rounded-full bg-navy-900 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+                  <span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-navy-900">
                     {t('কমিউনিটি', 'Community')}
                   </span>
-                  <ArrowUpRight size={19} aria-hidden="true" className="text-aqua-600" />
+                  <ArrowUpRight size={22} aria-hidden="true" className="text-white" />
                 </span>
-                <span className="font-display mt-6 block text-[clamp(30px,4vw,42px)] font-semibold leading-none tracking-tight text-navy-900">
+                <span className="font-display mt-10 block text-[clamp(40px,5vw,58px)] font-semibold leading-none tracking-tight text-white">
                   {site.short}
                 </span>
-                <span className="mt-2 block font-medium text-[#475D65]">{site.name}</span>
+                <span className="mt-3 block font-medium text-white/85">{site.name}</span>
               </>
             );
             const cls =
-              'block h-full rounded-[30px] border border-[#E5EFF1] bg-white p-6 shadow-card transition duration-300 hover:border-aqua-300 sm:p-8 motion-safe:hover:-translate-y-1';
+              'card-deep relative block h-full overflow-hidden rounded-[30px] p-6 transition duration-300 sm:p-8 motion-safe:hover:-translate-y-1.5 ' +
+              (i === 0 ? 'field-aqua' : 'field-navy');
             return (
               <Reveal key={site.short} delay={i * 100} className="h-full">
                 {site.external ? (
@@ -280,9 +281,9 @@ function WorkWall() {
         <Reveal delay={120}>
           <Link
             to="/work"
-            className="group mt-4 flex min-h-[44px] items-center justify-center gap-3 rounded-[30px] bg-navy-900 px-6 py-6 text-center text-white transition hover:bg-navy-800"
+            className="field-aqua group mt-4 flex min-h-[44px] items-center justify-center gap-3 rounded-[30px] px-6 py-7 text-center text-white transition motion-safe:hover:-translate-y-0.5"
           >
-            <span className="font-display text-4xl font-semibold tabular-nums">27</span>
+            <span className="font-display text-5xl font-semibold tabular-nums">27</span>
             <span className="font-semibold">{t('লেবেল করা ডেমো, সব দেখুন', 'labelled demos, see them all')}</span>
             <ArrowRight size={19} aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1" />
           </Link>
@@ -346,34 +347,34 @@ function Services() {
             <Reveal key={s.titleEn} delay={i * 100} className="h-full">
               <Link
                 to={s.to}
-                className={`group flex h-full min-h-[240px] flex-col rounded-[30px] border p-6 transition duration-300 sm:p-8 motion-safe:hover:-translate-y-1 ${
+                className={`card-deep group relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-[30px] border p-6 transition duration-300 sm:p-8 motion-safe:hover:-translate-y-1.5 ${
                   s.featured
-                    ? 'border-aqua-400 bg-[#EEF6F9] shadow-lift ring-2 ring-aqua-400/50'
-                    : 'border-[#E5EFF1] bg-white shadow-card hover:border-aqua-300'
+                    ? 'field-aqua border-transparent'
+                    : 'border-[#D7E6EC] bg-white hover:border-aqua-400'
                 }`}
               >
                 <span className="flex items-start justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-aqua-400 text-navy-950">
+                  <span className={`flex h-14 w-14 items-center justify-center rounded-[18px] ${s.featured ? 'bg-white text-aqua-700' : 'bg-aqua-400 text-navy-950'}`}>
                     <s.icon size={26} aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-sm font-medium tabular-nums text-aqua-600">
+                  <span aria-hidden="true" className={`font-display text-[64px] font-semibold leading-none tabular-nums ${s.featured ? 'text-white/35' : 'text-aqua-400/30'}`}>
                     {t(s.noBn, s.noEn)}
                   </span>
                 </span>
-                <span className="mt-8 block text-[clamp(24px,2.6vw,30px)] font-semibold leading-tight tracking-tight text-navy-900">
+                <span className={`mt-8 block text-[clamp(26px,2.8vw,34px)] font-semibold leading-tight tracking-tight ${s.featured ? 'text-white' : 'text-navy-900'}`}>
                   {t(s.titleBn, s.titleEn)}
                 </span>
                 <span className="mt-5 flex flex-wrap gap-2">
                   {(lang === 'bn' ? s.chipsBn : s.chipsEn).map((chip) => (
                     <span
                       key={chip}
-                      className="rounded-full border border-[#D7E6EC] bg-white px-3.5 py-1.5 text-sm font-semibold text-navy-900"
+                      className={`rounded-full px-3.5 py-1.5 text-sm font-semibold ${s.featured ? 'bg-white/20 text-white' : 'border border-[#D7E6EC] bg-[#F7FAFC] text-navy-900'}`}
                     >
                       {chip}
                     </span>
                   ))}
                 </span>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-8 font-semibold text-aqua-700">
+                <span className={`mt-auto inline-flex items-center gap-1.5 pt-8 font-semibold ${s.featured ? 'text-white' : 'text-aqua-700'}`}>
                   {t('দেখুন', 'Explore')}
                   <ArrowRight size={17} aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1" />
                 </span>
@@ -433,10 +434,10 @@ function Pricing() {
           {PACKAGES.map((p, i) => (
             <Reveal key={p.name} delay={i * 100} className="h-full">
               <article
-                className={`relative flex h-full flex-col rounded-[30px] border bg-white p-6 sm:p-8 ${
+                className={`card-deep relative flex h-full flex-col rounded-[30px] border p-6 sm:p-8 ${
                   p.featured
-                    ? 'border-aqua-400 shadow-lift ring-2 ring-aqua-400/60 lg:-translate-y-2'
-                    : 'border-[#E5EFF1] shadow-card'
+                    ? 'field-navy border-transparent lg:-translate-y-3'
+                    : 'border-[#D7E6EC] bg-white'
                 }`}
               >
                 {p.featured && (
@@ -444,21 +445,21 @@ function Pricing() {
                     {t('প্রধান প্যাকেজ', 'Featured')}
                   </span>
                 )}
-                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#475D65]">
+                <h3 className={`font-mono text-xs font-medium uppercase tracking-[0.08em] ${p.featured ? 'text-aqua-300' : 'text-[#475D65]'}`}>
                   {p.name}
                 </h3>
                 <p
-                  className={`font-display mt-4 text-[clamp(40px,4.5vw,54px)] font-semibold leading-none tabular-nums tracking-tight ${
-                    p.featured ? 'text-aqua-600' : 'text-navy-900'
+                  className={`font-display mt-4 text-[clamp(44px,5vw,60px)] font-semibold leading-none tabular-nums tracking-tight ${
+                    p.featured ? 'text-aqua-300' : 'text-navy-900'
                   }`}
                 >
                   {price(p.price)}
                 </p>
-                <p className="mt-3 font-medium text-[#475D65]">{t(p.lineBn, p.lineEn)}</p>
+                <p className={`mt-3 font-medium ${p.featured ? 'text-white/85' : 'text-[#475D65]'}`}>{t(p.lineBn, p.lineEn)}</p>
                 <ul className="mb-8 mt-6 space-y-2.5">
                   {(lang === 'bn' ? p.pointsBn : p.pointsEn).map((point) => (
-                    <li key={point} className="flex items-center gap-2.5 font-medium text-navy-900/85">
-                      <Check size={17} aria-hidden="true" className="shrink-0 text-aqua-600" />
+                    <li key={point} className={`flex items-center gap-2.5 font-medium ${p.featured ? 'text-white/90' : 'text-navy-900/85'}`}>
+                      <Check size={17} aria-hidden="true" className={`shrink-0 ${p.featured ? 'text-aqua-300' : 'text-aqua-600'}`} />
                       {point}
                     </li>
                   ))}
@@ -526,8 +527,8 @@ function ProcessAndGuides() {
         <ol className="mt-10 grid gap-4 md:mt-12 md:grid-cols-3">
           {steps.map((step, i) => (
             <Reveal key={step.en} delay={i * 100} className="h-full">
-              <li className="flex h-full items-center gap-5 rounded-[30px] border border-[#E5EFF1] bg-[#F7FAFC] p-6 sm:p-7">
-                <span className="font-display flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-aqua-400 text-xl font-semibold tabular-nums text-navy-950">
+              <li className="card-deep flex h-full items-center gap-5 rounded-[30px] border border-[#D7E6EC] bg-white p-6 sm:p-7">
+                <span className="disc-aqua font-display flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full text-2xl font-semibold tabular-nums text-white">
                   {t(step.noBn, step.noEn)}
                 </span>
                 <span className="text-xl font-semibold leading-snug text-navy-900">
@@ -585,7 +586,7 @@ export default function Home() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden bg-[#F7FAFC] pb-14 pt-28 md:pb-20 md:pt-36">
+      <section className="field-mesh relative overflow-hidden pb-14 pt-28 md:pb-20 md:pt-36">
         <div
           aria-hidden="true"
           className="hero-mesh pointer-events-none absolute inset-0"
@@ -594,13 +595,14 @@ export default function Home() {
               'radial-gradient(ellipse 55% 45% at 88% 0%, rgba(0,180,216,0.16), transparent 65%), radial-gradient(ellipse 40% 35% at 0% 25%, rgba(0,119,182,0.08), transparent 65%)',
           }}
         />
+        <span aria-hidden="true" className="ghost-word -top-6 left-0 text-[26vw] lg:text-[19rem]">সফল</span>
         <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <div className="lg:col-span-5">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#D7E6EC] bg-white px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-aqua-700">
               <span className="h-2 w-2 rounded-full bg-aqua-400" aria-hidden="true" />
               {t('পোর্টফোলিও আগে · Professional Website', 'Portfolio first · Professional websites')}
             </p>
-            <h1 className="font-hero mt-7 text-[clamp(44px,11vw,76px)] font-semibold leading-[1.12] tracking-tight">
+            <h1 className="font-hero mt-7 text-[clamp(50px,12vw,88px)] font-semibold leading-[1.1] tracking-tight">
               <span className="sr-only">
                 {t(
                   'সফল Shafol: বাংলাদেশে Personal Portfolio ও Professional Website Design Studio। ',
@@ -636,13 +638,16 @@ export default function Home() {
                 {t('WhatsApp-এ কথা বলুন', 'Talk on WhatsApp')}
               </a>
             </div>
+            <div className="mt-8 flex flex-wrap gap-2">
+              <span className="rounded-full bg-navy-900 px-4 py-2 text-sm font-bold text-white">{t('২টি কমিউনিটি প্রজেক্ট', '2 community projects')}</span>
+              <span className="rounded-full bg-white px-4 py-2 text-sm font-bold text-navy-900 ring-1 ring-[#D7E6EC]">{t('২৭টি লেবেল করা ডেমো', '27 labelled demos')}</span>
+              <span className="rounded-full bg-aqua-400 px-4 py-2 text-sm font-bold text-navy-950">{t('৳৩,৯৯৯ থেকে শুরু', 'From Tk 3,999')}</span>
+            </div>
           </div>
 
           <Reveal immediate className="relative lg:col-span-7">
-            <div
-              aria-hidden="true"
-              className="absolute -right-10 -top-10 h-56 w-56 rounded-full border-[28px] border-aqua-400/15"
-            />
+            <div aria-hidden="true" className="disc-aqua absolute -right-14 -top-14 h-72 w-72 rounded-full opacity-90" />
+            <div aria-hidden="true" className="absolute -bottom-10 -left-10 h-44 w-44 rounded-full border-[22px] border-aqua-400/25" />
             <div className="relative">
               <a
                 href="https://elsmbstu.qzz.io/"
@@ -652,7 +657,7 @@ export default function Home() {
                   'English Language Society of MBSTU কমিউনিটি ওয়েবসাইট খুলুন',
                   'Open the English Language Society of MBSTU community website',
                 )}
-                className="group block overflow-hidden rounded-[30px] border border-[#E5EFF1] bg-white shadow-lift transition duration-300 hover:border-aqua-300 md:rounded-[37px] motion-safe:hover:-translate-y-1"
+                className="frame-lift shot-rich group block overflow-hidden rounded-[30px] border border-white bg-white transition duration-300 md:rounded-[37px] motion-safe:hover:-translate-y-1"
               >
                 <BrowserBar label="elsmbstu.qzz.io" badge={t('কমিউনিটি', 'Community')} />
                 <span className="block overflow-hidden">
@@ -684,13 +689,28 @@ export default function Home() {
                   <DemoCard key={demo.name} demo={demo} />
                 ))}
               </div>
-              <p className="absolute -left-2 top-16 hidden -rotate-3 rounded-full bg-navy-900 px-4 py-2 text-sm font-bold text-white shadow-lift sm:block">
+              <p className="float-slow absolute -left-2 top-16 hidden rounded-full bg-navy-900 px-4 py-2 text-sm font-bold text-white shadow-lift sm:block" style={{ '--tilt': '-3deg' } as React.CSSProperties}>
                 {t('২৭টি লেবেল করা ডেমো', '27 labelled demos')}
               </p>
             </div>
           </Reveal>
         </div>
       </section>
+
+      <div className="ticker overflow-hidden bg-navy-900 py-4" aria-hidden="true">
+        <div className="ticker-track flex w-max items-center gap-8 whitespace-nowrap pr-8">
+          {[0, 1].map((copy) => (
+            <span key={copy} className="flex items-center gap-8">
+              {['Personal Portfolio', 'Professional Website', 'Business and Brand', 'বাংলা ও English', 'Tangail, Bangladesh', 'তুমি সফল হলে, সফল হবে বাংলাদেশ'].map((word) => (
+                <span key={word} className="flex items-center gap-8 text-lg font-semibold text-white">
+                  {word}
+                  <span className="h-2.5 w-2.5 rounded-full bg-aqua-400" />
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <ProofStrip />
       <WorkWall />
@@ -702,20 +722,13 @@ export default function Home() {
       <section id="start-project" className="scroll-mt-24 bg-[#F7FAFC] pb-16 md:pb-24">
         <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[37px] border border-[#E5EFF1] bg-[#EEF6F9] px-6 py-14 text-center md:py-20">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'radial-gradient(ellipse 50% 60% at 50% 0%, rgba(0,180,216,0.18), transparent 70%)',
-                }}
-              />
+            <div className="field-aqua frame-lift relative overflow-hidden rounded-[37px] px-6 py-14 text-center md:py-20">
+              <span aria-hidden="true" className="ghost-word -bottom-10 left-1/2 -translate-x-1/2 text-[9rem] md:text-[13rem]" style={{ WebkitTextStrokeColor: 'rgba(255,255,255,0.35)' }}>সফল</span>
               <div className="relative">
-                <p className="font-hero text-lg font-semibold text-aqua-700">
+                <p className="font-hero text-lg font-semibold text-white">
                   তুমি সফল হলে, সফল হবে বাংলাদেশ।
                 </p>
-                <h2 className="mx-auto mt-4 max-w-2xl text-[clamp(34px,5vw,56px)] font-semibold leading-[1.1] tracking-tight text-navy-900">
+                <h2 className="mx-auto mt-4 max-w-2xl text-[clamp(38px,6vw,64px)] font-semibold leading-[1.08] tracking-tight text-white">
                   {t('আপনার নাম। আপনার ওয়েবসাইট।', 'Your name. Your website.')}
                 </h2>
                 <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
@@ -725,14 +738,14 @@ export default function Home() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-aqua flex min-h-[52px] items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-semibold"
+                    className="flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-navy-900 px-8 py-4 text-base font-semibold text-white transition hover:bg-navy-800"
                   >
                     <MessageCircle size={20} aria-hidden="true" />
                     {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
                   </a>
                   <Link
                     to="/enquiry"
-                    className="btn-outline flex min-h-[52px] items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-semibold"
+                    className="flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-base font-semibold text-navy-900 transition hover:bg-[#EEF6F9]"
                   >
                     {t('প্রজেক্ট শুরু করুন', 'Start a project')}
                     <ArrowRight size={19} aria-hidden="true" />

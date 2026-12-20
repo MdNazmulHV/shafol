@@ -25,7 +25,7 @@ export default function Work() {
 
   return (
     <>
-      <section className="bg-white pb-20 pt-28">
+      <section className="field-mesh pb-20 pt-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             as="h1"
@@ -37,13 +37,13 @@ export default function Work() {
           />
 
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-navy-900/70">
-            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2">
+            <li className="rounded-full bg-navy-900 px-4 py-2 text-white">
               {t('২টি কমিউনিটি প্রজেক্ট', '2 community projects')}
             </li>
-            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2">
+            <li className="rounded-full bg-aqua-400 px-4 py-2 text-navy-950">
               {t('২৭টি লেবেল করা ডেমো', '27 labelled demos')}
             </li>
-            <li className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-4 py-2">
+            <li className="rounded-full bg-white px-4 py-2 text-navy-900 ring-1 ring-[#D7E6EC]">
               {t('বাণিজ্যিক প্রজেক্ট: এখনো নেই', 'Commercial projects: none yet')}
             </li>
           </ul>

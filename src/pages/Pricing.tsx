@@ -132,8 +132,8 @@ export default function Pricing() {
                   <div
                     className={`relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:border-aqua-400/60 ${
                       p.featured
-                        ? 'border-aqua-400 bg-aqua-50 shadow-lift ring-2 ring-aqua-400/60 lg:-translate-y-2'
-                        : 'border-slate-200 bg-white'
+                        ? 'field-navy border-transparent shadow-lift lg:-translate-y-2'
+                        : 'border-[#D7E6EC] bg-white'
                     }`}
                   >
                     {p.featured && (
@@ -141,13 +141,13 @@ export default function Pricing() {
                         {t('বেশিরভাগ প্রজেক্টের জন্য', 'For most projects')}
                       </span>
                     )}
-                    <h2 className="text-2xl font-bold">{t(p.bn.name, p.en.name)}</h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70">{t(p.bn.tagline, p.en.tagline)}</p>
-                    <p className="mt-6 text-5xl font-bold text-aqua-700">{price(p.price)}</p>
-                    <p className="mt-1 text-sm text-navy-900/70">{t('এই প্যাকেজের নির্দিষ্ট দাম, পরিধি লিখিতভাবে ঠিক করা হয়', 'Exact package price, scope agreed in writing')}</p>
+                    <h2 className={`text-2xl font-bold ${p.featured ? 'text-white' : 'text-navy-900'}`}>{t(p.bn.name, p.en.name)}</h2>
+                    <p className={`mt-1.5 text-sm leading-relaxed ${p.featured ? 'text-white/85' : 'text-navy-900/70'}`}>{t(p.bn.tagline, p.en.tagline)}</p>
+                    <p className={`mt-6 text-[clamp(44px,5vw,58px)] font-bold leading-none tabular-nums ${p.featured ? 'text-aqua-300' : 'text-aqua-700'}`}>{price(p.price)}</p>
+                    <p className={`mt-2 text-sm ${p.featured ? 'text-white/80' : 'text-navy-900/70'}`}>{t('এই প্যাকেজের নির্দিষ্ট দাম, পরিধি লিখিতভাবে ঠিক করা হয়', 'Exact package price, scope agreed in writing')}</p>
                     <ul className="mt-7 flex-1 space-y-3">
                       {p.bn.features.map((f, fi) => (
-                        <li key={f} className="flex items-start gap-2.5 text-base text-navy-900/75">
+                        <li key={f} className={`flex items-start gap-2.5 text-base ${p.featured ? 'text-white/90' : 'text-navy-900/75'}`}>
                           {f.includes('ডোমেইন') ? <X size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-navy-900/50" /> : <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-aqua-600" />}
                           {t(f, p.en.features[fi])}
                         </li>

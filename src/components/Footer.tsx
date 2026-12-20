@@ -45,7 +45,7 @@ export default function Footer() {
     'Hello, I want a website for my brand.',
   );
   return (
-    <footer className="relative bg-[#F7FAFC] transition-colors">
+    <footer className="site-footer relative">
       <div className="mx-auto max-w-[1200px] px-6 pb-24 pt-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
