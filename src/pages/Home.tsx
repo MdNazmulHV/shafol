@@ -11,6 +11,12 @@ import {
   MessageCircle,
   Star,
   User,
+  ShieldCheck,
+  Smartphone,
+  Languages,
+  Wallet,
+  Handshake,
+  Gauge,
 } from 'lucide-react';
 import CountUp from '@/components/CountUp';
 import Reveal from '@/components/Reveal';
@@ -687,6 +693,143 @@ function TrustHonest() {
   );
 }
 
+
+/* ================= NOTIONHIVE PATTERN, SHAFOL HONEST ================= */
+
+function SelectedWorks() {
+  const { t } = useLanguage();
+  const cards=[
+    {tagBn:'কমিউনিটি, লাইভ',tagEn:'Community, live',title:'ELS MBSTU',resultBn:'আসল ওয়েবসাইট, এখন লাইভ',resultEn:'Real website, live now',href:'https://elsmbstu.qzz.io/',ext:true},
+    {tagBn:'কমিউনিটি, ডেমো লেবেল',tagEn:'Community, demo labelled',title:'CRC MBSTU',resultBn:'২৭৬ ছবির আর্কাইভ সহ ডেমো',resultEn:'Demo with 276 photo archive',href:'https://come-for-road-child-mbstu-de-md-nazmul-hasan-bhuiyan-s-projects.vercel.app/',ext:true},
+    {tagBn:'ডেমো, লেবেল করা',tagEn:'Demos, labelled',title:'27 Demos',resultBn:'ক্লায়েন্ট কাজ বলে চালানো হয় না',resultEn:'Never passed off as client work',href:'/work',ext:false},
+  ];
+  return (
+    <section className="bg-white py-16 md:py-24"><div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+      <SectionTitle eyebrow={t('নির্বাচিত কাজ','SELECTED WORKS')} title={t('ফলাফল, সৎভাবে।','Results, honestly.')} linkTo="/work" linkLabel={t('সব কাজ','All work')} />
+      <div className="mt-10 grid gap-4 md:mt-12 lg:grid-cols-3">
+        {cards.map((c,i)=>(<Reveal key={c.title} delay={i*100} className="h-full">
+          {c.ext ? <a href={c.href} target="_blank" rel="noopener noreferrer" className="card-deep block h-full rounded-[30px] border border-[#D7E6EC] bg-[#F7FAFC] p-6 transition hover:border-aqua-400 motion-safe:hover:-translate-y-1.5 sm:p-8">
+            <span className="rounded-full bg-navy-900 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">{t(c.tagBn,c.tagEn)}</span>
+            <span className="font-display mt-8 block text-4xl font-semibold text-navy-900">{c.title}</span>
+            <span className="mt-3 block font-medium text-[#475D65]">{t(c.resultBn,c.resultEn)}</span>
+          </a> : <Link to={c.href} className="card-deep block h-full rounded-[30px] border border-[#D7E6EC] bg-[#F7FAFC] p-6 transition hover:border-aqua-400 motion-safe:hover:-translate-y-1.5 sm:p-8">
+            <span className="rounded-full bg-navy-900 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">{t(c.tagBn,c.tagEn)}</span>
+            <span className="font-display mt-8 block text-4xl font-semibold text-navy-900">{c.title}</span>
+            <span className="mt-3 block font-medium text-[#475D65]">{t(c.resultBn,c.resultEn)}</span>
+          </Link>}
+        </Reveal>))}
+      </div>
+    </div></section>
+  );
+}
+
+function Advantage() {
+  const { t } = useLanguage();
+  const tiles=[
+    {icon:Wallet,bn:'দাম আগেই স্পষ্ট',en:'Clear price upfront'},
+    {icon:Languages,bn:'বাংলা ও English',en:'Bangla and English'},
+    {icon:Smartphone,bn:'মোবাইল আগে',en:'Mobile first'},
+    {icon:ShieldCheck,bn:'ডোমেইন আপনার নামে',en:'Domain in your name'},
+    {icon:Gauge,bn:'দ্রুত লোড',en:'Fast loading'},
+    {icon:Handshake,bn:'সৎ প্রমাণ, বানানো নয়',en:'Honest proof, never invented'},
+  ];
+  return (
+    <section className="bg-[#F7FAFC] py-16 md:py-24"><div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+      <SectionTitle eyebrow={t('সফল সুবিধা','THE SHAFOL ADVANTAGE')} title={t('কেন সফল?','Why Shafol?')} />
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
+        {tiles.map((tile,i)=>(<Reveal key={tile.en} delay={(i%3)*90} className="h-full">
+          <div className="card-deep flex h-full items-center gap-4 rounded-[24px] border border-[#D7E6EC] bg-white p-6">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-aqua-400 text-navy-950"><tile.icon size={24} aria-hidden="true" /></span>
+            <span className="text-lg font-semibold text-navy-900">{t(tile.bn,tile.en)}</span>
+          </div>
+        </Reveal>))}
+      </div>
+    </div></section>
+  );
+}
+
+function WhoWeHelp() {
+  const { t } = useLanguage();
+  const groups=[
+    {bn:'শিক্ষার্থী ও চাকরিপ্রার্থী',en:'Students and job seekers',to:'/portfolio-website'},
+    {bn:'ফ্রিল্যান্সার ও পেশাজীবী',en:'Freelancers and professionals',to:'/services'},
+    {bn:'ব্যবসা ও ব্র্যান্ড',en:'Businesses and brands',to:'/business-website'},
+    {bn:'ক্লাব ও সংগঠন',en:'Clubs and organisations',to:'/community'},
+  ];
+  return (
+    <section className="bg-white py-16 md:py-24"><div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+      <SectionTitle eyebrow={t('কার জন্য','WHO WE HELP')} title={t('আপনার কাজ, আপনার ঠিকানা।','Your work, your address.')} />
+      <div className="mt-10 flex flex-wrap gap-3 md:mt-12">
+        {groups.map((g)=>(<Link key={g.en} to={g.to} className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-6 py-3 text-lg font-semibold text-navy-900 transition hover:border-aqua-400 hover:text-aqua-700">{t(g.bn,g.en)}<ArrowUpRight size={18} aria-hidden="true" className="text-aqua-600" /></Link>))}
+      </div>
+    </div></section>
+  );
+}
+
+function FaqPreview() {
+  const { t } = useLanguage();
+  const faqs=[
+    {qBn:'দাম কত?',qEn:'How much does it cost?',aBn:'Essential ৳৩,৯৯৯, Professional ৳৬,৯৯৯, Custom ৳১৪,৯৯৯। ডোমেইন ও হোস্টিং আপনার নামে আলাদা।',aEn:'Essential Tk 3,999, Professional Tk 6,999, Custom Tk 14,999. Domain and hosting stay separate in your name.'},
+    {qBn:'কত দিন লাগবে?',qEn:'How long does it take?',aBn:'পরিধি, কনটেন্ট ও অগ্রিম ঠিক হলে ৭ দিনে প্রথম খসড়া।',aEn:'First draft within 7 days after scope, content and advance are final.'},
+    {qBn:'পেমেন্ট কীভাবে?',qEn:'How does payment work?',aBn:'কাজ শুরুর আগে ৫০%, শেষে ৫০%।',aEn:'50% before work starts, 50% after completion.'},
+  ];
+  return (
+    <section className="bg-[#F7FAFC] py-16 md:py-24"><div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+      <SectionTitle eyebrow={t('প্রশ্নোত্তর','FAQ')} title={t('সাধারণ প্রশ্ন।','Common questions.')} linkTo="/faq" linkLabel={t('সব প্রশ্ন','All questions')} />
+      <div className="mt-10 grid gap-4 md:mt-12">
+        {faqs.map((f)=>(<details key={f.qEn} className="card-deep rounded-[24px] border border-[#D7E6EC] bg-white p-6">
+          <summary className="cursor-pointer text-lg font-semibold text-navy-900">{t(f.qBn,f.qEn)}</summary>
+          <p className="mt-3 font-medium leading-relaxed text-[#475D65]">{t(f.aBn,f.aEn)}</p>
+        </details>))}
+      </div>
+    </div></section>
+  );
+}
+
+function TalkExpert() {
+  const { t } = useLanguage();
+  const choices=[
+    {label:'Essential · Tk 3,999',to:'/enquiry?package=essential'},
+    {label:'Professional · Tk 6,999',to:'/enquiry?package=professional'},
+    {label:'Custom · Tk 14,999',to:'/enquiry?package=custom'},
+    {labelBn:'বাজেট এখনো ঠিক নয়',labelEn:'Budget not decided yet',to:'/enquiry'},
+  ];
+  return (
+    <section className="bg-white py-16 md:py-24"><div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+      <Reveal><div className="field-navy frame-lift rounded-[37px] px-6 py-12 md:px-12 md:py-16">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-300">{t('বিশেষজ্ঞের সঙ্গে কথা','TALK TO AN EXPERT')}</p>
+        <h2 className="mt-4 max-w-2xl text-[clamp(34px,5vw,54px)] font-semibold leading-tight text-white">{t('বাজেট বেছে নিন, কথা শুরু হোক।','Pick a budget, start the talk.')}</h2>
+        <div className="mt-8 flex flex-wrap gap-3">
+          {choices.map((c)=>(<Link key={c.to} to={c.to} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-navy-900 transition hover:bg-aqua-300">{'label' in c ? c.label : t(c.labelBn!,c.labelEn!)}<ArrowRight size={17} aria-hidden="true" /></Link>))}
+        </div>
+      </div></Reveal>
+    </div></section>
+  );
+}
+
+function LatestBlog() {
+  const { t } = useLanguage();
+  const posts=[
+    {slug:'bangla-voice-search-website-optimization',title:'Bangla Voice Search Website Optimization'},
+    {slug:'garment-buying-house-website-bangladesh-trust-checklist',title:'Garment Buying House Website in Bangladesh: A Trust Checklist'},
+    {slug:'ecommerce-website-bkash-nagad-bangladesh',title:'Ecommerce Website with bKash and Nagad in Bangladesh'},
+  ];
+  return (
+    <section className="bg-[#F7FAFC] py-16 md:py-24"><div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+      <SectionTitle eyebrow={t('সর্বশেষ গাইড','LATEST GUIDES')} title={t('সিদ্ধান্তের আগে পড়ুন।','Read before you decide.')} linkTo="/blog" linkLabel={t('সব গাইড','All guides')} />
+      <div className="mt-10 grid gap-4 md:mt-12 lg:grid-cols-3">
+        {posts.map((post,i)=>(<Reveal key={post.slug} delay={i*100} className="h-full">
+          <Link to={'/blog/'+post.slug} className="card-deep flex h-full flex-col rounded-[30px] border border-[#D7E6EC] bg-white p-6 transition hover:border-aqua-400 motion-safe:hover:-translate-y-1.5 sm:p-8">
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">Shafol Guide</span>
+            <span className="mt-4 text-xl font-semibold leading-snug text-navy-900">{post.title}</span>
+            <span className="mt-auto inline-flex items-center gap-1.5 pt-8 font-semibold text-aqua-700">{t('পড়ুন','Read guide')}<ArrowRight size={17} aria-hidden="true" /></span>
+          </Link>
+        </Reveal>))}
+      </div>
+    </div></section>
+  );
+}
+
 /* ================= PAGE ================= */
 
 export default function Home() {
@@ -845,6 +988,12 @@ export default function Home() {
       <Pricing />
       <ProcessAndGuides />
       <TrustHonest />
+      <SelectedWorks />
+      <Advantage />
+      <WhoWeHelp />
+      <FaqPreview />
+      <TalkExpert />
+      <LatestBlog />
 
       {/* ================= FINAL CTA ================= */}
       <section id="start-project" className="scroll-mt-24 bg-white pb-16 md:pb-24">
