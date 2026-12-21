@@ -6,7 +6,10 @@ import {
   Briefcase,
   Building2,
   Check,
+  Clock,
+  MapPin,
   MessageCircle,
+  Star,
   User,
 } from 'lucide-react';
 import CountUp from '@/components/CountUp';
@@ -560,6 +563,130 @@ function ProcessAndGuides() {
   );
 }
 
+/* ================= TRUST, HONEST ================= */
+
+function TrustHonest() {
+  const { t, num } = useLanguage();
+  return (
+    <section id="trust" className="scroll-mt-24 bg-[#F7FAFC] py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <SectionTitle
+          eyebrow={t('বিশ্বাস', 'TRUST')}
+          title={t('যা আছে, তাই দেখাই।', 'What exists, we show.')}
+          linkTo="/community"
+          linkLabel={t('কমিউনিটি প্রোগ্রাম', 'Community program')}
+        />
+        <div className="mt-10 grid gap-4 md:mt-12 lg:grid-cols-3">
+          <Reveal className="h-full">
+            <article className="card-deep flex h-full flex-col rounded-[30px] border border-[#D7E6EC] bg-white p-6 sm:p-8">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">
+                {t('কমিউনিটি ক্লায়েন্ট', 'COMMUNITY CLIENTS')}
+              </p>
+              <p className="font-display mt-4 text-[clamp(44px,5vw,60px)] font-semibold leading-none tabular-nums text-navy-900">
+                {num(2)}
+              </p>
+              <ul className="mt-5 space-y-2.5 font-medium text-navy-900/85">
+                <li className="flex items-center gap-2.5">
+                  <Check size={17} aria-hidden="true" className="shrink-0 text-aqua-600" />
+                  English Language Society of MBSTU
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Check size={17} aria-hidden="true" className="shrink-0 text-aqua-600" />
+                  Come For Road Child MBSTU
+                </li>
+              </ul>
+              <p className="mt-auto pt-6 text-sm font-medium text-[#475D65]">
+                {t('বাণিজ্যিক ক্লায়েন্ট এখনো নেই, সেটাও স্পষ্ট।', 'No commercial client yet, stated plainly.')}
+              </p>
+            </article>
+          </Reveal>
+
+          <Reveal delay={100} className="h-full">
+            <article className="field-navy card-deep flex h-full flex-col rounded-[30px] p-6 sm:p-8">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-300">
+                {t('মতামত', 'TESTIMONIALS')}
+              </p>
+              <p className="font-display mt-4 text-[clamp(30px,3.4vw,40px)] font-semibold leading-tight text-white">
+                {t('এখনো কোনো বানানো মতামত নেই।', 'No invented testimonial. Ever.')}
+              </p>
+              <p className="mt-4 font-medium leading-relaxed text-white/85">
+                {t(
+                  'প্রথম বাণিজ্যিক ক্লায়েন্টের আসল কথাই এখানে আসবে, তার নাম ও অনুমতি সহ।',
+                  'The first commercial client will speak here, with name and permission.',
+                )}
+              </p>
+              <Link
+                to="/enquiry"
+                className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 pt-6 font-semibold text-aqua-300 hover:text-aqua-200"
+              >
+                {t('প্রথম ক্লায়েন্ট হোন', 'Become the first client')}
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </article>
+          </Reveal>
+
+          <Reveal delay={200} className="h-full">
+            <article className="card-deep flex h-full flex-col rounded-[30px] border border-[#D7E6EC] bg-white p-6 sm:p-8">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">
+                {t('Google রিভিউ', 'GOOGLE REVIEWS')}
+              </p>
+              <p className="mt-4 flex items-end gap-3">
+                <span className="font-display text-[clamp(44px,5vw,60px)] font-semibold leading-none tabular-nums text-navy-900">
+                  {num(0)}
+                </span>
+                <span className="flex pb-2 text-aqua-400" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} size={20} />
+                  ))}
+                </span>
+              </p>
+              <p className="mt-4 font-medium leading-relaxed text-[#475D65]">
+                {t(
+                  'এখনো কোনো Google রিভিউ নেই। ভুয়া রিভিউ আমরা বসাই না, কিনিও না।',
+                  'No Google review yet. We do not plant or buy fake reviews.',
+                )}
+              </p>
+              <a
+                href="https://g.page/r/CadKCWMQv6xLEBM/review"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 pt-6 font-semibold text-aqua-700 hover:text-aqua-600"
+              >
+                {t('Google প্রোফাইল দেখুন', 'See the Google profile')}
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </article>
+          </Reveal>
+        </div>
+
+        <Reveal delay={140}>
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#D7E6EC] bg-white px-4 py-2 text-sm font-semibold text-navy-900">
+              <MapPin size={15} aria-hidden="true" className="text-aqua-600" />
+              {t('টাঙ্গাইল, বাংলাদেশ', 'Tangail, Bangladesh')}
+            </span>
+            <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#D7E6EC] bg-white px-4 py-2 text-sm font-semibold text-navy-900">
+              <Clock size={15} aria-hidden="true" className="text-aqua-600" />
+              {t('প্রতিদিন সকাল ৯টা থেকে বিকেল ৫টা', 'Every day, 9 AM to 5 PM')}
+            </span>
+            <a
+              href={waLink(
+                t('আসসালামু আলাইকুম, আমি ওয়েবসাইট নিয়ে কথা বলতে চাই।', 'Hello, I would like to talk about a website.'),
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-navy-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-navy-800"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              {t('WhatsApp-এ যোগাযোগ', 'Contact on WhatsApp')}
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ================= PAGE ================= */
 
 export default function Home() {
@@ -717,9 +844,10 @@ export default function Home() {
       <Services />
       <Pricing />
       <ProcessAndGuides />
+      <TrustHonest />
 
       {/* ================= FINAL CTA ================= */}
-      <section id="start-project" className="scroll-mt-24 bg-[#F7FAFC] pb-16 md:pb-24">
+      <section id="start-project" className="scroll-mt-24 bg-white pb-16 md:pb-24">
         <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
           <Reveal>
             <div className="field-aqua frame-lift relative overflow-hidden rounded-[37px] px-6 py-14 text-center md:py-20">
