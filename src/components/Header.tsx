@@ -6,7 +6,7 @@ import LanguageToggle from './LanguageToggle';
 import { useLanguage } from '@/hooks/useLanguage';
 
 const DESKTOP_NAV = [
-  { to: '/services', bn: 'Studio', en: 'Studio' },
+  { to: '/services', bn: 'সেবা', en: 'Services' },
   { to: '/ventures', bn: 'Ventures', en: 'Ventures' },
   { to: '/work', bn: 'কাজ', en: 'Work' },
   { to: '/pricing', bn: 'প্যাকেজ', en: 'Pricing' },
@@ -100,12 +100,14 @@ export default function Header() {
 
         <div className="flex items-center gap-1.5">
           <LanguageToggle />
-          <Link
-            to="/contact"
-            className="hidden min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-navy-900 px-5 py-2.5 text-base font-bold text-white transition hover:bg-navy-800 md:inline-flex"
-          >
-            {t('Meeting বুক করুন', 'Book a meeting')}
-          </Link>
+          {location.pathname !== '/' && (
+            <Link
+              to="/contact"
+              className="hidden min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-navy-900 px-5 py-2.5 text-base font-bold text-white transition hover:bg-navy-800 md:inline-flex"
+            >
+              {t('Meeting বুক করুন', 'Book a meeting')}
+            </Link>
+          )}
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}

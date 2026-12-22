@@ -101,7 +101,6 @@ export default function Enquiry() {
   return (
     <>
       <section className="relative overflow-hidden pb-20 pt-28">
-        <div aria-hidden="true" className="hero-pattern hero-pattern-diagonal" />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"

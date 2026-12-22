@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">{t('সব পেজ', 'All Pages')}</p>
+            <p className="text-sm font-bold text-aqua-600">{t('সব পেজ', 'All Pages')}</p>
             <ul className="mt-4 space-y-1">
               {LINKS.map((l) => (
                 <li key={l.to}>
@@ -102,7 +102,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">{t('যোগাযোগ', 'Contact')}</p>
+            <p className="text-sm font-bold text-aqua-600">{t('যোগাযোগ', 'Contact')}</p>
             <ul className="mt-4 space-y-3.5 text-base text-[#475D65]">
               <li className="flex items-start gap-2.5">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-aqua-600" />
@@ -116,7 +116,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">{t('শর্তাবলি', 'Terms')}</p>
+            <p className="text-sm font-bold text-aqua-600">{t('শর্তাবলি', 'Terms')}</p>
             <ul className="mt-4 space-y-1">
               {LEGAL.map((l) => (
                 <li key={l.to}>

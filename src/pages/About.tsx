@@ -16,8 +16,7 @@ export default function About() {
   return (
     <>
       {/* Founder hero */}
-      <section className="relative overflow-hidden pb-20 pt-28"><div aria-hidden="true" className="mnc-disc absolute -right-36 -top-40 h-[460px] w-[460px] rounded-full bg-[#00B4D8]/90" />
-        <div aria-hidden="true" className="hero-pattern hero-pattern-dots" />
+      <section className="relative overflow-hidden pb-20 pt-28">
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>
             <Reveal delay={120}>
@@ -84,9 +83,20 @@ export default function About() {
                 <h3 className="text-2xl font-bold text-navy-900">{t('মোঃ নাজমুল হাসান ভূঁইয়া', 'Md. Nazmul Hasan Bhuiyan')}</h3>
                 <p className="mt-1 font-semibold text-aqua-700">{t('প্রতিষ্ঠাতা ও সিইও, সফল', 'Founder and CEO, Shafol')}</p>
                 <p className="mt-4 leading-relaxed text-navy-900/70">{t('"প্রযুক্তি শুধু বড় শহরের জন্য না, টাঙ্গাইলের প্রতিটি ব্র্যান্ডেরও অধিকার।"', '"Technology is not only for big cities, every brand in Tangail has a right to it too."')}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {[t('টাঙ্গাইল, বাংলাদেশ','Tangail, Bangladesh'),t('প্রতিদিন ৯টা-৫টা','Every day 9 AM-5 PM'),t('বাংলা ও English','Bangla and English')].map(c=><li key={c} className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-3 py-1.5 text-sm font-medium text-navy-900/80">{c}</li>)}
-                </ul>
+                <dl className="mt-6 space-y-3 border-t border-[#D7E6EC] pt-5 text-base">
+                  {[
+                    [t('পড়াশোনা','Study'), t('BBA Management, MBSTU','BBA in Management, MBSTU')],
+                    [t('দায়িত্ব','Role'), t('প্রতিষ্ঠাতা, সফল। President, English Language Society of MBSTU','Founder, Shafol. President, English Language Society of MBSTU')],
+                    [t('থাকি','Based in'), t('টাঙ্গাইল, বাংলাদেশ','Tangail, Bangladesh')],
+                    [t('ভাষা','Languages'), t('বাংলা ও English','Bangla and English')],
+                    [t('Meeting','Meeting'), t('প্রতিদিন সকাল ৯টা থেকে বিকাল ৫টা, আমিই কথা বলি','Every day 9 AM to 5 PM, I speak with you myself')],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex gap-4">
+                      <dt className="w-24 shrink-0 font-bold text-navy-900">{k}</dt>
+                      <dd className="text-navy-900/70">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
           </Reveal>
@@ -193,6 +203,8 @@ export default function About() {
               name: 'MD Nazmul Hasan Bhuiyan',
               roleBn: 'সিইও',
               roleEn: 'CEO',
+              dutyBn: 'সব সিদ্ধান্ত, meeting আর client এর সাথে কথা।',
+              dutyEn: 'Final decisions, meetings and speaking with clients.',
               image: '/team/md-nazmul-hasan-bhuiyan.svg',
               alt: 'Portrait of MD Nazmul Hasan Bhuiyan, CEO at Shafol (সফল), Tangail, Bangladesh',
               links: [
@@ -206,14 +218,18 @@ export default function About() {
               name: 'Sidratul Muntaha Oishy',
               roleBn: 'অর্থ পরিচালক',
               roleEn: 'Finance Director',
-              image: '/team/sidratul-muntaha-oishy.svg',
-              alt: 'Animated placeholder portrait for Sidratul Muntaha Oishy, Finance Director at Shafol, real photo to be added',
+              dutyBn: 'হিসাব, payment record আর team coordination।',
+              dutyEn: 'Accounts, payment records and team coordination.',
+              image: '',
+              alt: '',
               links: [],
             },
             {
               name: 'Priya Chauhan',
               roleBn: 'টেরিটরি ম্যানেজার',
               roleEn: 'Territory Manager',
+              dutyBn: 'এলাকার ব্যবসা খোঁজা, তথ্য যাচাই আর proposal check।',
+              dutyEn: 'Finding local businesses, checking details and proposals.',
               image: '/team/priya-chauhan.svg',
               alt: 'Portrait of Priya Chauhan, Territory Manager at Shafol (সফল), Tangail, Bangladesh',
               links: [{ label: 'Facebook: Priya Chauhan', href: 'https://facebook.com/priya.chauhan.220572', Icon: Facebook }],
@@ -222,6 +238,8 @@ export default function About() {
               name: 'Saraban Thahura Nidhi',
               roleBn: 'মানবসম্পদ ব্যবস্থাপক',
               roleEn: 'Human Resources Manager',
+              dutyBn: 'Team এর কাজের খোঁজ, field visit আর ছবি তোলা।',
+              dutyEn: 'Team follow-up, field visits and taking photos.',
               image: '/team/saraban-thahura-nidhi.svg',
               alt: 'Portrait of Saraban Thahura Nidhi, Human Resources Manager at Shafol (সফল), Tangail, Bangladesh',
               links: [{ label: 'Facebook: Saraban Thahura Nidhi', href: 'https://facebook.com/saraban.thahura.nidhi', Icon: Facebook }],
@@ -230,14 +248,18 @@ export default function About() {
               name: 'Tajnuba Alam',
               roleBn: 'গ্রাহক সম্পর্ক ব্যবস্থাপক',
               roleEn: 'Customer Relations Manager',
-              image: '/team/tajnuba-alam.svg',
-              alt: 'Animated placeholder portrait for Tajnuba Alam, Customer Relations Manager at Shafol, real photo to be added',
+              dutyBn: 'Customer এর খোঁজখবর, follow-up আর meeting note।',
+              dutyEn: 'Customer follow-up and meeting notes.',
+              image: '',
+              alt: '',
               links: [{ label: 'Facebook: Tajnuba Alam', href: 'https://facebook.com/tajnuba.alam.104', Icon: Facebook }],
             },
             {
               name: 'Abida Sultana Lima',
               roleBn: 'বিপণন পরিচালক',
               roleEn: 'Marketing Director',
+              dutyBn: 'Content, Page এর কাজ আর মানুষের সাথে যোগাযোগ।',
+              dutyEn: 'Content, Page work and talking with people.',
               image: '/team/abida-sultana-lima.svg',
               alt: 'Portrait of Abida Sultana Lima, Marketing Director at Shafol (সফল), Tangail, Bangladesh',
               links: [{ label: 'Facebook: Abida Sultana Lima', href: 'https://facebook.com/abidasultana.lima.5', Icon: Facebook }],
@@ -245,18 +267,27 @@ export default function About() {
             ].map((member, i) => (
               <Reveal key={member.name} delay={i * 100}>
                 <article className="card-hover h-full overflow-hidden rounded-3xl border border-slate-200 bg-white text-center">
-                  <img
-                    src={member.image}
-                    alt={member.alt}
-                    width={400}
-                    height={400}
-                    loading="lazy"
-                    className="aspect-square w-full object-cover"
-                  />
+                  {member.image ? (
+                    <img
+                      src={member.image}
+                      alt={member.alt}
+                      width={400}
+                      height={400}
+                      loading="lazy"
+                      className="aspect-square w-full object-cover"
+                    />
+                  ) : (
+                    <div aria-hidden="true" className="flex aspect-square w-full items-center justify-center bg-navy-900">
+                      <span className="text-6xl font-bold text-white">{member.name.charAt(0)}</span>
+                    </div>
+                  )}
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-navy-900">{member.name}</h3>
                     <p className="mt-2 font-semibold text-aqua-700">{t(member.roleBn, member.roleEn)}</p>
-                    <p className="mt-1 text-sm text-navy-900/70">{t('সফল, টাঙ্গাইল, বাংলাদেশ', 'Shafol, Tangail, Bangladesh')}</p>
+                    <p className="mt-2 leading-relaxed text-navy-900/70">{t(member.dutyBn, member.dutyEn)}</p>
+                    {!member.image && (
+                      <p className="mt-2 text-sm font-medium text-navy-900/50">{t('আসল ছবি এখনো দেওয়া হয়নি', 'Real photo not added yet')}</p>
+                    )}
                     {member.links.length > 0 && (
                       <div className="mt-4 flex justify-center gap-3">
                         {member.links.map((link) => (
@@ -278,6 +309,48 @@ export default function About() {
                 </article>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Real work, in pictures */}
+      <section className="bg-[#F7FAFC] py-20 md:py-24">
+        <div className="mx-auto max-w-6xl px-5 lg:px-8">
+          <SectionHeading
+            title={t('কাজের ছবি, খুলে দেখা যায়', 'The work, in pictures you can open')}
+            subtitle={t('Community কাজ live। Demo পরিষ্কারভাবে label করা।', 'Community work is live. Demos are clearly labelled.')}
+          />
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <Reveal>
+              <a href="https://elsmbstu.qzz.io/" target="_blank" rel="noopener noreferrer" className="photo-zoom group block overflow-hidden rounded-2xl border border-[#D7E6EC] bg-white">
+                <img src="/els-homepage.webp" alt={t('English Language Society of MBSTU website এর homepage', 'Homepage of the English Language Society of MBSTU website')} width={1400} height={990} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+                <span className="block px-6 py-5">
+                  <span className="block text-xl font-bold text-navy-900">ELS MBSTU</span>
+                  <span className="mt-1 block text-navy-900/70">{t('Community কাজ, live website', 'Community work, live website')}</span>
+                </span>
+              </a>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="grid h-full gap-6 sm:grid-cols-2">
+                {[
+                  { src: '/demo-kacchi-dine.jpg', name: 'Kacchi Adda', note: t('Demo website, label করা', 'Demo website, labelled') },
+                  { src: '/demo-canvasly.jpg', name: 'Canvasly', note: t('Demo website, label করা', 'Demo website, labelled') },
+                ].map((d) => (
+                  <figure key={d.name} className="photo-zoom overflow-hidden rounded-2xl border border-[#D7E6EC] bg-white">
+                    <img src={d.src} alt={t(`${d.name} demo website এর ছবি`, `Screenshot of the ${d.name} demo website`)} width={1400} height={990} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+                    <figcaption className="px-5 py-4">
+                      <span className="block font-bold text-navy-900">{d.name}</span>
+                      <span className="mt-0.5 block text-sm text-navy-900/70">{d.note}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+                <div className="flex items-center rounded-2xl bg-navy-900 p-6 text-white sm:col-span-2">
+                  <p className="text-lg leading-relaxed">
+                    {t('Commercial client এখনো ০। প্রথম paid কাজটাই এখন লক্ষ্য, সেটা লুকাই না।', 'Commercial clients are still 0. The first paid work is the goal now, and we do not hide that.')}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

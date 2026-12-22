@@ -55,7 +55,7 @@ export default function RealSitesStrip() {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600">
+              <p className="mb-3 text-sm font-bold text-aqua-600">
                 {t('লাইভ ডেমো', 'LIVE DEMOS')}
               </p>
               <h2 className="text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.12] tracking-tight text-navy-900">

@@ -25,11 +25,11 @@ const SECTIONS: Section[] = [
   },
   {
     bn: { title: 'কাজ শুরুর নিয়ম', body: [
-      'কাজ শুরুর আগে দাম, ডিজাইন আর সময় WhatsApp-এ ঠিক করা হয়। যা ঠিক হবে, তাই হবে, পরে কোনো লুকানো শর্ত নেই।',
+      'কাজ শুরুর আগে package, দাম, scope আর সময় লিখিতভাবে ঠিক হয়। যা লেখা থাকবে, তাই হবে, পরে কোনো লুকানো শর্ত নেই।',
       'একই ব্যক্তি বা প্রতিষ্ঠান একাধিকবার ভিন্ন ভিন্ন নামে ফর্ম পূরণ করলে আমরা সীমিত করতে পারি।',
     ] },
     en: { title: 'How work starts', body: [
-      'Before work starts, the price, design and time are fixed on WhatsApp. What is fixed is what happens, there are no hidden terms later.',
+      'Before work starts, the package, price, scope and time are agreed in writing. What is written is what happens, there are no hidden terms later.',
       'If the same person or organisation fills in the form several times under different names, we may limit it.',
     ] },
   },
@@ -38,12 +38,14 @@ const SECTIONS: Section[] = [
       'প্যাকেজের দাম: Essential ৳৯,৯৯৯, Professional ৳১৪,৯৯৯, Custom ৳২৪,৯৯৯ (একবারের খরচ)। দাম সময়ে সময়ে পরিবর্তন হতে পারে, তবে কাজ শুরুর আগে যে দাম বলা হবে, সেটাই চূড়ান্ত।',
       'কাজ শুরুর আগে দাম চূড়ান্ত করা হয়, কাজের মাঝে দাম বাড়ানো হয় না।',
       'কাজ শুরুর আগে ৫০% এবং কাজ শেষে বাকি ৫০% দেওয়া যায়। অথবা ইচ্ছা করলে একবারে পুরোটা।',
+      'মাসিক যত্ন আলাদা: ৳২,৯৯৯, ৳৫,৯৯৯ (featured) বা ৳৯,৯৯৯/মাস, লিখিত তালিকা অনুযায়ী।',
       'ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে। রিনিউ খরচও আপনার আলাদা খরচ।',
     ] },
     en: { title: 'Payment', body: [
       'Package prices: Essential Tk 9,999, Professional Tk 14,999, Custom Tk 24,999 (one-time cost). Prices may change from time to time, but the price told before work starts is final.',
       'The price is fixed before work starts, the price is not raised in the middle of the work.',
       '50% before work starts and the remaining 50% after work ends. Or all of it at once if you wish.',
+      'Monthly care is separate: Tk 2,999, Tk 5,999 (featured) or Tk 9,999 a month, following a written list.',
       'Domain and hosting are not included in the package price. You pay for them separately, in your own name. Renewal is also your separate cost.',
     ] },
     link: { to: '/pricing', bn: 'প্যাকেজের বিস্তারিত দেখুন', en: 'See the packages in detail' },
@@ -60,21 +62,21 @@ const SECTIONS: Section[] = [
     bn: { title: 'পরিবর্তন (রিভিশন)', body: [
       'প্যাকেজ অনুযায়ী রিভিশন রাউন্ড: Essential ২ বার, Professional ৩ বার, Custom ৫ বার।',
       'পরিবর্তন মানে: রং, লেখা, ছবির জায়গা, পণ্যের দাম হালনাগাদ ইত্যাদি। সম্পূর্ণ নতুন ডিজাইন বা নতুন ফিচার যোগ করা পরিবর্তনের মধ্যে পড়ে না, সেটার জন্য আলাদা খরচ হতে পারে, আগে বলা হবে।',
-      'মাসিক যত্ন (৳৫০০/মাস থেকে) নিলে মাসে নিয়মিত আপডেট ফ্রি, আলাদা করে পরিবর্তন গোনা হয় না।',
+      'মাসিক যত্ন নিলে (৳২,৯৯৯, ৳৫,৯৯৯ বা ৳৯,৯৯৯/মাস) লিখিত তালিকা অনুযায়ী প্রতি মাসের কাজ হয়, আলাদা করে পরিবর্তন গোনা হয় না।',
     ] },
     en: { title: 'Changes (revisions)', body: [
       'Revision rounds by package: Essential 2 rounds, Professional 3 rounds, Custom 5 rounds.',
       'Change means: colours, text, photo places, product price updates and so on. A completely new design or adding a new feature is not part of a change, that may cost extra, and it will be told first.',
-      'If you take monthly care (from Tk 500/month), regular monthly updates are free, changes are not counted separately.',
+      'With monthly care (Tk 2,999, Tk 5,999 or Tk 9,999 a month), each month of work follows a written list, and changes are not counted separately.',
     ] },
   },
   {
     bn: { title: 'কাজের সময়সীমা', body: [
-      'শুরু প্যাকেজ: ৫ দিন। জনপ্রিয় প্যাকেজ: ৩ দিন। প্রিমিয়াম প্যাকেজ: ৫ দিন (পণ্যের ছবি তোলা সহ)।',
+      'Essential, Professional আর Custom, সব package এই প্রথম draft scope, content আর advance final হওয়ার ৭ দিনের মধ্যে। Launch এর তারিখ লিখিতভাবে ঠিক হয়।',
       'আপনার পক্ষ থেকে তথ্য বা ছবি দিতে দেরি হলে সময়সীমা পিছিয়ে যেতে পারে, দ্রুত কাজ হতে হলে প্রয়োজনীয় তথ্য আগে পাঠান।',
     ] },
     en: { title: 'Work timeline', body: [
-      'Starter package: 5 days. Popular package: 3 days. Premium package: 5 days (including taking product photos).',
+      'Essential, Professional and Custom: the first draft comes within 7 days after scope, content and advance are final. The launch date is agreed in writing.',
       'If you are late giving information or photos from your side, the timeline may move back, send what is needed first for fast work.',
     ] },
   },
@@ -120,20 +122,19 @@ const SECTIONS: Section[] = [
   },
   {
     bn: { title: 'যোগাযোগ', body: [
-      `শর্তাবলি নিয়ে প্রশ্ন থাকলে WhatsApp করুন: ${WHATSAPP_DISPLAY}, মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: সোমবার থেকে শুক্রবার সকাল ৯টা থেকে বিকাল ৫টা, শনি ও রবিবার বন্ধ।`,
+      `শর্তাবলি নিয়ে প্রশ্ন থাকলে WhatsApp করুন: ${WHATSAPP_DISPLAY}, মনোযোগ দেবেন ${FOUNDER_NAME} (প্রতিষ্ঠাতা)। ঠিকানা: টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ। সময়: প্রতিদিন সকাল ৯টা থেকে বিকাল ৫টা।`,
     ] },
     en: { title: 'Contact', body: [
       `If you have questions about the terms, WhatsApp: ${WHATSAPP_DISPLAY}, ${FOUNDER_NAME_EN} (Founder) will attend to it. Address: Tangail Sadar, Tangail, Bangladesh. Hours: every day 9 AM to 5 PM.`,
     ] },
   },
-  { bn:{title:'মালিকানা, রেফারেল ও বিশেষ ছুটি',body:['চূড়ান্ত পরিশোধের পর ক্লায়েন্ট নিজের ডোমেইন ও ওয়েবসাইট কনটেন্টের মালিক। সফল পোর্টফোলিওতে কাজ দেখাতে পারে, ডেমো বিক্রির আগে সফলের নমুনা। রেফারেল ছাড় শুধু existing Shafol customer নতুন client refer করলে এবং অর্ডারের আগে লিখিতভাবে থাকলে প্রযোজ্য। নতুন client ১০% ছাড় পায়। বিশেষ ছুটি: ১৬ ডিসেম্বর ২০২৬, ২৫ ডিসেম্বর ২০২৬, ২৩-২৪ জানুয়ারি ২০২৭ বন্ধ।']}, en:{title:'Ownership, referral and special hours',body:['After final payment, the client owns their domain and website content. Shafol may display the work in its portfolio, demos remain Shafol samples until sold. Referral discount applies only when an existing Shafol customer refers a new client and it is recorded in writing before ordering. The new client gets 10% off. No special hours closure. Online every day 9 AM-5 PM, worldwide service.']} },
+  { bn:{title:'মালিকানা, রেফারেল ও বিশেষ ছুটি',body:['চূড়ান্ত পরিশোধের পর ক্লায়েন্ট নিজের ডোমেইন ও ওয়েবসাইট কনটেন্টের মালিক। সফল পোর্টফোলিওতে কাজ দেখাতে পারে, ডেমো শুধু নমুনা, কোনো ক্লায়েন্টের কাজ নয়। রেফারেল ছাড় শুধু existing Shafol customer নতুন client refer করলে এবং অর্ডারের আগে লিখিতভাবে থাকলে প্রযোজ্য। নতুন client ১০% ছাড় পায়। প্রতিদিন সকাল ৯টা থেকে বিকাল ৫টা online এ পাওয়া যায়।']}, en:{title:'Ownership, referral and special hours',body:['After final payment, the client owns their domain and website content. Shafol may display the work in its portfolio, demos are samples only, never client work. Referral discount applies only when an existing Shafol customer refers a new client and it is recorded in writing before ordering. The new client gets 10% off. Online every day 9 AM to 5 PM.']} },
 ];
 
 export default function Terms() {
   const { t } = useLanguage();
   return (
     <section className="relative overflow-hidden bg-slate-50 pb-20 pt-28">
-      <div aria-hidden="true" className="hero-pattern hero-pattern-diagonal" />
       <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
         <SectionHeading
           as="h1"

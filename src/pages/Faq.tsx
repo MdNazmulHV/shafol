@@ -50,8 +50,7 @@ export default function Faq() {
 
   return (
     <>
-      <section className="relative overflow-hidden pb-20 pt-28"><div aria-hidden="true" className="mnc-disc absolute -right-36 -top-40 h-[420px] w-[420px] rounded-full bg-[#00B4D8]/90" />
-        <div aria-hidden="true" className="hero-pattern hero-pattern-arc" />
+      <section className="relative overflow-hidden pb-20 pt-28">
         <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
@@ -161,16 +160,6 @@ export default function Faq() {
               );
             })
           )}
-
-          <div className="mt-12 rounded-3xl border border-slate-200 bg-white p-8">
-            <h2 className="text-xl font-bold">{t('Sources', 'Sources')}</h2>
-            <ul className="mt-4 space-y-2 text-navy-900/70">
-              <li><a className="underline" href="https://developers.google.com/search/docs/essentials" target="_blank" rel="noopener noreferrer">Google Search Essentials</a></li>
-              <li><a className="underline" href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener noreferrer">Google structured data introduction</a></li>
-              <li><a className="underline" href="https://www.w3.org/TR/wcag/" target="_blank" rel="noopener noreferrer">W3C Web Content Accessibility Guidelines</a></li>
-              <li><a className="underline" href="https://www.schema.org/FAQPage" target="_blank" rel="noopener noreferrer">Schema.org FAQPage</a></li>
-            </ul>
-          </div>
 
           <Reveal delay={200}>
             <div className="card-hover mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center">

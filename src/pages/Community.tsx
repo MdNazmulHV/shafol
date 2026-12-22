@@ -215,11 +215,9 @@ export default function Community() {
   return (
     <>
       <section className="relative overflow-hidden pb-20 pt-28">
-        <div aria-hidden="true" className="hero-pattern hero-pattern-rings" />
         <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
           <SectionHeading
             as="h1"
-            badge={t('সফল Shafol', 'Shafol')}
             title={t('কমিউনিটি ওয়েবসাইট প্রোগ্রাম', 'Community Website Program')}
             subtitle={t(
               'মাঠে কাজ করা অলাভজনক সংগঠন, ক্লাব ও কমিউনিটি গ্রুপের জন্য আবেদনের মাধ্যমে বিনামূল্যে ওয়েবসাইট। এটা দান নয়, সক্ষমতা অনুযায়ী একটি সুযোগ।',

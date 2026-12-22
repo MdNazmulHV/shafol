@@ -9,14 +9,13 @@ import { useLanguage } from '@/hooks/useLanguage';
  * with live links. The four invented shops are gone (v2 Fix set 3 item 13).
  * ELS is the verified real site; the 27 labelled demos are on the Work page.
  */
-export default function DemoSamples({ heading, showAllLink = true, siteName, eyebrow }: { heading?: string; showAllLink?: boolean; siteName?: string; eyebrow?: string }) {
+export default function DemoSamples({ heading, showAllLink = true, siteName }: { heading?: string; showAllLink?: boolean; siteName?: string }) {
   const { t } = useLanguage();
   const shownHeading = heading ?? t('আমাদের বানানো কাজ', 'Our built work');
   return (
     <section className="bg-white py-16 transition-colors md:py-24">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <SectionHeading
-          eyebrow={eyebrow}
           title={shownHeading}
           subtitle={t('কমিউনিটি প্রজেক্ট, আসল লাইভ সাইট। নিজে খুলে দেখুন।', 'A community project and a real live site. Open it and see.')}
         />

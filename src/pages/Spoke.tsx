@@ -5,14 +5,14 @@ import { useLanguage } from '@/hooks/useLanguage';
 
 type Block = { h: string; bn: string; points: string[]; pointsBn: string[] };
 type SpokeData = {
-  h1: string; h1Bn: string; service: string; pattern: string; layout: 'checklist' | 'org' | 'funnel' | 'local';
+  h1: string; h1Bn: string; service: string; layout: 'checklist' | 'org' | 'funnel' | 'local';
   intro: string; introBn: string; blocks: Block[]; faqs: [string, string][];
 };
 
 const DATA: Record<string, SpokeData> = {
   portfolio: {
     h1: 'Personal Portfolio Website Design in Bangladesh', h1Bn: 'বাংলাদেশে পার্সোনাল পোর্টফোলিও ওয়েবসাইট ডিজাইন',
-    service: 'personal portfolio website design', pattern: 'hero-pattern-dots', layout: 'checklist',
+    service: 'personal portfolio website design', layout: 'checklist',
     intro: 'Shafol personal portfolio website design in Tangail, Bangladesh gives students, freelancers and professionals one stable link for introduction, skills, selected work, CV and contact. Packages: Essential Tk 9,999, Professional Tk 14,999, Custom Tk 24,999. Domain and hosting stay separate, in your own name.',
     introBn: 'ছাত্র, ফ্রিল্যান্সার ও পেশাজীবীর পরিচয়, দক্ষতা, কাজ, CV আর যোগাযোগ, সব এক স্থায়ী লিংকে। প্যাকেজ Tk 9,999, Tk 14,999, Tk 24,999। ডোমেইন ও হোস্টিং আলাদা, আপনার নামে।',
     blocks: [
@@ -29,7 +29,7 @@ const DATA: Record<string, SpokeData> = {
   },
   business: {
     h1: 'Business and Organization Website Design in Bangladesh', h1Bn: 'বাংলাদেশে ব্যবসা ও সংগঠনের ওয়েবসাইট ডিজাইন',
-    service: 'business and organization website design', pattern: 'hero-pattern-grid', layout: 'org',
+    service: 'business and organization website design', layout: 'org',
     intro: 'Shafol business and organization website design in Tangail, Bangladesh covers brands, societies, clubs and institutions: introduction, services, team, programmes, notices, gallery and enquiry. Packages: Essential Tk 9,999, Professional Tk 14,999, Custom Tk 24,999.',
     introBn: 'ব্র্যান্ড, সমিতি, ক্লাব ও প্রতিষ্ঠানের পরিচিতি, সেবা, টিম, প্রোগ্রাম, নোটিশ, গ্যালারি আর জিজ্ঞাসা। প্যাকেজ Tk 9,999, Tk 14,999, Tk 24,999।',
     blocks: [
@@ -46,7 +46,7 @@ const DATA: Record<string, SpokeData> = {
   },
   landing: {
     h1: 'Custom Landing Page Design in Bangladesh', h1Bn: 'বাংলাদেশে কাস্টম ল্যান্ডিং পেজ ডিজাইন',
-    service: 'custom landing page design', pattern: 'hero-pattern-diagonal', layout: 'funnel',
+    service: 'custom landing page design', layout: 'funnel',
     intro: 'Shafol custom landing page design in Tangail, Bangladesh is built for one offer and one audience: campaign, course, service or product launch, ending in one WhatsApp action. Packages: Essential Tk 9,999, Professional Tk 14,999, Custom Tk 24,999.',
     introBn: 'একটি অফার, একটি দর্শক। ক্যাম্পেইন, কোর্স, সেবা বা পণ্য, শেষে একটি WhatsApp অ্যাকশন। প্যাকেজ Tk 9,999, Tk 14,999, Tk 24,999।',
     blocks: [
@@ -63,7 +63,7 @@ const DATA: Record<string, SpokeData> = {
   },
   tangail: {
     h1: 'Website Designer in Tangail, Bangladesh', h1Bn: 'টাঙ্গাইলে ওয়েবসাইট ডিজাইনার, বাংলাদেশ',
-    service: 'website design in Tangail', pattern: 'hero-pattern-rings', layout: 'local',
+    service: 'website design in Tangail', layout: 'local',
     intro: 'Shafol is a website designer in Tangail, Bangladesh, building portfolio websites first, then business, organisation and landing pages for Tangail and online clients worldwide. Packages: Essential Tk 9,999, Professional Tk 14,999, Custom Tk 24,999.',
     introBn: 'সফল টাঙ্গাইলের ওয়েবসাইট ডিজাইনার। আগে পোর্টফোলিও, তারপর ব্যবসা, সংগঠন ও ল্যান্ডিং পেজ। প্যাকেজ Tk 9,999, Tk 14,999, Tk 24,999।',
     blocks: [
@@ -85,7 +85,6 @@ export default function Spoke({ kind }: { kind: string }) {
   const { t, lang } = useLanguage();
   return (
     <main className="relative overflow-hidden bg-white pb-20 pt-28">
-      <div aria-hidden="true" className={`hero-pattern ${d.pattern}`} />
       <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
         <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-aqua-700">
           <MapPin size={16} /> {t('টাঙ্গাইল, বাংলাদেশ · অনলাইনে সারা বিশ্বে', 'Tangail, Bangladesh · Online worldwide')}
