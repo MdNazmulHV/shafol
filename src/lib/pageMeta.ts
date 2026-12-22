@@ -14,7 +14,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
     },
     en: {
       title: 'Your Digital Business Solution in Bangladesh | Shafol',
-      desc: 'Shafol builds your business online from zero: Facebook, Google, LinkedIn, website, content and WhatsApp sales system. Packages from Tk 9,999. তুমি সফল হলে, সফল হবে বাংলাদেশ।',
+      desc: 'Shafol builds your business online from zero: Facebook, Google, LinkedIn, website, content and WhatsApp sales system. Packages from Tk 9,999.',
     },
   },
   '/services': {
@@ -23,7 +23,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'Complete digital solution: Facebook, Google, LinkedIn, website, content ও WhatsApp বিক্রির system। প্যাকেজ 9,999, 14,999 ও 24,999 BDT।',
     },
     en: {
-      title: 'Digital Business Services in Bangladesh | Shafol',
+      title: 'Digital Business Services in Bangladesh | Shafol Studio',
       desc: 'Complete digital solution: Facebook, Google, LinkedIn, website, content and WhatsApp sales system. Packages Tk 9,999, 14,999 and 24,999.',
     },
   },
