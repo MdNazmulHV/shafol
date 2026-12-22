@@ -8,14 +8,9 @@ import {
   Globe2,
   Handshake,
   Layers3,
-  Linkedin,
-  MapPin,
-  Megaphone,
   MessageCircle,
-  MonitorSmartphone,
   Search,
   ShieldCheck,
-  Sparkles,
   Store,
 } from 'lucide-react';
 import Reveal from '@/components/Reveal';
@@ -132,171 +127,27 @@ function DemoCard({ demo }: { demo: Demo }) {
   );
 }
 
-function HeroSystemCard() {
-  const { t, price } = useLanguage();
-  const rows = [
-    { icon: Sparkles, bn: 'পরিচয় ও বার্তা', en: 'Identity and message' },
-    { icon: Store, bn: 'Facebook উপস্থিতি', en: 'Facebook presence' },
-    { icon: Search, bn: 'Google প্রোফাইল', en: 'Google profile' },
-    { icon: Linkedin, bn: 'LinkedIn উপস্থিতি', en: 'LinkedIn presence' },
-    { icon: MonitorSmartphone, bn: 'Website, নিজের ঠিকানা', en: 'Website, your own address' },
-    { icon: Megaphone, bn: 'Content system', en: 'Content system' },
-    { icon: MessageCircle, bn: 'WhatsApp বিক্রির পথ', en: 'WhatsApp sales path' },
-  ];
-
-  return (
-    <div className="relative mx-auto w-full max-w-[540px] lg:ml-auto">
-      <div
-        aria-hidden="true"
-        className="mnc-disc disc-aqua absolute -right-10 -top-16 h-[330px] w-[330px] rounded-full sm:-right-16 sm:h-[430px] sm:w-[430px]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-12 -left-10 h-40 w-40 rounded-full border-[24px] border-aqua-400/20"
-      />
-      <div className="frame-lift relative overflow-hidden rounded-[37px] border border-white bg-white">
-        <div className="flex items-center justify-between gap-4 bg-navy-900 px-6 py-5 text-white sm:px-8">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-aqua-300">
-              SHAFOL SYSTEM
-            </p>
-            <p className="mt-1 text-xl font-semibold">
-              {t('এক ব্যবসা, এক system', 'One business, one system')}
-            </p>
-            <p className="mt-1 text-sm font-medium text-white/70">
-              {t('Package অনুযায়ী scope লিখিতভাবে ঠিক হয়', 'Scope by package, agreed in writing')}
-            </p>
-          </div>
-          <div className="shrink-0 text-right">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-white/65">
-              {t('শুরু', 'From')}
-            </p>
-            <p className="font-display text-2xl font-semibold tabular-nums text-aqua-300">
-              {price(9999)}
-            </p>
-          </div>
-        </div>
-
-        <ul className="divide-y divide-[#EAF2F5] px-6 sm:px-8">
-          {rows.map((row) => (
-            <li key={row.en} className="flex min-h-[54px] items-center gap-4 py-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E3F2F8] text-aqua-700">
-                <row.icon size={19} aria-hidden="true" />
-              </span>
-              <span className="font-semibold text-navy-900">{t(row.bn, row.en)}</span>
-              <ArrowRight size={18} aria-hidden="true" className="ml-auto shrink-0 text-aqua-600" />
-            </li>
-          ))}
-        </ul>
-
-        <div className="grid grid-cols-3 divide-x divide-[#EAF2F5] border-t border-[#EAF2F5] bg-[#F7FAFC] text-center">
-          {[
-            { bn: 'Package অনুযায়ী scope', en: 'Scope by package' },
-            { bn: '৫০% / ৫০%', en: '50% / 50%' },
-            { bn: 'Monthly care', en: 'Monthly care' },
-          ].map((item) => (
-            <p key={item.en} className="px-2 py-4 text-sm font-bold text-navy-900">
-              {t(item.bn, item.en)}
-            </p>
-          ))}
-        </div>
-      </div>
-
-      <a
-        href="https://elsmbstu.qzz.io/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative mx-auto mt-4 flex w-[calc(100%-2rem)] items-center justify-between gap-3 rounded-full bg-navy-900 px-5 py-3.5 text-sm font-bold text-white shadow-lift transition hover:bg-navy-800"
-      >
-        <span>{t('Community build live: ELS MBSTU', 'Community build live: ELS MBSTU')}</span>
-        <ArrowUpRight size={17} aria-hidden="true" className="shrink-0 text-aqua-300" />
-      </a>
-    </div>
-  );
-}
-
 function ProofStrip() {
   const { t, num } = useLanguage();
   const tiles = [
-    {
-      value: 2,
-      labelBn: 'Community build',
-      labelEn: 'Community builds',
-      noteBn: 'Live, community label সহ',
-      noteEn: 'Live and labelled community',
-      to: '/community',
-    },
-    {
-      value: 27,
-      labelBn: 'Demo build',
-      labelEn: 'Demo builds',
-      noteBn: 'কাল্পনিক নাম, DEMO চিহ্ন',
-      noteEn: 'Fictional names, marked DEMO',
-      to: '/work',
-    },
-    {
-      value: 0,
-      labelBn: 'Commercial client',
-      labelEn: 'Commercial clients',
-      noteBn: 'আজ পর্যন্ত, বানিয়ে বলি না',
-      noteEn: 'Today. We will not invent one',
-    },
-    {
-      value: 50,
-      labelBn: 'ব্যবসাকে সাহায্য করার লক্ষ্য',
-      labelEn: 'Businesses to help',
-      noteBn: 'প্রথম বছরের লক্ষ্য',
-      noteEn: 'Year one goal',
-      to: '/ventures',
-    },
+    { value: 2, bn: 'Community build live', en: 'Community builds live', to: '/community' },
+    { value: 27, bn: 'Demo, label করা', en: 'Labelled demos', to: '/work' },
+    { value: 0, bn: 'Commercial client আজ', en: 'Commercial clients today' },
+    { value: 50, bn: 'ব্যবসাকে সাহায্যের লক্ষ্য', en: 'Businesses to help, year one', to: '/ventures' },
   ];
-
   return (
-    <section aria-label={t('সৎ সংখ্যা', 'Honest numbers')} className="bg-white pb-16 pt-2 md:pb-24">
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-        <Reveal>
-          <div className="overflow-hidden rounded-[37px] border border-[#D7E6EC] bg-[#F7FAFC]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7E6EC] px-6 py-5 sm:px-8">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-aqua-700">
-                {t('সৎ সংখ্যা', 'Honest numbers')}
-              </p>
-              <p className="text-sm font-semibold text-[#475D65]">
-                {t('Real হলেই update হবে', 'Updated only when real')}
-              </p>
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4">
-              {tiles.map((tile, index) => {
-                const inner = (
-                  <>
-                    <span className="font-display block text-[clamp(58px,8vw,84px)] font-semibold leading-none tabular-nums tracking-tight text-navy-900">
-                      {num(tile.value)}
-                    </span>
-                    <span className="mt-4 block text-base font-bold text-navy-900">
-                      {t(tile.labelBn, tile.labelEn)}
-                    </span>
-                    <span className="mt-1 block text-sm font-medium leading-relaxed text-[#475D65]">
-                      {t(tile.noteBn, tile.noteEn)}
-                    </span>
-                  </>
-                );
-                const cls = `block min-h-[210px] px-6 py-8 transition hover:bg-white sm:px-8 ${
-                  index % 2 === 0 ? 'border-r border-[#D7E6EC]' : ''
-                } ${index < 2 ? 'border-b border-[#D7E6EC] lg:border-b-0' : ''} ${
-                  index < 3 ? 'lg:border-r lg:border-[#D7E6EC]' : 'lg:border-r-0'
-                }`;
-                return tile.to ? (
-                  <Link key={tile.labelEn} to={tile.to} className={cls}>
-                    {inner}
-                  </Link>
-                ) : (
-                  <div key={tile.labelEn} className={cls}>
-                    {inner}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </Reveal>
+    <section aria-label={t('সৎ সংখ্যা', 'Honest numbers')} className="bg-[#F7FAFC] pb-14 md:pb-20">
+      <div className="mx-auto max-w-[1000px] px-6 lg:px-8">
+        <div className="grid grid-cols-2 border-y border-[#D7E6EC] md:grid-cols-4">
+          {tiles.map((tile, i) => {
+            const inner = (<>
+              <span className="font-display block text-[44px] font-semibold leading-none tabular-nums text-navy-900">{num(tile.value)}</span>
+              <span className="mt-2 block text-sm font-semibold text-[#475D65]">{t(tile.bn, tile.en)}</span>
+            </>);
+            const cls = `px-5 py-6 text-center ${i % 2 ? '' : 'border-r border-[#D7E6EC]'} ${i < 2 ? 'border-b border-[#D7E6EC] md:border-b-0' : ''} ${i < 3 ? 'md:border-r md:border-[#D7E6EC]' : 'md:border-r-0'}`;
+            return tile.to ? <Link key={tile.en} to={tile.to} className={cls}>{inner}</Link> : <div key={tile.en} className={cls}>{inner}</div>;
+          })}
+        </div>
       </div>
     </section>
   );
@@ -884,70 +735,30 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#F7FAFC] pb-16 pt-28 md:pb-24 md:pt-36">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 48% 42% at 92% 4%, rgba(0,180,216,0.20), transparent 66%), radial-gradient(ellipse 36% 34% at 0% 22%, rgba(0,119,182,0.10), transparent 66%), linear-gradient(180deg, #EEF8FB 0%, #F7FAFC 72%)',
-          }}
-        />
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-14 px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-          <div className="lg:col-span-6">
-            <Eyebrow>{t('Shafol Studio + Shafol Ventures', 'Shafol Studio + Shafol Ventures')}</Eyebrow>
-            <h1 className="font-hero mt-7 text-[clamp(52px,11vw,84px)] font-bold leading-[1.08] tracking-tight">
-              <span className="sr-only">
-                {t(
-                  'সফল Shafol: বাংলাদেশে আপনার Digital Business Solution। ',
-                  'Shafol: Your Digital Business Solution in Bangladesh. ',
-                )}
-              </span>
-              <span className="block text-navy-900">তুমি সফল হলে,</span>
-              <span className="block text-aqua-600">সফল হবে বাংলাদেশ।</span>
-            </h1>
-            <p className="mt-7 text-[clamp(26px,3vw,36px)] font-semibold leading-tight tracking-tight text-navy-900">
-              {t('আপনার Digital Business Solution', 'Your Digital Business Solution')}
-            </p>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#475D65]">
-              {t(
-                'আমরা আপনার business zero থেকে online এ গড়ি। Facebook, Google, LinkedIn, website, content system আর sales system, এক complete system হিসেবে। লিখিত scope। পরিষ্কার দাম। Monthly care।',
-                'We build your business online from zero. Facebook, Google, LinkedIn, website, content system and sales system, as one complete system. Written scope. Clear price. Monthly care.',
-              )}
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                to="/contact"
-                className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-navy-900 px-8 py-4 font-bold text-white transition hover:bg-navy-800 motion-safe:hover:-translate-y-0.5"
-              >
-                {t('Meeting বুক করুন', 'Book a meeting')}
-                <ArrowRight size={19} aria-hidden="true" />
-              </Link>
-              <Link
-                to="/pricing"
-                className="btn-outline inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full px-8 py-4 font-bold"
-              >
-                {t('Package দেখুন', 'See packages')}
-              </Link>
-            </div>
-            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-bold text-navy-900">
-              <span>
-                {t('Setup শুরু ', 'Setup from ')}
-                <span className="tabular-nums">{price(9999)}</span>
-              </span>
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-aqua-400" />
-              <span>{t('Payment আগে ৫০%, পরে ৫০%', 'Payment 50% before, 50% after')}</span>
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-aqua-400" />
-              <span className="inline-flex items-center gap-1.5 text-[#475D65]">
-                <MapPin size={15} aria-hidden="true" className="text-aqua-600" />
-                {t('টাঙ্গাইল, বাংলাদেশ', 'Tangail, Bangladesh')}
-              </span>
-            </p>
+      <section className="relative overflow-hidden bg-[#F7FAFC] pb-8 pt-28 md:pb-10 md:pt-32">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#00B4D8]/35" />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-52 top-64 h-[320px] w-[320px] rounded-full bg-[#00B4D8]/25" />
+        <div className="relative mx-auto max-w-[900px] px-6 text-center lg:px-8">
+          <Eyebrow>{t('Shafol: Your Digital Business Solution', 'Shafol: Your Digital Business Solution')}</Eyebrow>
+          <h1 className="font-hero mx-auto mt-6 max-w-[820px] text-[clamp(44px,7vw,68px)] font-bold leading-[1.12] tracking-tight">
+            <span className="sr-only">{t('সফল Shafol: বাংলাদেশে আপনার Digital Business Solution। ', 'Shafol: Your Digital Business Solution in Bangladesh. ')}</span>
+            <span className="block text-navy-900">তুমি সফল হলে,</span>
+            <span className="block text-aqua-600">সফল হবে বাংলাদেশ।</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-[640px] text-lg leading-relaxed text-[#475D65] md:text-xl">
+            {t('আপনার পুরো business online এ, এক system এ: Facebook, Google, website, content আর sales।', 'Your whole business online, as one system: Facebook, Google, website, content and sales.')}
+          </p>
+          <div className="mt-8">
+            <Link to="/contact" className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-navy-900 px-10 py-4 text-lg font-bold text-white transition hover:bg-navy-800 motion-safe:hover:-translate-y-0.5">
+              {t('Meeting বুক করুন', 'Book a meeting')}
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
           </div>
-
-          <Reveal immediate className="lg:col-span-6">
-            <HeroSystemCard />
-          </Reveal>
+          <p className="mt-6 text-sm font-semibold text-[#475D65]">
+            {t('Setup শুরু ', 'Setup from ')}<span className="tabular-nums text-navy-900">{price(9999)}</span>
+            <span aria-hidden="true"> · </span>{t('লিখিত scope', 'Written scope')}
+            <span aria-hidden="true"> · </span>{t('টাঙ্গাইল, বাংলাদেশ', 'Tangail, Bangladesh')}
+          </p>
         </div>
       </section>
 
