@@ -159,11 +159,11 @@ function TwoDoors() {
     <section className="bg-[#F7FAFC] py-16 md:py-24">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <SectionTitle
-          eyebrow={t('দুই engine', 'Two engines')}
-          title={t('এক parent। দুই engine।', 'One parent. Two engines.')}
+          eyebrow={t('আপনার জন্য দুই পথ', 'Two ways to work with us')}
+          title={t('ব্যবসা চালু আছে, নাকি নতুন শুরু?', 'Already running, or just starting?')}
           body={t(
-            'চলমান business এর জন্য paid system। নির্বাচিত startup এর জন্য partner desk। দুই deal আলাদা, দুটোই লিখিত।',
-            'A paid system for existing businesses. A partner desk for selected startups. Two clear deals, both in writing.',
+            'চলমান ব্যবসা হলে package বেছে নিন, আমরা online দিকটা গুছিয়ে দেব। নতুন ব্যবসা হলে partner হিসেবে আবেদন করুন। কাজ শুরুর আগে সবকিছু লিখিত থাকবে।',
+            'If your business is already running, choose a package and we set up your online side. If you are starting something new, apply to work with us as a partner. Everything is agreed in writing before work starts.',
           )}
         />
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -175,7 +175,7 @@ function TwoDoors() {
                   Shafol Studio
                 </p>
                 <h3 className="mt-5 max-w-md text-[clamp(34px,4vw,48px)] font-semibold leading-[1.05] tracking-tight">
-                  {t('আপনার ব্যবসার complete online system', 'The complete online system for your business')}
+                  {t('আপনার ব্যবসাকে online এ সাজিয়ে দিই', 'We set up your business online')}
                 </h3>
                 <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90">
                   {t(
@@ -206,12 +206,12 @@ function TwoDoors() {
                   Shafol Ventures
                 </p>
                 <h3 className="mt-5 max-w-md text-[clamp(34px,4vw,48px)] font-semibold leading-[1.05] tracking-tight">
-                  {t('আমরা ব্যবসাও বানাই, শুধু website না', 'We build businesses, not only websites')}
+                  {t('নতুন ব্যবসায় partner হয়ে পাশে থাকি', 'We stand beside new businesses as a partner')}
                 </h3>
                 <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/85">
                   {t(
-                    'নির্বাচিত startup পায় digital build ও growth support। লিখিত চুক্তিতে 10-15% share। Founder চালান operations, cash investment এর প্রতিশ্রুতি নেই।',
-                    'Selected startups get digital build and growth support for 10-15% share by written agreement. Founders keep operations. No cash investment promise.',
+                    'বাছাই করা নতুন ব্যবসার online কাজ আমরা গুছিয়ে দিই। বিনিময়ে লিখিত চুক্তিতে 10-15% share। ব্যবসা চালাবেন আপনিই। আমরা টাকা বিনিয়োগের প্রতিশ্রুতি দিই না।',
+                    'For selected new businesses, we build and look after the online side. In return, a 10-15% share by written agreement. You run your business. We do not promise cash investment.',
                   )}
                 </p>
               </div>
@@ -562,7 +562,7 @@ function PricingPreview() {
               <span>
                 {t('Monthly care শুরু মাসে ', 'Monthly care from ')}
                 <strong className="tabular-nums">{price(2999)}</strong>
-                {t('। Fixed-output care, পুরো marketing department না।', '. Fixed-output care, not a full marketing department.')}
+                {t('। প্রতি মাসের কাজ লিখিত তালিকা অনুযায়ী।', '. Monthly work follows a written list.')}
               </span>
             </p>
             <p className="flex items-start gap-3 text-lg font-semibold leading-relaxed text-navy-900">
@@ -603,22 +603,22 @@ function VenturesPreview() {
                 </h2>
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
                   {t(
-                    'প্রথম বছরের লক্ষ্য 50টি startup ও business কে ঠিকভাবে online এ তোলা। Equity partner সর্বোচ্চ 5 থেকে 10টি, লিখিত চুক্তিতে 10-15% share। Sign হলেই signed বলবো।',
-                    'Year one goal: help 50 startups and businesses come online properly. Equity partners stay selective, 5 to 10 maximum, at 10-15% share by written agreement. We say signed only when it is signed.',
+                    'প্রথম বছরে 50টি ব্যবসাকে ঠিকভাবে online এ তুলতে সাহায্য করতে চাই। Partner নেব অল্প কয়েকজনই, লিখিত চুক্তিতে 10-15% share। চুক্তি sign না হলে আমরা signed বলি না।',
+                    'In our first year, we want to help 50 businesses come online properly. We take only a few partners, at a 10-15% share by written agreement. Until an agreement is signed, we do not call it signed.',
                   )}
                 </p>
               </div>
               <div className="lg:col-span-5">
                 <div className="rounded-[30px] bg-white p-7 text-navy-900 sm:p-8">
                   <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-aqua-700">
-                    {t('Partner desk', 'Partner desk')}
+                    {t('Partner হলে যা হবে', 'How partnership works')}
                   </p>
                   <ul className="mt-5 space-y-3 font-semibold">
                     {[
-                      t('Founder চালান operations', 'Founders keep operations'),
-                      t('Shafol বানায় online system', 'Shafol builds the online system'),
-                      t('Vesting ও monthly report', 'Vesting and monthly report'),
-                      t('Cash investment এর প্রতিশ্রুতি নেই', 'No cash investment promise'),
+                      t('ব্যবসা চালাবেন আপনিই', 'You run your business'),
+                      t('Online দিকটা গুছিয়ে দেবে Shafol', 'Shafol sets up the online side'),
+                      t('Share ধাপে ধাপে, প্রতি মাসে report', 'Share earned step by step, monthly report'),
+                      t('টাকা বিনিয়োগের প্রতিশ্রুতি নেই', 'No promise of cash investment'),
                     ].map((line) => (
                       <li key={line} className="flex items-start gap-3">
                         <Check size={19} aria-hidden="true" className="mt-0.5 shrink-0 text-aqua-600" />

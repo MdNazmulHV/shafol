@@ -28,8 +28,8 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
     },
   },
   '/ventures': {
-    bn: { title: 'Shafol Ventures | Startup Partner, বাংলাদেশ', desc: 'নির্বাচিত startup এর পুরো digital build ও growth support, লিখিত চুক্তিতে 10-15% share। Founder চালায় operations, Shafol বানায় online system।' },
-    en: { title: 'Shafol Ventures | Startup Partner in Bangladesh', desc: 'Selected startups get full digital build and growth support for 10-15% share by written agreement. Founders run operations, Shafol builds the online system.' },
+    bn: { title: 'Shafol Ventures | Startup Partner, বাংলাদেশ', desc: 'বাছাই করা নতুন ব্যবসার online দিকটা গুছিয়ে দেয় Shafol, লিখিত চুক্তিতে 10-15% share। ব্যবসা চালাবেন আপনিই।' },
+    en: { title: 'Shafol Ventures | Startup Partner in Bangladesh', desc: 'For selected new businesses, Shafol sets up the online side for a 10-15% share by written agreement. You run your business.' },
   },
   '/pricing': {
     bn: {
