@@ -33,12 +33,12 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   },
   '/pricing': {
     bn: {
-      title: 'ওয়েবসাইট ডিজাইন প্যাকেজ ও দাম | সফল Shafol',
-      desc: 'ওয়েবসাইট প্যাকেজ মাত্র 9,999 BDT থেকে: Essential, Professional 14,999 BDT, Custom 24,999 BDT। একবারের খরচ, মাসে মাসে বড় বিল নেই।',
+      title: 'ডিজিটাল সলিউশন প্যাকেজ ও দাম | সফল Shafol',
+      desc: 'Setup প্যাকেজ 9,999 BDT থেকে, Professional 14,999, Custom 24,999। Monthly care 2,999 BDT থেকে। পরিধি লিখিতভাবে ঠিক।',
     },
     en: {
-      title: 'Website Packages and Pricing in Bangladesh | Shafol Studio',
-      desc: 'Website packages from Tk 9,999: Essential, Professional at Tk 14,999 and Custom at Tk 24,999. One-time cost for portfolio and business websites in Bangladesh.',
+      title: 'Digital Solution Packages and Pricing | Shafol',
+      desc: 'Setup packages from Tk 9,999, Professional Tk 14,999, Custom Tk 24,999. Monthly care from Tk 2,999. Scope agreed in writing.',
     },
   },
   '/enquiry': {
@@ -158,7 +158,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/whatsapp-order': { bn: { title: 'Order Website on WhatsApp Bangladesh | Shafol Studio', desc: 'Order a Shafol portfolio or business website on WhatsApp from Tangail, Bangladesh. Essential 9,999 BDT, Professional 14,999 BDT, Custom 24,999 BDT, prefilled order message.' }, en: { title: 'Order Website on WhatsApp Bangladesh | Shafol Studio', desc: 'Order Shafol portfolio or business website on WhatsApp from Bangladesh. Essential 9,999 BDT, Professional 14,999 BDT, Custom 24,999 BDT, prefilled message.' } },
   '/bn': { bn: { title: 'সফল Shafol পোর্টফোলিও ওয়েবসাইট ডিজাইন বাংলাদেশ', desc: 'সফল Shafol টাঙ্গাইল বাংলাদেশ ওয়েবসাইট ডিজাইন স্টুডিও। পোর্টফোলিও ও বিজনেস ওয়েবসাইট প্যাকেজ 9,999 BDT থেকে, সারা বিশ্বে সেবা, প্রতিদিন সকাল 9টা বিকাল 5টা।' }, en: { title: 'সফল Shafol পোর্টফোলিও ওয়েবসাইট ডিজাইন বাংলাদেশ', desc: 'সফল Shafol টাঙ্গাইল বাংলাদেশ ওয়েবসাইট ডিজাইন স্টুডিও। পোর্টফোলিও ও বিজনেস ওয়েবসাইট প্যাকেজ 9,999 BDT থেকে, সারা বিশ্বে সেবা, প্রতিদিন সকাল 9টা বিকাল 5টা।' } },
   '/bn/services': { bn: { title: 'সফল Shafol ওয়েবসাইট ডিজাইন সেবা বাংলাদেশ', desc: 'সফল Shafol পোর্টফোলিও, বিজনেস ও ল্যান্ডিং পেজ ওয়েবসাইট সেবা টাঙ্গাইল বাংলাদেশ। প্যাকেজ 9,999, 14,999, 24,999 BDT, WhatsApp order সুবিধা।' }, en: { title: 'সফল Shafol ওয়েবসাইট ডিজাইন সেবা বাংলাদেশ', desc: 'সফল Shafol পোর্টফোলিও, বিজনেস ও ল্যান্ডিং পেজ ওয়েবসাইট সেবা টাঙ্গাইল বাংলাদেশ। প্যাকেজ 9,999, 14,999, 24,999 BDT, WhatsApp order সুবিধা।' } },
-  '/bn/pricing': { bn: { title: 'বাংলাদেশে ওয়েবসাইটের দাম সফল Shafol প্যাকেজ', desc: 'ওয়েবসাইট প্যাকেজ Essential 9,999 BDT, Professional 14,999 BDT, Custom 24,999 BDT। Payment 50% before, 50% after, referral discount 10%, সফল Shafol টাঙ্গাইল।' }, en: { title: 'বাংলাদেশে ওয়েবসাইটের দাম সফল Shafol প্যাকেজ', desc: 'ওয়েবসাইট প্যাকেজ Essential 9,999 BDT, Professional 14,999 BDT, Custom 24,999 BDT। Payment 50% before, 50% after, referral discount 10%, সফল Shafol টাঙ্গাইল।' } },
+  '/bn/pricing': { bn: { title: 'বাংলাদেশে ওয়েবসাইটের দাম সফল Shafol প্যাকেজ', desc: 'ওয়েবসাইট প্যাকেজ Essential 9,999 BDT, Professional 14,999 BDT, Custom 24,999 BDT। Payment 50% before, 50% after, existing customer referral 10% off for new client, সফল Shafol টাঙ্গাইল।' }, en: { title: 'বাংলাদেশে ওয়েবসাইটের দাম সফল Shafol প্যাকেজ', desc: 'ওয়েবসাইট প্যাকেজ Essential 9,999 BDT, Professional 14,999 BDT, Custom 24,999 BDT। Payment 50% before, 50% after, existing customer referral 10% off for new client, সফল Shafol টাঙ্গাইল।' } },
   '/bn/work': { bn: { title: 'সফল Shafol কাজ ও Demo ওয়েবসাইট বাংলাদেশ', desc: 'ELS MBSTU যাচাই করা আসল কাজ, 27টি Demo নমুনা। সফল Shafol টাঙ্গাইল থেকে সারা বিশ্বে ওয়েবসাইট ডিজাইন, প্যাকেজ শুরু 9,999 BDT।' }, en: { title: 'সফল Shafol কাজ ও Demo ওয়েবসাইট বাংলাদেশ', desc: 'ELS MBSTU যাচাই করা আসল কাজ, 27টি Demo নমুনা। সফল Shafol টাঙ্গাইল থেকে সারা বিশ্বে ওয়েবসাইট ডিজাইন, প্যাকেজ শুরু 9,999 BDT।' } },
   '/bn/about': { bn: { title: 'সফল Shafol সম্পর্কে টাঙ্গাইল বাংলাদেশ স্টুডিও', desc: 'Md. Nazmul Hasan Bhuiyan প্রতিষ্ঠিত সফল Shafol, টাঙ্গাইল বাংলাদেশ। সারা বিশ্বে পোর্টফোলিও ও বিজনেস ওয়েবসাইট ডিজাইন।' }, en: { title: 'সফল Shafol সম্পর্কে টাঙ্গাইল বাংলাদেশ স্টুডিও', desc: 'Md. Nazmul Hasan Bhuiyan প্রতিষ্ঠিত সফল Shafol, টাঙ্গাইল বাংলাদেশ। সারা বিশ্বে পোর্টফোলিও ও বিজনেস ওয়েবসাইট ডিজাইন।' } },
   '/bn/faq': { bn: { title: 'ওয়েবসাইট ডিজাইন প্রশ্ন উত্তর সফল Shafol বাংলাদেশ', desc: 'ওয়েবসাইট দাম, payment 50/50, draft 7 দিনে, revision 2 3 5 rounds। সফল Shafol টাঙ্গাইল, সারা বিশ্বে অনলাইন, প্যাকেজ 9,999 BDT থেকে।' }, en: { title: 'ওয়েবসাইট ডিজাইন প্রশ্ন উত্তর সফল Shafol বাংলাদেশ', desc: 'ওয়েবসাইট দাম, payment 50/50, draft 7 দিনে, revision 2 3 5 rounds। সফল Shafol টাঙ্গাইল, সারা বিশ্বে অনলাইন, প্যাকেজ 9,999 BDT থেকে।' } },

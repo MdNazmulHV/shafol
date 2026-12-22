@@ -121,8 +121,8 @@ export default function Pricing() {
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
-            title={t('কাজের পরিধি অনুযায়ী স্পষ্ট মূল্য।', 'Clear Pricing. Defined Scope.')}
-            subtitle={t('প্রতিটি ওয়েবসাইটের প্রয়োজন আলাদা। পেজের সংখ্যা, ডিজাইনের জটিলতা ও প্রয়োজনীয় ফিচার অনুযায়ী প্রজেক্টের মূল্য নির্ধারণ করা হয়।', 'Every website has different requirements. Pricing depends on the number of pages, design complexity, and functionality needed for your project.')}
+            title={t('ডিজিটাল সলিউশন প্যাকেজ। স্পষ্ট দাম।', 'Digital Solution Packages. Clear Pricing.')}
+            subtitle={t('Setup প্যাকেজ একবারের, monthly care আলাদা। পরিধি লিখিতভাবে ঠিক করে তবেই কাজ শুরু, লুকানো খরচ নেই।', 'Setup packages are one-time, monthly care is separate. Scope is agreed in writing before work starts, with no hidden cost.')}
           />
 
           {/* Package cards */}
@@ -138,7 +138,7 @@ export default function Pricing() {
                   >
                     {p.featured && (
                       <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-aqua-400 px-5 py-1.5 text-sm font-bold text-navy-900 shadow-lg">
-                        {t('বেশিরভাগ প্রজেক্টের জন্য', 'For most projects')}
+                        {t('প্রধান প্যাকেজ', 'Featured')}
                       </span>
                     )}
                     <h2 className={`text-2xl font-bold ${p.featured ? 'text-white' : 'text-navy-900'}`}>{t(p.bn.name, p.en.name)}</h2>
@@ -271,7 +271,7 @@ export default function Pricing() {
               {[
                 { icon: Clock, bn: { title: 'সময়সীমা', desc: 'কাজের পরিধি, সময়সীমা ও মূল্য কাজ শুরুর আগেই আলোচনা করে ঠিক করা হয়।' }, en: { title: 'Timeline', desc: 'Scope, timeline, and cost are defined and agreed before development begins.' } },
                 { icon: ShieldCheck, bn: { title: 'ডোমেইন ও হোস্টিং', desc: 'ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে। সেটআপে আমরা সাহায্য করব।' }, en: { title: 'Domain and hosting', desc: 'Domain and hosting are not included in the package price. You pay for them separately, in your own name. We help with setup.' } },
-                { icon: RefreshCw, bn: { title: 'আপডেট ও রক্ষণাবেক্ষণ', desc: 'ওয়েবসাইট চালু হওয়ার পর আপডেট ও রক্ষণাবেক্ষণ প্রয়োজন অনুযায়ী আলোচনা করে ঠিক করা যায়।' }, en: { title: 'Updates and maintenance', desc: 'After launch, updates and maintenance can be arranged by agreement, based on your requirements.' } },
+                { icon: RefreshCw, bn: { title: 'Monthly care plan', desc: 'Care Essential মাসে ২,৯৯৯ টাকা, Care Growth মাসে ৫,৯৯৯ টাকা, Care Partner মাসে ৯,৯৯৯ টাকা। পরিধি লিখিতভাবে ঠিক করা হয়, প্রতি মাসে advance।' }, en: { title: 'Monthly care plan', desc: 'Care Essential Tk 2,999 per month, Care Growth Tk 5,999 per month, Care Partner Tk 9,999 per month. Scope agreed in writing, paid monthly in advance.' } },
               ].map((c) => (
                 <div key={c.bn.title} className="card-hover rounded-3xl border border-slate-200 bg-white p-6">
                   <c.icon size={28} className="text-aqua-600" />
@@ -283,6 +283,24 @@ export default function Pricing() {
           </Reveal>
         </div>
       </section>
+
+      <section className="bg-[#F7FAFC] py-14 md:py-16"><div className="mx-auto max-w-6xl px-5 lg:px-8">
+        <h2 className="text-center text-3xl font-bold text-navy-900">{t('Monthly care plan','Monthly care plan')}</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-navy-900/65">{t('Launch এর পর online presence চালু রাখতে। পরিধি লিখিতভাবে ঠিক, প্রতি মাসে advance, ad budget ও domain hosting আলাদা।','Keep your online presence running after launch. Scope agreed in writing, paid monthly in advance, ad budget and domain hosting separate.')}</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {[
+            {n:'Care Essential',p:2999,d:t('Check, ছোট update, monthly report','Checks, small updates, monthly report'),f:false},
+            {n:'Care Growth',p:5999,d:t('Content ও Google update, review call','Content and Google updates, review call'),f:true},
+            {n:'Care Partner',p:9999,d:t('বেশি content, website improvement, review call','More content, website improvement, review calls'),f:false},
+          ].map(x=>(
+            <div key={x.n} className={`relative rounded-3xl border p-6 text-center ${x.f?'field-navy border-transparent text-white':'border-slate-200 bg-white'}`}>
+              {x.f && <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-aqua-400 px-4 py-1 text-xs font-bold text-navy-900">{t('প্রধান','Featured')}</span>}
+              <p className="font-bold">{x.n}</p><p className={`mt-2 text-3xl font-bold ${x.f?'text-aqua-300':'text-aqua-700'}`}>{price(x.p)}</p>
+              <p className={`mt-1 text-sm ${x.f?'text-white/80':'text-navy-900/60'}`}>{t('প্রতি মাসে','per month')}</p>
+              <p className={`mt-3 ${x.f?'text-white/90':'text-navy-900/65'}`}>{x.d}</p>
+            </div>))}
+        </div>
+      </div></section>
 
       <section className="py-14 md:py-16"><div className="mx-auto max-w-6xl px-5 lg:px-8">
         <h2 className="text-center text-3xl font-bold text-navy-900">{t('রিভিশন ও ডেলিভারি','Revision and delivery policy')}</h2>
@@ -297,7 +315,7 @@ export default function Pricing() {
             </div>))}
         </div>
         <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2 text-sm font-medium text-navy-900/80">
-          {[t('লঞ্চের পর ১৪ দিন ফ্রি বাগ ফিক্স','Free bug fixes 14 days after launch'),t('৫০% আগে, ৫০% কাজ শেষে','50% before, 50% after completion'),t('ড্রাফট ৭ দিনে, জরুরি হলে ৩ দিনে','Draft in 7 days, 3 days if urgent'),t('রেফারেলে ১০% ছাড়','10% referral discount'),t('প্রতিদিন ৯টা-৫টা, অনলাইনে সারা বিশ্বে','Every day 9 AM-5 PM, online worldwide')].map(c=>(
+          {[t('লঞ্চের পর ১৪ দিন ফ্রি বাগ ফিক্স','Free bug fixes 14 days after launch'),t('৫০% আগে, ৫০% কাজ শেষে','50% before, 50% after completion'),t('ড্রাফট ৭ দিনে, জরুরি হলে ৩ দিনে','Draft in 7 days, 3 days if urgent'),t('শুধু existing customer এর referral এ নতুন client এর ১০% ছাড়','10% off for a new client referred by an existing Shafol customer only'),t('প্রতিদিন ৯টা-৫টা, অনলাইনে সারা বিশ্বে','Every day 9 AM-5 PM, online worldwide')].map(c=>(
             <li key={c} className="rounded-full border border-[#D7E6EC] bg-[#F7FAFC] px-3.5 py-2">{c}</li>))}
         </ul>
         <p className="mt-6 text-center text-navy-900/65">
