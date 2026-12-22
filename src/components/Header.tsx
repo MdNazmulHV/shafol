@@ -9,6 +9,7 @@ import { waLink } from '@/constants';
 const DESKTOP_NAV = [
   { to: '/', bn: 'হোম', en: 'Home' },
   { to: '/services', bn: 'সেবা', en: 'Services' },
+  { to: '/ventures', bn: 'Ventures', en: 'Ventures' },
   { to: '/pricing', bn: 'প্যাকেজ', en: 'Pricing' },
   { to: '/work', bn: 'কাজ', en: 'Work' },
   { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },

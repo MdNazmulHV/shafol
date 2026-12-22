@@ -35,13 +35,13 @@ const SECTIONS: Section[] = [
   },
   {
     bn: { title: 'মূল্য পরিশোধ', body: [
-      'প্যাকেজের দাম: Essential ৳৩,৯৯৯, Professional ৳৬,৯৯৯, Custom ৳১৪,৯৯৯ (একবারের খরচ)। দাম সময়ে সময়ে পরিবর্তন হতে পারে, তবে কাজ শুরুর আগে যে দাম বলা হবে, সেটাই চূড়ান্ত।',
+      'প্যাকেজের দাম: Essential ৳৯,৯৯৯, Professional ৳১৪,৯৯৯, Custom ৳২৪,৯৯৯ (একবারের খরচ)। দাম সময়ে সময়ে পরিবর্তন হতে পারে, তবে কাজ শুরুর আগে যে দাম বলা হবে, সেটাই চূড়ান্ত।',
       'কাজ শুরুর আগে দাম চূড়ান্ত করা হয়, কাজের মাঝে দাম বাড়ানো হয় না।',
       'কাজ শুরুর আগে ৫০% এবং কাজ শেষে বাকি ৫০% দেওয়া যায়। অথবা ইচ্ছা করলে একবারে পুরোটা।',
       'ডোমেইন ও হোস্টিং প্যাকেজের দামের মধ্যে নেই। এগুলো আলাদাভাবে আপনার নিজের নামে কিনতে হবে। রিনিউ খরচও আপনার আলাদা খরচ।',
     ] },
     en: { title: 'Payment', body: [
-      'Package prices: Essential Tk 3,999, Professional Tk 6,999, Custom Tk 14,999 (one-time cost). Prices may change from time to time, but the price told before work starts is final.',
+      'Package prices: Essential Tk 9,999, Professional Tk 14,999, Custom Tk 24,999 (one-time cost). Prices may change from time to time, but the price told before work starts is final.',
       'The price is fixed before work starts, the price is not raised in the middle of the work.',
       '50% before work starts and the remaining 50% after work ends. Or all of it at once if you wish.',
       'Domain and hosting are not included in the package price. You pay for them separately, in your own name. Renewal is also your separate cost.',

@@ -38,6 +38,7 @@ export const ROUTE_SOURCES = {
   '/terms': ['src/pages/Terms.tsx'],
   '/tools': ['src/pages/Tools.tsx'],
   '/community': ['src/pages/Community.tsx'],
+  '/ventures': ['src/pages/Ventures.tsx'],
   '/portfolio-website': ['src/pages/Spoke.tsx'],
   '/business-website': ['src/pages/Spoke.tsx'],
   '/landing-page': ['src/pages/Spoke.tsx'],

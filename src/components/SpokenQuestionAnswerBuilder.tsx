@@ -31,7 +31,7 @@ export default function SpokenQuestionAnswerBuilder() {
   if (area.trim()) bangla.push(`আমরা ${area.trim()} এলাকায় সার্ভিস দিই।`);
   if (phone.trim()) bangla.push(`কল বা WhatsApp করুন ${phone.trim()}।`);
 
-  const exampleAnswer = 'Website packages start at Tk 3,999. The first draft is ready in 7 days. We are based in Tangail and work across Bangladesh. Call or WhatsApp 01521-749687.';
+  const exampleAnswer = 'Website packages start at Tk 9,999. The first draft is ready in 7 days. We are based in Tangail and work across Bangladesh. Call or WhatsApp 01521-749687.';
   const parts: string[] = [];
   if (language === 'english' || language === 'both') parts.push(english.join(' '));
   if (language === 'bangla' || language === 'both') parts.push(bangla.join(' '));
@@ -62,7 +62,7 @@ export default function SpokenQuestionAnswerBuilder() {
             <input id="spoken-service" type="text" maxLength={80} value={service} onChange={(e) => setService(e.target.value)} placeholder="Example: business website" className={inputClass} />
           </label>
           <label className="block text-base font-semibold" htmlFor="spoken-price">Starting price in Tk (optional)
-            <input id="spoken-price" type="number" min="0" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Example: 3999" className={inputClass} />
+            <input id="spoken-price" type="number" min="0" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Example: 9999" className={inputClass} />
           </label>
           <label className="block text-base font-semibold" htmlFor="spoken-time">Time needed
             <input id="spoken-time" type="text" maxLength={60} value={time} onChange={(e) => setTime(e.target.value)} placeholder="Example: first draft in 7 days" className={inputClass} />

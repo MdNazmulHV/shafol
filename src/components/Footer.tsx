@@ -52,8 +52,8 @@ export default function Footer() {
             <Logo size={46} />
             <p className="mt-4 max-w-xs text-base leading-relaxed text-[#475D65]">
               {t(
-                'Shafol একটি Website Design & Development Studio। আমরা Personal, Professional, Business ও Organization Website তৈরি করি।',
-                'Shafol is a Website Design & Development Studio creating personal, professional, business, and organizational websites.',
+                'Shafol, আপনার Digital Business Solution। Facebook, Google, LinkedIn, website, content ও বিক্রির system, শুরু থেকে।',
+                'Shafol. Your Digital Business Solution. Facebook, Google, LinkedIn, website, content and sales system, from zero.',
               )}
             </p>
             <a

@@ -15,6 +15,7 @@ import Privacy from '@/pages/Privacy';
 import Terms from '@/pages/Terms';
 import Tools from '@/pages/Tools';
 import Community from '@/pages/Community';
+import Ventures from '@/pages/Ventures';
 import Spoke from '@/pages/Spoke';
 import Bn from '@/pages/Bn';
 import WhatsappOrder from '@/pages/WhatsappOrder';
@@ -38,7 +39,7 @@ export const PRERENDER_ROUTES = [
   '/privacy',
   '/terms',
   '/tools',
-  '/community','/portfolio-website','/business-website','/landing-page','/website-designer-tangail','/blog','/accessibility','/blog/portfolio-website-price-bangladesh','/blog/student-portfolio-website','/blog/freelancer-portfolio-website','/blog/business-website-bangladesh','/blog/landing-page-vs-website','/blog/website-designer-tangail-guide','/blog/domain-hosting-ownership','/blog/portfolio-website-checklist','/blog/ai-website-builder-bangladesh-vs-website-designer','/blog/google-trends-category-keyword-research','/blog/appear-in-chatgpt-gemini-answers-bangladesh-business','/blog/student-portfolio-website-jobs-internships-bangladesh','/blog/portfolio-template-vs-custom-website-bangladesh','/blog/ai-chat-whatsapp-inquiry-business-website-bangladesh','/blog/mobile-first-business-website-bangladesh','/blog/bangla-voice-search-website-optimization','/blog/garment-buying-house-website-bangladesh-trust-checklist','/blog/ecommerce-website-bkash-nagad-bangladesh','/whatsapp-order','/bn','/bn/services','/bn/pricing','/bn/work','/bn/about','/bn/faq','/bn/contact',
+  '/community','/ventures','/portfolio-website','/business-website','/landing-page','/website-designer-tangail','/blog','/accessibility','/blog/portfolio-website-price-bangladesh','/blog/student-portfolio-website','/blog/freelancer-portfolio-website','/blog/business-website-bangladesh','/blog/landing-page-vs-website','/blog/website-designer-tangail-guide','/blog/domain-hosting-ownership','/blog/portfolio-website-checklist','/blog/ai-website-builder-bangladesh-vs-website-designer','/blog/google-trends-category-keyword-research','/blog/appear-in-chatgpt-gemini-answers-bangladesh-business','/blog/student-portfolio-website-jobs-internships-bangladesh','/blog/portfolio-template-vs-custom-website-bangladesh','/blog/ai-chat-whatsapp-inquiry-business-website-bangladesh','/blog/mobile-first-business-website-bangladesh','/blog/bangla-voice-search-website-optimization','/blog/garment-buying-house-website-bangladesh-trust-checklist','/blog/ecommerce-website-bkash-nagad-bangladesh','/whatsapp-order','/bn','/bn/services','/bn/pricing','/bn/work','/bn/about','/bn/faq','/bn/contact',
 ];
 
 /**
@@ -74,6 +75,7 @@ export function render(url: string): string {
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/tools" element={<Tools />} />
                 <Route path="/community" element={<Community />} />
+                <Route path="/ventures" element={<Ventures />} />
             <Route path="/portfolio-website" element={<Spoke kind="portfolio" />} />
             <Route path="/business-website" element={<Spoke kind="business" />} />
             <Route path="/landing-page" element={<Spoke kind="landing" />} />

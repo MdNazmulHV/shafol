@@ -22,7 +22,7 @@ export default function BuilderVsDesigner(){
  const [monthly,setMonthly]=useState(800);
  const [domain,setDomain]=useState(1200);
  const [hosting,setHosting]=useState(3000);
- const [pkg,setPkg]=useState(6999);
+ const [pkg,setPkg]=useState(14999);
  const score=answers.reduce((s,v)=>s+v,0);
  const done=answers.length===4;
  const builderYear=monthly*12+domain;
@@ -46,7 +46,7 @@ export default function BuilderVsDesigner(){
     <label key={label} className="mt-5 block text-lg font-bold">{label}: {val.toLocaleString()} BDT
      <input type="range" min={min} max={max} step={step} value={val} onChange={e=>set(Number(e.target.value))} className="mt-2 w-full accent-[#00B4D8]" /></label>)}
    <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Shafol package">
-    {[3999,6999,14999].map(p=><button key={p} type="button" aria-pressed={pkg===p} onClick={()=>setPkg(p)} className={btn(pkg===p)}>Shafol {p.toLocaleString()} BDT</button>)}
+    {[9999,14999,24999].map(p=><button key={p} type="button" aria-pressed={pkg===p} onClick={()=>setPkg(p)} className={btn(pkg===p)}>Shafol {p.toLocaleString()} BDT</button>)}
    </div>
    <div className="mt-6 grid gap-4 sm:grid-cols-2">
     <div className="rounded-2xl bg-[#E6F7FB] p-5"><p className="font-bold text-[#0A192F]">Builder, first year</p><p className="mt-1 text-3xl font-bold text-[#0A192F]">{builderYear.toLocaleString()} BDT</p><p className="mt-1">Subscription repeats every year, plus add-ons and your time.</p></div>

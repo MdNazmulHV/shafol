@@ -7,6 +7,9 @@ import { Link } from 'react-router-dom';
 import { waLink } from '@/constants';
 
 const SERVICES = [
+  { icon: Globe, to: '/ventures', featured: true,
+    bn: { title: 'Complete Digital Solution', short: 'শুরু থেকে পুরো online ব্যবসা, এক bundle এ', chips: ['Facebook + Google + LinkedIn', 'Website', 'এক মাসের content', 'WhatsApp বিক্রির system'] },
+    en: { title: 'Complete Digital Solution', short: 'Your whole business online from zero, one bundle', chips: ['Facebook + Google + LinkedIn', 'Website', 'Content month', 'WhatsApp sales system'] } },
   { icon: UserRound, to: '/portfolio-website', featured: true,
     bn: { title: 'পোর্টফোলিও ওয়েবসাইট', short: 'ছাত্র, ফ্রিল্যান্সার, পেশাজীবীর নিজের পরিচয়', chips: ['পরিচয় ও দক্ষতা', 'নির্বাচিত কাজ', 'CV ও অর্জন', 'যোগাযোগ'] },
     en: { title: 'Portfolio Website', short: 'Your own identity for students, freelancers, professionals', chips: ['Introduction and skills', 'Selected work', 'CV and achievements', 'Contact routes'] } },
@@ -29,8 +32,8 @@ export default function Services() {
         <div aria-hidden="true" className="hero-pattern hero-pattern-dots" />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading as="h1"
-            title={t('আগে আপনার কাজ, তারপর ব্র্যান্ড', 'Your work first, then your brand')}
-            subtitle={t('পোর্টফোলিও ও প্রফেশনাল ওয়েবসাইটই সফলের মূল কাজ। ব্যবসা ও সংগঠন দ্বিতীয়।', 'Portfolio and professional websites are Shafol core work. Business and organisation sites come second.')} />
+            title={t('অনলাইনে ব্যবসার যা যা লাগে, সব।', 'Everything your business needs online.')}
+            subtitle={t('Complete Digital Solution শুরু থেকে: Facebook, Google, LinkedIn, website, content ও WhatsApp বিক্রির system। প্যাকেজ 9,999, 14,999 ও 24,999 BDT, add-on scope অনুযায়ী quote।', 'Complete Digital Solution from zero: Facebook, Google, LinkedIn, website, content and WhatsApp sales system. Packages Tk 9,999, 14,999 and 24,999, add-ons quoted after scope.')} />
           <div className="mt-14 grid gap-6 sm:grid-cols-2">
             {SERVICES.map((s, i) => (
               <Reveal key={s.en.title} delay={(i % 2) * 120}>
@@ -61,7 +64,7 @@ export default function Services() {
           <Reveal delay={150}>
             <div className="field-navy mt-10 grid gap-4 rounded-3xl p-6 sm:grid-cols-3 sm:p-8">
               {[
-                { bn: 'প্যাকেজ', en: 'Packages', value: 'Tk 3,999 · 6,999 · 14,999', to: '/pricing' },
+                { bn: 'প্যাকেজ', en: 'Packages', value: 'Tk 9,999 · 14,999 · 24,999', to: '/pricing' },
                 { bn: 'কাজ দেখুন', en: 'See the work', value: t('কমিউনিটি ২ · ডেমো ২৭ · কমার্শিয়াল ০', 'Community 2 · Demos 27 · Commercial 0'), to: '/work' },
                 { bn: 'টাঙ্গাইলে ডিজাইনার', en: 'Designer in Tangail', value: t('প্রতিদিন সকাল ৯টা থেকে বিকেল ৫টা, অনলাইনে সারা বিশ্বে', 'Every day 9 AM to 5 PM, online worldwide'), to: '/website-designer-tangail' },
               ].map((x) => (
@@ -81,7 +84,7 @@ export default function Services() {
               <h2 className="text-center text-2xl font-bold text-navy-900 md:text-3xl">{t('সেবা নিয়ে সাধারণ প্রশ্ন','Service questions, answered')}</h2>
               <div className="mt-6 space-y-3">
                 {[
-                  [t('কোন প্যাকেজ আমার জন্য?','Which package fits me?'),t('সহজ পোর্টফোলিও Essential Tk 3,999। একাধিক পেজ ও ফর্ম Professional Tk 6,999। বিশেষ কাঠামো Custom Tk 14,999।','Simple portfolio: Essential Tk 3,999. Multiple pages and enquiry: Professional Tk 6,999. Special structure: Custom Tk 14,999.')],
+                  [t('কোন প্যাকেজ আমার জন্য?','Which package fits me?'),t('সহজ পোর্টফোলিও Essential Tk 9,999। একাধিক পেজ ও ফর্ম Professional Tk 14,999। বিশেষ কাঠামো Custom Tk 24,999।','Simple portfolio: Essential Tk 9,999. Multiple pages and enquiry: Professional Tk 14,999. Special structure: Custom Tk 24,999.')],
                   [t('ডোমেইন ও হোস্টিং কি প্যাকেজে আছে?','Are domain and hosting included?'),t('না। আপনার নিজের নামে আলাদা কিনতে হবে, সেটআপে সফল সাহায্য করবে। এতে মালিকানা আপনার কাছেই থাকে।','No. You buy them separately in your own name and Shafol helps with setup, so ownership stays with you.')],
                   [t('কত দিনে ড্রাফট পাব?','How fast is the first draft?'),t('পরিধি, লেখা ও অগ্রিম ঠিক হলে ৭ দিনে। জরুরি হলে লিখিত সম্মতিতে ৩ দিনে।','Within 7 days after scope, content and advance are final. Three days if urgent, with written confirmation.')],
                   [t('সফলের প্রমাণ কী?','What proof does Shafol show?'),t('কমিউনিটি প্রজেক্ট ELS ও CRC, ২৭টি লেবেল করা ডেমো, কমার্শিয়াল প্রজেক্ট এখনো ০।','Community projects ELS and CRC, 27 labelled demos, and 0 commercial projects yet.')],

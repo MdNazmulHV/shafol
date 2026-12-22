@@ -26,7 +26,7 @@ type LanguageValue = {
   t: (bn: string, en: string) => string;
   /** A number as digits for the current language (grouped, e.g. 1,316 / ১,৩১৬). */
   num: (n: number | string) => string;
-  /** A price for the current language (৳৩,৯৯৯ / Tk 3,999). */
+  /** A price for the current language (৳৯,৯৯৯ / Tk 9,999). */
   price: (n: number) => string;
 };
 

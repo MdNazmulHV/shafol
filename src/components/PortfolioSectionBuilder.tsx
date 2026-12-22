@@ -56,7 +56,7 @@ export default function PortfolioSectionBuilder() {
         <p className="mt-2 text-lg leading-relaxed">{field.proof}</p>
         <p className="mt-3 text-lg font-semibold">Readiness score: {score} of 8. {band}</p>
         {fixes.length > 0 && (<><p className="mt-3 text-lg font-semibold">Next three fixes:</p><ol className="mt-2 list-decimal space-y-2 pl-6 text-lg leading-relaxed">{fixes.map((f) => <li key={f.fix}>{f.fix}</li>)}</ol></>)}
-        <p className="mt-4 text-lg leading-relaxed">Want Shafol to build it? Packages from Tk 3,999, draft within 7 days. Call 01521-749687 or <Link className="underline" to="/pricing">compare Shafol packages</Link>.</p>
+        <p className="mt-4 text-lg leading-relaxed">Want Shafol to build it? Packages from Tk 9,999, draft within 7 days. Call 01521-749687 or <Link className="underline" to="/pricing">compare Shafol packages</Link>.</p>
       </div>
       <label className="mt-5 block text-base font-semibold" htmlFor="portfolio-checklist-text">Your checklist as plain text</label>
       <textarea id="portfolio-checklist-text" readOnly value={copyText} rows={8} className="mt-2 w-full rounded-2xl border border-aqua-200 bg-white p-4 text-base text-navy-900" />

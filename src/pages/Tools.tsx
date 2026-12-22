@@ -261,9 +261,9 @@ export default function Tools() {
         <h2 className="text-center text-2xl font-bold text-navy-900 md:text-3xl">{t('দাম হিসাব আর ডেমো প্রিভিউ','Website cost estimator and demo previewer')}</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
-            {n:'Essential',p:'Tk 3,999',d:t('সহজ পোর্টফোলিও','Simple portfolio')},
-            {n:'Professional',p:'Tk 6,999',d:t('একাধিক পেজ ও জিজ্ঞাসা','Multiple pages and enquiry')},
-            {n:'Custom',p:'Tk 14,999',d:t('বিশেষ কাঠামো','Special structure')},
+            {n:'Essential',p:'Tk 9,999',d:t('সহজ পোর্টফোলিও','Simple portfolio')},
+            {n:'Professional',p:'Tk 14,999',d:t('একাধিক পেজ ও জিজ্ঞাসা','Multiple pages and enquiry')},
+            {n:'Custom',p:'Tk 24,999',d:t('বিশেষ কাঠামো','Special structure')},
           ].map(x=>(
             <Link key={x.n} to="/pricing" className="card-hover rounded-3xl border border-slate-200 bg-white p-6 text-center">
               <p className="font-bold text-navy-900">{x.n}</p><p className="mt-1 text-2xl font-bold text-aqua-700">{x.p}</p><p className="mt-2 text-navy-900/65">{x.d}</p>

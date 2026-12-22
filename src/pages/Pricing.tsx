@@ -32,7 +32,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Scope, timeline and cost agreed before work begins',
       ],
     },
-    price: 3999,
+    price: 9999,
     featured: false,
   },
   {
@@ -60,7 +60,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Scope, timeline and cost agreed before work begins',
       ],
     },
-    price: 6999,
+    price: 14999,
     featured: true,
   },
   {
@@ -88,7 +88,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
         'Scope, timeline and cost agreed before work begins',
       ],
     },
-    price: 14999,
+    price: 24999,
     featured: false,
   },
 ];
@@ -288,9 +288,9 @@ export default function Pricing() {
         <h2 className="text-center text-3xl font-bold text-navy-900">{t('রিভিশন ও ডেলিভারি','Revision and delivery policy')}</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
-            {n:'Essential',p:'Tk 3,999',d:t('২ রাউন্ড রিভিশন, বাড়তি রাউন্ড ৫০০ টাকা','2 revision rounds, extra round Tk 500')},
-            {n:'Professional',p:'Tk 6,999',d:t('৩ রাউন্ড রিভিশন, বাড়তি রাউন্ড ৭৫০ টাকা','3 revision rounds, extra round Tk 750')},
-            {n:'Custom',p:'Tk 14,999',d:t('৫ রাউন্ড রিভিশন, বাড়তি রাউন্ড ১,০০০ টাকা','5 revision rounds, extra round Tk 1,000')},
+            {n:'Essential',p:'Tk 9,999',d:t('২ রাউন্ড রিভিশন, বাড়তি রাউন্ড ৫০০ টাকা','2 revision rounds, extra round Tk 500')},
+            {n:'Professional',p:'Tk 14,999',d:t('৩ রাউন্ড রিভিশন, বাড়তি রাউন্ড ৭৫০ টাকা','3 revision rounds, extra round Tk 750')},
+            {n:'Custom',p:'Tk 24,999',d:t('৫ রাউন্ড রিভিশন, বাড়তি রাউন্ড ১,০০০ টাকা','5 revision rounds, extra round Tk 1,000')},
           ].map(x=>(
             <div key={x.n} className="card-hover rounded-3xl border border-slate-200 bg-white p-6 text-center">
               <p className="font-bold text-navy-900">{x.n}</p><p className="mt-1 text-2xl font-bold text-aqua-700">{x.p}</p><p className="mt-2 text-navy-900/65">{x.d}</p>

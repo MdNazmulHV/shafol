@@ -323,7 +323,7 @@ export default function About() {
 
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <SectionHeading title={t('কাজের হিসাব, সৎভাবে', 'Our work, honestly counted')} subtitle={t('তুমি সফল হলে, সফল হবে বাংলাদেশ। সফল শুরু ১ ডিসেম্বর ২০২৬, টাঙ্গাইল থেকে।', 'If you succeed, Bangladesh succeeds. Shafol began 1 December 2026 in Tangail.')} />
+          <SectionHeading title={t('কাজের হিসাব, সৎভাবে', 'Our work, honestly counted')} subtitle={t('তুমি সফল হলে, সফল হবে বাংলাদেশ। সফল টাঙ্গাইল থেকে।', 'If you succeed, Bangladesh succeeds. Shafol began in Tangail.')} />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
               { n: t('২','2'), bn: 'কমিউনিটি প্রজেক্ট', en: 'Community projects', d: t('English Language Society of MBSTU আর Come For Road Child MBSTU।', 'English Language Society of MBSTU and Come For Road Child MBSTU.'), to: '/community' },

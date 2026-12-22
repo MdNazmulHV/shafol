@@ -347,7 +347,7 @@ function Services() {
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <SectionTitle
           eyebrow={t('সেবা', 'SERVICES')}
-          title={t('পোর্টফোলিও আগে।', 'Portfolio first.')}
+          title={t('সবকিছু, এক ঠিকানায়।', 'Everything online, one address.')}
           linkTo="/services"
           linkLabel={t('সব সেবা', 'All services')}
         />
@@ -401,7 +401,7 @@ function Services() {
 const PACKAGES = [
   {
     name: 'Essential',
-    price: 3999,
+    price: 9999,
     lineBn: 'পোর্টফোলিওর পরিষ্কার ঠিকানা',
     lineEn: 'A clear home for your portfolio',
     pointsBn: ['পরিচয় ও কাজ', 'মোবাইল উপযোগী', 'যোগাযোগ লিংক'],
@@ -410,7 +410,7 @@ const PACKAGES = [
   },
   {
     name: 'Professional',
-    price: 6999,
+    price: 14999,
     lineBn: 'বহু পেজ, গুরুত্বের কাজে',
     lineEn: 'Multi-page, for serious work',
     pointsBn: ['একাধিক পেজ', 'সেবা ও প্রজেক্ট', 'জিজ্ঞাসার ফর্ম'],
@@ -419,7 +419,7 @@ const PACKAGES = [
   },
   {
     name: 'Custom',
-    price: 14999,
+    price: 24999,
     lineBn: 'বিশেষ ফিচার, ঠিক করা পরিধি',
     lineEn: 'Advanced features, agreed scope',
     pointsBn: ['E-commerce', 'বিশেষ ফিচার', 'নিজস্ব কাঠামো'],
@@ -769,7 +769,7 @@ function WhoWeHelp() {
 function FaqPreview() {
   const { t } = useLanguage();
   const faqs=[
-    {qBn:'দাম কত?',qEn:'How much does it cost?',aBn:'Essential ৳৩,৯৯৯, Professional ৳৬,৯৯৯, Custom ৳১৪,৯৯৯। ডোমেইন ও হোস্টিং আপনার নামে আলাদা।',aEn:'Essential Tk 3,999, Professional Tk 6,999, Custom Tk 14,999. Domain and hosting stay separate in your name.'},
+    {qBn:'দাম কত?',qEn:'How much does it cost?',aBn:'Essential ৳৯,৯৯৯, Professional ৳১৪,৯৯৯, Custom ৳২৪,৯৯৯। ডোমেইন ও হোস্টিং আপনার নামে আলাদা।',aEn:'Essential Tk 9,999, Professional Tk 14,999, Custom Tk 24,999. Domain and hosting stay separate in your name.'},
     {qBn:'কত দিন লাগবে?',qEn:'How long does it take?',aBn:'পরিধি, কনটেন্ট ও অগ্রিম ঠিক হলে ৭ দিনে প্রথম খসড়া।',aEn:'First draft within 7 days after scope, content and advance are final.'},
     {qBn:'পেমেন্ট কীভাবে?',qEn:'How does payment work?',aBn:'কাজ শুরুর আগে ৫০%, শেষে ৫০%।',aEn:'50% before work starts, 50% after completion.'},
   ];
@@ -789,9 +789,9 @@ function FaqPreview() {
 function TalkExpert() {
   const { t } = useLanguage();
   const choices=[
-    {label:'Essential · Tk 3,999',to:'/enquiry?package=essential'},
-    {label:'Professional · Tk 6,999',to:'/enquiry?package=professional'},
-    {label:'Custom · Tk 14,999',to:'/enquiry?package=custom'},
+    {label:'Essential · Tk 9,999',to:'/enquiry?package=essential'},
+    {label:'Professional · Tk 14,999',to:'/enquiry?package=professional'},
+    {label:'Custom · Tk 24,999',to:'/enquiry?package=custom'},
     {labelBn:'বাজেট এখনো ঠিক নয়',labelEn:'Budget not decided yet',to:'/enquiry'},
   ];
   return (
@@ -870,13 +870,13 @@ export default function Home() {
           <div className="lg:col-span-5">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#D7E6EC] bg-white px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-aqua-700">
               <span className="h-2 w-2 rounded-full bg-aqua-400" aria-hidden="true" />
-              {t('পোর্টফোলিও আগে · Professional Website', 'Portfolio first · Professional websites')}
+              {t('আপনার Digital Business Solution', 'Your Digital Business Solution')}
             </p>
             <h1 className="font-hero mt-7 text-[clamp(50px,12vw,88px)] font-semibold leading-[1.1] tracking-tight">
               <span className="sr-only">
                 {t(
-                  'সফল Shafol: বাংলাদেশে Personal Portfolio ও Professional Website Design Studio। ',
-                  'Shafol: Personal Portfolio and Professional Website Design Studio in Bangladesh. ',
+                  'সফল Shafol: বাংলাদেশে আপনার Digital Business Solution। ',
+                  'Shafol: Your Digital Business Solution in Bangladesh. ',
                 )}
               </span>
               <span className="block text-navy-900">তুমি সফল হলে,</span>
@@ -884,8 +884,8 @@ export default function Home() {
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-[#475D65]">
               {t(
-                'Personal Portfolio ও Professional Website, বাংলাদেশ থেকে।',
-                'If you succeed, Bangladesh will succeed. Portfolio and professional websites, from Bangladesh.',
+                'আপনার ব্যবসা অনলাইনে তুলে দিই শুরু থেকে। Facebook, Google, LinkedIn, website, content, বিক্রির system, সব এক জায়গা থেকে।',
+                'We build your business online from zero. Facebook, Google, LinkedIn, website, content, sales system. One team, one address.',
               )}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -911,7 +911,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-2">
               <span className="rounded-full bg-navy-900 px-4 py-2 text-sm font-bold text-white">{t('২টি কমিউনিটি প্রজেক্ট', '2 community projects')}</span>
               <span className="rounded-full bg-white px-4 py-2 text-sm font-bold text-navy-900 ring-1 ring-[#D7E6EC]">{t('২৭টি লেবেল করা ডেমো', '27 labelled demos')}</span>
-              <span className="rounded-full bg-aqua-400 px-4 py-2 text-sm font-bold text-navy-950">{t('৳৩,৯৯৯ থেকে শুরু', 'From Tk 3,999')}</span>
+              <span className="rounded-full bg-aqua-400 px-4 py-2 text-sm font-bold text-navy-950">{t('৳৯,৯৯৯ থেকে শুরু', 'From Tk 9,999')}</span>
             </div>
           </div>
 
@@ -982,6 +982,14 @@ export default function Home() {
         </div>
       </div>
 
+            <section className="bg-white py-16 md:py-24"><div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <SectionTitle eyebrow={t('দুই পথ','TWO ENGINES')} title={t('দুইভাবে সফল আপনার সাথে বানায়।','Two ways Shafol builds with you.')} />
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <article className="field-aqua rounded-[30px] p-8 text-white"><p className="font-mono text-xs font-bold uppercase tracking-widest">Shafol Studio</p><h3 className="mt-3 text-3xl font-bold">{t('Cash engine, paid service','Cash engine, paid service')}</h3><p className="mt-3 text-white/90">{t('চলমান ব্যবসার জন্য paid digital solution: profile, Page, Google, website, এক মাসের content idea, WhatsApp order system। দাম আগে থেকে স্পষ্ট, 9,999 BDT থেকে।','Paid digital solution for existing business: profile, Page, Google, website, one month content ideas, WhatsApp order system. Price clear upfront, from Tk 9,999.')}</p><Link to="/pricing" className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-white px-6 py-3 font-bold text-navy-900">{t('প্যাকেজ দেখুন','See packages')}</Link></article>
+          <article className="field-navy rounded-[30px] p-8 text-white"><p className="font-mono text-xs font-bold uppercase tracking-widest">Shafol Ventures</p><h3 className="mt-3 text-3xl font-bold">{t('Partner engine, নির্বাচিত startup','Partner engine, selected startups')}</h3><p className="mt-3 text-white/90">{t('নির্বাচিত startup পায় পুরো digital build ও growth support। লিখিত চুক্তিতে Shafol নেয় 10-15% share। Founder চালায় operations, Shafol বানায় online system। Scorecard দিয়ে বাছাই, সবাই না।','Selected startups get full digital build and growth support. Shafol takes 10-15% share by written agreement. Founders run operations, Shafol builds the online system. Selection by scorecard, not everyone.')}</p><Link to="/ventures" className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-aqua-400 px-6 py-3 font-bold text-navy-950">{t('Partner হিসেবে আবেদন','Apply as partner')}</Link></article>
+        </div>
+        <p className="mt-6 text-[#475D65]">{t('Equity client কাজের payment এর বিকল্প না। দুই engine, দুই স্পষ্ট deal।','Equity does not replace payment for client work. Two engines, two clear deals.')}</p>
+      </div></section>
       <ProofStrip />
       <WorkWall />
       <Services />
