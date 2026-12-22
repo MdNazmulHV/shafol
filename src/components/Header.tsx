@@ -4,21 +4,20 @@ import { Home, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import LanguageToggle from './LanguageToggle';
 import { useLanguage } from '@/hooks/useLanguage';
-import { waLink } from '@/constants';
 
 const DESKTOP_NAV = [
-  { to: '/', bn: 'হোম', en: 'Home' },
-  { to: '/services', bn: 'সেবা', en: 'Services' },
+  { to: '/services', bn: 'Studio', en: 'Studio' },
   { to: '/ventures', bn: 'Ventures', en: 'Ventures' },
-  { to: '/pricing', bn: 'প্যাকেজ', en: 'Pricing' },
   { to: '/work', bn: 'কাজ', en: 'Work' },
-  { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
+  { to: '/pricing', bn: 'প্যাকেজ', en: 'Pricing' },
+  { to: '/about', bn: 'আমাদের কথা', en: 'About' },
 ];
 
 const NAV = [
+  { to: '/', bn: 'হোম', en: 'Home' },
   ...DESKTOP_NAV,
-  { to: '/enquiry', bn: 'ওয়েবসাইট বানাতে চান?', en: 'Want a website?' },
-  { to: '/about', bn: 'আমাদের কথা', en: 'About Us' },
+  { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
+  { to: '/enquiry', bn: 'Project enquiry', en: 'Project enquiry' },
   { to: '/community', bn: 'কমিউনিটি প্রোগ্রাম', en: 'Community Program' },
   { to: '/faq', bn: 'প্রশ্নোত্তর', en: 'FAQ' },
   { to: '/tools', bn: 'টুলস', en: 'Tools' },
@@ -31,10 +30,6 @@ export default function Header() {
   const menuRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
   const { t } = useLanguage();
-  const waMsg = t(
-    'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
-    'Hello, I want a website for my brand.',
-  );
 
   useEffect(() => {
     setOpen(false);
@@ -105,14 +100,12 @@ export default function Header() {
 
         <div className="flex items-center gap-1.5">
           <LanguageToggle />
-          <a
-            href={waLink(waMsg)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-aqua hidden shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-base font-semibold md:inline-flex"
+          <Link
+            to="/contact"
+            className="hidden min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-navy-900 px-5 py-2.5 text-base font-bold text-white transition hover:bg-navy-800 md:inline-flex"
           >
-            {t('মেসেজ করুন', 'Message Us')}
-          </a>
+            {t('Meeting বুক করুন', 'Book a meeting')}
+          </Link>
           <button
             ref={menuBtnRef}
             onClick={() => setOpen(!open)}
@@ -161,14 +154,12 @@ export default function Header() {
             </NavLink>
           ))}
           <div className="mt-auto flex flex-col gap-3">
-            <a
-              href={waLink(waMsg)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-aqua rounded-full px-5 py-4 text-center text-lg font-bold"
+            <Link
+              to="/contact"
+              className="rounded-full bg-navy-900 px-5 py-4 text-center text-lg font-bold text-white"
             >
-              {t('মেসেজ করুন', 'Message Us')}
-            </a>
+              {t('Meeting বুক করুন', 'Book a meeting')}
+            </Link>
           </div>
         </nav>
       </div>

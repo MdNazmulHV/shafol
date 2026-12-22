@@ -37,7 +37,7 @@ const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
       desc: 'Setup প্যাকেজ 9,999 BDT থেকে, Professional 14,999, Custom 24,999। Monthly care 2,999 BDT থেকে। পরিধি লিখিতভাবে ঠিক।',
     },
     en: {
-      title: 'Digital Solution Packages and Pricing | Shafol',
+      title: 'Digital Business Solution Packages and Pricing | Shafol',
       desc: 'Setup packages from Tk 9,999, Professional Tk 14,999, Custom Tk 24,999. Monthly care from Tk 2,999. Scope agreed in writing.',
     },
   },

@@ -551,3 +551,18 @@ html{scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
    every patterned hero, deeper cards, solid aqua icon tiles. */
 section:has(>.hero-pattern){background:radial-gradient(ellipse 55% 50% at 92% 0%,rgba(0,180,216,.30),transparent 65%),radial-gradient(ellipse 45% 45% at 0% 25%,rgba(0,119,182,.18),transparent 65%),linear-gradient(180deg,#EAF7FB 0%,#FFFFFF 82%)}
 .card-hover{box-shadow:0 2px 6px rgba(10,25,47,.05),0 16px 38px rgba(10,25,47,.08)}
+
+/* Studio Infinity homepage rebuild, 2026-12-23: one aqua disc device,
+   slow drift only, reduced motion stops it. */
+@keyframes mnc-disc-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-14px, 12px, 0) scale(1.035); }
+}
+.mnc-disc {
+  animation: mnc-disc-drift 10s ease-in-out infinite alternate;
+  will-change: transform;
+}
+details > summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mnc-disc { animation: none !important; }
+}

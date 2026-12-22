@@ -11,23 +11,23 @@ type LangText = { bn: string; en: string };
 const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en: { name: string; tagline: string; features: string[] }; price: number; featured: boolean }[] = [
   {
     bn: {
-      name: 'Essential Website',
-      tagline: 'Personal Portfolio ও সাধারণ ওয়েবসাইটের জন্য।',
+      name: 'Essential',
+      tagline: 'সঠিক শুরু। পরিষ্কার online ঠিকানা ও যোগাযোগের পথ।',
       features: [
-        'পরিচয়, দক্ষতা ও কাজের অংশ',
+        'পরিচয় ও বার্তা পরিষ্কার করা',
         'মোবাইল উপযোগী ডিজাইন',
-        'যোগাযোগের লিংক',
+        'যোগাযোগ ও WhatsApp পথ',
         'ডোমেইন ও হোস্টিং: প্যাকেজে নেই, আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
         'কাজের পরিধি, সময় ও মূল্য আগেই ঠিক করা হয়',
       ],
     },
     en: {
-      name: 'Essential Website',
-      tagline: 'For personal portfolios and simple websites with clearly defined requirements.',
+      name: 'Essential',
+      tagline: 'Start right. A clear online address and contact path.',
       features: [
-        'Introduction, skills and work sections',
+        'Identity and message clarified',
         'Mobile friendly design',
-        'Contact links',
+        'Contact and WhatsApp path',
         'Domain and hosting: not included, paid separately by you, in your own name',
         'Scope, timeline and cost agreed before work begins',
       ],
@@ -37,11 +37,11 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
   },
   {
     bn: {
-      name: 'Professional Website',
-      tagline: 'বহু পেজের Personal, Professional ও Business Website-এর জন্য।',
+      name: 'Professional',
+      tagline: 'Complete system এর জন্য recommended scope।',
       features: [
-        'একাধিক পেজ ও বিস্তারিত অংশ',
-        'সেবা, প্রজেক্ট ও অভিজ্ঞতার জায়গা',
+        'Facebook, Google, website ও content system',
+        'সেবা, proof ও enquiry পথ',
         'জিজ্ঞাসার ফর্ম ও যোগাযোগ',
         'মোবাইল উপযোগী ডিজাইন',
         'ডোমেইন ও হোস্টিং: প্যাকেজে নেই, আলাদাভাবে আপনার নিজের নামে কিনতে হবে',
@@ -49,11 +49,11 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
       ],
     },
     en: {
-      name: 'Professional Website',
-      tagline: 'For multi-page personal, professional, and business websites.',
+      name: 'Professional',
+      tagline: 'Recommended scope for the complete digital business system.',
       features: [
-        'Multiple pages and detailed sections',
-        'Room for services, projects and experience',
+        'Facebook, Google, website and content system',
+        'Services, proof and enquiry path',
         'Enquiry form and contact',
         'Mobile friendly design',
         'Domain and hosting: not included, paid separately by you, in your own name',
@@ -65,10 +65,10 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
   },
   {
     bn: {
-      name: 'Custom Website',
-      tagline: 'Advanced Features, E-commerce ও বিশেষ প্রয়োজনের ওয়েবসাইটের জন্য।',
+      name: 'Custom',
+      tagline: 'বড় scope, কাজ শুরুর আগে লিখিতভাবে final।',
       features: [
-        'বিশেষ ফিচার ও কাঠামো',
+        'বিশেষ system ও কাঠামো',
         'E-commerce ও ক্যাটালগ',
         'প্রয়োজন অনুযায়ী পরিকল্পনা',
         'মোবাইল উপযোগী ডিজাইন',
@@ -77,10 +77,10 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
       ],
     },
     en: {
-      name: 'Custom Website',
-      tagline: 'For projects requiring advanced functionality, e-commerce, or tailored solutions.',
+      name: 'Custom',
+      tagline: 'Bigger scope, agreed in writing before work starts.',
       features: [
-        'Special features and structure',
+        'Special system and structure',
         'E-commerce and catalogue',
         'Planned around your requirements',
         'Mobile friendly design',
@@ -94,8 +94,8 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
 ];
 
 const TABLE_ROWS: { label: LangText; values: (LangText | boolean)[] }[] = [
-  { label: { bn: 'কার জন্য', en: 'Best for' }, values: [{ bn: 'Personal Portfolio', en: 'Personal portfolio' }, { bn: 'Professional ও Business', en: 'Professional and business' }, { bn: 'বিশেষ প্রয়োজন', en: 'Tailored requirements' }] },
-  { label: { bn: 'পেজ ও অংশ', en: 'Pages and sections' }, values: [{ bn: 'পরিচয়, দক্ষতা, কাজ', en: 'Introduction, skills, work' }, { bn: 'একাধিক পেজ', en: 'Multiple pages' }, { bn: 'প্রয়োজন অনুযায়ী', en: 'Planned around requirements' }] },
+  { label: { bn: 'কার জন্য', en: 'Best for' }, values: [{ bn: 'সঠিক শুরু', en: 'A clear start' }, { bn: 'Complete system', en: 'Complete system' }, { bn: 'বিশেষ প্রয়োজন', en: 'Tailored requirements' }] },
+  { label: { bn: 'System পরিধি', en: 'System scope' }, values: [{ bn: 'পরিচয়, website, যোগাযোগ', en: 'Identity, website, contact' }, { bn: 'Complete digital system', en: 'Complete digital system' }, { bn: 'প্রয়োজন অনুযায়ী', en: 'Planned around requirements' }] },
   { label: { bn: 'জিজ্ঞাসার ফর্ম', en: 'Enquiry form' }, values: [false, true, true] },
   { label: { bn: 'E-commerce ও ক্যাটালগ', en: 'E-commerce and catalogue' }, values: [false, false, true] },
   { label: { bn: 'মোবাইল উপযোগী ডিজাইন', en: 'Mobile friendly design' }, values: [true, true, true] },
@@ -182,8 +182,8 @@ export default function Pricing() {
       </section>
 
       <section className="py-16 md:py-20"><div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <h2 className="text-center text-3xl font-bold text-navy-900">{t('কাজের ধাপ','How Shafol builds your website')}</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-navy-900/65">{t('পোর্টফোলিও, প্রফেশনাল, ব্যবসা বা ল্যান্ডিং পেজ, ধাপ একই। সব লিখিতভাবে ঠিক করে তবেই শুরু।','Portfolio, professional, business or landing page, the steps stay the same. Everything is agreed in writing first.')}</p>
+        <h2 className="text-center text-3xl font-bold text-navy-900">{t('কাজের ধাপ','How Shafol builds your system')}</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-navy-900/65">{t('Studio package যেটাই হোক, ধাপ একই। সব লিখিতভাবে ঠিক করে তবেই শুরু।','Whichever Studio package you choose, the steps stay the same. Everything is agreed in writing first.')}</p>
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
             t('প্যাকেজ, পরিধি, সমঝোতা, ৫০% অগ্রিম','Package, scope, agreement, 50% deposit'),
