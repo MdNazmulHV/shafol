@@ -47,7 +47,7 @@ export default function Ventures() {
           ))}
         </div>
         <section className="mt-10 rounded-[30px] border border-[#D7E6EC] bg-white p-8">
-          <h2 className="text-2xl font-bold text-navy-900">{t('প্রথম partner','First partner')}</h2>
+          <h2 className="text-2xl font-bold text-navy-900">{t('Partner হওয়ার পথে','Partner in progress')}</h2>
           <p className="mt-3 text-[#475D65]">{t('Jazura, customizable denim shoes। Agreement চলমান, sign না হওয়া পর্যন্ত signed বলছি না।','Jazura, customizable denim shoes. Agreement in progress. We do not claim signed until it is signed.')}</p>
           <p className="mt-3 text-[#475D65]">{t('বাছাই scorecard দিয়ে: commitment, product, market, margin, online fit, ethics।','Selection by scorecard: commitment, product, market, margin, online fit, ethics.')}</p>
         </section>
