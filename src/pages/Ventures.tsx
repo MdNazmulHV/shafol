@@ -51,9 +51,9 @@ export default function Ventures() {
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl bg-white p-7 text-navy-900 shadow-lift sm:p-8">
                 <p className="text-base font-bold text-navy-900">{t('সৎ সংখ্যা','Honest numbers')}</p>
-                <div className="mt-5 grid grid-cols-3 gap-4">
+                <div className="mt-5 grid grid-cols-[0.75fr_1.35fr_0.9fr] gap-3">
                   <div><p className="text-4xl font-bold tabular-nums sm:text-5xl">50</p><p className="mt-1 text-sm font-semibold text-[#475D65]">{t('সাহায্যের লক্ষ্য','Help goal')}</p></div>
-                  <div><p className="whitespace-nowrap text-2xl font-bold tabular-nums text-aqua-700 sm:text-4xl">10-15%</p><p className="mt-1 text-sm font-semibold text-[#475D65]">{t('লিখিত share','Written share')}</p></div>
+                  <div><p className="whitespace-nowrap text-2xl font-bold tabular-nums text-aqua-700 sm:text-[2rem]">10-15%</p><p className="mt-1 text-sm font-semibold text-[#475D65]">{t('লিখিত share','Written share')}</p></div>
                   <div><p className="text-4xl font-bold tabular-nums sm:text-5xl">0</p><p className="mt-1 text-sm font-semibold text-[#475D65]">{t('Signed partner এখনো','Signed partners yet')}</p></div>
                 </div>
                 <div className="mt-7 flex items-center gap-4 border-t border-[#D7E6EC] pt-6">

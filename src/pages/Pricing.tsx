@@ -40,7 +40,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
       name: 'Professional',
       tagline: 'Complete system এর জন্য recommended scope।',
       features: [
-        'Facebook, Google, website ও content system',
+        'Facebook, Google, website ও content',
         'সেবা, proof ও enquiry পথ',
         'জিজ্ঞাসার ফর্ম ও যোগাযোগ',
         'মোবাইল উপযোগী ডিজাইন',
@@ -50,9 +50,9 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
     },
     en: {
       name: 'Professional',
-      tagline: 'Recommended scope for the complete digital business system.',
+      tagline: 'What most growing businesses need.',
       features: [
-        'Facebook, Google, website and content system',
+        'Facebook, Google, website and content',
         'Services, proof and enquiry path',
         'Enquiry form and contact',
         'Mobile friendly design',
@@ -80,7 +80,7 @@ const PACKAGES: { bn: { name: string; tagline: string; features: string[] }; en:
       name: 'Custom',
       tagline: 'Bigger scope, agreed in writing before work starts.',
       features: [
-        'Special system and structure',
+        'Custom pages and structure',
         'E-commerce and catalogue',
         'Planned around your requirements',
         'Mobile friendly design',
