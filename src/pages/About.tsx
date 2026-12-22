@@ -16,7 +16,7 @@ export default function About() {
   return (
     <>
       {/* Founder hero */}
-      <section className="relative overflow-hidden pb-20 pt-28">
+      <section className="relative overflow-hidden pb-20 pt-28"><div aria-hidden="true" className="mnc-disc absolute -right-36 -top-40 h-[460px] w-[460px] rounded-full bg-[#00B4D8]/90" />
         <div aria-hidden="true" className="hero-pattern hero-pattern-dots" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>

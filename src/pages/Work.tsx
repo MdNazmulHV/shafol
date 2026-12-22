@@ -25,7 +25,7 @@ export default function Work() {
 
   return (
     <>
-      <section className="field-mesh pb-20 pt-28">
+      <section className="field-mesh relative overflow-hidden pb-20 pt-28"><div aria-hidden="true" className="mnc-disc absolute -right-36 -top-40 h-[420px] w-[420px] rounded-full bg-[#00B4D8]/90" />
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             as="h1"

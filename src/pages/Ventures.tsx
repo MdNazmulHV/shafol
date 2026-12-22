@@ -29,16 +29,42 @@ export default function Ventures() {
     ['facebook', 'Facebook link', 'url'], ['phone', t('Phone / WhatsApp','Phone / WhatsApp'), 'tel'],
   ];
   return (
-    <main className="bg-[#F7FAFC] pb-20 pt-28">
+    <main className="overflow-hidden bg-[#F7FAFC] pb-20 pt-28">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-        <p className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-aqua-700">Shafol Ventures</p>
-        <h1 className="mt-4 max-w-3xl text-[clamp(36px,6vw,64px)] font-semibold leading-[1.05] text-navy-900">
-          {t('আমরা ব্যবসা বানাই, শুধু website না।','We build businesses, not only websites.')}
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#475D65]">
-          {t('প্রথম বছরের লক্ষ্য 50টি startup ও ব্যবসাকে ঠিকভাবে online এ তোলা। অল্প কয়েকটাই বড় হবে, সেটাই খেলা: অনেক সৎ চেষ্টা, এক-দুটি শক্ত survivor।','Year 1 goal: help 50 startups and businesses come online properly. Only a few will become big. That is the game: many honest attempts, one or two strong survivors.')}
-        </p>
-        <p className="mt-3 font-semibold text-navy-900">{t('তুমি সফল হলে, সফল হবে বাংলাদেশ।','তুমি সফল হলে, সফল হবে বাংলাদেশ।')}</p>
+        <section className="relative overflow-hidden rounded-[37px] field-navy px-6 py-12 text-white sm:px-10 md:py-16">
+          <div aria-hidden="true" className="mnc-disc absolute -right-44 -top-52 h-[340px] w-[340px] rounded-full bg-[#00B4D8] md:-right-28 md:-top-36 md:h-[430px] md:w-[430px]" />
+          <div aria-hidden="true" className="absolute -bottom-40 right-48 h-72 w-72 rounded-full border-[34px] border-white/10" />
+          <div className="relative grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-aqua-300">Shafol Ventures</p>
+              <h1 className="mt-5 max-w-3xl text-[clamp(40px,6vw,72px)] font-semibold leading-[1.02] tracking-tight">
+                {t('আমরা ব্যবসা বানাই, শুধু website না।','We build businesses, not only websites.')}
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/90">
+                {t('প্রথম বছরের লক্ষ্য 50টি startup ও ব্যবসাকে ঠিকভাবে online এ তোলা। অল্প কয়েকটাই বড় হবে, সেটাই খেলা: অনেক সৎ চেষ্টা, এক-দুটি শক্ত survivor।','Year 1 goal: help 50 startups and businesses come online properly. Only a few will become big. That is the game: many honest attempts, one or two strong survivors.')}
+              </p>
+              <p className="font-hero mt-6 text-2xl font-bold text-white">তুমি সফল হলে, <span className="text-aqua-300">সফল হবে বাংলাদেশ।</span></p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#ventures-apply" className="inline-flex min-h-[52px] items-center rounded-full bg-white px-7 py-3.5 font-bold text-navy-900">{t('Partner আবেদন','Apply as partner')}</a>
+                <Link to="/pricing" className="inline-flex min-h-[52px] items-center rounded-full border border-white/50 px-7 py-3.5 font-bold text-white">{t('Paid service','Paid service')}</Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="relative rounded-[30px] bg-white p-7 text-navy-900 shadow-lift sm:p-8">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-aqua-700">{t('সৎ সংখ্যা','Honest numbers')}</p>
+                <div className="mt-5 grid grid-cols-3 gap-4">
+                  <div><p className="text-5xl font-bold tabular-nums">50</p><p className="mt-1 text-sm font-semibold text-[#475D65]">{t('সাহায্যের লক্ষ্য','Help goal')}</p></div>
+                  <div><p className="whitespace-nowrap text-3xl font-bold tabular-nums text-aqua-700 sm:text-4xl">10-15%</p><p className="mt-1 text-sm font-semibold text-[#475D65]">{t('লিখিত share','Written share')}</p></div>
+                  <div><p className="text-5xl font-bold tabular-nums">0</p><p className="mt-1 text-sm font-semibold text-[#475D65]">{t('Signed partner এখনো','Signed partners yet')}</p></div>
+                </div>
+                <div className="mt-7 flex items-center gap-4 border-t border-[#D7E6EC] pt-6">
+                  <img src="/team/md-nazmul-hasan-bhuiyan.svg" alt={t('মোঃ নাজমুল হাসান ভূঁইয়া, সফলের প্রতিষ্ঠাতা','Md. Nazmul Hasan Bhuiyan, founder of Shafol')} width={800} height={800} loading="eager" className="h-16 w-16 rounded-2xl object-cover object-top ring-4 ring-aqua-100" />
+                  <div><p className="font-bold">{t('মোঃ নাজমুল হাসান ভূঁইয়া','Md. Nazmul Hasan Bhuiyan')}</p><p className="text-sm font-semibold text-aqua-700">{t('প্রতিষ্ঠাতা, টাঙ্গাইল','Founder, Tangail')}</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {cards.map(([h, b], i) => (
             <article key={h} className={`rounded-[30px] p-8 ${i === 1 ? 'field-navy text-white' : 'border border-[#D7E6EC] bg-white'}`}>
@@ -46,12 +72,13 @@ export default function Ventures() {
             </article>
           ))}
         </div>
-        <section className="mt-10 rounded-[30px] border border-[#D7E6EC] bg-white p-8">
+        <section className="relative mt-10 overflow-hidden rounded-[30px] border border-[#D7E6EC] bg-white p-8"><div aria-hidden="true" className="absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[#00B4D8]" /><div className="relative max-w-3xl">
           <h2 className="text-2xl font-bold text-navy-900">{t('Partner হওয়ার পথে','Partner in progress')}</h2>
           <p className="mt-3 text-[#475D65]">{t('Jazura, customizable denim shoes। Agreement চলমান, sign না হওয়া পর্যন্ত signed বলছি না।','Jazura, customizable denim shoes. Agreement in progress. We do not claim signed until it is signed.')}</p>
           <p className="mt-3 text-[#475D65]">{t('বাছাই scorecard দিয়ে: commitment, product, market, margin, online fit, ethics।','Selection by scorecard: commitment, product, market, margin, online fit, ethics.')}</p>
+          </div>
         </section>
-        <section className="mt-10 rounded-[30px] bg-white p-8 ring-1 ring-[#D7E6EC]">
+        <section id="ventures-apply" className="mt-10 scroll-mt-28 rounded-[30px] bg-white p-8 ring-1 ring-[#D7E6EC]">
           <h2 className="text-3xl font-bold text-navy-900">{t('Partner হিসেবে আবেদন','Apply as partner')}</h2>
           {status === 'done' ? <p className="mt-4 font-semibold text-aqua-700">{t('আবেদন পৌঁছেছে। Scorecard দেখে আমরা জানাবো।','Application received. We will reply after scorecard review.')}</p> : (
           <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
