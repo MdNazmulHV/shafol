@@ -1,0 +1,120 @@
+'use client';
+import React, { useState } from 'react';
+import { PHOTOS } from '@/src/data/photos';
+import { postJson, Reveal, type Lang, type Photo } from './shared';
+
+const PHOTO_LIST = PHOTOS as unknown as Photo[];
+
+export function Sources({ lang }: { lang: Lang }) {
+  const bn = lang === 'bn';
+  const [showCredits, setShowCredits] = useState(false);
+  return (
+    <section className="section section-alt" id="sources" style={{ padding: '60px 0' }}>
+      <div className="wrap">
+        <Reveal>
+          <p className="eyebrow">{bn ? 'তথ্যসূত্র' : 'Sources & credits'}</p>
+          <h2 style={{ fontSize: 'clamp(1.6rem,3.4vw,2.3rem)', margin: '6px 0 12px' }}>
+            {bn ? 'তথ্য কোথা থেকে এসেছে' : 'Where the information comes from'}
+          </h2>
+          <p className="muted" style={{ maxWidth: 780 }}>
+            {bn
+              ? 'প্রিফেকচারের তথ্য Wikipedia ও জাপান জাতীয় পর্যটন সংস্থা (JNTO)-এর প্রকাশিত তথ্যের ভিত্তিতে সাজানো। ছবিগুলো Wikimedia Commons থেকে, প্রতিটির লাইসেন্স অনুযায়ী কৃতিত্বসহ — পূর্ণ তালিকা PHOTO-CREDITS ফাইলে রয়েছে। ভাড়া, দাম ও সময় আনুমানিক; যাত্রার আগে যাচাই করুন।'
+              : 'Prefecture facts are drawn from Wikipedia and published material from the Japan National Tourism Organization (JNTO). Photographs come from Wikimedia Commons and are credited under their individual licences — the full list is kept in the PHOTO-CREDITS file. Fares, prices and times are estimates; check before you travel.'}
+          </p>
+          <button type="button" className="btn btn-sm btn-ghost" style={{ marginTop: 18 }} onClick={() => setShowCredits((s) => !s)} aria-expanded={showCredits}>
+            {showCredits ? (bn ? 'ছবির কৃতিত্ব লুকান' : 'Hide photo credits') : `📷 ${bn ? 'ছবির কৃতিত্ব দেখুন' : 'Show photo credits'} (${PHOTO_LIST.length})`}
+          </button>
+          {showCredits && (
+            <div className="grid grid-3" style={{ marginTop: 20 }}>
+              {PHOTO_LIST.map((p, i) => (
+                <div key={`${p.url}-${i}`} className="panel" style={{ padding: 14 }}>
+                  <b className="small">{p.location}</b>
+                  <p className="small muted">{p.credit}{p.licence ? ` · ${p.licence}` : ''}{p.source ? ` · ${p.source}` : ''}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export default function Footer({ lang }: { lang: Lang }) {
+  const bn = lang === 'bn';
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); setBusy(true);
+    await postJson('/api/messages', form);
+    setBusy(false); setSent(true);
+    setForm({ name: '', email: '', message: '' });
+  };
+
+  return (
+    <footer id="contact">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div>
+            <a className="logo" href="#top" style={{ marginBottom: 16 }}>
+              <span className="logo-mark" aria-hidden="true" />
+              <span>
+                <span className="logo-name" style={{ color: '#fff' }}>Unseen Japan</span><br />
+                <span className="logo-sub" style={{ color: '#9fb0d8' }}>by Shafol Ventures</span>
+              </span>
+            </a>
+            <p style={{ color: '#c3cdea', maxWidth: 460, marginTop: 14 }}>
+              {bn
+                ? 'জাপানের ৪৭টি প্রিফেকচারের একটি ভালোবাসার মানচিত্র — যারা গোল্ডেন রুটের বাইরেও যেতে চান, তাদের জন্য।'
+                : 'A love letter to all 47 prefectures of Japan — for travellers who want to go beyond the Golden Route.'}
+            </p>
+            <p style={{ marginTop: 18, color: '#c3cdea' }}>
+              ✉ {bn ? 'যোগাযোগের ঠিকানা' : 'Contact'}: <b style={{ color: '#fff' }}>{bn ? 'শীঘ্রই জানানো হবে' : 'to be announced'}</b>
+            </p>
+            <div className="footer-links" style={{ marginTop: 22 }}>
+              <a href="#travel-map">{bn ? 'ভ্রমণ মানচিত্র' : 'Travel Map'}</a>
+              <a href="#guide">{bn ? 'প্রিফেকচার গাইড' : 'Prefecture Guide'}</a>
+              <a href="#planner">{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
+              <a href="#quiz">{bn ? 'কুইজ' : 'Quiz'}</a>
+              <a href="#diary">{bn ? 'ভ্রমণ ডায়েরি' : 'Travel Diary'}</a>
+              <a href="#sources">{bn ? 'তথ্যসূত্র ও কৃতিত্ব' : 'Sources & credits'}</a>
+            </div>
+          </div>
+          <div>
+            <h2 style={{ fontSize: '1.7rem', marginBottom: 8 }}>{bn ? 'আমাদের লিখুন' : 'Write to us'}</h2>
+            <p className="small" style={{ color: '#c3cdea', marginBottom: 18 }}>
+              {bn ? 'প্রশ্ন, সংশোধন, বা আপনার নিজের অদেখা জাপানের গল্প।' : 'Questions, corrections, or your own unseen-Japan story.'}
+            </p>
+            {sent && <p className="notice" style={{ marginBottom: 16 }}>{bn ? 'বার্তা পাঠানো হয়েছে ✓ ধন্যবাদ!' : 'Message sent ✓ Thank you!'}</p>}
+            <form className="form-grid" onSubmit={submit}>
+              <div>
+                <label className="lbl" htmlFor="ct-name">{bn ? 'নাম' : 'Name'}</label>
+                <input id="ct-name" className="field" required value={form.name} autoComplete="name"
+                  onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              </div>
+              <div>
+                <label className="lbl" htmlFor="ct-email">Email</label>
+                <input id="ct-email" className="field" type="email" required value={form.email} autoComplete="email"
+                  onChange={(e) => setForm({ ...form, email: e.target.value })} />
+              </div>
+              <div>
+                <label className="lbl" htmlFor="ct-msg">{bn ? 'বার্তা' : 'Message'}</label>
+                <textarea id="ct-msg" className="field" required rows={4} value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })} />
+              </div>
+              <button className="btn" type="submit" disabled={busy} style={{ justifySelf: 'start' }}>
+                {busy ? '…' : (bn ? 'পাঠান' : 'Send message')}
+              </button>
+            </form>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Unseen Japan — {bn ? 'শাফল ভেঞ্চারসের একটি উদ্যোগ' : 'a Shafol Ventures project'}.</span>
+          <span>{bn ? 'ভাড়া ও দাম আনুমানিক · ছবি: Wikimedia Commons (কৃতিত্বসহ)' : 'Fares & prices are estimates · Photos: Wikimedia Commons, credited'}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

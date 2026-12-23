@@ -1,0 +1,218 @@
+'use client';
+import React, { useEffect, useMemo, useState } from 'react';
+import { PREFECTURES } from '@/src/data/prefectures';
+import { PLACES } from '@/src/data/places';
+import { api, postJson, haversineKm, yen, SectionHead, Reveal, type Lang, type Prefecture, type Place } from './shared';
+
+const PREFS = PREFECTURES as unknown as Prefecture[];
+const ALL_PLACES = PLACES as unknown as Place[];
+const byName = (n: string): Prefecture | undefined => PREFS.find((p) => p.name.toLowerCase() === n.toLowerCase());
+
+interface Preset { id: string; name: string; nameBn: string; desc: string; prefs: string[]; days: number; }
+const PRESETS: Preset[] = [
+  { id: 'golden', name: 'Golden Route', nameBn: 'গোল্ডেন রুট', desc: 'Tokyo → Hakone → Kyoto → Nara → Osaka, the classic first Japan.', prefs: ['Tokyo', 'Kanagawa', 'Shizuoka', 'Kyoto', 'Nara', 'Osaka'], days: 7 },
+  { id: 'hokkaido', name: 'Hokkaido Winter', nameBn: 'হোক্কাইডো শীত', desc: 'Snow festivals, drift ice and steaming ramen in the far north.', prefs: ['Hokkaido', 'Aomori', 'Akita'], days: 5 },
+  { id: 'kyushu', name: 'Kyushu Onsen', nameBn: 'কিউশু অনসেন', desc: 'Volcanoes, hot-spring towns and tonkotsu ramen.', prefs: ['Fukuoka', 'Oita', 'Kumamoto', 'Kagoshima'], days: 6 },
+  { id: 'shikoku', name: 'Shikoku Slow', nameBn: 'শিকোকু ধীরে', desc: 'Pilgrim trails, whirlpools and Japan at walking pace.', prefs: ['Tokushima', 'Kagawa', 'Ehime', 'Kochi'], days: 6 },
+];
+
+interface DayPlan { day: number; prefecture: string; stops: string[]; travelNote: string; }
+interface SavedTrip { id?: string; name?: string; prefectures?: string[]; days?: number; travellers?: number; style?: string; totalYen?: number; createdAt?: string; [k: string]: unknown; }
+
+export default function Planner({ lang }: { lang: Lang }) {
+  const bn = lang === 'bn';
+  const [presetId, setPresetId] = useState<string>('');
+  const [selected, setSelected] = useState<string[]>(['Tokyo', 'Kyoto', 'Osaka']);
+  const [days, setDays] = useState(5);
+  const [travellers, setTravellers] = useState(2);
+  const [style, setStyle] = useState<'budget' | 'comfort'>('comfort');
+  const [plan, setPlan] = useState<DayPlan[]>([]);
+  const [saved, setSaved] = useState<SavedTrip[]>([]);
+  const [msg, setMsg] = useState('');
+
+  useEffect(() => {
+    api<{ trips?: SavedTrip[] }>('/api/trips').then((d) => { if (d?.trips) setSaved(d.trips); });
+    const onAdd = (e: Event) => {
+      const name = (e as CustomEvent<string>).detail;
+      if (name && byName(name)) setSelected((s) => (s.includes(name) ? s : [...s, name]));
+    };
+    window.addEventListener('add-to-planner', onAdd);
+    return () => window.removeEventListener('add-to-planner', onAdd);
+  }, []);
+
+  const toggle = (name: string) => {
+    setPresetId('');
+    setSelected((s) => (s.includes(name) ? s.filter((x) => x !== name) : [...s, name]));
+  };
+  const applyPreset = (p: Preset) => {
+    setPresetId(p.id);
+    setSelected(p.prefs.filter((n) => byName(n)));
+    setDays(p.days);
+  };
+
+  const chosen = useMemo(() => selected.map(byName).filter((p): p is Prefecture => Boolean(p)), [selected]);
+
+  const budget = useMemo(() => {
+    if (!chosen.length || !days) return null;
+    const mult = style === 'budget' ? 0.65 : 1.25;
+    const avgDay = chosen.reduce((s, p) => s + p.costPerDayYen, 0) / chosen.length;
+    const stayFood = avgDay * mult * days;
+    let km = 0;
+    for (let i = 1; i < chosen.length; i++) {
+      const a = chosen[i - 1] as Prefecture, b = chosen[i] as Prefecture;
+      km += haversineKm(a.lat, a.lng, b.lat, b.lng);
+    }
+    const transport = Math.max(3000, km * 24); // rough rail estimate per person
+    const activities = 2500 * days * (style === 'budget' ? 0.7 : 1.2);
+    const perPerson = stayFood + transport + activities;
+    return { stayFood, transport, activities, perPerson, total: perPerson * travellers, km: Math.round(km) };
+  }, [chosen, days, style, travellers]);
+
+  const generate = () => {
+    if (!chosen.length) return;
+    const out: DayPlan[] = [];
+    for (let d = 0; d < days; d++) {
+      const pref = chosen[Math.min(chosen.length - 1, Math.floor((d / days) * chosen.length))] as Prefecture;
+      const pool = ALL_PLACES.filter((pl) => pl.prefecture.toLowerCase() === pref.name.toLowerCase()).map((pl) => pl.name);
+      const stops = (pool.length ? pool : pref.places).slice((d % 2) * 2, (d % 2) * 2 + 3);
+      let travelNote = bn ? 'একই এলাকায় ধীরে ঘুরুন' : 'Explore locally at an easy pace';
+      const prev = out[out.length - 1];
+      if (prev && prev.prefecture !== pref.name) {
+        const from = byName(prev.prefecture);
+        if (from) {
+          const km = haversineKm(from.lat, from.lng, pref.lat, pref.lng);
+          const hrs = Math.max(0.5, km / 160);
+          travelNote = `${prev.prefecture} → ${pref.name}: ~${Math.round(km)} km, ${bn ? 'আনুমানিক' : 'about'} ${hrs.toFixed(1)}h ${bn ? 'ট্রেনে (আনুমানিক)' : 'by train (estimate)'}`;
+        }
+      }
+      out.push({
+        day: d + 1, prefecture: pref.name,
+        stops: stops.length ? stops : [pref.hiddenGem],
+        travelNote,
+      });
+    }
+    setPlan(out);
+  };
+
+  const saveTrip = async () => {
+    const trip: SavedTrip = {
+      name: `${selected.join(' · ')} (${days}d)`,
+      prefectures: selected, days, travellers, style,
+      totalYen: budget ? Math.round(budget.total) : 0,
+      plan,
+    };
+    const res = await postJson<{ ok?: boolean; trip?: SavedTrip }>('/api/trips', { trip });
+    const stored = res?.trip ?? { ...trip, id: `local-${Date.now()}` };
+    setSaved((s) => [stored, ...s]);
+    setMsg(bn ? 'ট্রিপ সেভ হয়েছে ✓' : 'Trip saved ✓');
+    setTimeout(() => setMsg(''), 3000);
+  };
+
+  return (
+    <section className="section section-dark" id="planner">
+      <div className="wrap">
+        <SectionHead no="03" eyebrow={bn ? 'নিজের মতো করে' : 'Build your route'}
+          title={bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}
+          sub={bn ? 'একটি প্রিসেট বেছে নিন অথবা নিজের প্রিফেকচার সাজান — দিন অনুযায়ী পরিকল্পনা আর আনুমানিক বাজেট পেয়ে যাবেন।'
+                  : 'Start from a preset or pick your own prefectures — get a day-by-day plan with travel estimates and a budget in yen.'} />
+
+        <div className="preset-grid">
+          {PRESETS.map((p) => (
+            <button key={p.id} type="button" className={`preset ${presetId === p.id ? 'on' : ''}`} onClick={() => applyPreset(p)}>
+              <h3>{bn ? p.nameBn : p.name}</h3>
+              <p className="small" style={{ color: '#c3cdea' }}>{p.desc}</p>
+              <p className="small" style={{ marginTop: 8 }}>{p.prefs.join(' → ')} · {p.days} {bn ? 'দিন' : 'days'}</p>
+            </button>
+          ))}
+        </div>
+
+        <label className="lbl">{bn ? 'প্রিফেকচার বেছে নিন' : 'Choose prefectures'} ({selected.length})</label>
+        <div className="chip-row" style={{ maxHeight: 150, overflowY: 'auto', paddingRight: 4 }}>
+          {PREFS.map((p) => (
+            <button key={p.id} type="button" className={`chip ${selected.includes(p.name) ? 'on' : ''}`}
+              aria-pressed={selected.includes(p.name)} onClick={() => toggle(p.name)}>
+              {selected.includes(p.name) ? '✓ ' : ''}{p.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="planner-controls">
+          <div>
+            <label className="lbl" htmlFor="pl-days">{bn ? 'দিন' : 'Days'}: {days}</label>
+            <input id="pl-days" type="range" min={1} max={21} value={days} onChange={(e) => setDays(Number(e.target.value))} style={{ width: '100%' }} />
+          </div>
+          <div>
+            <label className="lbl" htmlFor="pl-trav">{bn ? 'ভ্রমণকারী' : 'Travellers'}</label>
+            <input id="pl-trav" className="field" type="number" min={1} max={20} value={travellers}
+              onChange={(e) => setTravellers(Math.max(1, Number(e.target.value) || 1))} />
+          </div>
+          <div>
+            <label className="lbl">{bn ? 'স্টাইল' : 'Style'}</label>
+            <div className="chip-row">
+              <button type="button" className={`chip ${style === 'budget' ? 'on' : ''}`} onClick={() => setStyle('budget')}>🎒 {bn ? 'বাজেট' : 'Budget'}</button>
+              <button type="button" className={`chip ${style === 'comfort' ? 'on' : ''}`} onClick={() => setStyle('comfort')}>🏨 {bn ? 'আরামদায়ক' : 'Comfort'}</button>
+            </div>
+          </div>
+          <div style={{ alignSelf: 'end', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button type="button" className="btn" disabled={!chosen.length} onClick={generate}>
+              {bn ? 'পরিকল্পনা তৈরি করুন' : 'Generate plan'}
+            </button>
+            <button type="button" className="btn btn-light" disabled={!chosen.length} onClick={() => void saveTrip()}>
+              {bn ? 'ট্রিপ সেভ করুন' : 'Save trip'}
+            </button>
+          </div>
+        </div>
+        {msg && <p className="notice" style={{ marginBottom: 18 }}>{msg}</p>}
+
+        {plan.length > 0 && (
+          <Reveal>
+            <div className="grid grid-3" style={{ marginBottom: 26 }}>
+              {plan.map((d) => (
+                <div key={d.day} className="day-card">
+                  <h4>{bn ? 'দিন' : 'Day'} {d.day} — {d.prefecture}</h4>
+                  <ul>{d.stops.map((s) => <li key={s}>{s}</li>)}</ul>
+                  <p className="small" style={{ marginTop: 10, color: '#c3cdea' }}>🚆 {d.travelNote}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        )}
+
+        {budget && (
+          <Reveal>
+            <div className="day-card" style={{ maxWidth: 640 }}>
+              <h4>💴 {bn ? 'আনুমানিক বাজেট' : 'Estimated budget'} · {days} {bn ? 'দিন' : 'days'} · {travellers} {bn ? 'জন' : 'traveller(s)'}</h4>
+              <table className="budget-table"><tbody>
+                <tr><td>{bn ? 'থাকা ও খাওয়া' : 'Stay & food'} ({bn ? 'প্রতি জন' : 'per person'})</td><td>{yen(budget.stayFood)}</td></tr>
+                <tr><td>{bn ? 'যাতায়াত' : 'Transport'} (~{budget.km} km, {bn ? 'প্রতি জন' : 'per person'})</td><td>{yen(budget.transport)}</td></tr>
+                <tr><td>{bn ? 'ঘোরাঘুরি ও টিকিট' : 'Activities & tickets'} ({bn ? 'প্রতি জন' : 'per person'})</td><td>{yen(budget.activities)}</td></tr>
+                <tr><td>{bn ? 'মোট প্রতি জন' : 'Total per person'}</td><td>{yen(budget.perPerson)}</td></tr>
+                <tr className="total"><td>{bn ? 'সর্বমোট' : 'Grand total'} ({travellers} {bn ? 'জন' : 'people'})</td><td>{yen(budget.total)}</td></tr>
+              </tbody></table>
+              <p className="small" style={{ color: '#c3cdea', marginTop: 10 }}>
+                {bn ? 'সব অঙ্ক আনুমানিক — ভাড়া ও দাম যাত্রার আগে যাচাই করুন।' : 'All figures are estimates — check fares and prices before you travel.'}
+              </p>
+            </div>
+          </Reveal>
+        )}
+
+        {saved.length > 0 && (
+          <div style={{ marginTop: 34 }}>
+            <h3 style={{ color: '#fff', marginBottom: 14 }}>{bn ? 'সেভ করা ট্রিপ' : 'Saved trips'}</h3>
+            <div className="grid grid-3">
+              {saved.map((s, i) => (
+                <div key={String(s.id ?? i)} className="day-card">
+                  <h4>{s.name ?? (s.prefectures ?? []).join(' · ')}</h4>
+                  <p className="small" style={{ color: '#c3cdea' }}>
+                    {s.days ?? '—'} {bn ? 'দিন' : 'days'} · {s.travellers ?? 1} {bn ? 'জন' : 'traveller(s)'} · {s.style ?? ''}
+                    {s.totalYen ? ` · ${yen(s.totalYen)}` : ''}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
