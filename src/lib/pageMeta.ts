@@ -1,10 +1,11 @@
 import type { Lang } from '@/hooks/useLanguage';
+import v10Meta from '@/v10/meta.json';
 
 export const SITE_URL = (
   (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://shafol.dpdns.org'
 ).replace(/\/$/, '');
 
-export type PageMeta = { title: string; desc: string };
+export type PageMeta = { title: string; desc: string; og?: string };
 
 const META: Record<string, { bn: PageMeta; en: PageMeta }> = {
   '/': {
@@ -199,11 +200,12 @@ function setCanonical(url: string) {
 /** Title, description and canonical URL for one route (used by the
  *  build-time prerenderer and by applyPageMeta on the client). */
 export function getRouteMeta(pathname: string, lang: Lang) {
+  const v10 = (v10Meta as Record<string, PageMeta>)[pathname];
   const entry = META[pathname] ?? NOT_FOUND_META;
   return {
-    ...entry[lang],
+    ...(v10 ?? entry[lang]),
     url: SITE_URL + (pathname === '/' ? '/' : pathname),
-    known: Boolean(META[pathname]),
+    known: pathname !== '/404' && Boolean(v10 || META[pathname]),
   };
 }
 
@@ -217,6 +219,7 @@ export function applyPageMeta(pathname: string, lang: Lang) {
   setMeta('og:title', meta.title, 'property');
   setMeta('og:description', meta.desc, 'property');
   setMeta('og:url', url, 'property');
+  if (meta.og) { setMeta('og:image', meta.og, 'property'); setMeta('twitter:image', meta.og); }
   setMeta('og:locale', lang === 'bn' ? 'bn_BD' : 'en_US', 'property');
   setMeta('og:locale:alternate', lang === 'bn' ? 'en_US' : 'bn_BD', 'property');
   setMeta('twitter:title', meta.title);

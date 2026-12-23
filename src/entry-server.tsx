@@ -4,6 +4,7 @@ import { StaticRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import { LanguageProvider } from '@/hooks/useLanguage';
 import Home from '@/pages/Home';
+import V10Page from '@/v10/V10Page';
 import Services from '@/pages/Services';
 import Pricing from '@/pages/Pricing';
 import Enquiry from '@/pages/Enquiry';
@@ -38,7 +39,7 @@ export const PRERENDER_ROUTES = [
   '/contact',
   '/privacy',
   '/terms',
-  '/tools',
+  '/sitemap','/tools',
   '/community','/ventures','/portfolio-website','/business-website','/landing-page','/website-designer-tangail','/blog','/accessibility','/blog/portfolio-website-price-bangladesh','/blog/student-portfolio-website','/blog/freelancer-portfolio-website','/blog/business-website-bangladesh','/blog/landing-page-vs-website','/blog/website-designer-tangail-guide','/blog/domain-hosting-ownership','/blog/portfolio-website-checklist','/blog/ai-website-builder-bangladesh-vs-website-designer','/blog/google-trends-category-keyword-research','/blog/appear-in-chatgpt-gemini-answers-bangladesh-business','/blog/student-portfolio-website-jobs-internships-bangladesh','/blog/portfolio-template-vs-custom-website-bangladesh','/blog/ai-chat-whatsapp-inquiry-business-website-bangladesh','/blog/mobile-first-business-website-bangladesh','/blog/bangla-voice-search-website-optimization','/blog/garment-buying-house-website-bangladesh-trust-checklist','/blog/ecommerce-website-bkash-nagad-bangladesh','/whatsapp-order','/bn','/bn/services','/bn/pricing','/bn/work','/bn/about','/bn/faq','/bn/contact',
 ];
 
@@ -61,21 +62,35 @@ export function render(url: string): string {
         <StaticRouter location={url}>
           <div className="font-inter bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900">
             <Suspense fallback={null}><Routes>
-              <Route element={<Layout />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/pricing" element={<Pricing />} />
+                          <Route path="/" element={<V10Page page="index" />} />
+            <Route path="/index.html" element={<V10Page page="index" />} />
+            <Route path="/services" element={<V10Page page="services" />} />
+            <Route path="/services.html" element={<V10Page page="services" />} />
+            <Route path="/work" element={<V10Page page="work" />} />
+            <Route path="/work.html" element={<V10Page page="work" />} />
+            <Route path="/pricing" element={<V10Page page="pricing" />} />
+            <Route path="/pricing.html" element={<V10Page page="pricing" />} />
+            <Route path="/ventures" element={<V10Page page="ventures" />} />
+            <Route path="/ventures.html" element={<V10Page page="ventures" />} />
+            <Route path="/about" element={<V10Page page="about" />} />
+            <Route path="/about.html" element={<V10Page page="about" />} />
+            <Route path="/faq" element={<V10Page page="faq" />} />
+            <Route path="/faq.html" element={<V10Page page="faq" />} />
+            <Route path="/contact" element={<V10Page page="contact" />} />
+            <Route path="/contact.html" element={<V10Page page="contact" />} />
+            <Route path="/privacy" element={<V10Page page="privacy" />} />
+            <Route path="/privacy.html" element={<V10Page page="privacy" />} />
+            <Route path="/terms" element={<V10Page page="terms" />} />
+            <Route path="/terms.html" element={<V10Page page="terms" />} />
+            <Route path="/accessibility" element={<V10Page page="accessibility" />} />
+            <Route path="/accessibility.html" element={<V10Page page="accessibility" />} />
+            <Route path="/sitemap" element={<V10Page page="sitemap" />} />
+            <Route path="/sitemap.html" element={<V10Page page="sitemap" />} />
+            <Route element={<Layout />}>
                 <Route path="/enquiry" element={<Enquiry />} />
                 <Route path="/free-demo" element={<Navigate to="/enquiry" replace />} />
-                <Route path="/work" element={<Work />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/faq" element={<Faq />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="/terms" element={<Terms />} />
                 <Route path="/tools" element={<Tools />} />
                 <Route path="/community" element={<Community />} />
-                <Route path="/ventures" element={<Ventures />} />
             <Route path="/portfolio-website" element={<Spoke kind="portfolio" />} />
             <Route path="/business-website" element={<Spoke kind="business" />} />
             <Route path="/landing-page" element={<Spoke kind="landing" />} />
@@ -88,7 +103,7 @@ export function render(url: string): string {
             <Route path="/bn/about" element={<Bn kind="about" />} />
             <Route path="/bn/faq" element={<Bn kind="faq" />} />
             <Route path="/bn/contact" element={<Bn kind="contact" />} />
-                <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="/accessibility" element={<Accessibility />} /><Route path="*" element={<NotFound />} />
+                <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="*" element={<V10Page page="404" />} />
               </Route>
             </Routes></Suspense>
           </div>

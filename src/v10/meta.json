@@ -1,0 +1,67 @@
+{
+  "/": {
+    "title": "Shafol | Your Digital Business Solution",
+    "desc": "Shafol builds complete online presence for Bangladeshi businesses: website, profiles, Facebook Page and Google profile, with written scope and published prices.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-index.jpg"
+  },
+  "/services": {
+    "title": "Services | Shafol",
+    "desc": "Shafol builds your website, Facebook Page and Google profile from Tk 9,999. LinkedIn and launch content join Professional and Custom builds.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-services.jpg"
+  },
+  "/work": {
+    "title": "Work | Shafol",
+    "desc": "Shafol work, labelled honestly: ELS of MBSTU live, Come For Road Child in preview, 27 labelled demos, 0 commercial clients today.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-work.jpg"
+  },
+  "/pricing": {
+    "title": "Pricing | Shafol",
+    "desc": "Shafol pricing: Essential Tk 9,999, Professional Tk 14,999, Custom Tk 24,999. Care from Tk 2,999 a month. 50% before, 50% after.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-pricing.jpg"
+  },
+  "/ventures": {
+    "title": "Ventures | Shafol",
+    "desc": "Shafol Ventures: selected startups get the full digital build for 10 to 15 percent share by written agreement. Founders run operations.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-ventures.jpg"
+  },
+  "/about": {
+    "title": "About | Shafol",
+    "desc": "About Shafol, Your Digital Business Solution in Tangail: honest proof, printed prices, the founder and the team named in full.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-about.jpg"
+  },
+  "/faq": {
+    "title": "Questions | Shafol",
+    "desc": "Shafol questions answered straight: prices from Tk 9,999, 50% before and 50% after, ownership, Ventures and how to start.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-faq.jpg"
+  },
+  "/contact": {
+    "title": "Contact | Shafol",
+    "desc": "Contact Shafol on WhatsApp to book a meeting. Builds from Tk 9,999 with written scope, from Tangail, Bangladesh.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-contact.jpg"
+  },
+  "/privacy": {
+    "title": "Privacy | Shafol",
+    "desc": "Shafol privacy in plain language: minimal collection, no sale of personal information, customer-owned domain and hosting.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-privacy.jpg"
+  },
+  "/terms": {
+    "title": "Terms | Shafol",
+    "desc": "Shafol terms printed plainly: packages Tk 9,999 to Tk 24,999, written scope, 50% before and 50% after, customer ownership.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-terms.jpg"
+  },
+  "/accessibility": {
+    "title": "Accessibility | Shafol",
+    "desc": "Shafol accessibility commitment: readable type, keyboard access, reduced motion, described images and a route to report barriers.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-accessibility.jpg"
+  },
+  "/sitemap": {
+    "title": "Sitemap | Shafol",
+    "desc": "Sitemap of the Shafol website: services, work, pricing, ventures, about, questions, contact, privacy, terms and accessibility.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-sitemap.jpg"
+  },
+  "/404": {
+    "title": "Page not found | Shafol",
+    "desc": "The page you asked for is not here. Return to the Shafol home page, contact or sitemap.",
+    "og": "https://shafol.dpdns.org/v10/assets/og-404.jpg"
+  }
+}

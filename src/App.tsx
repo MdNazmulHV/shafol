@@ -5,6 +5,7 @@ import ScrollToTop from '@/components/ScrollToTop';
 import { useLanguage } from '@/hooks/useLanguage';
 import { applyPageMeta } from '@/lib/pageMeta';
 import Home from '@/pages/Home';
+import V10Page from '@/v10/V10Page';
 
 const Services=lazy(()=>import('@/pages/Services'));
 const Pricing=lazy(()=>import('@/pages/Pricing'));
@@ -39,21 +40,35 @@ export default function App() {
     >
       <ScrollToTop />
       <Suspense fallback={null}><Routes>
-        <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/pricing" element={<Pricing />} />
+                    <Route path="/" element={<V10Page page="index" />} />
+            <Route path="/index.html" element={<V10Page page="index" />} />
+            <Route path="/services" element={<V10Page page="services" />} />
+            <Route path="/services.html" element={<V10Page page="services" />} />
+            <Route path="/work" element={<V10Page page="work" />} />
+            <Route path="/work.html" element={<V10Page page="work" />} />
+            <Route path="/pricing" element={<V10Page page="pricing" />} />
+            <Route path="/pricing.html" element={<V10Page page="pricing" />} />
+            <Route path="/ventures" element={<V10Page page="ventures" />} />
+            <Route path="/ventures.html" element={<V10Page page="ventures" />} />
+            <Route path="/about" element={<V10Page page="about" />} />
+            <Route path="/about.html" element={<V10Page page="about" />} />
+            <Route path="/faq" element={<V10Page page="faq" />} />
+            <Route path="/faq.html" element={<V10Page page="faq" />} />
+            <Route path="/contact" element={<V10Page page="contact" />} />
+            <Route path="/contact.html" element={<V10Page page="contact" />} />
+            <Route path="/privacy" element={<V10Page page="privacy" />} />
+            <Route path="/privacy.html" element={<V10Page page="privacy" />} />
+            <Route path="/terms" element={<V10Page page="terms" />} />
+            <Route path="/terms.html" element={<V10Page page="terms" />} />
+            <Route path="/accessibility" element={<V10Page page="accessibility" />} />
+            <Route path="/accessibility.html" element={<V10Page page="accessibility" />} />
+            <Route path="/sitemap" element={<V10Page page="sitemap" />} />
+            <Route path="/sitemap.html" element={<V10Page page="sitemap" />} />
+            <Route element={<Layout />}>
             <Route path="/enquiry" element={<Enquiry />} />
             <Route path="/free-demo" element={<Navigate to="/enquiry" replace />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/faq" element={<Faq />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/terms" element={<Terms />} />
             <Route path="/tools" element={<Tools />} />
             <Route path="/community" element={<Community />} />
-            <Route path="/ventures" element={<Ventures />} />
             <Route path="/portfolio-website" element={<Spoke kind="portfolio" />} />
             <Route path="/business-website" element={<Spoke kind="business" />} />
             <Route path="/landing-page" element={<Spoke kind="landing" />} />
@@ -66,7 +81,7 @@ export default function App() {
             <Route path="/bn/about" element={<Bn kind="about" />} />
             <Route path="/bn/faq" element={<Bn kind="faq" />} />
             <Route path="/bn/contact" element={<Bn kind="contact" />} />
-            <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="/accessibility" element={<Accessibility />} /><Route path="*" element={<NotFound />} />
+            <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="*" element={<V10Page page="404" />} />
           </Route>
       </Routes></Suspense>
     </div>
