@@ -1,18 +1,18 @@
 const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Ventures", href: "#ventures" },
-  { label: "About", href: "#about" },
-  { label: "Questions", href: "#questions" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Ventures", href: "/ventures" },
+  { label: "About", href: "/about" },
+  { label: "Questions", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
   return (
     <header className="ub-head">
       <div className="ub-head-inner">
-        <a className="ub-brand" href="#top" aria-label="Shafol, home">
+        <a className="ub-brand" href="/" aria-label="Shafol, home">
           <img
             className="ub-brand-mark"
             src="/v10/assets/logo-mark.png"

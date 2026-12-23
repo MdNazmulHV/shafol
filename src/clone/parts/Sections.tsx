@@ -174,73 +174,22 @@ export const SECTIONS: readonly SectionData[] = [
   },
 ];
 
-export function NumberedSection({
-  section,
-  flip = false,
-}: {
-  section: SectionData;
-  flip?: boolean;
-}) {
-  const headingId = `ub-section-${section.id}-heading`;
-
-  return (
-    <section
-      className={flip ? "ub-section ub-section-flip" : "ub-section"}
-      id={section.id}
-      aria-labelledby={headingId}
-    >
-      <div className="ub-section-inner">
-        <header className="ub-section-head">
-          <p className="ub-section-eyebrow">
-            <span className="ub-section-number">{section.number}</span>
-            <span className="ub-section-label">{section.label}</span>
-          </p>
-          <h2 className="ub-section-heading" id={headingId}>
-            {section.heading}
-          </h2>
-          <p className="ub-section-line">{section.line}</p>
-        </header>
-
-        <div className="ub-section-body">
-          <div className="ub-section-copy">
-            <ul className="ub-section-bullets">
-              {section.bullets.map((bullet) => (
-                <li className="ub-section-bullet" key={bullet}>
-                  {bullet}
-                </li>
-              ))}
-            </ul>
-            <a className="ub-section-cta" href={section.cta.href}>
-              {section.cta.label}
-              <span className="ub-section-cta-arrow" aria-hidden="true">
-                {" ->"}
-              </span>
-            </a>
-          </div>
-
-          <figure className="ub-preview-card">
-            <div className="ub-preview-media">
-              <img
-                className="ub-preview-image"
-                src={section.preview.image}
-                alt={section.preview.imageAlt}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <figcaption className="ub-preview-caption">
-              <p className="ub-preview-title">{section.preview.title}</p>
-              <ul className="ub-preview-lines">
-                {section.preview.lines.map((previewLine) => (
-                  <li className="ub-preview-line" key={previewLine}>
-                    {previewLine}
-                  </li>
-                ))}
-              </ul>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-  );
+export function NumberedSection({section,flip=false}:{section:SectionData;flip?:boolean}){
+ const headingId=`ub-section-${section.id}-heading`;
+ return <section className={flip?"ub-section ub-section-flip":"ub-section"} id={section.id} aria-labelledby={headingId}>
+  <div className="ub-section-inner">
+   <div className="ub-section-copy">
+    <p className="ub-section-eyebrow">{section.number} · {section.label}</p>
+    <h3 className="ub-section-heading" id={headingId}>{section.heading}</h3>
+    <p className="ub-section-line">{section.line}</p>
+    <ul className="ub-section-bullets">{section.bullets.map(b=><li className="ub-section-bullet" key={b}>{b}</li>)}</ul>
+    <a className="ub-section-cta" href={section.cta.href}>{section.cta.label}<span aria-hidden="true"> →</span></a>
+   </div>
+   <a className="ub-preview-card" href={section.cta.href} aria-label={section.preview.title}>
+    <span className="ub-preview-bar"><i/><i/><i/><b>{section.preview.title}</b></span>
+    <img className="ub-preview-image" src={section.preview.image} alt={section.preview.imageAlt} loading="lazy" decoding="async"/>
+    <span className="ub-preview-lines">{section.preview.lines.map(l=><span className="ub-preview-line" key={l}>{l}</span>)}</span>
+   </a>
+  </div>
+ </section>;
 }

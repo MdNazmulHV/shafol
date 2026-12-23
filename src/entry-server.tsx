@@ -5,6 +5,7 @@ import Layout from '@/components/Layout';
 import { LanguageProvider } from '@/hooks/useLanguage';
 import Home from '@/pages/Home';
 import V10Page from '@/v10/V10Page';
+import ClonePage from '@/clone/ClonePage';
 import Services from '@/pages/Services';
 import Pricing from '@/pages/Pricing';
 import Enquiry from '@/pages/Enquiry';
@@ -62,30 +63,30 @@ export function render(url: string): string {
         <StaticRouter location={url}>
           <div className="font-inter bg-white text-navy-900 antialiased selection:bg-aqua-400/30 selection:text-navy-900">
             <Suspense fallback={null}><Routes>
-                          <Route path="/" element={<V10Page page="index" />} />
-            <Route path="/index.html" element={<V10Page page="index" />} />
-            <Route path="/services" element={<V10Page page="services" />} />
-            <Route path="/services.html" element={<V10Page page="services" />} />
-            <Route path="/work" element={<V10Page page="work" />} />
-            <Route path="/work.html" element={<V10Page page="work" />} />
-            <Route path="/pricing" element={<V10Page page="pricing" />} />
-            <Route path="/pricing.html" element={<V10Page page="pricing" />} />
-            <Route path="/ventures" element={<V10Page page="ventures" />} />
-            <Route path="/ventures.html" element={<V10Page page="ventures" />} />
-            <Route path="/about" element={<V10Page page="about" />} />
-            <Route path="/about.html" element={<V10Page page="about" />} />
-            <Route path="/faq" element={<V10Page page="faq" />} />
-            <Route path="/faq.html" element={<V10Page page="faq" />} />
-            <Route path="/contact" element={<V10Page page="contact" />} />
-            <Route path="/contact.html" element={<V10Page page="contact" />} />
-            <Route path="/privacy" element={<V10Page page="privacy" />} />
-            <Route path="/privacy.html" element={<V10Page page="privacy" />} />
-            <Route path="/terms" element={<V10Page page="terms" />} />
-            <Route path="/terms.html" element={<V10Page page="terms" />} />
-            <Route path="/accessibility" element={<V10Page page="accessibility" />} />
-            <Route path="/accessibility.html" element={<V10Page page="accessibility" />} />
-            <Route path="/sitemap" element={<V10Page page="sitemap" />} />
-            <Route path="/sitemap.html" element={<V10Page page="sitemap" />} />
+                          <Route path="/" element={<ClonePage page="index" />} />
+            <Route path="/index.html" element={<ClonePage page="index" />} />
+            <Route path="/services" element={<ClonePage page="services" />} />
+            <Route path="/services.html" element={<ClonePage page="services" />} />
+            <Route path="/work" element={<ClonePage page="work" />} />
+            <Route path="/work.html" element={<ClonePage page="work" />} />
+            <Route path="/pricing" element={<ClonePage page="pricing" />} />
+            <Route path="/pricing.html" element={<ClonePage page="pricing" />} />
+            <Route path="/ventures" element={<ClonePage page="ventures" />} />
+            <Route path="/ventures.html" element={<ClonePage page="ventures" />} />
+            <Route path="/about" element={<ClonePage page="about" />} />
+            <Route path="/about.html" element={<ClonePage page="about" />} />
+            <Route path="/faq" element={<ClonePage page="faq" />} />
+            <Route path="/faq.html" element={<ClonePage page="faq" />} />
+            <Route path="/contact" element={<ClonePage page="contact" />} />
+            <Route path="/contact.html" element={<ClonePage page="contact" />} />
+            <Route path="/privacy" element={<ClonePage page="privacy" />} />
+            <Route path="/privacy.html" element={<ClonePage page="privacy" />} />
+            <Route path="/terms" element={<ClonePage page="terms" />} />
+            <Route path="/terms.html" element={<ClonePage page="terms" />} />
+            <Route path="/accessibility" element={<ClonePage page="accessibility" />} />
+            <Route path="/accessibility.html" element={<ClonePage page="accessibility" />} />
+            <Route path="/sitemap" element={<ClonePage page="sitemap" />} />
+            <Route path="/sitemap.html" element={<ClonePage page="sitemap" />} />
             <Route element={<Layout />}>
                 <Route path="/enquiry" element={<Enquiry />} />
                 <Route path="/free-demo" element={<Navigate to="/enquiry" replace />} />
@@ -103,7 +104,7 @@ export function render(url: string): string {
             <Route path="/bn/about" element={<Bn kind="about" />} />
             <Route path="/bn/faq" element={<Bn kind="faq" />} />
             <Route path="/bn/contact" element={<Bn kind="contact" />} />
-                <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="*" element={<V10Page page="404" />} />
+                <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /><Route path="*" element={<ClonePage page="404" />} />
               </Route>
             </Routes></Suspense>
           </div>

@@ -61,10 +61,10 @@ function ContactForm() {
 }
 
 const GUIDES = [
-  { img: '/demo-red-queen.jpg', tag: 'Guide', title: 'What a customer checks before calling you', text: 'Name, photos, hours, reviews and one clear contact button. The five checks that decide the call.' },
-  { img: '/demo-kacchi-dine.jpg', tag: 'Guide', title: 'Facebook Page or website: what comes first?', text: 'Most businesses need both, in the right order. Here is how to choose by budget and goal.' },
-  { img: '/els-homepage.webp', tag: 'Work', title: 'English Language Society of MBSTU, live', text: 'Our community build, live and in use. See what a complete online presence looks like.' },
-  { img: '/demo-sadaikhana.jpg', tag: 'Pricing', title: 'What a Tk 9,999 business website should include', text: 'Pages, contact setup, Google presence and written scope. No hidden starting price.' },
+  { href: '/services', img: '/demo-red-queen.jpg', tag: 'Guide', title: 'What a customer checks before calling you', text: 'Name, photos, hours, reviews and one clear contact button. The five checks that decide the call.' },
+  { href: '/services', img: '/demo-kacchi-dine.jpg', tag: 'Guide', title: 'Facebook Page or website: what comes first?', text: 'Most businesses need both, in the right order. Here is how to choose by budget and goal.' },
+  { href: '/work', img: '/els-homepage.webp', tag: 'Work', title: 'English Language Society of MBSTU, live', text: 'Our community build, live and in use. See what a complete online presence looks like.' },
+  { href: '/pricing', img: '/demo-sadaikhana.jpg', tag: 'Pricing', title: 'What a Tk 9,999 business website should include', text: 'Pages, contact setup, Google presence and written scope. No hidden starting price.' },
 ];
 
 function Home() {
@@ -75,7 +75,7 @@ function Home() {
         <h2>Your whole business online, in one place.</h2>
         <p>From the first idea to the first customer: website, Page, Google, LinkedIn and content, built as one system.</p>
       </section>
-      {SECTIONS.map((s, i) => <NumberedSection key={s.number} section={s} flip={i % 2 === 1} />)}
+      {SECTIONS.slice(0,4).map((s,i)=><NumberedSection key={s.number} section={s} flip={i%2===1}/>)}
       <section className="ub-band">
         <div className="ub-wrap">
           <p className="ub-num">SHAFOL VENTURES</p>
@@ -84,22 +84,23 @@ function Home() {
           <p><a className="ub-cta" href="/ventures">See Ventures</a></p>
         </div>
       </section>
+      {SECTIONS.slice(4).map((s,i)=><NumberedSection key={s.number} section={s} flip={i%2===0}/>)}
+      <section className="ub-wa-band"><div className="ub-wrap ub-wa-in"><div><p className="ub-num">BOOK A MEETING</p><h2>Your whole business, in your pocket.</h2><p>One WhatsApp message starts it. Tell us what you sell, we reply with relevant work and a written price.</p><ul><li>Reply on WhatsApp</li><li>Written scope and price</li><li>No obligation to proceed</li></ul></div><a className="ub-wa-card" href={WA} target="_blank" rel="noopener"><b>Shafol on WhatsApp</b><span>01521-749687</span><span>Tap to book a meeting →</span></a></div></section>
       <section className="ub-wrap ub-intro">
         <h2>Notes for business owners.</h2>
         <p>Short, practical reading before you spend a taka.</p>
       </section>
       <section className="ub-wrap"><div className="ub-cards">
         {GUIDES.map((g) => (
-          <article className="ub-card" key={g.title}>
-            <img src={g.img} alt="" loading="lazy" />
-            <div><p className="ub-num">{g.tag}</p><h3>{g.title}</h3><p>{g.text}</p></div>
-          </article>
+          <a className="ub-card" key={g.title} href={g.href}>
+            <img src={g.img} alt={g.title} loading="lazy" />
+            <div><p className="ub-num">{g.tag}</p><h3>{g.title}</h3><p>{g.text}</p><p className="ub-read">Read →</p></div></a>
         ))}
       </div></section>
       <section className="ub-proof">
         <div className="ub-wrap">
           <h2>Proof, labelled honestly.</h2>
-          <p>English Language Society of MBSTU live. Come For Road Child MBSTU in preview. 27 labelled demos. 0 commercial clients today. Nothing is dressed up as more than it is.</p>
+          <p>Nothing is dressed up as more than it is.</p><div className="ub-chips"><span>ELS MBSTU live</span><span>CRC MBSTU preview</span><span>27 labelled demos</span><span>0 commercial clients</span></div>
           <p style={{ marginTop: 26 }}><a className="ub-cta" href={WA} target="_blank" rel="noopener">Book a meeting</a></p>
         </div>
       </section>
@@ -110,7 +111,7 @@ function Home() {
 export default function ClonePage({ page }: { page: ClonePageName }) {
   useReveal(page);
   return (
-    <div className="ub-shell">
+    <div className="ub-shell"><a className="ub-skip" href="#main">Skip to content</a>
       <Header />
       {page === 'index' ? <Home /> : (
         <main id="main">

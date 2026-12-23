@@ -1,10 +1,10 @@
 const stats = [
-  { value: "2", label: "community builds" },
-  { value: "27", label: "labelled demos" },
-  { value: "0", label: "commercial clients" },
-  { value: "Tk 9,999", label: "from" },
-  { value: "50%", label: "before" },
-  { value: "Tangail", label: "Bangladesh" },
+  { value: "2", label: "community builds live", href: "/work" },
+  { value: "27", label: "labelled demos", href: "/work" },
+  { value: "0", label: "commercial clients yet", href: "/about" },
+  { value: "Tk 9,999", label: "packages from", href: "/pricing" },
+  { value: "50/50", label: "before and after", href: "/pricing" },
+  { value: "8", label: "services, one system", href: "/services" },
 ];
 
 export default function Hero() {
@@ -22,8 +22,7 @@ export default function Hero() {
         </div>
 
         <div className="ub-hero-inner">
-          <p className="ub-hero-eyebrow">Shafol</p>
-          <h1 className="ub-hero-title" id="ub-hero-title">
+                    <h1 className="ub-hero-title" id="ub-hero-title">
             We build your business online.
           </h1>
           <p className="ub-hero-tagline" lang="bn">
@@ -57,10 +56,7 @@ export default function Hero() {
       <section className="ub-stats" aria-label="Shafol in numbers">
         <ul className="ub-stats-list">
           {stats.map((stat) => (
-            <li className="ub-stats-item" key={`${stat.value}-${stat.label}`}>
-              <strong className="ub-stats-value">{stat.value}</strong>
-              <span className="ub-stats-label">{stat.label}</span>
-            </li>
+            <li className="ub-stats-item" key={`${stat.value}-${stat.label}`}><a className="ub-stat-link" href={stat.href}><strong className="ub-stats-value">{stat.value}</strong><span className="ub-stats-label">{stat.label}</span></a></li>
           ))}
         </ul>
       </section>
