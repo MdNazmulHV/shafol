@@ -172,3 +172,41 @@
 .ub-foot-top{grid-template-columns:2fr 1fr 1fr}.ub-foot-tag{font-family:"Hind Siliguri",sans-serif}
 @media(max-width:1024px){.ub-cards{grid-template-columns:repeat(2,1fr)}.ub-section-inner{gap:40px}}
 @media(max-width:900px){.ub-wrap,.ub-head-inner,.ub-foot-inner,.ub-hero-inner,.ub-section-inner{width:calc(100% - 40px)}.ub-head{height:60px}.ub-head-inner{height:60px}.ub-section-inner{grid-template-columns:1fr;gap:32px}.ub-section-flip .ub-section-copy{order:0}.ub-wa-in{grid-template-columns:1fr}.ub-cards{grid-template-columns:1fr}.ub-hero-inner{padding:72px 0 44px}}
+
+/* Unseen Bangladesh overall theme merge: light, fresh, thin type, calm green */
+.ub-shell{--ink:#17251f;--muted:#5d6f68;--aqua:#0f6b4f;--deep:#0f6b4f;--canvas:#fff;--line:#e2ece7;--soft:#f2f8f5;background:#fff;color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",Inter,system-ui,sans-serif;font-weight:400;line-height:1.7}
+.ub-shell h1,.ub-shell h2,.ub-shell h3{font-weight:450;letter-spacing:-.025em}
+.ub-head{background:rgba(255,255,255,.96);backdrop-filter:none;border-bottom:1px solid var(--line)}
+.ub-brand{font-weight:600;color:var(--ink)}.ub-brand-dot{color:var(--aqua)}
+.ub-nav{font-size:15px}.ub-nav a:hover{color:var(--deep);border-color:var(--aqua)}
+.ub-cta,.ub-hero-cta,.ub-cta-menu,.ub-cta-foot,.ub-inner-button{background:var(--aqua);color:#fff!important;box-shadow:none;font-weight:500;border-radius:999px}
+.ub-cta:hover,.ub-hero-cta:hover{background:#0a513b;color:#fff;transform:none}
+.ub-hero{min-height:min(82vh,780px);color:var(--ink);background:#eef6f1}
+.ub-hero-photo{filter:saturate(1.05) brightness(1.08)}
+.ub-hero::after,.ub-hero-overlay{background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.78) 42%,rgba(255,255,255,.08) 78%)}
+.ub-hero-inner{padding:110px 0 72px}
+.ub-hero-title{color:#10231b;font-size:clamp(42px,6vw,72px);line-height:1.08;max-width:650px}
+.ub-hero-tagline{color:var(--deep)}
+.ub-hero-sub{color:#40534b}
+.ub-hero-price{color:#243b32;font-weight:500}
+.ub-stats{background:#fff;border-bottom:1px solid var(--line)}
+.ub-stat-link:hover{background:var(--soft)}
+.ub-stats-value{color:var(--ink);font-weight:450}
+.ub-intro{padding:88px 0 18px}.ub-intro h2{font-size:clamp(32px,4vw,50px)}
+.ub-section{background:#fff;padding:76px 0;border-top:1px solid #f0f5f2}
+.ub-section-flip{background:#f7fbf8}
+.ub-section-heading{font-weight:450}
+.ub-section-eyebrow,.ub-section-number,.ub-section-label,.ub-num{color:var(--deep);font-weight:500}
+.ub-section-bullet::before{background:var(--aqua)}
+.ub-section-cta,.ub-read,.ub-inner-link{color:var(--deep);font-weight:500}
+.ub-preview-card,.ub-card,.ub-wa-card,.ub-price-card{border:1px solid var(--line);border-radius:20px;box-shadow:none;background:#fff}
+.ub-preview-card:hover,.ub-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(15,107,79,.10)}
+.ub-preview-line{background:var(--soft)}
+.ub-band{background:#0f6b4f;color:#fff}.ub-band p{color:#dff2e9}.ub-band .ub-num{color:#bfe8d7}.ub-band .ub-cta{background:#fff;color:#0f6b4f!important}
+.ub-wa-band{background:#f2f8f5}.ub-proof{background:#fff;border-top:1px solid var(--line)}
+.ub-chips span{background:#f2f8f5;border-color:var(--line);font-weight:500}
+.ub-inner-hero{background:linear-gradient(180deg,#eef6f1,#fff)}
+.ub-inner-cta{background:#0f6b4f;border-radius:24px}.ub-inner-cta-text{color:#dff2e9}
+.ub-foot{background:#fff;border-top:1px solid var(--line)}
+.ub-form input,.ub-form textarea{border-color:var(--line);border-radius:12px}
+@media(max-width:900px){.ub-hero::after,.ub-hero-overlay{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72) 62%,rgba(255,255,255,.18))}.ub-hero-inner{padding:76px 0 48px}}
