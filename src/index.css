@@ -541,3 +541,15 @@ details > summary::-webkit-details-marker { display: none; }
 .photo-zoom img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .photo-zoom:hover img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.photo-zoom img{transition:none}.photo-zoom:hover img{transform:none}}
+
+/* 90 push: glass controls only, hero settle, services loop */
+.glass-header{background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+@media (max-width:767px){.glass-header{background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}}
+@media (prefers-reduced-transparency:reduce){.glass-header{background:#fff;backdrop-filter:none}}
+@keyframes hero-settle{from{transform:scale(1.04)}to{transform:scale(1)}}
+.hero-settle img{animation:hero-settle .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes services-loop{to{transform:translateX(-50%)}}
+.services-track{animation:services-loop 42s linear infinite}
+.services-strip:hover .services-track,.services-strip:focus-within .services-track{animation-play-state:paused}
+html{scroll-padding-top:88px}
+@media (prefers-reduced-motion:reduce){.hero-settle img,.services-track{animation:none!important}}

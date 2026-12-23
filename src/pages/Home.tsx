@@ -144,7 +144,7 @@ function TwoDoors() {
           title={t('ব্যবসা চালু আছে, নাকি নতুন শুরু?', 'Already running, or just starting?')}
           body={t(
             'চলমান ব্যবসা হলে package বেছে নিন, আমরা online দিকটা গুছিয়ে দেব। নতুন ব্যবসা হলে partner হিসেবে আবেদন করুন। কাজ শুরুর আগে সবকিছু লিখিত থাকবে।',
-            'If your business is already running, choose a package and we set up your online side. If you are starting something new, apply to work with us as a partner. Everything is agreed in writing before work starts.',
+            'Running business: pick a package. New business: apply as partner.',
           )}
         />
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -302,7 +302,7 @@ function WorkPreview() {
           title={t('খুলে দেখা যায় এমন কাজ।', 'Work you can open. Labels you can trust.')}
           body={t(
             'আগে community কাজ। Demo পরিষ্কারভাবে চিহ্নিত। প্রথম paid client না আসা পর্যন্ত Commercial জায়গা সৎ থাকবে।',
-            'Community work first. Demos marked clearly. Commercial stays honest until the first paid client.',
+            'Community live. Demos labelled. Commercial honest.',
           )}
           linkTo="/work"
           linkLabel={t('সব কাজ', 'All work')}
@@ -412,7 +412,7 @@ function Process() {
           title={t('যেভাবে কাজ হবে।', 'How it works.')}
           body={t(
             'Meeting এ আগের live কাজ দেখাই। আপনার live draft তৈরি হয় লিখিত agreement আর advance এর পর।',
-            'In the meeting we show previous live work. Your live draft is built after written agreement and advance.',
+            'Previous work in the meeting. Draft after agreement and advance.',
           )}
         />
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -472,7 +472,7 @@ function PricingPreview() {
           title={t('পরিষ্কার দাম। লুকানো খরচ নেই।', 'Clear price. No hidden cost.')}
           body={t(
             'Payment আগে ৫০%, পরে ৫০%। Domain ও hosting আপনার নামে। Exact scope লিখিতভাবে final।',
-            'Payment 50% before, 50% after. Domain and hosting in your name. Exact scope final in writing.',
+            '50% before, 50% after. Domain in your name.',
           )}
           linkTo="/pricing"
           linkLabel={t('পুরো pricing', 'Full pricing')}
@@ -569,7 +569,7 @@ function VenturesPreview() {
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
                   {t(
                     'প্রথম বছরে 50টি ব্যবসাকে ঠিকভাবে online এ তুলতে সাহায্য করতে চাই। Partner নেব অল্প কয়েকজনই, লিখিত চুক্তিতে 10-15% share। চুক্তি sign না হলে আমরা signed বলি না।',
-                    'In our first year, we want to help 50 businesses come online properly. We take only a few partners, at a 10-15% share by written agreement. Until an agreement is signed, we do not call it signed.',
+                    'Help goal: 50 businesses. Few partners, 10-15% by written agreement.',
                   )}
                 </p>
               </div>
@@ -723,7 +723,7 @@ export default function Home() {
               {t('লিখিত scope, কাজ শুরুর আগে। টাঙ্গাইল, বাংলাদেশ।', 'Written scope before work starts. Tangail, Bangladesh.')}
             </p>
           </div>
-          <figure className="photo-zoom lg:col-span-5">
+          <figure className="photo-zoom hero-settle mx-auto w-full max-w-[460px] lg:col-span-5">
             <img
               src="/team/md-nazmul-hasan-bhuiyan.svg"
               alt={t('মোঃ নাজমুল হাসান ভূঁইয়া, সফলের প্রতিষ্ঠাতা', 'Md. Nazmul Hasan Bhuiyan, founder of Shafol')}
@@ -740,6 +740,18 @@ export default function Home() {
       </section>
 
       <ProofStrip />
+
+      <section aria-label={t('সেবা', 'Services')} className="services-strip overflow-hidden border-b border-[#D7E6EC] bg-white py-4">
+        <div className="services-track flex w-max items-center gap-8 pr-8">
+          {[0,1].map(copy => (
+            <div key={copy} aria-hidden={copy===1} className="flex items-center gap-8">
+              {['Website','Google Business Profile','Facebook Page','LinkedIn','Shop Setup','Content System'].map(s => (
+                <span key={s} className="flex items-center gap-8 whitespace-nowrap text-base font-bold text-navy-900">{s}<span className="h-1.5 w-1.5 rounded-full bg-aqua-400" /></span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
       <TwoDoors />
       <PainToSystem />
       <WorkPreview />
@@ -762,7 +774,7 @@ export default function Home() {
                 <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/90">
                   {t(
                     'Business এর নাম, ছবি আর price list আনুন। এক বসাতেই online এ কী লাগবে, দাম কত, পরের ধাপ কী, সব বুঝিয়ে দেবো।',
-                    'Bring your business name, photos and price list. In one sitting we will map what you need online, the price, and the next step.',
+                    'Bring name, photos, price list. Leave with price and next step.',
                   )}
                 </p>
                 <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
@@ -798,29 +810,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label={t('আরও জানুন', 'Learn more')} className="bg-[#F7FAFC] py-10">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-2.5 px-6 lg:px-8">
-          <span className="mr-2 inline-flex items-center gap-2 text-sm font-bold text-navy-900">
-            <BriefcaseBusiness size={16} aria-hidden="true" />
-            {t('আরও জানুন', 'Learn more')}
-          </span>
-          {[
-            { bn: 'সব সেবা', en: 'All services', to: '/services' },
-            { bn: 'কমিউনিটি কাজ', en: 'Community work', to: '/community' },
-            { bn: 'আমাদের কথা', en: 'About Shafol', to: '/about' },
-            { bn: 'সব গাইড', en: 'All guides', to: '/blog' },
-          ].map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D7E6EC] bg-white px-4 py-2 text-sm font-bold text-navy-900 transition hover:border-aqua-400 hover:text-aqua-700"
-            >
-              {t(item.bn, item.en)}
-              <ArrowUpRight size={15} aria-hidden="true" className="text-aqua-600" />
-            </Link>
-          ))}
-        </div>
-      </section>
     </>
   );
 }

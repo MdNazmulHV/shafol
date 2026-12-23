@@ -333,8 +333,8 @@ export default function About() {
             <Reveal delay={120}>
               <div className="grid h-full gap-6 sm:grid-cols-2">
                 {[
-                  { src: '/demo-kacchi-dine.jpg', name: 'Kacchi Adda', note: t('Demo website, label করা', 'Demo website, labelled') },
-                  { src: '/demo-canvasly.jpg', name: 'Canvasly', note: t('Demo website, label করা', 'Demo website, labelled') },
+                  { src: '/demo-kacchi-dine-800.webp', name: 'Kacchi Adda', note: t('Demo website, label করা', 'Demo website, labelled') },
+                  { src: '/demo-canvasly-800.webp', name: 'Canvasly', note: t('Demo website, label করা', 'Demo website, labelled') },
                 ].map((d) => (
                   <figure key={d.name} className="photo-zoom overflow-hidden rounded-2xl border border-[#D7E6EC] bg-white">
                     <img src={d.src} alt={t(`${d.name} demo website এর ছবি`, `Screenshot of the ${d.name} demo website`)} width={1400} height={990} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />

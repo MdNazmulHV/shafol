@@ -74,7 +74,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60] border-b border-[#E5EFF1] bg-white">
+    <header className="fixed inset-x-0 top-0 z-[60] border-b border-[#E5EFF1] glass-header">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 md:h-[72px] lg:px-8">
         <Link to="/" aria-label={t('সফল হোম', 'Shafol home')} className="flex min-h-[44px] items-center transition active:scale-[0.97]">
           <Logo size={40} />

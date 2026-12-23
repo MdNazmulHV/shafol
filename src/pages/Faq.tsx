@@ -104,7 +104,7 @@ export default function Faq() {
                     {t(g.bn, g.en)}
                   </h2>
                   <div className="mt-4 space-y-3.5">
-                    {items.map(({ f, i }) => {
+                    {items.map(({ f, i }, pos) => {
                       const isOpen = open === i;
                       return (
                         <Reveal key={i} delay={0}>
@@ -128,7 +128,7 @@ export default function Faq() {
                             >
                               <h3 className="flex items-start gap-3 text-[17px] font-semibold text-navy-900">
                                 <span className={`mt-0.5 font-inter text-sm font-bold ${isOpen ? 'text-aqua-700' : 'text-navy-900/70'}`}>
-                                  {String(i + 1).padStart(2, '0')}
+                                  {String(pos + 1).padStart(2, '0')}
                                 </span>
                                 {t(f.bn.q, f.en.q)}
                               </h3>
