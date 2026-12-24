@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import type { KnowledgeSummary } from '@/src/data/knowledge-shared';
 import { PLAN_KEY, SAVED_KEY, readPlan, type SavedPlace } from './PlaceActions';
+import SiteImage from '@/components/SiteImage';
+import { useImagesByKeys } from '@/components/images-client';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -48,6 +50,22 @@ export default function SavedPlaces() {
     try { localStorage.setItem(PLAN_KEY, JSON.stringify(next)); } catch { /* ignore */ }
   };
   const planHours = plan.reduce((n, p) => n + (p.timeHours ?? 0), 0);
+  const images = useImagesByKeys(
+    [...saved.map((p) => p.id), ...plan.map((p) => p.id)]
+      .filter((id, i, all) => all.indexOf(id) === i)
+      .map((id) => `place:${id}`),
+  );
+  const thumb = (id: string, name: string) => {
+    const image = images[`place:${id}`];
+    return image ? (
+      <SiteImage
+        image={image}
+        alt={name}
+        ratio="4-3"
+        className="thumb-img saved-thumb"
+      />
+    ) : null;
+  };
 
   if (!ready) return <p className="muted">Loading your saved Japan…</p>;
 
@@ -65,7 +83,8 @@ export default function SavedPlaces() {
           <ul className="hub-saved-list">
             {saved.map((place) => (
               <li key={place.id}>
-                <span>
+                {thumb(place.id, place.name)}
+                <span style={{ flex: 1, minWidth: 0 }}>
                   <a className="hub-inline-link" href={`${BASE}/places/${place.id}`}>
                     {place.name}
                   </a>
@@ -101,7 +120,8 @@ export default function SavedPlaces() {
             <ol className="hub-saved-list hub-saved-plan">
               {plan.map((place, i) => (
                 <li key={place.id}>
-                  <span>
+                  {thumb(place.id, place.name)}
+                  <span style={{ flex: 1, minWidth: 0 }}>
                     <b>{i + 1}.</b>{' '}
                     <a className="hub-inline-link" href={`${BASE}/places/${place.id}`}>
                       {place.name}

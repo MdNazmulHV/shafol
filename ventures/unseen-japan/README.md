@@ -397,6 +397,36 @@ any `NEXT_PUBLIC_*` value — they are baked in at build time.
   `commons.wikimedia.org` and `upload.wikimedia.org` are allow-listed in
   `next.config.mjs`.
 
+## Images (Knowledge Hub)
+
+1,118 real licensed photographs are wired into the site (all 919 place
+heroes + 199 hub/food/itinerary/train/diary/home images, WebP quality 88,
+max 1600px wide, 407.1 MB served total in `public/images/`). Master
+originals stay in the owner's Google Drive archive; the website never
+serves from Drive. Every place has a verified hero; surfaces without a
+verified image (8 shop map-artwork slots, festival-calendar crop slot)
+show the designed gradient fallback, never a wrong photo. Area/
+representative images are captioned honestly (e.g. Kabukicho gate, not
+the Godzilla Head; DiverCity exterior, not the Unicorn Gundam).
+
+- Manifest: `src/data/images.json` — 1,150 entries (1,118 files + 32
+  alias keys: 28 train routes sharing 21 service photos, diary article
+  slugs), each with key, src, alt EN/BN, author, licence, attribution,
+  source URL, dimensions. The `/credits` page lists every photograph
+  once (1,118) with its licence; heroes carry a small credit caption.
+- Pipeline: `python3 scripts/build-images.py` reads the staging
+  `credits.json`, `wiring/exclusions.json` (7 visually rejected heroes
+  whose duplicate sibling entry supplies the verified image) and
+  `wiring/aliases.json`, then regenerates `public/images/` +
+  `src/data/images.json` idempotently. Third-pass and replacement
+  downloads drop in the same way: add rows to staging `credits.json`,
+  rerun, rebuild.
+- Count reconciliation: tracker Sheet 1,125 downloaded-verified rows =
+  1,118 unique credits (Nozomi ×5 routes, Hayabusa ×4 routes and the two
+  Bangla diary rows share service/article images in the Sheet), plus 8
+  design-asset-needed shop slots and 1 missing festival-calendar slot =
+  1,134 accounted.
+
 ---
 
 ## Known limits

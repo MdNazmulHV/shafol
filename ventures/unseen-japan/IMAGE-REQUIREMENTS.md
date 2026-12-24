@@ -1,5 +1,14 @@
 # Unseen Japan — Image Requirements (visualizing every information unit)
 
+> **Status 24 Dec 2026 (wiring done):** 943 must-have images downloaded-verified;
+> 70 visually rejected as wrong/weak subject (see staging
+> `REPLACE-REQUESTS.md`), 7 of those replaced from verified sibling-entry
+> images. **880 wired** (725 places + 155 hubs) as WebP q88 max-1600px,
+> ~322 MB in `public/images/`, manifest `src/data/images.json`, credits at
+> `/credits`. 194 places show gradient fallback until the third pass
+> (131 missing + 63 excluded-unreplaced) drops new images into staging
+> credits and `scripts/build-images.py` is rerun.
+
 Analysis by 5 lanes (code audit, place pages, hub pages, system/marketing, collection plan), 24 Dec 2026.
 Lane reports: `image-analysis/lane1-code-audit.md` … `lane5-collection-plan.md`.
 Full slot list: `image-requirements.csv` — **2,680 rows**, one row per information item → image needed → exact surface/route where it shows (919 place heroes are individual rows; gallery tiers are grouped rows by region representing the counts below; system/OG rows are generated instances, not photos to collect).

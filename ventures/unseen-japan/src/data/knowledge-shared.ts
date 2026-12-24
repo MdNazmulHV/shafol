@@ -70,6 +70,8 @@ export interface KnowledgePlace {
   lng: number;
   coordPrecision: CoordPrecision;
   source: string;
+  /** Wired manifest hero, attached by /api/places (absent in the dataset). */
+  image?: import('@/src/lib/images').SiteImage | null;
 }
 
 /** Lightweight shape returned by GET /api/places (list). */

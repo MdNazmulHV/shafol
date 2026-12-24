@@ -2,6 +2,8 @@
 import React, { useMemo, useState } from 'react';
 import { TRAINS } from '@/src/data/trains';
 import { SectionHead, Reveal, yen, strings, type Lang, type Train } from './shared';
+import SiteImage from './SiteImage';
+import { clientImageSlug, hubKeyImage, useHubImages } from './images-client';
 
 const ALL = TRAINS as unknown as Train[];
 
@@ -10,6 +12,7 @@ export default function Trains({ lang }: { lang: Lang }) {
   const t = strings(lang);
   const [q, setQ] = useState('');
   const [line, setLine] = useState('All');
+  const images = useHubImages();
   const lines = useMemo(() => Array.from(new Set(ALL.map((x) => x.line))).sort(), []);
   const list = useMemo(() => ALL.filter((x) => {
     const hit = `${x.name} ${x.line} ${x.from} ${x.to} ${x.notes}`.toLowerCase().includes(q.trim().toLowerCase());
@@ -46,7 +49,18 @@ export default function Trains({ lang }: { lang: Lang }) {
                 <tbody>
                   {list.map((x) => (
                     <tr key={x.id}>
-                      <td><b>{x.name}</b><br /><span className="tag tag-indigo">{x.line}</span></td>
+                      <td>
+                        {hubKeyImage(images, `train-${clientImageSlug(x.id)}`) ? (
+                          <SiteImage
+                            image={hubKeyImage(images, `train-${clientImageSlug(x.id)}`)}
+                            alt={`${x.name} — ${x.line}`}
+                            lang={lang}
+                            ratio="3-2"
+                            className="thumb-img train-thumb"
+                          />
+                        ) : null}
+                        <b>{x.name}</b><br /><span className="tag tag-indigo">{x.line}</span>
+                      </td>
                       <td>{x.from} → {x.to}</td>
                       <td style={{ whiteSpace: 'nowrap' }}>⏱ {x.duration}</td>
                       <td className="price" style={{ fontSize: '1rem', whiteSpace: 'nowrap' }}>{yen(x.fareYen)}</td>

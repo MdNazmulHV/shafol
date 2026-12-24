@@ -2,12 +2,16 @@
 import React, { useMemo, useState } from 'react';
 import { REGIONS } from '@/src/data/prefectures';
 import { PHOTOS } from '@/src/data/photos';
-import { postJson, SectionHead, Reveal, Modal, yen, type Lang, type Photo } from './shared';
+import { BASE, postJson, SectionHead, Reveal, Modal, yen, type Lang, type Photo } from './shared';
+import SiteImage from './SiteImage';
+import {
+  clientImageSlug, firstKeyImage, useHubImages, type ImageMap,
+} from './images-client';
 
 const REGION_LIST = REGIONS as unknown as string[];
 const PHOTO_LIST = PHOTOS as unknown as Photo[];
 
-interface Product { id: string; name: string; desc: string; priceYen: number; image: string; badge: string; }
+interface Product { id: string; name: string; desc: string; priceYen: number; image: string; badge: string; region?: string; }
 interface CartLine { product: Product; qty: number; }
 
 function buildProducts(): Product[] {
@@ -19,6 +23,7 @@ function buildProducts(): Product[] {
     priceYen: 2400 + i * 150,
     image: img(i),
     badge: r,
+    region: r,
   }));
   return [
     {
@@ -38,6 +43,12 @@ function buildProducts(): Product[] {
 export default function Shop({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   const products = useMemo(buildProducts, []);
+  const images: ImageMap = useHubImages();
+  const productImage = (p: Product) => firstKeyImage(images, [
+    `hub:shop-${clientImageSlug(p.id)}`,
+    ...(p.region ? [`hub:region-${clientImageSlug(p.region)}-hero`] : []),
+    'hub:hub-index-hero',
+  ]);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [drawer, setDrawer] = useState(false);
   const [checkout, setCheckout] = useState(false);
@@ -82,8 +93,14 @@ export default function Shop({ lang }: { lang: Lang }) {
           {products.map((p, i) => (
             <Reveal key={p.id} delay={(i % 4) * 50}>
               <article className="card">
-                {p.image && (/* eslint-disable-next-line @next/next/no-img-element */
-                  <img className="card-img" style={{ height: 160 }} src={p.image} alt={p.name} loading="lazy" />)}
+                <SiteImage
+                  image={productImage(p)}
+                  alt={p.name}
+                  lang={lang}
+                  ratio="4-3"
+                  fallbackLabel={p.name}
+                  fallbackMark="🗾"
+                />
                 <div className="card-body">
                   <span className="tag">🗾 {p.badge}</span>
                   <h3 style={{ margin: '9px 0 4px', fontSize: '1.12rem' }}>{p.name}</h3>

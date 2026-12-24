@@ -9,6 +9,7 @@ import {
   resolvePairWith, sameStationCluster, seasonLabel, seasonUrl, stationHubForPlace,
   stationUrl, stationsUrl, summaryOf, truncate, type Crumb,
 } from '@/src/lib/hub';
+import { ogImages, placeImage } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -45,8 +46,12 @@ export function generateMetadata(
       url: placeUrl(place),
       type: 'article',
       siteName: 'Unseen Japan',
+      images: ogImages(placeImage(place.id)),
     },
-    twitter: { card: 'summary', title, description },
+    twitter: {
+      card: placeImage(place.id) ? 'summary_large_image' : 'summary',
+      title, description, images: ogImages(placeImage(place.id))?.map((i) => i.url),
+    },
   };
 }
 
@@ -78,6 +83,7 @@ export default function PlacePage({ params }: { params: { id: string } }) {
         alternateName: place.japanese,
         description: place.whyFamous,
         url: placeUrl(place),
+        ...(placeImage(place.id) ? { image: placeImage(place.id)?.url } : {}),
         ...(nationwide
           ? {}
           : {
@@ -115,6 +121,8 @@ export default function PlacePage({ params }: { params: { id: string } }) {
         title={place.name}
         sub={`${place.japanese} — ${place.whyFamous}`}
         crumbs={crumbs}
+        image={placeImage(place.id)}
+        imageAlt={place.name}
       >
         <div className="chip-row hub-hero-chips">
           {place.categories.map((category) => (

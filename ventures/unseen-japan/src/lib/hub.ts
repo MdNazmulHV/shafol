@@ -459,6 +459,7 @@ export const itinerariesUrl = (): string => `${BASE}/itineraries`;
 export const itineraryUrl = (slug: string): string =>
   `${BASE}/itineraries/${slug}`;
 export const savedUrl = (): string => `${BASE}/saved`;
+export const creditsUrl = (): string => `${BASE}/credits`;
 
 export interface StationHub {
   name: string;

@@ -4,6 +4,8 @@ import {
   breadcrumbJsonLd, hubUrl, jsonLdScript, stationHubs, stationUrl,
   stationsUrl, type Crumb,
 } from '@/src/lib/hub';
+import { firstImage, ogImages, stationHeroImage } from '@/src/lib/images';
+import SiteImage from '@/components/SiteImage';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -22,6 +24,7 @@ export const metadata: Metadata = {
     url: stationsUrl(),
     type: 'website',
     siteName: 'Unseen Japan',
+    images: ogImages(firstImage(['hub:stations-index-hero', 'hub:category-station-hero'])),
   },
 };
 
@@ -61,6 +64,8 @@ export default function StationsPage() {
         title="Station Hubs"
         sub="Japan is travelled by train, so our places are anchored to the station or area hub you arrive at. Every hub with three or more places gets its own page: what to see, eat and celebrate from that platform."
         crumbs={crumbs}
+        image={firstImage(['hub:stations-index-hero', 'hub:category-station-hero'])}
+        imageAlt="Station hubs of Japan"
       />
       <section className="section hub-stats-section">
         <div className="wrap">
@@ -91,6 +96,14 @@ export default function StationsPage() {
         <div className="grid grid-4">
           {hubs.map((hub) => (
             <article className="card km-card hub-place-card" key={hub.slug}>
+              <a href={stationUrl(hub.name)} aria-label={hub.name} tabIndex={-1}>
+                <SiteImage
+                  image={stationHeroImage(hub.name)}
+                  alt={hub.name}
+                  fallbackLabel={hub.name}
+                  fallbackMark="🚉"
+                />
+              </a>
               <div className="km-card-main hub-card-main">
                 <div className="km-card-top">
                   <span className="tag">🚉 {hub.places.length} places</span>

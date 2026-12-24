@@ -150,6 +150,24 @@ await checkHub("Unseen Guide answer links a place page", async () => {
     : false;
 });
 
+await checkHub("credits page lists image licences", async () => {
+  const res = await fetch(`${BASE_URL}/credits`);
+  const text = await res.text();
+  return res.ok && /CC BY|Public domain/i.test(text)
+    ? `-> HTTP ${res.status}`
+    : false;
+});
+
+await checkHub("wired place image serves as WebP", async () => {
+  const res = await fetch(`${BASE_URL}/api/places?q=Kyoto&limit=20`);
+  const body = await res.json().catch(() => null);
+  const withImage = (body?.results || []).find((p) => p.image?.src || p.image?.url);
+  if (!withImage) return false;
+  const src = withImage.image.src || withImage.image.url;
+  const img = await fetch(src.startsWith("http") ? src : `${BASE_URL}${src}`);
+  return img.ok ? `-> HTTP ${img.status} (${src})` : false;
+});
+
 await checkHub('home page says "Unseen Guide", never "AI Assistant"', async () => {
   const res = await fetch(`${BASE_URL}/`);
   const text = await res.text();

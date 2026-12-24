@@ -2,12 +2,16 @@
 import React, { useEffect, useState } from 'react';
 import { ARTICLES } from '@/src/data/diary';
 import { api, SectionHead, Reveal, Modal, strings, BASE, type Lang, type Article } from './shared';
+import SiteImage from './SiteImage';
+import { clientImageSlug, hubKeyImage, useHubImages } from './images-client';
+import type { SiteImage as SiteImageData } from '@/src/lib/images';
 
 const ALL = ARTICLES as unknown as Article[];
 
 interface DiaryPick {
   id: string; name: string; japanese: string; prefecture: string;
   categories: string[]; whyFamous: string; stationHub: string; bestSeason: string;
+  image?: SiteImageData | null;
 }
 
 const seasonNow = (): string => {
@@ -28,6 +32,9 @@ export default function Diary({ lang }: { lang: Lang }) {
   const t = strings(lang);
   const [open, setOpen] = useState<Article | null>(null);
   const [picks, setPicks] = useState<Array<{ label: string; labelBn: string; place: DiaryPick }>>([]);
+  const images = useHubImages();
+  const articleImage = (a: Article) =>
+    hubKeyImage(images, `diary-${clientImageSlug(a.slug || a.id)}`);
 
   // Knowledge-driven diary cards from the 919-place hub: place of the
   // day, a hidden pick and a seasonal pick, rotating daily. The dataset
@@ -69,6 +76,12 @@ export default function Diary({ lang }: { lang: Lang }) {
               {picks.map(({ label, labelBn, place }, i) => (
                 <Reveal key={place.id} delay={i * 70}>
                   <a className="card" href={`${BASE}/places/${place.id}`} style={{ display: 'block', height: '100%' }}>
+                    <SiteImage
+                      image={place.image}
+                      alt={place.name}
+                      lang={lang}
+                      fallbackLabel={place.japanese || place.name}
+                    />
                     <div className="card-body">
                       <span className="tag">{bn ? labelBn : label}</span>{' '}
                       <span className="tag tag-indigo">{place.prefecture}</span>
@@ -98,8 +111,13 @@ export default function Diary({ lang }: { lang: Lang }) {
           {ALL.map((a, i) => (
             <Reveal key={a.id} delay={(i % 3) * 70}>
               <button type="button" className="card diary-card" onClick={() => setOpen(a)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="card-img" src={a.image} alt={a.title} loading="lazy" />
+                <SiteImage
+                  image={articleImage(a)}
+                  alt={a.title}
+                  lang={lang}
+                  fallbackLabel={a.category}
+                  fallbackMark="✎"
+                />
                 <div className="card-body">
                   <span className="tag">{a.category}</span>{' '}
                   <span className="tag tag-indigo">{a.lang === 'bn' ? 'বাংলা' : 'English'}</span>
@@ -117,8 +135,15 @@ export default function Diary({ lang }: { lang: Lang }) {
 
       {open && (
         <Modal wide title={open.title} onClose={() => setOpen(null)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="modal-hero" src={open.image} alt={open.title} />
+          <SiteImage
+            image={articleImage(open)}
+            alt={open.title}
+            lang={lang}
+            ratio="21-9"
+            credit
+            fallbackLabel={open.category}
+            fallbackMark="✎"
+          />
           <p className="small muted" style={{ marginBottom: 18 }}>
             <span className="tag">{open.category}</span>{'  '}{open.date} · {open.readMins} {bn ? 'মিনিট পড়া' : 'min read'}
           </p>
