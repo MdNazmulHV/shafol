@@ -511,3 +511,5 @@ export const ALL_REGIONS = KNOWLEDGE_REGIONS;
 export const ALL_CATEGORIES = KNOWLEDGE_CATEGORIES;
 export const ALL_PREFECTURES = PREFECTURES_47;
 export const TOTAL_PLACES = KNOWLEDGE_PLACES.length;
+
+export const creditsUrl = (): string => `${BASE}/credits`;
