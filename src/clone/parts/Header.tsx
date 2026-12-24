@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 const NAV = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
@@ -9,8 +11,17 @@ const NAV = [
 ];
 
 export default function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [path, setPath] = useState('');
+  useEffect(() => {
+    setPath(window.location.pathname.replace(/\/$/, '') || '/');
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   return (
-    <header className="ub-head">
+    <header className={scrolled ? 'ub-head ub-head-scrolled' : 'ub-head'}>
       <div className="ub-head-inner">
         <a className="ub-brand" href="/" aria-label="Shafol, home">
           <img
@@ -29,7 +40,7 @@ export default function Header() {
           <ul className="ub-nav-list">
             {NAV.map((item) => (
               <li key={item.href} className="ub-nav-item">
-                <a className="ub-nav-link" href={item.href}>
+                <a className={path === item.href ? 'ub-nav-link ub-nav-active' : 'ub-nav-link'} href={item.href} aria-current={path === item.href ? 'page' : undefined}>
                   {item.label}
                 </a>
               </li>
@@ -58,7 +69,7 @@ export default function Header() {
             <ul className="ub-menu-list">
               {NAV.map((item) => (
                 <li key={item.href} className="ub-menu-item">
-                  <a className="ub-menu-link" href={item.href}>
+                  <a className={path === item.href ? 'ub-menu-link ub-nav-active' : 'ub-menu-link'} href={item.href} aria-current={path === item.href ? 'page' : undefined}>
                     {item.label}
                   </a>
                 </li>

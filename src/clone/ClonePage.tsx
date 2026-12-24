@@ -12,11 +12,11 @@ const WA = 'https://wa.me/8801521749687?text=Hello%20Shafol%2C%20I%20want%20to%2
 
 function useReveal(page: string) {
   useEffect(() => {
-    const els = document.querySelectorAll('.ub-sec,.ub-section,.ub-card,.ub-preview-card,.ub-inner-block');
-    els.forEach((el) => el.classList.add('ub-rv'));
+    const els = document.querySelectorAll('.ub-intro,.ub-stats-item,.ub-sec,.ub-section,.ub-card,.ub-preview-card,.ub-band .ub-wrap,.ub-wa-in,.ub-proof .ub-wrap,.ub-inner-block,.ub-inner-hero');
+    els.forEach((el, i) => { el.classList.add('ub-rv'); (el as HTMLElement).style.transitionDelay = `${(i % 4) * 70}ms`; });
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('ub-in'); io.unobserve(e.target); }
-    }), { threshold: 0.1 });
+    }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [page]);

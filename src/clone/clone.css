@@ -210,3 +210,29 @@
 .ub-foot{background:#fff;border-top:1px solid var(--line)}
 .ub-form input,.ub-form textarea{border-color:var(--line);border-radius:12px}
 @media(max-width:900px){.ub-hero::after,.ub-hero-overlay{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72) 62%,rgba(255,255,255,.18))}.ub-hero-inner{padding:76px 0 48px}}
+
+/* Unseen Bangladesh nav + scroll vibe: calm sticky bar, gentle reveal */
+html{scroll-behavior:smooth}
+html.lenis-active{scroll-behavior:auto}
+.ub-head{transition:box-shadow .35s ease,background .35s ease}
+.ub-head-inner{transition:height .35s ease}
+.ub-head-scrolled{background:rgba(255,255,255,.98);box-shadow:0 10px 34px rgba(15,107,79,.10)}
+.ub-head-scrolled .ub-head-inner{height:58px}
+.ub-nav-link{position:relative;padding:6px 2px;transition:color .25s ease}
+.ub-nav-link::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--aqua);transition:right .3s ease}
+.ub-nav-link:hover::after,.ub-nav-link.ub-nav-active::after{right:0}
+.ub-nav-link.ub-nav-active{color:var(--deep)}
+.ub-menu-link.ub-nav-active{color:var(--deep);font-weight:600}
+.ub-menu[open] .ub-menu-panel{animation:ubMenuIn .28s ease both}
+@keyframes ubMenuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.ub-hero-inner>*{animation:ubHeroIn .9s cubic-bezier(.22,.61,.36,1) both}
+.ub-hero-inner>*:nth-child(2){animation-delay:.08s}
+.ub-hero-inner>*:nth-child(3){animation-delay:.16s}
+.ub-hero-inner>*:nth-child(4){animation-delay:.24s}
+@keyframes ubHeroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.ub-rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.ub-rv.ub-in{opacity:1;transform:none}
+.ub-preview-image,.ub-card img{transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.ub-preview-card:hover .ub-preview-image,.ub-card:hover img{transform:scale(1.04)}
+@media(max-width:900px){.ub-head-scrolled .ub-head-inner{height:54px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ub-hero-inner>*,.ub-menu[open] .ub-menu-panel{animation:none}.ub-rv{opacity:1;transform:none;transition:none}}
