@@ -410,7 +410,7 @@ function WebsiteExplorer() {
                         : 'border-[#E5EFF1] bg-white text-navy-900/70 hover:border-aqua-300 hover:text-navy-900 dark:border-white/10 dark:bg-navy-900 dark:text-slate-300 dark:hover:text-white'
                     }`}
                   >
-                    <span className={`font-display text-sm font-bold tabular-nums ${selected ? 'text-aqua-600 dark:text-aqua-300' : 'text-[#697C8A]/70'}`} aria-hidden="true">
+                    <span className={`font-display text-sm font-bold tabular-nums ${selected ? 'text-aqua-600 dark:text-aqua-300' : 'text-[#697C8A]'}`} aria-hidden="true">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <s.icon size={19} aria-hidden="true" className={selected ? 'text-aqua-600 dark:text-aqua-300' : 'text-[#697C8A]'} />
@@ -510,7 +510,19 @@ const STAGES = [
 function Approach() {
   const { t } = useLanguage();
   const [active, setActive] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const stage = STAGES[active];
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    let next = active;
+    if (e.key === 'ArrowRight') next = (active + 1) % STAGES.length;
+    if (e.key === 'ArrowLeft') next = (active - 1 + STAGES.length) % STAGES.length;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = STAGES.length - 1;
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
   return (
     <section id="process" className="border-t border-[#E5EFF1] bg-[#F7FAFC] py-20 transition-colors dark:border-[#D7E6EC] md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -529,17 +541,21 @@ function Approach() {
               style={{ width: `${(active / (STAGES.length - 1)) * 100}%` }}
               aria-hidden="true"
             />
-            <div className="relative grid grid-cols-2 gap-4 md:grid-cols-4" role="tablist" aria-label={t('কাজের ধাপসমূহ', 'Project stages')}>
+            <div className="relative grid grid-cols-2 gap-4 md:grid-cols-4" role="tablist" aria-label={t('কাজের ধাপসমূহ', 'Project stages')} onKeyDown={onKeyDown}>
               {STAGES.map((s, i) => {
                 const selected = i === active;
                 return (
                   <button
                     key={s.num}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
                     type="button"
                     role="tab"
                     id={`stage-tab-${s.num}`}
                     aria-selected={selected}
                     aria-controls="stage-panel"
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(i)}
                     className="group flex flex-col items-start text-left md:items-center md:text-center"
                   >
@@ -701,7 +717,7 @@ function ElsCaseStudy() {
               <a
                 href="https://elsmbstu.qzz.io/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn-aqua mt-9 inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-bold"
               >
                 {t('লাইভ ওয়েবসাইট দেখুন', 'Visit the live website')}
@@ -1184,7 +1200,7 @@ function ProjectStarter() {
                       if (i < step) setStep(i);
                     }}
                     aria-current={i === step ? 'step' : undefined}
-                    className={`rounded-full px-3.5 py-1.5 text-sm font-bold transition ${
+                    className={`min-h-[44px] rounded-full px-3.5 py-1.5 text-sm font-bold transition ${
                       i === step
                         ? 'bg-aqua-400 text-navy-950'
                         : i < step
@@ -1440,7 +1456,7 @@ export default function Home() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-hidden="true"
             ref={(el) => {
               videoRef.current = el;
@@ -1663,7 +1679,7 @@ export default function Home() {
               ))}
             </div>
             <div className="mt-16 flex items-center justify-between text-sm font-bold tracking-wide md:mt-24">
-              <span className="inline-flex items-center gap-2 text-navy-900/50 dark:text-slate-500">
+              <span className="inline-flex items-center gap-2 text-navy-900/70 dark:text-slate-400">
                 <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-white/25" aria-hidden="true" />
                 {t('অদৃশ্য', 'INVISIBLE')}
               </span>
