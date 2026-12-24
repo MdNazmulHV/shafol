@@ -655,6 +655,220 @@ function WhyShafol() {
   );
 }
 
+/* ================= ELS FEATURED CASE STUDY (REAL SITE) ================= */
+
+function ElsCaseStudy() {
+  const { t } = useLanguage();
+  return (
+    <section id="els-case-study" className="border-t border-[#E5EFF1] bg-white py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <SectionHeading
+          align="left"
+          eyebrow={t('কেস স্টাডি', 'CASE STUDY')}
+          title={t('English Language Society of MBSTU', 'English Language Society of MBSTU')}
+          subtitle={t(
+            'এটি ডেমো নয়। MBSTU-এর English Language Society-এর আসল ওয়েবসাইট, Shafol তৈরি করেছে এবং এখন লাইভ আছে।',
+            'This is not a demo. It is the real website of the English Language Society of MBSTU, built by Shafol and live now.',
+          )}
+        />
+        <Reveal delay={120}>
+          <article className="mt-12 grid gap-10 rounded-3xl border border-[#E5EFF1] bg-[#F7FAFC] p-7 shadow-lift md:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-white">
+                <BadgeCheck size={15} aria-hidden="true" />
+                {t('আসল ওয়েবসাইট', 'REAL SITE')}
+              </span>
+              <div className="mt-8 grid gap-8 sm:grid-cols-2">
+                <div>
+                  <h3 className="text-xl font-bold text-navy-900">{t('সমস্যা', 'The problem')}</h3>
+                  <p className="mt-2 leading-relaxed text-[#697C8A]">
+                    {t(
+                      'সংগঠনের কাজ ও তথ্য ছড়িয়ে ছিল। শিক্ষার্থীদের জন্য অনলাইনে একটি নির্দিষ্ট ঠিকানা ছিল না, যেখানে সবকিছু একসাথে পাওয়া যায়।',
+                      'The society work and information were scattered. Students had no single home online where everything could be found together.',
+                    )}
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-navy-900">{t('যা তৈরি করা হয়েছে', 'What was built')}</h3>
+                  <p className="mt-2 leading-relaxed text-[#697C8A]">
+                    {t(
+                      'সংগঠনের জন্য একটি ওয়েবসাইট, যেখানে পরিচিতি, কার্যক্রম ও শিক্ষার্থীদের রিসোর্স এক জায়গায় আছে।',
+                      'One website for the society, with its identity, activities, and student resources in one place.',
+                    )}
+                  </p>
+                </div>
+              </div>
+              <a
+                href="https://elsmbstu.qzz.io/"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-aqua mt-9 inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-bold"
+              >
+                {t('লাইভ ওয়েবসাইট দেখুন', 'Visit the live website')}
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border border-[#E5EFF1] bg-white shadow-lift">
+                <div className="flex items-center gap-2 border-b border-[#E5EFF1] bg-[#F7FAFC] px-5 py-3.5">
+                  <span className="flex gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-aqua-400" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+                  </span>
+                  <span className="ml-2 truncate text-sm font-semibold text-[#697C8A]">elsmbstu.qzz.io</span>
+                </div>
+                <div className="p-7">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF7F7] text-aqua-600">
+                    <BookOpen size={22} aria-hidden="true" />
+                  </span>
+                  <p className="mt-5 text-2xl font-bold leading-snug text-navy-900">
+                    English Language Society of MBSTU
+                  </p>
+                  <p className="mt-2 leading-relaxed text-[#697C8A]">
+                    {t('শিক্ষার্থীদের রিসোর্স ও সংগঠনের কার্যক্রম, এক ঠিকানায়।', 'Student resources and society activities, at one address.')}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ================= INCLUDED IN EVERY WEBSITE ================= */
+
+function IncludedInEveryWebsite() {
+  const { t, num } = useLanguage();
+  const items = [
+    {
+      icon: MonitorSmartphone,
+      titleBn: 'সব স্ক্রিনে ঠিকঠাক',
+      titleEn: 'Works on every screen',
+      descBn: 'মোবাইল, ট্যাবলেট ও কম্পিউটারের উপযোগী Responsive ডিজাইন।',
+      descEn: 'Responsive design for mobile, tablet, and desktop screens.',
+    },
+    {
+      icon: MessageCircle,
+      titleBn: 'যোগাযোগের সহজ পথ',
+      titleEn: 'Easy ways to contact you',
+      descBn: 'যোগাযোগের লিংক ও WhatsApp যোগাযোগের পথ। প্যাকেজ অনুযায়ী জিজ্ঞাসার ফর্ম ও যোগাযোগের ব্যবস্থা।',
+      descEn: 'Contact links and a WhatsApp contact route, with enquiry form and contact options by package.',
+    },
+    {
+      icon: Compass,
+      titleBn: 'সার্চে খুঁজে পাওয়ার ভিত্তি',
+      titleEn: 'Basic search setup',
+      descBn: 'প্রতিটি পেজের শিরোনাম ও বর্ণনা ঠিকভাবে সেট করা, যাতে সার্চে আপনার পরিচয় পরিষ্কার থাকে।',
+      descEn: 'Page titles and descriptions set properly, so your identity is clear in search results.',
+    },
+    {
+      icon: BadgeCheck,
+      titleBn: 'নিরাপদ হোস্টিং',
+      titleEn: 'SSL-secured hosting',
+      descBn: 'SSL সুরক্ষাসহ হোস্টিং, যাতে ভিজিটর নিরাপদে আপনার ওয়েবসাইট খুলতে পারে।',
+      descEn: 'Hosting with SSL security, so visitors can open your website safely.',
+    },
+    {
+      icon: FileCheck2,
+      titleBn: 'ডোমেইন আপনার নিজের নামে',
+      titleEn: 'Domain in your own name',
+      descBn: `দ্বিতীয় বছর থেকে ডোমেইন ও হোস্টিং রিনিউ বছরে ${num(1200)} টাকা থেকে, আগেই জানিয়ে দেওয়া হয়।`,
+      descEn: 'From the second year, domain and hosting renewal starts at Tk 1,200 a year, told upfront.',
+    },
+    {
+      icon: Layers,
+      titleBn: 'চালুর পরেও পাশে আছি',
+      titleEn: 'Support after launch',
+      descBn: 'আপনার প্রয়োজন ও সমঝোতা অনুযায়ী ওয়েবসাইট আপডেট ও রক্ষণাবেক্ষণের ব্যবস্থা করা যায়।',
+      descEn: 'Updates and maintenance can be arranged by agreement, according to your requirements.',
+    },
+  ];
+  return (
+    <section id="included" className="border-t border-[#E5EFF1] bg-[#F7FAFC] py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <SectionHeading
+          align="left"
+          eyebrow={t('যা যা থাকছে', 'INCLUDED')}
+          title={t('প্রতিটি ওয়েবসাইটে যা থাকছে', 'Included in Every Website')}
+          subtitle={t(
+            'প্যাকেজ যেটাই হোক, এই ভিত্তিগুলো প্রতিটি ওয়েবসাইটের সাথেই থাকে।',
+            'Whichever package you choose, these foundations come with every website.',
+          )}
+        />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, i) => (
+            <Reveal key={item.titleEn} delay={i * 80}>
+              <article className="card-hover h-full rounded-3xl border border-[#E5EFF1] bg-white p-7 shadow-lift md:p-8">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF7F7] text-aqua-600">
+                  <item.icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-xl font-bold text-navy-900">{t(item.titleBn, item.titleEn)}</h3>
+                <p className="mt-2 leading-relaxed text-[#697C8A]">{t(item.descBn, item.descEn)}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ================= OUR PROMISE ================= */
+
+function OurPromise() {
+  const { t, num } = useLanguage();
+  const promises = [
+    {
+      bn: 'ডোমেইন আপনার নিজের নামেই থাকবে। আপনার পরিচয়ের মালিক আপনি নিজে।',
+      en: 'The domain stays in your own name. Your identity belongs to you.',
+    },
+    {
+      bn: 'কাজ শুরুর আগেই কাজের পরিধি, সময়সীমা ও মূল্য নির্ধারণ করা হবে।',
+      en: 'Scope, timeline, and cost are defined before development begins.',
+    },
+    {
+      bn: `কোনো লুকানো খরচ নেই। দ্বিতীয় বছর থেকে রিনিউ বছরে ${num(1200)} টাকা থেকে, আগেই জানিয়ে দেওয়া হয়।`,
+      en: 'No hidden cost. Renewal from the second year starts at Tk 1,200 a year, told upfront.',
+    },
+    {
+      bn: 'প্রজেক্টের প্রতিটি ধাপে পরিষ্কার যোগাযোগ থাকবে।',
+      en: 'Clear communication at every step of the project.',
+    },
+    {
+      bn: 'ওয়েবসাইট চালু হওয়ার পর আপডেট ও রক্ষণাবেক্ষণ সমঝোতা অনুযায়ী করা যাবে।',
+      en: 'After launch, updates and maintenance can be arranged by agreement.',
+    },
+  ];
+  return (
+    <section id="promise" className="border-t border-[#E5EFF1] bg-white py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <Reveal>
+          <div className="rounded-3xl border border-[#E5EFF1] bg-[#F7FAFC] p-7 shadow-lift md:p-10">
+            <SectionHeading
+              align="left"
+              eyebrow={t('আমাদের অঙ্গীকার', 'OUR PROMISE')}
+              title={t('যে কথাগুলো আমরা রাখি', 'The promises we keep')}
+            />
+            <ul className="mt-10 grid gap-x-10 gap-y-6 lg:grid-cols-2">
+              {promises.map((promise) => (
+                <li key={promise.en} className="flex items-start gap-3.5">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF7F7] text-aqua-600">
+                    <Check size={17} aria-hidden="true" />
+                  </span>
+                  <p className="text-lg leading-relaxed text-navy-900/85">{t(promise.bn, promise.en)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ================= 07 · PRICING PREVIEW ================= */
 
 const PACKAGES = [
@@ -1465,11 +1679,14 @@ export default function Home() {
 
       {/* ================= DEMO SAMPLES ================= */}
       <DemoSamples siteName={previewName} />
+      <ElsCaseStudy />
 
       {/* ===== KEPT FROM SHAFOL 2.0 (user screenshots, do not remove) ===== */}
       <WebsiteExplorer />
       <Approach />
       <WhyShafol />
+      <IncludedInEveryWebsite />
+      <OurPromise />
       <PricingPreview />
       <FaqSection />
       <ProjectStarter />
