@@ -12,11 +12,15 @@ export default function Hero() {
     <>
       <section className="ub-hero" aria-labelledby="ub-hero-title">
         <div className="ub-hero-media" aria-hidden="true">
-          <img
+          <video
             className="ub-hero-photo"
-            src="/v10/assets/hero-plate.webp"
-            alt=""
-            fetchPriority="high"
+            src="/hero-video.mp4"
+            poster="/hero-video-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
           />
           <div className="ub-hero-overlay" />
         </div>

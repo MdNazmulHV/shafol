@@ -299,6 +299,12 @@ export const INNER_PAGES: Record<InnerPageSlug, InnerPageData> = {
         ],
       },
       {
+        heading: 'Shilpo BD, paused',
+        paragraphs: [
+          'Shilpo BD is a handmade crafts business that ran before and is now paused. It sits under Shafol Ventures while an acquisition is in progress. Signatures are still pending, so nothing is claimed as completed, and no new posts are being made for it until it relaunches.',
+        ],
+      },
+      {
         heading: 'Apply as a partner',
         paragraphs: [
           'Send a short message on WhatsApp: what the business is, who is on the team, what exists today and what you need built. If there is a fit, the next step is a meeting.',
