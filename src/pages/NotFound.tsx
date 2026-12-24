@@ -22,7 +22,7 @@ export default function NotFound() {
             {t('হোমে ফিরুন', 'Back to Home')}
           </Link>
           <a
-            href={waLink(t('আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my brand.'))}
+            href={waLink(t('আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my shop.'))}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline rounded-2xl px-8 py-4 text-lg font-bold"
@@ -32,10 +32,10 @@ export default function NotFound() {
         </div>
         <div className="mx-auto mt-10 border-t border-slate-200 pt-6 dark:border-white/10">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base">
-            <Link to="/services" className="inline-flex min-h-[44px] items-center text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('সেবা', 'Services')}</Link>
-            <Link to="/pricing" className="inline-flex min-h-[44px] items-center text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('প্যাকেজ', 'Pricing')}</Link>
-            <Link to="/work" className="inline-flex min-h-[44px] items-center text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('কাজের নমুনা', 'Our Work')}</Link>
-            <Link to="/faq" className="inline-flex min-h-[44px] items-center text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('প্রশ্নোত্তর', 'FAQ')}</Link>
+            <Link to="/services" className="text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('সেবা', 'Services')}</Link>
+            <Link to="/pricing" className="text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('প্যাকেজ', 'Pricing')}</Link>
+            <Link to="/work" className="text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('কাজের নমুনা', 'Our Work')}</Link>
+            <Link to="/faq" className="text-aqua-700 underline underline-offset-4 dark:text-aqua-300">{t('প্রশ্নোত্তর', 'FAQ')}</Link>
           </div>
         </div>
       </div>

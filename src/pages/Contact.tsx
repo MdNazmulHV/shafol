@@ -12,8 +12,7 @@ const toAsciiDigits = (s: string) => s.replace(/[০-৯]/g, (d) => '০১২�
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
-  const [form, setForm] = useState({ name: '', phone: '', message: '', website: '' });
-  const [fieldError, setFieldError] = useState('');
+  const [form, setForm] = useState({ name: '', phone: '', message: '' });
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -21,26 +20,12 @@ export default function Contact() {
   }, [status]);
   const { t } = useLanguage();
   const waMsg = t(
-    'আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।',
-    'Hello, I want a website for my brand.',
+    'আসসালামু আলাইকুম, আমি আমার দোকানের জন্য ওয়েবসাইট চাই।',
+    'Hello, I want a website for my shop.',
   );
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setFieldError('');
-    // Honeypot filled: a bot. Fake success, write nothing.
-    if (form.website.trim()) {
-      setStatus('done');
-      return;
-    }
-    if (!form.name.trim() || !form.message.trim()) {
-      setFieldError(t('আপনার নাম আর কথাটা লিখুন।', 'Please write your name and your message.'));
-      return;
-    }
-    if (!/^01[3-9][0-9]{8}$/.test(toAsciiDigits(form.phone.trim()))) {
-      setFieldError(t('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 01521XXXXXX)।', 'Please write a correct 11-digit mobile number (e.g. 01521XXXXXX).'));
-      return;
-    }
     setStatus('sending');
     try {
       const { error } = await getSupabase().from('contact_messages').insert({
@@ -93,7 +78,7 @@ export default function Contact() {
                   </div>
                   <p className="mt-4 text-xl font-bold text-[#075E54]">{WHATSAPP_DISPLAY}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-navy-900/70 dark:text-slate-300">
-                    {t('ব্র্যান্ডের নাম বললেই আমরা বাকিটা বুঝে নেব।', 'Tell us your brand name and we will understand the rest.')}
+                    {t('দোকানের নাম বললেই আমরা বাকিটা বুঝে নেব।', 'Tell us your shop name and we will understand the rest.')}
                   </p>
                 </a>
               </Reveal>
@@ -123,7 +108,7 @@ export default function Contact() {
               </Reveal>
 
               <Reveal delay={160}>
-                  <div className="card-hover rounded-3xl border border-aqua-200 bg-white p-7 dark:border-aqua-400/25 dark:bg-navy-900">
+                  <div className="rounded-3xl border border-aqua-200 bg-white p-7 dark:border-aqua-400/25 dark:bg-navy-900">
                     <div className="flex items-start gap-4">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-700 dark:bg-aqua-400/10 dark:text-aqua-300">
                         <MapPin size={24} />
@@ -152,15 +137,15 @@ export default function Contact() {
                       </span>
                       <div>
                         <p className="font-bold text-navy-900 dark:text-white">{t('ফোন / WhatsApp', 'Phone / WhatsApp')}</p>
-                        <p className="mt-1 text-navy-900/70 dark:text-slate-300"><a href={`tel:+${WHATSAPP_NUMBER}`} className="min-h-[44px] inline-flex items-center transition-colors hover:text-aqua-600">{WHATSAPP_DISPLAY}</a></p>
+                        <p className="mt-1 text-navy-900/70 dark:text-slate-300"><a href={`tel:+${WHATSAPP_NUMBER}`} className="transition-colors hover:text-aqua-600">{WHATSAPP_DISPLAY}</a></p>
                       </div>
                     </div>
                   </div>
               </Reveal>
 
               <Reveal delay={200}>
-                <div className="card-hover rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
-                  <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('ব্র্যান্ডের ওয়েবসাইট চান?', 'Want a website for your brand?')}</p>
+                <div className="rounded-3xl border border-aqua-200 bg-aqua-50 p-7 text-center dark:border-aqua-400/25 dark:bg-aqua-400/10">
+                  <p className="text-lg font-semibold text-navy-900 dark:text-white">{t('দোকানের ওয়েবসাইট চান?', 'Want a website for your shop?')}</p>
                   <p className="mt-2 text-base leading-relaxed text-navy-900/70 dark:text-slate-300">
                     {t('ফর্ম পূরণ না করেও সরাসরি WhatsApp-এ মেসেজ করতে পারেন।', 'You can message us on WhatsApp directly, without filling in the form.')}
                   </p>
@@ -190,7 +175,7 @@ export default function Contact() {
                       href={waLink(t('আসসালামু আলাইকুম, আমি যোগাযোগ ফর্ম পূরণ করেছি।', 'Hello, I have filled in the contact form.'))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03] active:scale-[0.97]"
+                      className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
                     >
                       <MessageCircle size={22} />
                       {t('তাড়াতাড়ি দরকার? WhatsApp করুন', 'Need it quickly? WhatsApp us')}
@@ -198,7 +183,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={() => {
-                        setForm({ name: '', phone: '', message: '', website: '' });
+                        setForm({ name: '', phone: '', message: '' });
                         setStatus('idle');
                       }}
                       className="btn-outline mt-4 inline-block rounded-2xl px-6 py-3 text-base font-bold"
@@ -211,7 +196,7 @@ export default function Contact() {
                 <Reveal delay={150} className="h-full">
                   <form
                     onSubmit={handleSubmit}
-                    className="relative flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
+                    className="flex h-full flex-col rounded-3xl border border-aqua-200 bg-white p-8 dark:border-aqua-400/25 dark:bg-navy-900 md:p-10"
                   >
                     <h3 className="text-2xl font-bold dark:text-white">{t('মেসেজ পাঠান', 'Send a message')}</h3>
                     <p className="mt-2 text-base text-navy-900/70 dark:text-slate-300">
@@ -261,28 +246,6 @@ export default function Contact() {
                           onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                           placeholder={t('যেমন: আমার ফ্যাশন হাউসের জন্য ওয়েবসাইট চাই। কত টাকা লাগবে?', 'e.g. I want a website for my fashion house. How much will it cost?')}
                           className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-900/60 dark:border-white/20 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500 focus:border-aqua-400 focus:outline-none focus:ring-2 focus:ring-aqua-600 focus:ring-offset-2"
-                        />
-                      </label>
-                    </div>
-
-                    {fieldError && (
-                      <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-base text-red-600 dark:text-red-400">
-                        {fieldError}
-                      </p>
-                    )}
-
-                    {/* Honeypot: off-screen, hidden from screen readers and
-                        the keyboard. A bot that fills it never reaches Supabase. */}
-                    <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden">
-                      <label>
-                        Website
-                        <input
-                          type="text"
-                          name="website"
-                          autoComplete="off"
-                          tabIndex={-1}
-                          value={form.website}
-                          onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
                         />
                       </label>
                     </div>

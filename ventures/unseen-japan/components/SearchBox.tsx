@@ -1,8 +1,6 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { BASE } from './shared';
-import SiteImage from './SiteImage';
-import type { SiteImage as SiteImageData } from '@/src/lib/images';
 
 /**
  * Instant search over the Knowledge Hub.
@@ -16,7 +14,6 @@ import type { SiteImage as SiteImageData } from '@/src/lib/images';
 
 interface SearchHit {
   id: string;
-  image?: SiteImageData | null;
   name: string;
   japanese: string;
   prefecture: string;
@@ -160,20 +157,11 @@ export default function SearchBox({
                   href={`${BASE}/places/${p.id}`}
                   onMouseEnter={() => setActive(i)}
                   style={{
-                    display: 'flex', gap: 14, alignItems: 'center', padding: '12px 20px',
+                    display: 'block', padding: '12px 20px',
                     borderTop: i === 0 ? 'none' : '1px solid var(--line)',
                     background: i === active ? 'var(--sakura-soft)' : 'transparent',
                   }}
                 >
-                  {p.image ? (
-                    <SiteImage
-                      image={p.image}
-                      alt={p.name}
-                      ratio="4-3"
-                      className="thumb-img search-thumb"
-                    />
-                  ) : null}
-                  <span style={{ minWidth: 0 }}>
                   <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                     <b className="km-card-name">{p.name}</b>
                     {p.categories[0] && <span className="tag">{p.categories[0]}</span>}
@@ -182,7 +170,6 @@ export default function SearchBox({
                   <span className="small muted" style={{ display: 'block', marginTop: 2 }}>
                     {p.japanese ? `${p.japanese} · ` : ''}{p.region}
                     {p.stationHub ? ` · 🚉 ${p.stationHub}` : ''}
-                  </span>
                   </span>
                 </a>
               ))}

@@ -3,13 +3,13 @@ import { formatBnPrice } from '@/constants';
 
 export type Lang = 'bn' | 'en';
 
-const STORAGE_KEY = 'shafol-lang-v2';
+const STORAGE_KEY = 'shafol-lang';
 
 function readStored(): Lang {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'bn' ? 'bn' : 'en';
+    return localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'bn';
   } catch {
-    return 'en';
+    return 'bn';
   }
 }
 
@@ -32,7 +32,7 @@ type LanguageValue = {
 
 const LanguageContext = createContext<LanguageValue | null>(null);
 
-/** English is the default. Choice persists in localStorage, like the theme. */
+/** Bengali is the default. Choice persists in localStorage, like the theme. */
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => readStored());
 

@@ -1,8 +1,6 @@
 import React from 'react';
 import { CATEGORY_COLORS, type KnowledgePlace } from '@/src/data/knowledge-shared';
 import { formatKm, placeUrl, prefectureUrl, regionUrl } from '@/src/lib/hub';
-import { placeImage } from '@/src/lib/images';
-import SiteImage from '@/components/SiteImage';
 
 /** Server-rendered place card in the Knowledge Map card style. */
 export default function PlaceCard({
@@ -17,13 +15,6 @@ export default function PlaceCard({
   const primaryCategory = place.categories[0];
   return (
     <article className="card km-card hub-place-card">
-      <a href={placeUrl(place)} aria-label={place.name} tabIndex={-1}>
-        <SiteImage
-          image={placeImage(place.id)}
-          alt={place.name}
-          fallbackLabel={place.japanese || place.name}
-        />
-      </a>
       <div className="km-card-main hub-card-main">
         <div className="km-card-top">
           {primaryCategory ? (

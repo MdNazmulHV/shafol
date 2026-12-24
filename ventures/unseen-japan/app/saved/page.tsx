@@ -4,7 +4,6 @@ import {
   breadcrumbJsonLd, hubUrl, itinerariesUrl, jsonLdScript, knowledgeMapUrl,
   savedUrl, type Crumb,
 } from '@/src/lib/hub';
-import { hubImage } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import SavedPlaces from '@/components/hub/SavedPlaces';
@@ -36,8 +35,6 @@ export default function SavedPage() {
         title="Saved & Visited"
         sub="Places you saved, the itinerary you are building, and your visited-prefecture stamps — kept on this device and synced with your travel map."
         crumbs={crumbs}
-        image={hubImage('saved-hero')}
-        imageAlt="Saved places in Japan"
       >
         <div className="hub-hero-actions">
           <a className="btn btn-sm" href={knowledgeMapUrl()}>

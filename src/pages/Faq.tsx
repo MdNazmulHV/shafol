@@ -17,8 +17,8 @@ const GROUPS: { key: FaqGroup; bn: string; en: string }[] = [
 const FAQS: { group: FaqGroup; bn: { q: string; a: string }; en: { q: string; a: string } }[] = [
   {
     group: 'website',
-    bn: { q: 'ওয়েবসাইট বানাতে কী করতে হবে?', a: 'WhatsApp-এ মেসেজ করুন বা এই সাইটের ফর্মটি পূরণ করুন, ব্র্যান্ডের নাম আর কী বিক্রি করেন জানালেই হবে। আমরা কথা বলে দাম আর ডিজাইন ঠিক করব, তারপর কাজ শুরু করব।' },
-    en: { q: 'What do I need to do to get a website?', a: 'Message us on WhatsApp or fill in the form on this site, just tell us your brand name and what you sell. We will talk through the price and design, then start the work.' },
+    bn: { q: 'ওয়েবসাইট বানাতে কী করতে হবে?', a: 'WhatsApp-এ মেসেজ করুন বা এই সাইটের ফর্মটি পূরণ করুন, দোকানের নাম আর কী বিক্রি করেন জানালেই হবে। আমরা কথা বলে দাম আর ডিজাইন ঠিক করব, তারপর কাজ শুরু করব।' },
+    en: { q: 'What do I need to do to get a website?', a: 'Message us on WhatsApp or fill in the form on this site, just tell us your shop name and what you sell. We will talk through the price and design, then start the work.' },
   },
   {
     group: 'website',
@@ -27,13 +27,13 @@ const FAQS: { group: FaqGroup; bn: { q: string; a: string }; en: { q: string; a:
   },
   {
     group: 'website',
-    bn: { q: 'ডোমেইন কী? আমার কি দরকার?', a: 'ডোমেইন মানে আপনার ব্র্যান্ডের নিজের ওয়েব ঠিকানা, যেমন apnarbrand.com। এতে কাস্টমার সহজে খুঁজে পায় এবং বিশ্বাস বাড়ে। আমরাই সব সেটআপ করে দেব, আপনাকে কিছু করতে হবে না।' },
-    en: { q: 'What is a domain? Do I need one?', a: "A domain is your brand's own web address, like apnarbrand.com. It helps customers find you easily and builds trust. We set everything up, you do nothing." },
+    bn: { q: 'ডোমেইন কী? আমার কি দরকার?', a: 'ডোমেইন মানে আপনার দোকানের নিজের ওয়েব ঠিকানা, যেমন apnardokan.com। এতে কাস্টমার সহজে খুঁজে পায় এবং বিশ্বাস বাড়ে। আমরাই সব সেটআপ করে দেব, আপনাকে কিছু করতে হবে না।' },
+    en: { q: 'What is a domain? Do I need one?', a: "A domain is your shop's own web address, like apnardokan.com. It helps customers find you easily and builds trust. We set everything up, you do nothing." },
   },
   {
     group: 'website',
-    bn: { q: 'পণ্যের ছবি আমার কাছে না থাকলে কী হবে?', a: 'সমস্যা নেই। আপনার মোবাইলে তোলা ছবি দিলেই আমরা পরিষ্কার করে সাজিয়ে দেব। প্রিমিয়াম প্যাকেজে আমরা আপনার ব্যবসার ঠিকানায় এসে পণ্যের প্রফেশনাল ছবি তুলে দেই। ছবি ছাড়াও শুধু নাম-দাম দিয়ে শুরু করা যায়, পরে ছবি যোগ করা যাবে।' },
-    en: { q: 'What if I do not have product photos?', a: 'No problem. Send us photos taken on your phone and we will clean them up and arrange them. In the Premium package we come to your business and take professional photos. You can also start with just names and prices, and add photos later.' },
+    bn: { q: 'পণ্যের ছবি আমার কাছে না থাকলে কী হবে?', a: 'সমস্যা নেই। আপনার মোবাইলে তোলা ছবি দিলেই আমরা পরিষ্কার করে সাজিয়ে দেব। প্রিমিয়াম প্যাকেজে আমরা দোকানে এসে পণ্যের প্রফেশনাল ছবি তুলে দেই। ছবি ছাড়াও শুধু নাম-দাম দিয়ে শুরু করা যায়, পরে ছবি যোগ করা যাবে।' },
+    en: { q: 'What if I do not have product photos?', a: 'No problem. Send us photos taken on your phone and we will clean them up and arrange them. In the Premium package we come to your shop and take professional photos. You can also start with just names and prices, and add photos later.' },
   },
   {
     group: 'website',
@@ -112,7 +112,7 @@ export default function Faq() {
         <div className="relative mx-auto max-w-3xl px-5 lg:px-8">
           <SectionHeading
           as="h1"
-            title={t('ব্যবসায়ীদের সাধারণ প্রশ্নগুলোর উত্তর', 'Answers to the questions business owners ask most')}
+            title={t('দোকানি ভাইদের সাধারণ প্রশ্নগুলোর উত্তর', 'Answers to the questions shopkeepers ask most')}
             subtitle={t('যে প্রশ্নগুলো আমাদের কাছে সবচেয়ে বেশি আসে, সহজ উত্তরসহ। আপনার প্রশ্ন এখানে না থাকলে WhatsApp-এ জিজ্ঞেস করুন।', 'The questions that come to us most, with simple answers. If your question is not here, ask us on WhatsApp.')}
           />
 
@@ -133,7 +133,7 @@ export default function Faq() {
           </div>
 
           {visible.length === 0 ? (
-            <div className="card-hover mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-white/10 dark:bg-navy-900">
+            <div className="mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-white/10 dark:bg-navy-900">
               <p className="text-lg font-semibold text-navy-900 dark:text-white">
                 {t(`"${query.trim()}" নিয়ে কোনো প্রশ্ন পাওয়া যায়নি`, `No question matches "${query.trim()}"`)}
               </p>
@@ -144,7 +144,7 @@ export default function Faq() {
                 href={waLink(t('আসসালামু আলাইকুম, আমার কিছু প্রশ্ন আছে।', 'Hello, I have some questions.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03] active:scale-[0.97]"
+                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
               >
                 <MessageCircle size={20} />
                 {t('WhatsApp-এ প্রশ্ন করুন', 'Ask on WhatsApp')}
@@ -220,14 +220,14 @@ export default function Faq() {
           )}
 
           <Reveal delay={200}>
-            <div className="card-hover mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:border-[#25D366]/40 dark:bg-[#25D366]/15">
+            <div className="mt-12 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-8 text-center dark:border-[#25D366]/40 dark:bg-[#25D366]/15">
               <p className="text-lg font-semibold dark:text-white">{t('আরও প্রশ্ন আছে?', 'More questions?')}</p>
               <p className="mt-2 text-navy-900/70 dark:text-slate-300">{t('সরাসরি মেসেজ করুন, একজন মানুষ উত্তর দেবে।', 'Message us directly, a person will reply.')}</p>
               <a
                 href={waLink(t('আসসালামু আলাইকুম, আমার কিছু প্রশ্ন আছে।', 'Hello, I have some questions.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03] active:scale-[0.97]"
+                className="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-7 py-3.5 text-lg font-bold text-navy-950 transition-transform hover:scale-[1.03]"
               >
                 <MessageCircle size={20} />
                 {t('WhatsApp-এ প্রশ্ন করুন', 'Ask on WhatsApp')}

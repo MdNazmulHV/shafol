@@ -3,16 +3,10 @@ import React, { useState } from 'react';
 import KnowledgeMap from '@/components/KnowledgeMap';
 import Footer from '@/components/Footer';
 import { BASE, type Lang } from '@/components/shared';
-import { firstKeyImage, useHubImages } from '@/components/images-client';
-import { imageAltText, imageCreditText } from '@/components/SiteImage';
 
 export default function KnowledgeMapPage() {
   const [lang, setLang] = useState<Lang>('en');
   const bn = lang === 'bn';
-  const headerImage = firstKeyImage(useHubImages(), [
-    'hub:knowledge-map-hero', 'hub:hub-index-hero',
-  ]);
-  const headerCredit = headerImage ? imageCreditText(headerImage) : '';
   return (
     <main>
       <nav className="nav" aria-label="Knowledge Map">
@@ -34,19 +28,7 @@ export default function KnowledgeMapPage() {
         </div>
       </nav>
 
-      <header className={`km-page-head${headerImage ? ' has-img' : ''}`}>
-        {headerImage ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            className="hub-hero-img"
-            src={headerImage.url}
-            alt={imageAltText(headerImage, lang, bn ? 'জ্ঞান মানচিত্র' : 'Knowledge Map')}
-            width={headerImage.width}
-            height={headerImage.height}
-            loading="eager"
-            decoding="async"
-          />
-        ) : null}
+      <header className="km-page-head">
         <div className="wrap">
           <p className="eyebrow" style={{ color: '#ffd9a0' }}>
             {bn ? '০৫ · পিনে পিনে জাপান' : '05 · Pin by pin'}
@@ -58,14 +40,6 @@ export default function KnowledgeMapPage() {
               : 'Places, stories, hidden tips, stations and food from every region of Japan — on one map. Filter, tap a pin, and build your itinerary.'}
           </p>
         </div>
-        {headerImage && headerCredit ? (
-          <p className="img-credit">
-            {bn ? 'ছবি: ' : 'Photo: '}
-            {headerImage.sourceUrl ? (
-              <a href={headerImage.sourceUrl} target="_blank" rel="noreferrer">{headerCredit}</a>
-            ) : headerCredit}
-          </p>
-        ) : null}
       </header>
 
       <section className="section section-alt" style={{ paddingTop: 44 }}>

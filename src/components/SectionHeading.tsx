@@ -16,7 +16,7 @@ export default function SectionHeading({ badge, eyebrow, title, subtitle, align 
       {eyebrow && (
         <Reveal>
           <p
-            className={`mb-3 flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-aqua-600 dark:text-aqua-300 ${
+            className={`mb-3 flex items-center gap-3 text-sm font-bold tracking-[0.25em] text-aqua-600 dark:text-aqua-300 ${
               align === 'center' ? 'justify-center' : ''
             }`}
           >
@@ -37,8 +37,8 @@ export default function SectionHeading({ badge, eyebrow, title, subtitle, align 
         <TitleTag
           className={
             as === 'h1'
-              ? 'text-[2.5rem] font-bold leading-snug tracking-tight text-navy-900 dark:text-white md:text-[3.375rem]'
-              : 'text-3xl font-bold leading-snug tracking-tight text-navy-900 dark:text-white md:text-4xl md:leading-[1.25]'
+              ? 'text-[2.5rem] font-bold leading-snug text-navy-900 dark:text-white md:text-[3.375rem]'
+              : 'text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-4xl md:leading-[1.25]'
           }
         >
           {title}

@@ -57,7 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/anime', 0.85, 'weekly'),
     entry('/samurai', 0.85, 'weekly'),
     entry('/practical', 0.85, 'weekly'),
-    entry('/credits', 0.4, 'monthly'),
 
     // 919 place pages.
     ...KNOWLEDGE_PLACES.map((place) => entry(`/places/${place.id}`, 0.7, 'monthly')),

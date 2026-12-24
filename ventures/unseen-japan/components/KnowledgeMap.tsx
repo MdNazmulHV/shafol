@@ -1,7 +1,6 @@
 'use client';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api, postJson, Modal, SectionHead, BASE, type Lang } from './shared';
-import SiteImage from './SiteImage';
 import {
   CATEGORY_COLORS, GEOGRAPHIC_REGIONS, KNOWLEDGE_CATEGORIES, KNOWLEDGE_SEASONS,
   PREFECTURES_47, type KnowledgePlace, type KnowledgeSummary,
@@ -388,13 +387,6 @@ export default function KnowledgeMap({ lang, variant = 'section' }: { lang: Lang
         <div className="km-side">
           {selected ? (
             <div className="panel km-selected" aria-live="polite">
-              <SiteImage
-                image={selected.image}
-                alt={selected.name}
-                lang={lang}
-                ratio="21-9"
-                fallbackLabel={selected.japanese || selected.name}
-              />
               <div>
                 {selected.categories.map((c) => <span key={c} className="tag" style={{ marginRight: 6 }}>{c}</span>)}
                 <span className="tag tag-indigo">{selected.prefecture}</span>
@@ -519,12 +511,6 @@ export default function KnowledgeMap({ lang, variant = 'section' }: { lang: Lang
           <div className="grid grid-4">
             {visible.slice(0, shown).map((p) => (
               <div key={p.id} className={`card km-card ${selected?.id === p.id ? 'sel' : ''}`}>
-                <SiteImage
-                  image={p.image}
-                  alt={p.name}
-                  lang={lang}
-                  fallbackLabel={p.japanese || p.name}
-                />
                 <button type="button" className="km-card-main" onClick={() => {
                   setSelected(p);
                   mapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -570,13 +556,6 @@ export default function KnowledgeMap({ lang, variant = 'section' }: { lang: Lang
 
       {detail && (
         <Modal wide title={detail.name} onClose={() => setDetail(null)}>
-          <SiteImage
-            image={detail.image}
-            alt={detail.name}
-            lang={lang}
-            credit
-            fallbackLabel={detail.japanese || detail.name}
-          />
           <div>
             {detail.categories.map((c) => <span key={c} className="tag" style={{ marginRight: 6 }}>{c}</span>)}
             <span className="tag tag-indigo">{detail.region}</span>{' '}

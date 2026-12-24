@@ -7,8 +7,6 @@ import {
   stationUrl, summaryOf, truncate, type Crumb,
 } from '@/src/lib/hub';
 import { ITINERARIES, itineraryFromSlug } from '@/src/lib/itineraries';
-import { itineraryCoverImage, ogImages, placeImage } from '@/src/lib/images';
-import SiteImage from '@/components/SiteImage';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -33,7 +31,6 @@ export function generateMetadata(
     openGraph: {
       title, description, url: itineraryUrl(itinerary.slug),
       type: 'article', siteName: 'Unseen Japan',
-      images: ogImages(itineraryCoverImage(itinerary.slug)),
     },
   };
 }
@@ -79,8 +76,6 @@ export default function ItineraryPage({ params }: { params: { slug: string } }) 
         title={itinerary.title}
         sub={itinerary.description}
         crumbs={crumbs}
-        image={itineraryCoverImage(itinerary.slug)}
-        imageAlt={itinerary.title}
       >
         <div className="hub-hero-actions">
           <AddAllToItineraryButton
@@ -140,15 +135,6 @@ export default function ItineraryPage({ params }: { params: { slug: string } }) 
             return (
               <li className="panel hub-route-stop" key={place.id}>
                 <span className="hub-route-num" aria-hidden="true">{i + 1}</span>
-                <a href={placeUrl(place)} aria-label={place.name} tabIndex={-1}>
-                  <SiteImage
-                    image={placeImage(place.id)}
-                    alt={place.name}
-                    ratio="4-3"
-                    className="hub-route-thumb"
-                    fallbackLabel={place.japanese || place.name}
-                  />
-                </a>
                 <div>
                   <h3>
                     <a className="hub-inline-link" href={placeUrl(place)}>

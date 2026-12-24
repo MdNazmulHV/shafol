@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { knowledgeFacets, queryPlaces } from '@/src/data/knowledge';
-import { placeImage } from '@/src/lib/images';
 
 /**
  * GET /api/places — Knowledge Map search.
@@ -29,11 +28,7 @@ export async function GET(request: Request) {
     offset: num('offset'),
   });
   return NextResponse.json(
-    {
-      total, limit, offset,
-      results: results.map((place) => ({ ...place, image: placeImage(place.id) })),
-      facets: knowledgeFacets(),
-    },
+    { total, limit, offset, results, facets: knowledgeFacets() },
     { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600' } },
   );
 }

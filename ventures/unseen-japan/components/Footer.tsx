@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { PHOTOS } from '@/src/data/photos';
-import { BASE, postJson, Reveal, type Lang, type Photo } from './shared';
+import { postJson, Reveal, type Lang, type Photo } from './shared';
 
 const PHOTO_LIST = PHOTOS as unknown as Photo[];
 
@@ -80,7 +80,6 @@ export default function Footer({ lang }: { lang: Lang }) {
               <a href="#quiz">{bn ? 'কুইজ' : 'Quiz'}</a>
               <a href="#diary">{bn ? 'ভ্রমণ ডায়েরি' : 'Travel Diary'}</a>
               <a href="#sources">{bn ? 'তথ্যসূত্র ও কৃতিত্ব' : 'Sources & credits'}</a>
-              <a href={`${BASE}/credits`}>{bn ? 'ছবির কৃতিত্ব ও লাইসেন্স' : 'Photo credits & licences'}</a>
             </div>
           </div>
           <div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ALL_CATEGORIES, ALL_REGIONS, categoryUrl, creditsUrl, homeUrl, hubUrl, itinerariesUrl,
+  ALL_CATEGORIES, ALL_REGIONS, categoryUrl, homeUrl, hubUrl, itinerariesUrl,
   knowledgeMapUrl, plannerUrl, regionUrl, savedUrl, searchUrl, stationsUrl,
 } from '@/src/lib/hub';
 
@@ -70,7 +70,6 @@ export default function HubShell({ children }: { children: React.ReactNode }) {
                 <a href={savedUrl()}>Saved &amp; visited</a>
                 <a href={searchUrl()}>Search</a>
                 <a href={plannerUrl()}>Trip Planner</a>
-                <a href={creditsUrl()}>Photo credits</a>
               </div>
             </div>
             <div>

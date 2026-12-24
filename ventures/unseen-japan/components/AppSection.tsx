@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from 'react';
 import { SectionHead, Reveal, type Lang } from './shared';
 import { heroPhoto } from './Hero';
-import { homeHeroFromMap, useHubImages } from './images-client';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -14,7 +13,6 @@ export default function AppSection({ lang }: { lang: Lang }) {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const hero = heroPhoto();
-  const wired = homeHeroFromMap(useHubImages());
 
   useEffect(() => {
     const onPrompt = (e: Event) => { e.preventDefault(); setDeferred(e as BeforeInstallPromptEvent); };
@@ -67,7 +65,7 @@ export default function AppSection({ lang }: { lang: Lang }) {
               <div className="phone-screen">
                 <div className="phone-notch" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={wired ? wired.url : hero.url} alt="" loading="lazy" decoding="async" />
+                <img src={hero.url} alt="" />
                 <div className="phone-body">
                   <span className="tag">✿ Unseen Japan</span>
                   <h4 style={{ margin: '10px 0 4px', fontSize: '1.25rem' }}>{bn ? 'আপনার জাপান, আপনার মানচিত্র' : 'Your Japan, your map'}</h4>
