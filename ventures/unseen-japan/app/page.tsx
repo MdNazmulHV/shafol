@@ -8,6 +8,7 @@ import Guide from '@/components/Guide';
 import Planner from '@/components/Planner';
 import Trains from '@/components/Trains';
 import KnowledgeMap from '@/components/KnowledgeMap';
+import HubSection from '@/components/HubSection';
 import Foods from '@/components/Foods';
 import Quiz from '@/components/Quiz';
 import Shop from '@/components/Shop';
@@ -55,6 +56,7 @@ export default function Page() {
       <Trains lang={lang} />
       <Initiative lang={lang} />
       <KnowledgeMap lang={lang} />
+      <HubSection lang={lang} />
       <Foods lang={lang} />
       <Quiz lang={lang} />
       <Shop lang={lang} />

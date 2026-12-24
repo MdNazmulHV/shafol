@@ -9,8 +9,12 @@
  * Or against any running deployment:
  *   BASE_URL=https://your-deployment.vercel.app npm test
  *
- * Checks GET /, /knowledge-map, /api/health, /api/visited, /api/trips and
- * the Knowledge Map places API (search, filters, detail).
+ * Checks GET /, /knowledge-map, /api/health, /api/visited, /api/trips,
+ * the Knowledge Map places API (search, filters, detail), the Knowledge
+ * Hub routes (hub, search, region, prefecture, category, stations,
+ * seasons, itineraries, saved, a sample place page), the sitemap, and
+ * that Unseen Guide answers with a /places/ link and the home page
+ * carries no "AI Assistant" naming.
  * Exits non-zero if any check fails.
  */
 
@@ -22,6 +26,15 @@ const checks = [
   { path: "/api/visited", label: "visited", expectJson: true },
   { path: "/api/trips", label: "trips", expectJson: true },
   { path: "/knowledge-map", label: "knowledge map page", expectJson: false },
+  { path: "/hub", label: "knowledge hub page", expectJson: false },
+  { path: "/search?q=Kyoto", label: "search page (Kyoto)", expectJson: false },
+  { path: "/regions/kansai", label: "region page (Kansai)", expectJson: false },
+  { path: "/prefectures/kyoto", label: "prefecture page (Kyoto)", expectJson: false },
+  { path: "/explore/food", label: "category page (Food)", expectJson: false },
+  { path: "/stations", label: "stations page", expectJson: false },
+  { path: "/seasons/spring", label: "season page (spring)", expectJson: false },
+  { path: "/itineraries", label: "itineraries page", expectJson: false },
+  { path: "/saved", label: "saved page", expectJson: false },
 ];
 
 let failures = 0;
@@ -90,9 +103,64 @@ if (kyoto?.results?.[0]?.id) {
     (b) => b.ok === true && b.place.id === kyoto.results[0].id && typeof b.place.story === "string");
 }
 
+// Knowledge Hub: sample place page, sitemap, Unseen Guide grounding,
+// and the home page naming.
+let hubChecks = 0;
+async function checkHub(label, run) {
+  hubChecks += 1;
+  try {
+    const detail = await run();
+    if (detail === false) {
+      console.error(`FAIL ${label}`);
+      failures += 1;
+      return;
+    }
+    console.log(`OK   ${label}${detail ? ` ${detail}` : ""}`);
+  } catch (err) {
+    console.error(`FAIL ${label} -> ${err instanceof Error ? err.message : String(err)}`);
+    failures += 1;
+  }
+}
+
+if (kyoto?.results?.[0]?.id) {
+  const placeId = kyoto.results[0].id;
+  await checkHub(`place page /places/${placeId}`, async () => {
+    const res = await fetch(`${BASE_URL}/places/${placeId}`);
+    const text = await res.text();
+    return res.ok && text.length > 0 ? `-> HTTP ${res.status}` : false;
+  });
+}
+
+await checkHub("sitemap.xml lists place pages", async () => {
+  const res = await fetch(`${BASE_URL}/sitemap.xml`);
+  const text = await res.text();
+  const placeUrls = (text.match(/\/places\//g) || []).length;
+  return res.ok && placeUrls > 0 ? `-> HTTP ${res.status} (${placeUrls} place URLs)` : false;
+});
+
+await checkHub("Unseen Guide answer links a place page", async () => {
+  const res = await fetch(`${BASE_URL}/api/assistant`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: "What food should I eat in Kyoto?" }),
+  });
+  const body = await res.json().catch(() => null);
+  return res.ok && typeof body?.answer === "string" && body.answer.includes("/places/")
+    ? `-> HTTP ${res.status}`
+    : false;
+});
+
+await checkHub('home page says "Unseen Guide", never "AI Assistant"', async () => {
+  const res = await fetch(`${BASE_URL}/`);
+  const text = await res.text();
+  return res.ok && text.includes("Unseen Guide") && !/AI [Aa]ssistant/.test(text)
+    ? `-> HTTP ${res.status}`
+    : false;
+});
+
 if (failures > 0) {
-  console.error(`\nSmoke test failed: ${failures}/${checks.length + placeChecks} check(s) failed against ${BASE_URL}`);
+  console.error(`\nSmoke test failed: ${failures}/${checks.length + placeChecks + hubChecks} check(s) failed against ${BASE_URL}`);
   process.exit(1);
 }
 
-console.log(`\nSmoke test passed: ${checks.length + placeChecks}/${checks.length + placeChecks} checks OK against ${BASE_URL}`);
+console.log(`\nSmoke test passed: ${checks.length + placeChecks + hubChecks}/${checks.length + placeChecks + hubChecks} checks OK against ${BASE_URL}`);

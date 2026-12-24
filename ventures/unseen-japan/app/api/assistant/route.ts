@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { answerQuestion } from "@/src/lib/assistant";
+import { answerQuestionWithPlaces } from "@/src/lib/assistant";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -23,6 +23,8 @@ export async function POST(request: Request) {
     return badRequest("question is required (max 1000 characters).");
   }
 
-  const answer = await answerQuestion(question);
-  return NextResponse.json({ answer });
+  // { answer } as before, plus the matched Knowledge Hub places
+  // (id/name/url) for clients that want to render them separately.
+  const { answer, places } = await answerQuestionWithPlaces(question);
+  return NextResponse.json({ answer, places });
 }

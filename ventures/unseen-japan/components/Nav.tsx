@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { api, postJson, strings, Modal, type Lang } from './shared';
+import { api, postJson, strings, Modal, BASE, type Lang } from './shared';
 
 export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const t = strings(lang);
@@ -25,7 +25,8 @@ export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) 
 
   const links: Array<[string, string]> = [
     ['#travel-map', t.map], ['#guide', t.guide], ['#planner', t.planner], ['#trains', t.trains],
-    ['#knowledge-map', t.tourist], ['#food', t.food], ['#quiz', t.quiz], ['#shop', t.shop], ['#diary', t.diary],
+    ['#knowledge-map', t.tourist], [`${BASE}/hub`, lang === 'bn' ? 'জ্ঞান হাব' : 'Knowledge Hub'],
+    ['#food', t.food], ['#quiz', t.quiz], ['#shop', t.shop], ['#diary', t.diary],
   ];
   return (
     <>

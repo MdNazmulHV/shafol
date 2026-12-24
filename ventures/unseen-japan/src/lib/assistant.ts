@@ -11,12 +11,28 @@
  * sent to OpenAI chat completions with a short timeout. Any error,
  * timeout, or empty reply silently falls back to the rule-based answer,
  * so the assistant works with no key and no external service.
+ *
+ * Knowledge Hub grounding: every question is also matched against the
+ * 919-place knowledge base (src/data/knowledge.ts, server-only) by place
+ * name, prefecture/region, category intent (food, onsen, hidden, …),
+ * station and season. The top matches are woven into the answer as
+ * markdown-style links — [Name](/places/id) — with why-famous, station
+ * and food facts, and are included in the LLM grounding context too.
+ * components/Assistant.tsx renders those links as anchors.
  */
 
 import { PREFECTURES } from "@/src/data/prefectures";
 import { FOODS } from "@/src/data/foods";
 import { TRAINS } from "@/src/data/trains";
 import { PLACES } from "@/src/data/places";
+import {
+  KNOWLEDGE_CATEGORIES,
+  KNOWLEDGE_PLACES,
+  KNOWLEDGE_REGIONS,
+  PREFECTURES_47,
+  type KnowledgeCategory,
+  type KnowledgePlace,
+} from "@/src/data/knowledge";
 
 // ---------------------------------------------------------------------------
 // Loose views over the data contracts. The data modules own their exact
@@ -319,15 +335,186 @@ const FALLBACK =
   '"How much budget per day in Okinawa?", or "Emergency numbers in Japan".';
 
 // ---------------------------------------------------------------------------
+// Knowledge Hub grounding (919 places, server-side only)
+// ---------------------------------------------------------------------------
+
+export interface AssistantPlace {
+  id: string;
+  name: string;
+  /** Site-relative URL, e.g. /places/nishiki-market (client adds BASE). */
+  url: string;
+}
+
+const CATEGORY_INTENT: Array<[KnowledgeCategory, string[]]> = [
+  ["Food", ["food", "eat", "dish", "cuisine", "restaurant", "taste", "snack", "market", "ramen", "sushi", "sake", "matcha", "noodle", "street food"]],
+  ["Hidden", ["hidden", "secret", "quiet", "off the beaten", "lesser known", "undiscovered", "local gem", "avoid crowds", "crowds"]],
+  ["Onsen", ["onsen", "hot spring", "hot springs", "bath town", "rotenburo"]],
+  ["Island", ["island", "islands", "beach", "coast", "ferry"]],
+  ["Anime/Manga", ["anime", "manga", "ghibli", "pokemon", "cosplay", "otaku"]],
+  ["Samurai/History", ["samurai", "castle", "shogun", "edo", "history", "historical", "battlefield"]],
+  ["Festival", ["festival", "matsuri", "fireworks", "hanabi"]],
+  ["Nature", ["nature", "mountain", "lake", "waterfall", "forest", "garden", "hiking", "hike", "volcano", "gorge"]],
+  ["Heritage", ["heritage", "unesco", "world heritage", "shrine", "temple"]],
+  ["Station", ["station", "train station", "railway", "shinkansen station"]],
+  ["Dark History", ["dark history", "war", "atomic", "memorial", "ruins"]],
+  ["Famous", ["famous", "must see", "must-see", "iconic", "landmark", "top sights", "best places"]],
+  ["City", ["city", "town", "neighbourhood", "neighborhood", "district", "shopping"]],
+];
+
+const SEASON_INTENT: Array<[string, string[]]> = [
+  ["spring", ["spring", "sakura", "cherry blossom", "hanami", "april", "march"]],
+  ["summer", ["summer", "july", "august", "beach season"]],
+  ["autumn", ["autumn", "fall", "red leaves", "momiji", "october", "november"]],
+  ["winter", ["winter", "snow", "ski", "december", "january", "february"]],
+];
+
+const NAME_STOPWORDS = new Set([
+  "japan", "japanese", "city", "town", "station", "area", "district",
+  "the", "and", "with", "from", "near", "what", "where", "when", "which",
+  "should", "visit", "place", "places", "best", "good", "tell", "about",
+  "food", "eat", "famous", "known", "things", "there", "this", "that",
+  ...PREFECTURES_47.map((p) => p.toLowerCase()),
+  ...KNOWLEDGE_REGIONS.map((r) => r.toLowerCase()),
+]);
+
+const firstSentence = (text: string, max = 180): string => {
+  const clean = text.replace(/\s+/g, " ").trim();
+  const cut = clean.split(/(?<=[.!?])\s/)[0] ?? clean;
+  return cut.length <= max ? cut : `${cut.slice(0, max - 1).trimEnd()}…`;
+};
+
+/**
+ * Rank knowledge-base places for a question. A place only qualifies with
+ * a real anchor — a named prefecture/region/place, a category or season
+ * intent, or a food/station term — so generic questions (budget,
+ * emergency) get no forced place links.
+ */
+export function matchedKnowledgePlaces(question: string, limit = 4): KnowledgePlace[] {
+  const q = norm(question);
+  if (!q) return [];
+  const qTokens = new Set(q.split(" ").filter((t) => t.length >= 4 && !NAME_STOPWORDS.has(t)));
+
+  const prefectureHit = PREFECTURES_47.find((p) => mentions(q, p)) ?? null;
+  const regionHit = KNOWLEDGE_REGIONS.find(
+    (r) => r !== "Nationwide" && (
+      mentions(q, r.replace(" & ", " and "))
+      // "Kyushu" or "Okinawa" alone should anchor "Kyushu & Okinawa".
+      || r.split(" & ").some((part) => mentions(q, part))
+    ),
+  ) ?? null;
+  const categoryHits = CATEGORY_INTENT
+    .filter(([, words]) => hasAny(q, words))
+    .map(([category]) => category)
+    .filter((c) => (KNOWLEDGE_CATEGORIES as readonly string[]).includes(c));
+  const seasonHits = SEASON_INTENT
+    .filter(([, words]) => hasAny(q, words))
+    .map(([season]) => season);
+  const foodIntent = categoryHits.includes("Food");
+
+  const scored: Array<{ place: KnowledgePlace; score: number }> = [];
+  for (const place of KNOWLEDGE_PLACES) {
+    let score = 0;
+    let anchored = false;
+
+    if (prefectureHit && place.prefecture === prefectureHit) { score += 50; anchored = true; }
+    if (regionHit && place.region === regionHit) { score += 35; anchored = true; }
+
+    const nameNorm = norm(place.name);
+    if (nameNorm.length >= 5 && q.includes(nameNorm)) {
+      score += 90; anchored = true;
+    } else {
+      const nameTokens = nameNorm.split(" ")
+        .filter((t) => t.length >= 4 && !NAME_STOPWORDS.has(t));
+      const hits = nameTokens.filter((t) => qTokens.has(t)).length;
+      if (hits > 0 && hits >= Math.min(2, nameTokens.length)) {
+        score += 14 * hits; anchored = true;
+      }
+    }
+
+    for (const category of categoryHits) {
+      if (place.categories.includes(category)) { score += 30; anchored = true; }
+    }
+    for (const season of seasonHits) {
+      if (place.seasons.includes(season as KnowledgePlace["seasons"][number])) {
+        score += 15; anchored = true;
+      } else if (place.seasons.includes("year-round")) {
+        score += 4;
+      }
+    }
+
+    if (qTokens.size) {
+      const foodText = norm(place.foodNearby);
+      const stationText = norm(`${place.stationHub} ${place.nearestStation}`);
+      let foodHits = 0;
+      let stationHits = 0;
+      for (const token of qTokens) {
+        if (foodText.includes(token)) foodHits += 1;
+        if (stationText.includes(token)) stationHits += 1;
+      }
+      if (foodHits) { score += 10 * Math.min(foodHits, 3); anchored = true; }
+      if (stationHits && hasAny(q, ["station", "train", "near", "reach", "get to"])) {
+        score += 10 * Math.min(stationHits, 2); anchored = true;
+      }
+    }
+
+    if (!anchored) continue;
+    // A named prefecture should not drag in unrelated places from it:
+    // require a category/season/food/name signal on top, unless the
+    // question is a general "what to see in X" (no other intent at all).
+    const hasIntent = categoryHits.length > 0 || seasonHits.length > 0;
+    if (prefectureHit && place.prefecture === prefectureHit && hasIntent && score <= 50) continue;
+    if (place.categories.includes("Famous")) score += 3;
+    if (foodIntent && place.foodNearby.trim()) score += 4;
+    if (foodIntent && place.categories[0] === "Food") score += 6;
+    scored.push({ place, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.place.name.localeCompare(b.place.name));
+
+  const picked: KnowledgePlace[] = [];
+  const seenNames = new Set<string>();
+  const perPrefecture = new Map<string, number>();
+  for (const { place } of scored) {
+    const key = norm(place.name.split(",")[0] ?? place.name);
+    if (seenNames.has(key)) continue;
+    if (!prefectureHit && (perPrefecture.get(place.prefecture) ?? 0) >= 2) continue;
+    seenNames.add(key);
+    perPrefecture.set(place.prefecture, (perPrefecture.get(place.prefecture) ?? 0) + 1);
+    picked.push(place);
+    if (picked.length >= limit) break;
+  }
+  return picked;
+}
+
+const placeLink = (place: KnowledgePlace): string => `[${place.name}](/places/${place.id})`;
+
+/** "From the Knowledge Hub:" block with linked, fact-carrying place lines. */
+function knowledgeBlock(places: KnowledgePlace[], question: string): string {
+  const q = norm(question);
+  const foodIntent = hasAny(q, ["food", "eat", "dish", "cuisine", "restaurant", "taste", "try"]);
+  const lines = places.map((place) => {
+    const facts = [
+      firstSentence(place.whyFamous),
+      place.stationHub ? `🚉 ${place.stationHub}` : "",
+      place.foodNearby.trim()
+        ? `🍜 ${firstSentence(place.foodNearby, foodIntent ? 140 : 90)}`
+        : "",
+    ].filter(Boolean).join(" ");
+    return `• ${placeLink(place)} (${place.prefecture}) — ${facts}`;
+  });
+  return `From the Knowledge Hub (${KNOWLEDGE_PLACES.length} places):\n${lines.join("\n")}`;
+}
+
+// ---------------------------------------------------------------------------
 // Rule-based engine
 // ---------------------------------------------------------------------------
 
-export function ruleBasedAnswer(question: string): string {
+function ruleBasedAnswerCore(question: string): string {
   const q = norm(question);
   if (!q) return FALLBACK;
 
   if (/^(hi|hello|hey|konnichiwa|ohayo|good morning|good afternoon|good evening)\b/.test(q)) {
-    return "Konnichiwa! I am the Unseen Japan assistant. Ask me about a prefecture, local food, trains between cities, the best season to visit, daily budgets, or emergency numbers.";
+    return "Konnichiwa! I am Unseen Guide, your guide to the Japan most visitors never see. Ask me about a prefecture, local food, trains between cities, the best season to visit, daily budgets, or emergency numbers.";
   }
   if (hasAny(q, ["thank", "arigato", "thanks"])) {
     return "You're welcome — dou itashimashite! Anything else about Japan I can help with?";
@@ -394,6 +581,31 @@ export function ruleBasedAnswer(question: string): string {
   return FALLBACK;
 }
 
+/**
+ * Rule-based answer with Knowledge Hub grounding woven in: the classic
+ * rule answer first, then the top matched places as [Name](/places/id)
+ * links with why-famous / station / food facts. Greetings, thanks and
+ * emergency answers stay link-free; a fallback with matches leads with
+ * the places instead.
+ */
+export function ruleBasedAnswer(question: string): string {
+  const base = ruleBasedAnswerCore(question);
+  const q = norm(question);
+  if (
+    /^(hi|hello|hey|konnichiwa|ohayo|good morning|good afternoon|good evening)\b/.test(q)
+    || hasAny(q, ["thank", "arigato", "emergency", "police", "ambulance", "accident"])
+  ) {
+    return base;
+  }
+  const matches = matchedKnowledgePlaces(question);
+  if (!matches.length) return base;
+  const block = knowledgeBlock(matches, question);
+  if (base === FALLBACK) {
+    return `${block}\n\n${FALLBACK}`;
+  }
+  return `${base}\n\n${block}`;
+}
+
 // ---------------------------------------------------------------------------
 // Optional OpenAI upgrade (only when OPENAI_API_KEY is set)
 // ---------------------------------------------------------------------------
@@ -411,6 +623,17 @@ function groundingContext(question: string): string {
   }
   const train = trainAnswer(q);
   if (train) lines.push(train);
+  const matches = matchedKnowledgePlaces(question, 5);
+  if (matches.length) {
+    lines.push(
+      "Knowledge Hub places matched to this question (cite them as markdown links exactly like [Name](/places/id); never invent other place links):",
+    );
+    for (const place of matches) {
+      lines.push(
+        `- ${placeLink(place)} (${place.prefecture}, ${place.region}; ${place.categories.join("/")}; seasons: ${place.seasons.join(", ")}): ${firstSentence(place.whyFamous)} Station: ${place.stationHub || place.nearestStation}. Food nearby: ${place.foodNearby}. Best season: ${place.bestSeason}. Time needed: ${place.timeNeeded}.`,
+      );
+    }
+  }
   lines.push(`Rule-based draft answer: ${ruleBasedAnswer(question)}`);
   return lines.join("\n");
 }
@@ -433,7 +656,7 @@ async function openAiAnswer(question: string, apiKey: string): Promise<string | 
           {
             role: "system",
             content:
-              "You are the Unseen Japan travel assistant. Answer briefly and helpfully about travel in Japan, grounded in the context provided. If the context does not cover it, say what you know generally and suggest a related topic. Never invent prices or emergency numbers: police is 110, fire/ambulance is 119.",
+              "You are Unseen Guide, the travel guide of Unseen Japan. Answer briefly and helpfully about travel in Japan, grounded in the context provided. When Knowledge Hub places are in the context, weave the relevant ones into your answer as markdown links exactly like [Name](/places/id), using only the links given. If the context does not cover it, say what you know generally and suggest a related topic. Never invent prices or emergency numbers: police is 110, fire/ambulance is 119.",
           },
           {
             role: "user",
@@ -456,14 +679,33 @@ async function openAiAnswer(question: string, apiKey: string): Promise<string | 
   }
 }
 
-/** Answer a question: OpenAI when configured and reachable, else rules. */
-export async function answerQuestion(question: string): Promise<string> {
+/**
+ * Answer a question: OpenAI when configured and reachable, else rules.
+ * Also returns the matched Knowledge Hub places (id/name/url) so API
+ * clients can render them alongside the answer text.
+ */
+export async function answerQuestionWithPlaces(
+  question: string,
+): Promise<{ answer: string; places: AssistantPlace[] }> {
   const trimmed = question.trim();
-  if (!trimmed) return FALLBACK;
+  if (!trimmed) return { answer: FALLBACK, places: [] };
+  const matches = matchedKnowledgePlaces(trimmed);
+  const places = matches.map((p) => ({ id: p.id, name: p.name, url: `/places/${p.id}` }));
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (apiKey) {
     const ai = await openAiAnswer(trimmed, apiKey);
-    if (ai) return ai;
+    if (ai) {
+      // Guarantee the grounding links survive even if the model omits them.
+      const answer = matches.length && !ai.includes("/places/")
+        ? `${ai}\n\n${knowledgeBlock(matches, trimmed)}`
+        : ai;
+      return { answer, places };
+    }
   }
-  return ruleBasedAnswer(trimmed);
+  return { answer: ruleBasedAnswer(trimmed), places };
+}
+
+/** Answer a question: OpenAI when configured and reachable, else rules. */
+export async function answerQuestion(question: string): Promise<string> {
+  return (await answerQuestionWithPlaces(question)).answer;
 }

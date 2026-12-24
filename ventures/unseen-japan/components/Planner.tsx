@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { PREFECTURES } from '@/src/data/prefectures';
 import { PLACES } from '@/src/data/places';
-import { api, postJson, haversineKm, yen, SectionHead, Reveal, type Lang, type Prefecture, type Place } from './shared';
+import { api, postJson, haversineKm, yen, SectionHead, Reveal, BASE, type Lang, type Prefecture, type Place } from './shared';
 
 const PREFS = PREFECTURES as unknown as Prefecture[];
 const ALL_PLACES = PLACES as unknown as Place[];
@@ -17,6 +17,11 @@ const PRESETS: Preset[] = [
 ];
 
 interface DayPlan { day: number; prefecture: string; stops: string[]; travelNote: string; }
+interface KnowledgeSuggestion {
+  id: string; name: string; prefecture: string; categories: string[];
+  whyFamous: string; stationHub: string; timeNeeded: string;
+}
+
 interface SavedTrip { id?: string; name?: string; prefectures?: string[]; days?: number; travellers?: number; style?: string; totalYen?: number; createdAt?: string; [k: string]: unknown; }
 
 export default function Planner({ lang }: { lang: Lang }) {
@@ -29,6 +34,8 @@ export default function Planner({ lang }: { lang: Lang }) {
   const [plan, setPlan] = useState<DayPlan[]>([]);
   const [saved, setSaved] = useState<SavedTrip[]>([]);
   const [msg, setMsg] = useState('');
+  const [suggestions, setSuggestions] = useState<KnowledgeSuggestion[]>([]);
+  const [addedStops, setAddedStops] = useState<KnowledgeSuggestion[]>([]);
 
   useEffect(() => {
     api<{ trips?: SavedTrip[] }>('/api/trips').then((d) => { if (d?.trips) setSaved(d.trips); });
@@ -39,6 +46,29 @@ export default function Planner({ lang }: { lang: Lang }) {
     window.addEventListener('add-to-planner', onAdd);
     return () => window.removeEventListener('add-to-planner', onAdd);
   }, []);
+
+  useEffect(() => {
+    let alive = true;
+    const targets = selected.slice(0, 4);
+    if (!targets.length) { setSuggestions([]); return; }
+    Promise.all(targets.map((prefecture) =>
+      api<{ results?: KnowledgeSuggestion[] }>(
+        `/api/places?prefecture=${encodeURIComponent(prefecture)}&limit=4`,
+      ))).then((slices) => {
+      if (!alive) return;
+      const merged = slices.flatMap((d) => d?.results ?? []);
+      setSuggestions(merged.filter(
+        (place, i) => merged.findIndex((other) => other.id === place.id) === i,
+      ).slice(0, 9));
+    });
+    return () => { alive = false; };
+  }, [selected]);
+
+  const toggleStop = (place: KnowledgeSuggestion) => {
+    setAddedStops((stops) => (stops.some((stop) => stop.id === place.id)
+      ? stops.filter((stop) => stop.id !== place.id)
+      : [...stops, place]));
+  };
 
   const toggle = (name: string) => {
     setPresetId('');
@@ -91,6 +121,10 @@ export default function Planner({ lang }: { lang: Lang }) {
         travelNote,
       });
     }
+    for (const stop of addedStops) {
+      const day = out.find((d) => d.prefecture === stop.prefecture) ?? out[0];
+      if (day && !day.stops.includes(stop.name)) day.stops.push(stop.name);
+    }
     setPlan(out);
   };
 
@@ -100,6 +134,7 @@ export default function Planner({ lang }: { lang: Lang }) {
       prefectures: selected, days, travellers, style,
       totalYen: budget ? Math.round(budget.total) : 0,
       plan,
+      knowledgeStops: addedStops.map((stop) => ({ id: stop.id, name: stop.name, prefecture: stop.prefecture })),
     };
     const res = await postJson<{ ok?: boolean; trip?: SavedTrip }>('/api/trips', { trip });
     const stored = res?.trip ?? { ...trip, id: `local-${Date.now()}` };
@@ -163,6 +198,55 @@ export default function Planner({ lang }: { lang: Lang }) {
           </div>
         </div>
         {msg && <p className="notice" style={{ marginBottom: 18 }}>{msg}</p>}
+
+        {suggestions.length > 0 && (
+          <div style={{ marginBottom: 26 }}>
+            <h3 style={{ color: '#fff', marginBottom: 6 }}>
+              ✿ {bn ? 'আপনার প্রিফেকচারের জন্য জ্ঞান হাবের পছন্দ' : 'From the Knowledge Hub for your prefectures'}
+            </h3>
+            <p className="small" style={{ color: '#c3cdea', marginBottom: 16 }}>
+              {bn
+                ? '৯১৯টি স্থান থেকে বাছাই — পরিকল্পনায় যোগ করুন অথবা পুরো গল্প পড়ুন।'
+                : 'Picked from the 919 places — add them to your plan or read the full story.'}{' '}
+              <a href={`${BASE}/hub`} style={{ fontWeight: 700, color: '#ffd9a0' }}>
+                {bn ? 'জ্ঞান হাব →' : 'Knowledge Hub →'}
+              </a>
+            </p>
+            <div className="grid grid-3">
+              {suggestions.map((place) => {
+                const added = addedStops.some((stop) => stop.id === place.id);
+                return (
+                  <div key={place.id} className="day-card">
+                    <h4>
+                      <a href={`${BASE}/places/${place.id}`} style={{ color: '#ffd9a0' }}>{place.name}</a>
+                    </h4>
+                    <p className="small" style={{ color: '#c3cdea' }}>
+                      {place.prefecture}{place.categories[0] ? ` · ${place.categories[0]}` : ''}
+                      {place.stationHub ? ` · 🚉 ${place.stationHub}` : ''}
+                      {place.timeNeeded ? ` · 🕐 ${place.timeNeeded}` : ''}
+                    </p>
+                    <p className="small" style={{ marginTop: 8 }}>{place.whyFamous}</p>
+                    <div style={{ display: 'flex', gap: 8, marginTop: 14, flexWrap: 'wrap' }}>
+                      <button type="button" className={`chip ${added ? 'on' : ''}`}
+                        aria-pressed={added} onClick={() => toggleStop(place)}>
+                        {added ? `✓ ${bn ? 'পরিকল্পনায় আছে' : 'In plan'}` : `+ ${bn ? 'পরিকল্পনায় যোগ করুন' : 'Add to plan'}`}
+                      </button>
+                      <a className="chip" href={`${BASE}/places/${place.id}`}>
+                        {bn ? 'পুরো গল্প →' : 'Full story →'}
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {addedStops.length > 0 && (
+              <p className="small" style={{ color: '#c3cdea', marginTop: 14 }}>
+                {bn ? 'যোগ করা স্থান' : 'Added stops'}: {addedStops.map((stop) => stop.name).join(' · ')}
+                {' — '}{bn ? '“পরিকল্পনা তৈরি করুন” চাপলেই দিন অনুযায়ী বসে যাবে।' : 'they land on their prefecture’s day when you generate the plan.'}
+              </p>
+            )}
+          </div>
+        )}
 
         {plan.length > 0 && (
           <Reveal>

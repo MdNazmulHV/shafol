@@ -526,6 +526,9 @@ export default function KnowledgeMap({ lang, variant = 'section' }: { lang: Lang
                   <span className="small muted">🚉 {p.stationHub} · 🕐 {p.timeNeeded}</span>
                 </button>
                 <div className="km-card-actions">
+                  <a className="btn btn-sm" href={`${BASE}/places/${p.id}`}>
+                    {L('Full story →', 'পুরো গল্প →')}
+                  </a>
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => openDetail(p)}>
                     {L('Story', 'গল্প')}
                   </button>
@@ -574,7 +577,10 @@ export default function KnowledgeMap({ lang, variant = 'section' }: { lang: Lang
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10, marginTop: 20, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-sm" onClick={() => togglePlan(detail)}>
+            <a className="btn btn-sm" href={`${BASE}/places/${detail.id}`}>
+              {L('Full story →', 'পুরো গল্প →')}
+            </a>
+            <button type="button" className="btn btn-sm btn-ghost" onClick={() => togglePlan(detail)}>
               {inPlan(detail.id) ? L('Remove from itinerary', 'ভ্রমণসূচি থেকে বাদ দিন') : L('Add to itinerary', 'ভ্রমণসূচিতে যোগ করুন')}
             </button>
             <button type="button" className="btn btn-sm btn-ghost" onClick={() => setDetail(null)}>
