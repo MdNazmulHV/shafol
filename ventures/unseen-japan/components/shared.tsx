@@ -47,7 +47,7 @@ export function shuffle<T>(arr: T[]): T[] {
 
 const STRINGS = {
   en: {
-    map: 'Travel Map', guide: 'Prefectures', planner: 'Trip Planner', trains: 'Trains', tourist: 'Tourist Map',
+    map: 'Travel Map', guide: 'Prefectures', planner: 'Trip Planner', trains: 'Trains', tourist: 'Knowledge Map',
     food: 'Food', quiz: 'Quiz', shop: 'Map Shop', diary: 'Diary', profile: 'Profile',
     heroKicker: '47 prefectures · one archipelago · endless detours',
     heroTitle1: 'The Japan', heroTitle2: 'you have not seen yet.',
@@ -58,7 +58,7 @@ const STRINGS = {
     estimate: 'Estimate — check before you travel', perPerson: 'per person',
   },
   bn: {
-    map: 'ভ্রমণ মানচিত্র', guide: 'প্রিফেকচার', planner: 'ট্রিপ প্ল্যানার', trains: 'ট্রেন', tourist: 'পর্যটন মানচিত্র',
+    map: 'ভ্রমণ মানচিত্র', guide: 'প্রিফেকচার', planner: 'ট্রিপ প্ল্যানার', trains: 'ট্রেন', tourist: 'জ্ঞান মানচিত্র',
     food: 'খাবার', quiz: 'কুইজ', shop: 'ম্যাপ শপ', diary: 'ডায়েরি', profile: 'প্রোফাইল',
     heroKicker: '৪৭টি প্রিফেকচার · এক দ্বীপপুঞ্জ · অফুরন্ত পথ',
     heroTitle1: 'সেই জাপান,', heroTitle2: 'যা এখনো দেখা হয়নি।',

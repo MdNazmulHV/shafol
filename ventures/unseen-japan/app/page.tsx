@@ -7,7 +7,7 @@ import TravelMap from '@/components/TravelMap';
 import Guide from '@/components/Guide';
 import Planner from '@/components/Planner';
 import Trains from '@/components/Trains';
-import TouristMap from '@/components/TouristMap';
+import KnowledgeMap from '@/components/KnowledgeMap';
 import Foods from '@/components/Foods';
 import Quiz from '@/components/Quiz';
 import Shop from '@/components/Shop';
@@ -54,7 +54,7 @@ export default function Page() {
       <Planner lang={lang} />
       <Trains lang={lang} />
       <Initiative lang={lang} />
-      <TouristMap lang={lang} />
+      <KnowledgeMap lang={lang} />
       <Foods lang={lang} />
       <Quiz lang={lang} />
       <Shop lang={lang} />

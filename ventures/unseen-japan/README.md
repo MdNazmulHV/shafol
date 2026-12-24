@@ -22,11 +22,11 @@ The site is organised as a set of numbered tools, plus supporting pages:
 | 01 | Prefecture map & guide | Interactive map of Japan's 47 prefectures; a guide page for each with capital, region, highlights and facts. Mark prefectures as visited and track your progress. |
 | 02 | Trip planner | Build day-by-day itineraries, save trips, and revisit them later. Saved state is stored through the backend API. |
 | 03 | Trains | Browse major train routes and lines with typical journey times and fare estimates for planning. |
-| 04 | Tourist map | Points of interest across Japan — sights, nature, food and culture — browsable by area and category. |
-| 05 | Foods | Regional dishes and food culture by prefecture/area. |
-| 06 | Quizzes | Short Japan knowledge quizzes with scoring. |
-| 07 | Map shop | Browse map-related products and place an order enquiry (see [Known limits](#known-limits)). |
-| 08 | Travel diary | Keep a personal diary of trips and places, saved through the backend API. |
+| 05 | Knowledge Map | The full places knowledge base on one interactive map — stories, hidden tips, stations, food — filterable by region, prefecture, category and season, with station-hub clusters and an itinerary builder. Also at `/knowledge-map`. |
+| 06 | Foods | Regional dishes and food culture by prefecture/area. |
+| 07 | Quizzes | Short Japan knowledge quizzes with scoring. |
+| 08 | Map shop | Browse map-related products and place an order enquiry (see [Known limits](#known-limits)). |
+| 09 | Travel diary | Keep a personal diary of trips and places, saved through the backend API. |
 
 Plus:
 
@@ -87,8 +87,10 @@ npm test
 BASE_URL=https://your-deployment.vercel.app npm test
 ```
 
-The smoke test (`scripts/smoke.mjs`) checks `GET /`, `/api/health`,
-`/api/visited` and `/api/trips`, and exits non-zero if any check fails.
+The smoke test (`scripts/smoke.mjs`) checks `GET /`, `/knowledge-map`,
+`/api/health`, `/api/visited`, `/api/trips` and the Knowledge Map places
+API (search, category/region/season filters, detail), and exits non-zero
+if any check fails.
 If the site is deployed under a base path (route B below), include it in
 `BASE_URL`, e.g. `BASE_URL=https://example.com/ventures/unseen-japan npm test`.
 
@@ -227,13 +229,65 @@ e.g. `/ventures/unseen-japan/api/health`).
 |-------|---------|
 | `GET /api/health` | Health/status check; used by the smoke test. |
 | `GET/PUT /api/visited` | Read and save visited-prefecture state. |
-| `GET/POST /api/trips` | List and save planned trips. |
+| `GET/POST /api/trips` | List and save planned trips (Knowledge Map itineraries save here too). |
+| `GET /api/places` | Knowledge Map search: `q`, `region`, `prefecture`, `category`, `season`, `limit`, `offset` → `{ total, results, facets }`. Season filters also match year-round places. |
+| `GET /api/places/[id]` | Full Knowledge Map record for one place. |
 | `/api/diary` | Travel diary entries. |
 | `/api/orders` | Map-shop order enquiries (enquiry only — see Known limits). |
 | `/api/assistant` | AI assistant (requires `OPENAI_API_KEY`). |
 
 Exact request/response shapes are defined by the route handlers in
 `app/api/`.
+
+---
+
+## Knowledge Map
+
+The Knowledge Map is the site's places knowledge base: every entry carries
+its story, hidden tip, best season, nearest station, time needed, pairing
+suggestions, food nearby and cautions, shown as pins on a stylized,
+offline-safe SVG map of Japan (no external map CDN; Okinawa and the far
+Pacific islands sit in labelled insets). It lives as section **05** on the
+home page and as a full page at **`/knowledge-map`**, in English and Bangla.
+
+- **Filters** — search text, 8 geographic regions (+ Nationwide guides),
+  all 47 prefectures, 13 categories (Famous, Hidden, Station, Food,
+  Festival, Anime/Manga, Samurai/History, Island, Onsen, Nature, Dark
+  History, City, Heritage; multi-tag), and season.
+- **Map** — pins cluster at low zoom; tap a cluster to zoom in, a pin for
+  its summary, "Full story" for the complete record. Region counts above
+  the map double as filters.
+- **Station hubs** — results can be grouped by nearest-station hub
+  (e.g. everything anchored to Kyoto Station).
+- **Itinerary builder** — add places, reorder, see the total estimated
+  time, copy the plan as text, or save it through `POST /api/trips`.
+
+**Current data (v2 combined knowledge, 24 Dec 2026): 919 places**
+(850-entry book database, 1 exact duplicate merged, + 70 verified new
+places from user-supplied deep research), all 47 prefectures + Nationwide
+guides. Coordinates on every pin: 666 place-level, 237 town-level,
+16 prefecture-level representative points (labelled by precision in the
+UI; suitable for discovery, not navigation).
+
+**Data pipeline.** The dataset the site serves is
+`src/data/knowledge.json`, generated and committed in-repo so the Vercel
+build is self-contained — nothing outside this repo is read at build time.
+Regenerate it locally whenever the combined source data changes:
+
+```bash
+npm run build:knowledge   # scripts/build-knowledge.mjs
+```
+
+The script reads `../unseen-japan-book/places-database.json` plus any
+`../unseen-japan-book/v2-work/lane*-new-entries.json` (override the folder
+with `KNOWLEDGE_SOURCE_DIR`), dedupes by normalized name (richer record
+wins), derives id slug, categories and season tags, extracts the station
+hub and a rough visit-time estimate, and places pins: exact `lat`/`lng`
+(+ `coord_precision`) from an entry or a `v2-work/*coord*.json` file when
+present, otherwise a deterministic jitter around the prefecture centroid
+(all 47 prefectures are in the fallback table, so nothing is pin-less;
+approximate pins are labelled as such in the UI). Lane entry files already merged into the database live in
+`v2-work/merged-inputs/` so they are not double-counted on regeneration.
 
 ---
 

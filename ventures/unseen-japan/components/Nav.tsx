@@ -25,7 +25,7 @@ export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) 
 
   const links: Array<[string, string]> = [
     ['#travel-map', t.map], ['#guide', t.guide], ['#planner', t.planner], ['#trains', t.trains],
-    ['#tourist-map', t.tourist], ['#food', t.food], ['#quiz', t.quiz], ['#shop', t.shop], ['#diary', t.diary],
+    ['#knowledge-map', t.tourist], ['#food', t.food], ['#quiz', t.quiz], ['#shop', t.shop], ['#diary', t.diary],
   ];
   return (
     <>
