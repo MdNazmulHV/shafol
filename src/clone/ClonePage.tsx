@@ -78,14 +78,13 @@ function Home() {
       {SECTIONS.slice(0,4).map((s,i)=><NumberedSection key={s.number} section={s} flip={i%2===1}/>)}
       <section className="ub-band">
         <div className="ub-wrap">
-          <p className="ub-num">SHAFOL VENTURES</p>
           <h2>Building a startup? We can build as your partner.</h2>
           <p>For selected new businesses, Shafol builds the digital side for a 10 to 15% share, by written agreement. You run the business.</p>
           <p><a className="ub-cta" href="/ventures">See Ventures</a></p>
         </div>
       </section>
       {SECTIONS.slice(4).map((s,i)=><NumberedSection key={s.number} section={s} flip={i%2===0}/>)}
-      <section className="ub-wa-band"><div className="ub-wrap ub-wa-in"><div><p className="ub-num">BOOK A MEETING</p><h2>Your whole business, in your pocket.</h2><p>One WhatsApp message starts it. Tell us what you sell, we reply with relevant work and a written price.</p><ul><li>Reply on WhatsApp</li><li>Written scope and price</li><li>No obligation to proceed</li></ul></div><a className="ub-wa-card" href={WA} target="_blank" rel="noopener"><b>Shafol on WhatsApp</b><span>01521-749687</span><span>Tap to book a meeting →</span></a></div></section>
+      <section className="ub-wa-band"><div className="ub-wrap ub-wa-in"><div><h2>Your whole business, in your pocket.</h2><p>One WhatsApp message starts it. Tell us what you sell, we reply with relevant work and a written price.</p><ul><li>Reply on WhatsApp</li><li>Written scope and price</li><li>No obligation to proceed</li></ul></div><a className="ub-wa-card" href={WA} target="_blank" rel="noopener"><b>Shafol on WhatsApp</b><span>01521-749687</span><span>Tap to book a meeting →</span></a></div></section>
       <section className="ub-wrap ub-intro">
         <h2>Notes for business owners.</h2>
         <p>Short, practical reading before you spend a taka.</p>
@@ -94,7 +93,7 @@ function Home() {
         {GUIDES.map((g) => (
           <a className="ub-card" key={g.title} href={g.href}>
             <img src={g.img} alt={g.title} loading="lazy" />
-            <div><p className="ub-num">{g.tag}</p><h3>{g.title}</h3><p>{g.text}</p><p className="ub-read">Read →</p></div></a>
+            <div><h3>{g.title}</h3><p>{g.text}</p><p className="ub-read">Read →</p></div></a>
         ))}
       </div></section>
       <section className="ub-proof">

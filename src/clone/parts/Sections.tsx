@@ -179,7 +179,6 @@ export function NumberedSection({section,flip=false}:{section:SectionData;flip?:
  return <section className={flip?"ub-section ub-section-flip":"ub-section"} id={section.id} aria-labelledby={headingId}>
   <div className="ub-section-inner">
    <div className="ub-section-copy">
-    <p className="ub-section-eyebrow">{section.number} · {section.label}</p>
     <h3 className="ub-section-heading" id={headingId}>{section.heading}</h3>
     <p className="ub-section-line">{section.line}</p>
     <ul className="ub-section-bullets">{section.bullets.map(b=><li className="ub-section-bullet" key={b}>{b}</li>)}</ul>

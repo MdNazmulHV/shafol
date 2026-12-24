@@ -115,7 +115,7 @@
 .ub-section-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .ub-section-flip .ub-section-copy{order:2}
 .ub-section-eyebrow,.ub-section-number,.ub-section-label{color:var(--deep);font-weight:600;letter-spacing:.08em;font-size:14px}
-.ub-section-heading{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:600;margin:10px 0 14px}
+.ub-section-heading{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:600;margin:0 0 14px}
 .ub-section-line{color:var(--muted);font-size:17px}
 .ub-section-bullets{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:10px}
 .ub-section-bullet{padding-left:28px;position:relative}
@@ -129,7 +129,7 @@
 .ub-preview-line,.ub-preview-caption{color:var(--muted)}
 .ub-inner-hero{padding:84px 0 30px}
 .ub-inner-eyebrow{color:var(--deep);letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:600}
-.ub-inner-title{font-size:clamp(42px,6vw,72px);letter-spacing:-.04em;line-height:1.03;margin:10px 0 16px;font-weight:600}
+.ub-inner-title{font-size:clamp(42px,6vw,72px);letter-spacing:-.04em;line-height:1.03;margin:0 0 16px;font-weight:600}
 .ub-inner-intro{font-size:19px;color:var(--muted);max-width:700px}
 .ub-inner-blocks{padding:20px 0 60px;max-width:860px}
 .ub-inner-block{margin-bottom:36px}

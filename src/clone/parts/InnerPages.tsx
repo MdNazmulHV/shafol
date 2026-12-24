@@ -700,7 +700,6 @@ export function InnerPageContent({ page }: { page: InnerPageData }) {
   return (
     <main className={`ub-inner ub-inner-${page.slug}`}>
       <section className="ub-inner-hero">
-        <p className="ub-inner-eyebrow">{page.eyebrow}</p>
         <h1 className="ub-inner-title">{page.title}</h1>
         <p className="ub-inner-intro">{page.intro}</p>
       </section>
