@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
@@ -28,6 +28,7 @@ import DemoSamples from '@/components/DemoSamples';
 import RealSitesStrip from '@/components/RealSitesStrip';
 import Reveal from '@/components/Reveal';
 import BigCTA from '@/components/BigCTA';
+import { StudioStatus } from '@/components/InteractiveChrome';
 import { getLenis } from '@/lib/lenis';
 import { waLink } from '@/constants';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -39,32 +40,13 @@ import { useLanguage } from '@/hooks/useLanguage';
    teaser was removed because the kept Pricing Preview replaces it.
    Footer stays the 2.0 footer. */
 
-function Eyebrow({ bn, en, center = false }: { bn: string; en: string; center?: boolean }) {
-  const { t } = useLanguage();
-  return (
-    <p
-      className={`flex items-center gap-3 text-xs font-bold tracking-[0.22em] text-aqua-600 dark:text-aqua-300 ${
-        center ? 'justify-center' : ''
-      }`}
-    >
-      <span className="h-px w-8 bg-aqua-400/70" aria-hidden="true" />
-      {t(bn, en)}
-      {center && <span className="h-px w-8 bg-aqua-400/70" aria-hidden="true" />}
-    </p>
-  );
-}
-
 function SectionHead({
-  eyebrowBn,
-  eyebrowEn,
   titleBn,
   titleEn,
   subBn,
   subEn,
   children,
 }: {
-  eyebrowBn: string;
-  eyebrowEn: string;
   titleBn: string;
   titleEn: string;
   subBn?: string;
@@ -75,8 +57,7 @@ function SectionHead({
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
       <Reveal className="lg:col-span-8">
-        <Eyebrow bn={eyebrowBn} en={eyebrowEn} />
-        <h2 className="mt-4 text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
+        <h2 className="text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
           {t(titleBn, titleEn)}
         </h2>
         {subBn && subEn && (
@@ -95,6 +76,100 @@ function SectionHead({
 }
 
 
+/**
+ * Magnetic hover for the hero buttons. Fine pointers only, a few
+ * pixels toward the cursor, spring back on leave. Transform only,
+ * the button itself keeps its own hover and press states.
+ */
+function Magnetic({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+
+  const onMove = (e: ReactPointerEvent<HTMLSpanElement>) => {
+    const el = ref.current;
+    if (!el || e.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 12;
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 8;
+    el.classList.add('is-pulled');
+    el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  };
+
+  const onLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.classList.remove('is-pulled');
+    el.style.transform = '';
+  };
+
+  return (
+    <span ref={ref} className="magnetic" onPointerMove={onMove} onPointerLeave={onLeave}>
+      {children}
+    </span>
+  );
+}
+
+/**
+ * The 300-unit data field. Every dot is one sampled business:
+ * 249 aqua units had no website, 51 pale units had one. Dots light
+ * up in a wave when the field scrolls into view, once. Reduced
+ * motion shows the final field immediately. Graphics carry the
+ * finding, the label beside it stays one line.
+ */
+function DataField() {
+  const { t } = useLanguage();
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      setVisible(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      role="img"
+      aria-label={t(
+        '৩০০টি ব্যবসার মধ্যে ২৪৯টির ওয়েবসাইট নেই, ৫১টির আছে',
+        '249 of 300 sampled businesses had no website, 51 had one',
+      )}
+      className="grid grid-cols-[repeat(20,1fr)] gap-[5px] sm:gap-[7px]"
+    >
+      {Array.from({ length: 300 }, (_, i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className={`data-dot aspect-square rounded-[3px] ${
+            i < 249
+              ? 'bg-aqua-500 dark:bg-aqua-400'
+              : 'bg-slate-200 dark:bg-white/15'
+          } ${visible ? 'data-dot-on' : ''}`}
+          style={{ transitionDelay: visible ? `${Math.min(i * 4, 1100)}ms` : '0ms' }}
+        />
+      ))}
+    </div>
+  );
+}
+
 const STEPS = [
   {
     icon: MessageCircle,
@@ -111,12 +186,6 @@ const STEPS = [
     bn: { title: 'ওয়েবসাইট বানিয়ে দিই', desc: 'প্যাকেজ বেছে নিলেই কাজ শুরু। দাম আগেই জানিয়ে দেওয়া হবে, পরে কোনো লুকানো খরচ নেই।' },
     en: { title: 'We build the website', desc: 'Work starts once you pick a package. The price is told upfront, with no hidden cost later.' },
   },
-];
-
-const STATS = [
-  { value: 1316, bn: 'ব্যবসা যাচাই করেছি', en: 'Businesses checked' },
-  { value: 249, bn: 'টির কোনো ওয়েবসাইট নেই', en: 'have no website' },
-  { value: 5, bn: 'টি লাইভ ডেমো তৈরি', en: 'live demos made' },
 ];
 
 const EXPLORER = [
@@ -196,7 +265,7 @@ function ExplorerPreview({ activeId }: { activeId: string }) {
   const { t } = useLanguage();
   const bar = 'rounded bg-slate-200 dark:bg-white/15';
   return (
-    <div key={activeId} className="hero-showcase-in p-6 md:p-8" aria-hidden="true">
+    <div key={activeId} className="explorer-in p-6 md:p-8" aria-hidden="true">
       {activeId === 'intro' && (
         <div>
           <p className="text-xs font-bold tracking-[0.18em] text-aqua-600 dark:text-aqua-300">{t('হ্যালো, আমি', 'HELLO, I AM')}</p>
@@ -302,8 +371,6 @@ function WebsiteExplorer() {
     <section className="border-t border-[#E5EFF1] bg-white py-20 transition-colors dark:border-white/10 dark:bg-navy-950 md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHead
-          eyebrowBn="আপনার ওয়েবসাইটের ধারণা"
-          eyebrowEn="EXPLORE YOUR WEBSITE"
           titleBn="আপনার ওয়েবসাইটে কী কী থাকতে পারে?"
           titleEn="What Could Your Website Include?"
           subBn="আপনার প্রয়োজন অনুযায়ী একটি ওয়েবসাইটে কী কী অংশ থাকতে পারে, দেখে নিন।"
@@ -334,12 +401,18 @@ function WebsiteExplorer() {
                     aria-controls="explorer-panel"
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(i)}
+                    onMouseEnter={() => {
+                      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(i);
+                    }}
                     className={`flex min-h-[52px] items-center gap-3 rounded-2xl border px-4 py-3 text-left font-bold transition active:scale-[0.98] ${
                       selected
                         ? 'border-aqua-400 bg-[#EAF7F7] text-navy-900 dark:bg-aqua-400/15 dark:text-white'
                         : 'border-[#E5EFF1] bg-white text-navy-900/70 hover:border-aqua-300 hover:text-navy-900 dark:border-white/10 dark:bg-navy-900 dark:text-slate-300 dark:hover:text-white'
                     }`}
                   >
+                    <span className={`font-display text-sm font-bold tabular-nums ${selected ? 'text-aqua-600 dark:text-aqua-300' : 'text-[#697C8A]/70'}`} aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                     <s.icon size={19} aria-hidden="true" className={selected ? 'text-aqua-600 dark:text-aqua-300' : 'text-[#697C8A]'} />
                     {t(s.bn, s.en)}
                   </button>
@@ -363,7 +436,9 @@ function WebsiteExplorer() {
                 <span className="truncate rounded-md bg-white px-3 py-1 text-xs font-medium text-[#697C8A] dark:bg-white/10 dark:text-slate-300">
                   {t('আপনার-নাম.com', 'your-name.com')}
                 </span>
-                <span className="ml-auto text-xs font-bold text-aqua-600 dark:text-aqua-300">{t(item.bn, item.en)}</span>
+                <span className="ml-auto hidden max-w-[55%] truncate text-xs font-bold text-aqua-600 dark:text-aqua-300 sm:block">
+                  {String(active + 1).padStart(2, '0')} · {t(item.bn, item.en)} · {t('উদ্দেশ্য: ', 'Purpose: ')}{t(item.descBn, item.descEn)}
+                </span>
               </div>
               <div
                 role="tabpanel"
@@ -373,6 +448,16 @@ function WebsiteExplorer() {
               >
                 <ExplorerPreview activeId={item.id} />
               </div>
+            </div>
+            <div className="mt-5 flex gap-2" aria-hidden="true">
+              {EXPLORER.map((s, i) => (
+                <span
+                  key={s.id}
+                  className={`explorer-segment h-1.5 flex-1 rounded-full ${
+                    i === active ? 'bg-aqua-400' : i < active ? 'bg-aqua-400/40' : 'bg-slate-200 dark:bg-white/15'
+                  }`}
+                />
+              ))}
             </div>
           </Reveal>
         </div>
@@ -427,11 +512,9 @@ function Approach() {
   const [active, setActive] = useState(0);
   const stage = STAGES[active];
   return (
-    <section id="process" className="border-t border-[#E5EFF1] bg-[#F4FAFB] py-20 transition-colors dark:border-white/10 dark:bg-[#0D1E35] md:py-24">
+    <section id="process" className="border-t border-[#E5EFF1] bg-[#F7FAFC] py-20 transition-colors dark:border-[#D7E6EC] md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHead
-          eyebrowBn="আমাদের কাজের পদ্ধতি"
-          eyebrowEn="HOW WE WORK"
           titleBn="প্রথম আলোচনা থেকে সম্পূর্ণ ওয়েবসাইট পর্যন্ত।"
           titleEn="From First Conversation to a Finished Website."
           subBn="প্রতিটি প্রজেক্ট শুরু হয় আপনার প্রয়োজন বোঝার মাধ্যমে। পরিকল্পনা, ডিজাইন ও ডেভেলপমেন্ট থেকে ওয়েবসাইট চালু করা পর্যন্ত প্রতিটি ধাপেই থাকে একটি সুস্পষ্ট প্রক্রিয়া।"
@@ -485,7 +568,7 @@ function Approach() {
             className="mt-10 rounded-[24px] border border-[#E5EFF1] bg-white p-7 shadow-card dark:border-white/10 dark:bg-navy-900 md:p-10"
           >
             <div key={stage.num} className="hero-showcase-in grid gap-4 md:grid-cols-12 md:items-center">
-              <p className="font-display text-5xl font-bold text-aqua-400/50 md:col-span-2">{stage.num}</p>
+              <p className="font-display text-7xl font-bold tabular-nums text-aqua-400/60 md:col-span-2">{stage.num}</p>
               <div className="md:col-span-10">
                 <h3 className="text-2xl font-bold text-navy-900 dark:text-white">{t(stage.titleBn, stage.titleEn)}</h3>
                 <p className="mt-2 max-w-2xl text-lg leading-relaxed text-[#697C8A] dark:text-slate-300">{t(stage.descBn, stage.descEn)}</p>
@@ -538,8 +621,7 @@ function WhyShafol() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:px-8">
         <Reveal className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <Eyebrow bn="আমাদের কাজের নীতি" en="OUR WORKING PRINCIPLES" />
-            <h2 className="mt-4 text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
+            <h2 className="text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
               {t('পরিকল্পিত কাজ, পরিষ্কার সমঝোতা।', 'Thoughtful Work. Clear Expectations.')}
             </h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-[#697C8A] dark:text-slate-300">
@@ -608,11 +690,9 @@ const PACKAGES = [
 function PricingPreview() {
   const { t, price, num } = useLanguage();
   return (
-    <section className="border-t border-[#E5EFF1] bg-[#F4FAFB] py-20 transition-colors dark:border-white/10 dark:bg-[#0D1E35] md:py-24">
+    <section id="pricing-preview" className="border-t border-[#E5EFF1] bg-[#F7FAFC] py-20 transition-colors dark:border-[#D7E6EC] md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHead
-          eyebrowBn="প্যাকেজ ও মূল্য"
-          eyebrowEn="PRICING & PACKAGES"
           titleBn="কাজের পরিধি অনুযায়ী স্পষ্ট মূল্য।"
           titleEn="Clear Pricing. Defined Scope."
           subBn="প্রতিটি ওয়েবসাইটের প্রয়োজন আলাদা। পেজের সংখ্যা, ডিজাইনের জটিলতা ও প্রয়োজনীয় ফিচার অনুযায়ী প্রজেক্টের মূল্য নির্ধারণ করা হয়।"
@@ -640,7 +720,7 @@ function PricingPreview() {
                   </span>
                 )}
                 <h3 className="text-xl font-bold text-navy-900 dark:text-white">{p.name}</h3>
-                <p className="font-display mt-4 text-4xl font-bold text-aqua-600 dark:text-aqua-300">{price(p.price)}</p>
+                <p className="font-display mt-4 text-5xl font-bold tabular-nums text-aqua-600 dark:text-aqua-300">{price(p.price)}</p>
                 <p className="mt-1 text-sm font-semibold text-[#697C8A] dark:text-slate-400">
                   {t('থেকে শুরু, কাজের পরিধি অনুযায়ী', 'Starting point, by project scope')}
                 </p>
@@ -735,8 +815,7 @@ function FaqSection() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:px-8">
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <Eyebrow bn="সাধারণ জিজ্ঞাসা" en="COMMON QUESTIONS" />
-            <h2 className="mt-4 text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
+            <h2 className="text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
               {t('কাজ শুরুর আগে কিছু প্রয়োজনীয় তথ্য।', 'Things Worth Knowing Before You Start.')}
             </h2>
             <Link to="/faq" className="mt-6 inline-flex items-center gap-2 font-bold text-aqua-600 dark:text-aqua-300">
@@ -856,11 +935,10 @@ function ProjectStarter() {
   ];
 
   return (
-    <section id="start-project" className="border-t border-[#E5EFF1] bg-[#F4FAFB] py-20 transition-colors dark:border-white/10 dark:bg-[#0D1E35] md:py-24">
+    <section id="start-project" className="border-t border-[#E5EFF1] bg-[#F7FAFC] py-20 transition-colors dark:border-[#D7E6EC] md:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:px-8">
         <Reveal className="lg:col-span-5">
-          <Eyebrow bn="আপনার প্রজেক্ট নিয়ে কথা বলুন" en="LET'S DISCUSS YOUR PROJECT" />
-          <h2 className="mt-4 text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
+          <h2 className="text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-[2.6rem] md:leading-[1.25]">
             {t('ওয়েবসাইট তৈরির পরিকল্পনা করছেন?', 'Have a Website in Mind?')}
           </h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-[#697C8A] dark:text-slate-300">
@@ -1081,12 +1159,56 @@ export default function Home() {
     return () => window.clearTimeout(timer);
   }, [location.hash]);
 
+  const heroRef = useRef<HTMLElement | null>(null);
+  const heroRaf = useRef(0);
+
+  // Hero parallax: pointer position becomes --mx and --my in the
+  // range -1 to 1, written at most once per frame. Fine pointers
+  // only, so touch scrolling never fights it, and reduced motion
+  // keeps the hero still.
+  const onHeroPointer = (e: ReactPointerEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el || e.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el.getBoundingClientRect();
+    const mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    cancelAnimationFrame(heroRaf.current);
+    heroRaf.current = requestAnimationFrame(() => {
+      el.style.setProperty('--mx', mx.toFixed(3));
+      el.style.setProperty('--my', my.toFixed(3));
+    });
+  };
+
+  const onHeroLeave = () => {
+    const el = heroRef.current;
+    if (!el) return;
+    cancelAnimationFrame(heroRaf.current);
+    el.style.setProperty('--mx', '0');
+    el.style.setProperty('--my', '0');
+  };
+
+  const scrollToExplore = () => {
+    const el = document.getElementById('explore');
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(el, { offset: -84, immediate: reduced });
+    } else {
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    }
+  };
+
   return (
     <>
       {/* ================= HERO ================= */}
       {/* Video hero: white wavy video bg + poster fallback + bottom scrim. Motto is the biggest message, navy text with a soft white glow, no box behind the text. */}
       <section
-        className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-20 pt-24 md:pt-28"
+        ref={heroRef}
+        onPointerMove={onHeroPointer}
+        onPointerLeave={onHeroLeave}
+        className="hero-stage relative flex min-h-screen flex-col justify-center overflow-hidden pb-24 pt-24 md:pt-28"
         style={{ minHeight: '100svh' }}
       >
         <img
@@ -1094,11 +1216,11 @@ export default function Home() {
           alt=""
           aria-hidden="true"
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover brightness-95"
+          className="hero-media-layer absolute inset-0 h-full w-full object-cover"
         />
         {showVideo && (
           <video
-            className="absolute inset-0 h-full w-full object-cover brightness-95"
+            className="hero-media-layer absolute inset-0 h-full w-full object-cover"
             poster="/hero-video-poster.jpg"
             autoPlay
             muted
@@ -1122,7 +1244,7 @@ export default function Home() {
           </video>
         )}
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(2,12,27,0.55),rgba(2,12,27,0.22)_55%,transparent_100%)]"
+          className="hero-light-layer absolute inset-0"
           aria-hidden="true"
         />
         {showVideo && (
@@ -1146,43 +1268,60 @@ export default function Home() {
           </button>
         )}
         <div className="relative mx-auto max-w-6xl px-3 text-center lg:px-8">
-          <h1 className="font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.2] [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))]">
-            <span className="block text-white/90">{t('তুমি সফল হলে,', 'If you succeed,')}</span>
-            <span className="block text-cyan-200/85">{t('সফল হবে বাংলাদেশ', 'Bangladesh will succeed')}</span>
+          <h1 className="hero-depth-1 font-hero text-[clamp(1.75rem,9vw,6.5rem)] font-extrabold leading-[1.2] [filter:drop-shadow(0_2px_18px_rgba(255,255,255,0.75))]">
+            <span className="block text-navy-900">{t('তুমি সফল হলে,', 'If you succeed,')}</span>
+            <span className="block text-aqua-600">{t('সফল হবে বাংলাদেশ', 'Bangladesh will succeed')}</span>
           </h1>
           <Reveal delay={200}>
-            <p className="mx-auto mt-6 max-w-3xl text-xl font-bold text-white [filter:drop-shadow(0_2px_12px_rgba(2,12,27,0.65))] md:text-2xl">
+            <p className="hero-depth-2 mx-auto mt-6 max-w-3xl text-xl font-bold text-navy-900 [filter:drop-shadow(0_2px_12px_rgba(255,255,255,0.8))] md:text-2xl">
               {t('আপনার কাজের জন্য, আপনার নিজস্ব ওয়েবসাইট।', 'Your Work Deserves a Website.')}
             </p>
-            <p className="mx-auto mt-3 max-w-3xl leading-relaxed text-white/90 [filter:drop-shadow(0_2px_12px_rgba(2,12,27,0.65))] md:text-lg">
+            <p className="hero-depth-3 mx-auto mt-3 max-w-3xl leading-relaxed text-navy-900/80 [filter:drop-shadow(0_2px_12px_rgba(255,255,255,0.8))] md:text-lg">
               {t('শিক্ষার্থী, পেশাজীবী, ফ্রিল্যান্সার ও উদ্যোক্তাদের জন্য Personal Portfolio এবং Professional Website তৈরি করি। পাশাপাশি Business, Brand ও Organization Website নিয়েও কাজ করি।', 'We build Personal Portfolio and Professional Websites for students, professionals, freelancers and entrepreneurs, alongside Business, Brand and Organization websites.')}
             </p>
           </Reveal>
           <Reveal delay={360}>
-            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-              <Link
-                to="/work"
-                className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-lg font-bold"
-              >
-                {t('আমাদের কাজ দেখুন', 'See Our Work')}
-                <ArrowRight size={22} />
-              </Link>
-              <a
-                href={waLink(t('আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my brand.'))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 rounded-2xl border-2 border-white/70 px-8 py-4 text-lg font-bold text-white transition hover:bg-white/10 active:scale-[0.97]"
-              >
-                <MessageCircle size={22} className="text-[#25D366]" />
-                {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
-              </a>
+            <div className="hero-depth-2 mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Magnetic>
+                <Link
+                  to="/work"
+                  className="btn-aqua flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-lg font-bold"
+                >
+                  {t('আমাদের কাজ দেখুন', 'See Our Work')}
+                  <ArrowRight size={22} />
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href={waLink(t('আসসালামু আলাইকুম, আমি আমার ব্র্যান্ডের জন্য ওয়েবসাইট চাই।', 'Hello, I want a website for my brand.'))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2.5 rounded-2xl border-2 border-navy-900/30 bg-white/60 px-8 py-4 text-lg font-bold text-navy-900 transition hover:bg-white active:scale-[0.97]"
+                >
+                  <MessageCircle size={22} className="text-[#25D366]" />
+                  {t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
+                </a>
+              </Magnetic>
+            </div>
+          </Reveal>
+          <Reveal delay={520}>
+            <div className="hero-depth-3 mt-8 flex justify-center">
+              <StudioStatus />
             </div>
           </Reveal>
         </div>
+        <button
+          type="button"
+          onClick={scrollToExplore}
+          aria-label={t('নিচে দেখুন', 'Scroll down to explore')}
+          className="absolute bottom-5 left-1/2 z-10 flex h-12 w-8 -translate-x-1/2 items-start justify-center rounded-full border-2 border-navy-900/30 bg-white/40 pt-2 transition hover:border-aqua-500 hover:bg-white/70 active:scale-95"
+        >
+          <span aria-hidden="true" className="scroll-cue-dot h-2 w-2 rounded-full bg-aqua-600" />
+        </button>
       </section>
 
       {/* ================= MOTTO STRIP ================= */}
-      <section className="bg-aqua-400 px-5 py-6 text-center md:py-8">
+      <section id="explore" className="bg-aqua-400 px-5 py-6 text-center md:py-8">
         <Reveal direction="none">
           <p className="font-display text-2xl font-bold leading-snug text-navy-950 md:text-[2rem]">
             {t('তুমি সফল হলে, সফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
@@ -1193,89 +1332,139 @@ export default function Home() {
       {/* ================= REAL SITES STRIP (B96) ================= */}
       <RealSitesStrip />
 
-      {/* ================= STATS STRIP ================= */}
-      <section className="border-y border-slate-200 bg-slate-50 py-10 dark:border-white/10 dark:bg-navy-950">
-        <Reveal direction="none">
-          <div className="mx-auto grid max-w-7xl grid-cols-3 gap-4 px-5 text-center md:gap-8 lg:px-8">
-            {STATS.map((s) => (
-              <div key={s.bn}>
-                <p className="font-display text-3xl font-bold text-navy-900 dark:text-white md:text-5xl">{num(s.value)}</p>
-                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t(s.bn, s.en)}</p>
+      {/* ================= THE PROBLEM: DATA FIELD ================= */}
+      <section className="relative overflow-hidden bg-white py-20 transition-colors dark:bg-navy-950 md:py-28">
+        <div className="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="grid items-center gap-14 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <p className="text-sm font-bold tracking-[0.22em] text-aqua-600 dark:text-aqua-300">
+                {t('টাঙ্গাইল, হাতে যাচাই করা গবেষণা', 'TANGAIL, HAND-VERIFIED RESEARCH')}
+              </p>
+              <div className="font-display mt-4 text-[clamp(6rem,18vw,11rem)] font-bold leading-none tabular-nums text-navy-900 dark:text-white">
+                {t('৮৩%', '83%')}
               </div>
-            ))}
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ================= ০১ · THE PROBLEM ================= */}
-      <section className="bg-white py-20 transition-colors dark:bg-navy-950 md:py-24">
-        <div className="mx-auto max-w-4xl px-5 text-center">
-          <SectionHeading
-            eyebrow={t('০১', '01')}
-            title={t('আমরা যাচাই করা ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই', 'Of the 300 businesses we checked, 249 have no website at all')}
-            subtitle={t('টাঙ্গাইলের ব্যবসাগুলো ভালো চলে, কিন্তু গুগলে খুঁজলে পাওয়া যায় না। কাস্টমার আজকাল আগে অনলাইনে দেখে, তারপর কিনতে যায়। আমরা সেই ব্র্যান্ডগুলোকে ইন্টারনেটে নিয়ে যাই।', "Tangail's businesses do well, but you cannot find them on Google. Today customers look online first, then buy. We bring those brands onto the internet.")}
-          />
-          <Reveal delay={250}>
-            <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
-              <div>
-                <div className="font-display text-6xl font-bold text-aqua-600 md:text-8xl">
-                  <CountUp end={249} />
+              <h2 className="mt-4 max-w-md text-3xl font-bold leading-snug text-navy-900 dark:text-white md:text-4xl md:leading-snug">
+                {t('ভালো কাজ, কিন্তু অনলাইনে অদৃশ্য।', 'Good work, invisible online.')}
+              </h2>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-[#697C8A] dark:text-slate-300">
+                {t(
+                  'আমরা যাচাই করা প্রতি ৩০০টি ব্যবসার মধ্যে ২৪৯টিরই কোনো ওয়েবসাইট নেই। কাস্টমার আগে অনলাইনে দেখে, তারপর কিনতে যায়।',
+                  'Of every 300 businesses we checked, 249 have no website at all. Customers look online first, then buy.',
+                )}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+                <div>
+                  <p className="font-display text-4xl font-bold tabular-nums text-aqua-600 dark:text-aqua-300">
+                    <CountUp end={249} />
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-navy-900/70 dark:text-slate-400">
+                    {t('ওয়েবসাইট নেই', 'No website')}
+                  </p>
                 </div>
-                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t('ওয়েবসাইট নেই', 'No website')}</p>
-              </div>
-              <div className="pb-8 text-4xl font-bold text-navy-900/25 dark:text-white/25 md:text-6xl">/</div>
-              <div>
-                <div className="font-display text-6xl font-bold text-navy-900/70 dark:text-white/70 md:text-8xl">
-                  <CountUp end={300} />
+                <div>
+                  <p className="font-display text-4xl font-bold tabular-nums text-navy-900/60 dark:text-white/60">
+                    <CountUp end={51} />
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-navy-900/70 dark:text-slate-400">
+                    {t('ওয়েবসাইট আছে', 'Has a website')}
+                  </p>
                 </div>
-                <p className="mt-2 text-sm text-navy-900/70 dark:text-slate-400">{t('ব্যবসা যাচাই করেছি', 'Businesses checked')}</p>
+                <div>
+                  <p className="font-display text-4xl font-bold tabular-nums text-navy-900 dark:text-white">
+                    <CountUp end={1316} />
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-navy-900/70 dark:text-slate-400">
+                    {t('ব্যবসা একে একে যাচাই করা', 'Businesses verified one by one')}
+                  </p>
+                </div>
               </div>
-            </div>
-          </Reveal>
-          <Reveal delay={400}>
-            <div className="mx-auto mt-12 h-4 max-w-xl overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-              <div
-                className="h-full rounded-full bg-aqua-400"
-                style={{ width: `${(249 / 300) * 100}%` }}
-              />
-            </div>
-            <p className="mt-3 text-sm text-navy-900/70 dark:text-slate-400">
-              {t(`অর্থাৎ প্রতি ${num(100)}টি ব্যবসার মধ্যে ${num(83)}টি অনলাইনে খুঁজে পাওয়া যায় না`, `That means ${num(83)} out of every ${num(100)} businesses cannot be found online`)}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ================= ০২ · HOW IT WORKS ================= */}
-      <section className="bg-slate-50 py-20 transition-colors dark:bg-navy-950 md:py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <SectionHeading
-            eyebrow={t('০২', '02')}
-            title={t('মাত্র ৩টি ধাপ, সহজ কথায়', 'Just 3 steps, in simple words')}
-            subtitle={t('কোনো ঝামেলা নেই, কোনো টেকনিক্যাল কথা নেই। আমরা সব কাজ করব, আপনি শুধু দেখে বলবেন।', 'No hassle, no technical talk. We do all the work, you just look and tell us.')}
-          />
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.bn.title} delay={i * 150}>
-                <div className="card-hover relative h-full rounded-3xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-navy-900">
-                  <span className="font-display absolute right-6 top-4 text-6xl font-bold text-aqua-400/20">
-                    {num(i + 1)}
+            </Reveal>
+            <Reveal delay={150} className="lg:col-span-7">
+              <figure className="rounded-[28px] border border-[#E5EFF1] bg-[#F4FAFB] p-6 shadow-card dark:border-white/10 dark:bg-navy-900 md:p-9">
+                <DataField />
+                <figcaption className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-navy-900/75 dark:text-slate-300">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-3 w-3 rounded-[3px] bg-aqua-500" aria-hidden="true" />
+                    {t('২৪৯টি, ওয়েবসাইট নেই', '249, no website')}
                   </span>
-                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 dark:bg-aqua-400/10 dark:text-aqua-300">
-                    <s.icon size={28} />
-                  </div>
-                  <p className="text-xs font-bold tracking-widest text-aqua-600 dark:text-aqua-300">{t('ধাপ', 'Step')} {num(i + 1)}</p>
-                  <h3 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
-                  <p className="mt-3 leading-relaxed text-navy-900/70 dark:text-slate-300">{t(s.bn.desc, s.en.desc)}</p>
-                </div>
-              </Reveal>
-            ))}
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-3 w-3 rounded-[3px] bg-slate-200 dark:bg-white/20" aria-hidden="true" />
+                    {t('৫১টি, ওয়েবসাইট আছে', '51, has a website')}
+                  </span>
+                  <span className="ml-auto text-[#697C8A] dark:text-slate-400">
+                    {t('প্রতিটি ঘর = একটি ব্যবসা, নমুনা ৩০০টি', 'Each unit = one business, sample of 300')}
+                  </span>
+                </figcaption>
+              </figure>
+              <p className="mt-4 text-sm leading-relaxed text-[#697C8A] dark:text-slate-400">
+                {t(
+                  'নমুনা ৩০০টি ব্যবসা টাঙ্গাইলে হাতে যাচাই করা। এর বাইরে আমাদের যাচাই করা ব্যবসার তালিকায় আছে ১,৩১৬টি ব্যবসা, যাদের সাথে আমরা একে একে যোগাযোগ করি।',
+                  'The 300-business sample was hand-verified in Tangail. Beyond it, our verified database holds 1,316 businesses we contact one by one.',
+                )}
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ================= ০৩ · DEMO SAMPLES ================= */}
-      <DemoSamples siteName={previewName} eyebrow={t('০৩', '03')} />
+      {/* ================= JOURNEY: INVISIBLE TO VISIBLE ================= */}
+      <section className="overflow-hidden bg-slate-50 py-20 transition-colors dark:bg-navy-950 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              align="left"
+              title={t('অদৃশ্য থেকে দৃশ্যমান, মাত্র ৩টি ধাপে', 'Invisible to visible, in just 3 steps')}
+              subtitle={t('কথা থেকে লাইভ ওয়েবসাইট। কোনো টেকনিক্যাল ঝামেলা নেই, আমরা সব কাজ করব, আপনি শুধু দেখে বলবেন।', 'From a conversation to a live website. No technical hassle, we do all the work, you just look and tell us.')}
+            />
+            <p className="font-display hidden text-7xl font-bold leading-none text-aqua-400/25 lg:block" aria-hidden="true">
+              {t('০১→০৩', '01→03')}
+            </p>
+          </div>
+
+          <div className="relative mt-16">
+            <span className="journey-line absolute left-0 right-0 top-7 hidden h-0.5 md:block" aria-hidden="true" />
+            <div className="relative grid gap-10 md:grid-cols-3 md:gap-8">
+              {STEPS.map((s, i) => (
+                <Reveal key={s.bn.title} delay={i * 160} className={i === 1 ? 'md:translate-y-10' : ''}>
+                  <div className="group">
+                    <div className="flex items-center gap-4">
+                      <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-navy-900 text-white shadow-lift transition-transform duration-300 group-hover:-translate-y-1 dark:bg-aqua-400 dark:text-navy-950">
+                        <s.icon size={26} aria-hidden="true" />
+                      </span>
+                      <span className="font-display text-6xl font-bold leading-none tabular-nums text-aqua-500/90 dark:text-aqua-300">
+                        {t(['০১','০২','০৩'][i], ['01','02','03'][i])}
+                      </span>
+                    </div>
+                    <p className="mt-6 text-xs font-bold tracking-[0.22em] text-aqua-600 dark:text-aqua-300">
+                      {t(
+                        ['কথোপকথন', 'ডেমো দেখে সিদ্ধান্ত', 'লাইভ ওয়েবসাইট'][i],
+                        ['CONVERSATION', 'SEE THE DEMO, DECIDE', 'LIVE WEBSITE'][i],
+                      )}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-bold text-navy-900 dark:text-white">{t(s.bn.title, s.en.title)}</h3>
+                    <p className="mt-3 max-w-sm leading-relaxed text-navy-900/70 dark:text-slate-300">{t(s.bn.desc, s.en.desc)}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <div className="mt-16 flex items-center justify-between text-sm font-bold tracking-wide md:mt-24">
+              <span className="inline-flex items-center gap-2 text-navy-900/50 dark:text-slate-500">
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-white/25" aria-hidden="true" />
+                {t('অদৃশ্য', 'INVISIBLE')}
+              </span>
+              <span className="mx-4 h-px flex-1 bg-gradient-to-r from-slate-200 via-aqua-300 to-aqua-500 dark:from-white/10" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 text-aqua-600 dark:text-aqua-300">
+                {t('দৃশ্যমান', 'VISIBLE')}
+                <span className="status-dot-open h-2.5 w-2.5 rounded-full bg-aqua-500" aria-hidden="true" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= DEMO SAMPLES ================= */}
+      <DemoSamples siteName={previewName} />
 
       {/* ===== KEPT FROM SHAFOL 2.0 (user screenshots, do not remove) ===== */}
       <WebsiteExplorer />

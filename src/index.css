@@ -32,7 +32,7 @@ body {
 }
 
 /* Bengali typography, Unseen Bangladesh style: ONE typeface only,
-   Noto Sans Bengali Variable. Body 400, headings one step thicker
+   Hind Siliguri. Body 400, headings one step thicker
    (450), logo words 600 (Logo.tsx). English mode is untouched: the
    root is .font-inter there, so these rules never touch English.
    Bengali needs tall line-height (vowel signs above/below the matra)
@@ -51,31 +51,31 @@ body {
 .font-bengali h2,
 .font-bengali h3,
 .font-bengali .font-display {
-  font-family: 'Noto Sans Bengali Variable', sans-serif;
-  font-weight: 450;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 600;
 }
 
-/* Hero motto + H1 only: Baloo Da 2 ExtraBold (800), the display font
+/* Hero motto + H1 only: Hind Siliguri ExtraBold (800), the display font
    with character, NOT the site-wide display family, so section
-   headings, stats and prices stay Noto Sans Bengali 450. Placed
+   headings, stats and prices stay Hind Siliguri Sans Bengali 450. Placed
    after the 450 rule so it wins on equal specificity. The motto
    also gets its white-to-cyan gradient + drop-shadow from the
    markup (Home.tsx); this rule only sets family + weight. */
 .font-bengali .font-hero {
-  font-family: 'Baloo Da 2', sans-serif;
-  font-weight: 800;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
 }
 
 /* English mode: display/headline text stays Inter (the English font),
-   with Noto Sans Bengali Variable as fallback for any Bengali glyph
+   with Hind Siliguri as fallback for any Bengali glyph
    (e.g. the ৳ sign in prices). Without this, .font-display would
-   render English headlines in Noto, since the display family is
-   Noto for Bangla mode. Weight stays 700 via font-bold, as before. */
+   render English headlines in Hind Siliguri, since the display family is
+   Hind Siliguri for Bangla mode. Weight stays 700 via font-bold, as before. */
 .font-inter .font-display {
-  font-family: Inter, 'Noto Sans Bengali Variable', sans-serif;
+  font-family: Inter, 'Hind Siliguri', sans-serif;
 }
 
-/* English hero: motto + H1 stay Inter, never Baloo, Baloo's Latin
+/* English hero: motto + H1 stay Inter, never Hind Siliguri, Hind Siliguri's Latin
    is a rounded display face and the English hero must match the
    rest of the English site. Weight stays 800 via font-extrabold. */
 .font-inter .font-hero {
@@ -326,3 +326,269 @@ section {
   --shafol-border: #e5eff1;
   --shafol-aqua-surface: #eaf7f7;
 }
+
+/* Futuristic interactive layer, 2026-12-12. Transform and opacity only,
+   no layout shift. Every effect is disabled for reduced motion and
+   pointer effects only run on fine pointers from the React side. */
+
+/* Hero parallax: JS writes --mx and --my in the range -1 to 1 on the
+   hero section through requestAnimationFrame. Layers move at
+   different depths over the white wave video, and the soft white
+   light follows the pointer a little. */
+.hero-stage {
+  --mx: 0;
+  --my: 0;
+}
+.hero-media-layer {
+  transform: scale(1.06)
+    translate3d(calc(var(--mx) * -12px), calc(var(--my) * -8px), 0);
+  will-change: transform;
+}
+.hero-light-layer {
+  background: radial-gradient(
+    ellipse 75% 65% at calc(50% + var(--mx) * 8%) calc(50% + var(--my) * 8%),
+    rgba(255, 255, 255, 0.62),
+    rgba(255, 255, 255, 0.28) 55%,
+    transparent 100%
+  );
+}
+.hero-depth-1 {
+  transform: translate3d(calc(var(--mx) * 7px), calc(var(--my) * 5px), 0);
+  will-change: transform;
+}
+.hero-depth-2 {
+  transform: translate3d(calc(var(--mx) * 13px), calc(var(--my) * 9px), 0);
+  will-change: transform;
+}
+.hero-depth-3 {
+  transform: translate3d(calc(var(--mx) * 4px), calc(var(--my) * 3px), 0);
+  will-change: transform;
+}
+
+/* Magnetic primary buttons: the wrapper is moved by JS a few pixels
+   toward the pointer and springs back on leave. */
+.magnetic {
+  display: inline-flex;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.magnetic.is-pulled {
+  transition: transform 0.12s ease-out;
+}
+
+/* Animated scroll indicator under the hero buttons. */
+@keyframes scroll-cue-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+.scroll-cue-dot {
+  animation: scroll-cue-dot 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Live studio status dot. */
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(0, 180, 216, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 180, 216, 0);
+  }
+}
+.status-dot-open {
+  animation: status-pulse 2.2s ease-out infinite;
+}
+
+/* Demo marquee cards: lift, gentle tilt and image zoom on hover or
+   keyboard focus. The marquee itself already pauses on hover. */
+.marquee {
+  perspective: 1200px;
+}
+.demo-tilt {
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1),
+    box-shadow 0.45s ease, border-color 0.45s ease;
+}
+.demo-tilt:hover,
+.demo-tilt:focus-visible {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-4deg) scale(1.02);
+  box-shadow: 0 24px 48px rgba(10, 25, 47, 0.16),
+    0 0 0 2px rgba(0, 180, 216, 0.55);
+  border-color: rgba(0, 180, 216, 0.6);
+}
+.demo-tilt img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.demo-tilt:hover img,
+.demo-tilt:focus-visible img {
+  transform: scale(1.06);
+}
+
+/* Explorer preview polish: the incoming section rises with a touch
+   more travel, and the segment rail under the preview fills. */
+@keyframes explorer-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.explorer-in {
+  animation: explorer-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.explorer-segment {
+  transition: background-color 0.35s ease, transform 0.35s ease;
+}
+
+/* Problem section proportion bar grows when it scrolls into view.
+   Width is set inline from React once visible. */
+.proportion-bar {
+  transition: width 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Back to top button entrance. */
+.back-to-top {
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media-layer,
+  .hero-depth-1,
+  .hero-depth-2,
+  .hero-depth-3,
+  .magnetic,
+  .demo-tilt:hover,
+  .demo-tilt:focus-visible,
+  .demo-tilt:hover img,
+  .demo-tilt:focus-visible img {
+    transform: none;
+  }
+  .scroll-cue-dot,
+  .status-dot-open,
+  .explorer-in {
+    animation: none;
+  }
+  .proportion-bar,
+  .back-to-top,
+  .demo-tilt,
+  .demo-tilt img {
+    transition: none;
+  }
+}
+
+/* Master creative direction phase 2, 2026-12-12. Digital Craft on the
+   approved light ground: blueprint grid, 300-unit data field, journey
+   path. Transform and opacity only, reduced motion safe. */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(0, 180, 216, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+.dark .blueprint-grid {
+  background-image:
+    linear-gradient(rgba(0, 180, 216, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.08) 1px, transparent 1px);
+}
+.data-dot {
+  opacity: 0.14;
+  transform: scale(0.55);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+.data-dot-on {
+  opacity: 1;
+  transform: scale(1);
+}
+.journey-line {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.35), rgba(0, 180, 216, 0.75));
+}
+@media (prefers-reduced-motion: reduce) {
+  .data-dot {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* DESIGN.md alignment, 2026-12-13. Light canvas, Hind Siliguri
+   Bengali, tight English headlines, mono section labels, aqua navy
+   white only. WhatsApp green stays on WhatsApp buttons only. */
+body {
+  background-color: #f7fafc;
+}
+.font-inter h1,
+.font-inter .font-hero {
+  letter-spacing: -0.04em;
+}
+.font-inter h2,
+.font-inter h3,
+.font-inter .font-display {
+  letter-spacing: -0.03em;
+}
+/* Bengali is never letter-spaced: tracking breaks the matra. */
+.font-bengali h1,
+.font-bengali h2,
+.font-bengali h3,
+.font-bengali .font-display,
+.font-bengali .font-hero {
+  letter-spacing: 0;
+}
+/* Extra colours reduced to aqua and navy. Solid WhatsApp green
+   buttons and the float button keep their green. */
+.text-\[\#25D366\] { color: #0077b6; }
+.text-\[\#1877F2\] { color: #0077b6; }
+.text-\[\#0B5ED7\] { color: #0077b6; }
+.text-\[\#075E54\] { color: #016a71; }
+.bg-\[\#25D366\]\/10 { background-color: rgba(0, 180, 216, 0.08); }
+.bg-\[\#25D366\]\/15 { background-color: rgba(0, 180, 216, 0.1); }
+.bg-\[\#25D366\]\/20 { background-color: rgba(0, 180, 216, 0.14); }
+.bg-\[\#1877F2\]\/10 { background-color: rgba(0, 180, 216, 0.08); }
+.bg-\[\#1877F2\]\/20 { background-color: rgba(0, 180, 216, 0.14); }
+.border-\[\#25D366\]\/30 { border-color: rgba(0, 180, 216, 0.3); }
+.border-\[\#25D366\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
+.border-\[\#1877F2\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
+.hover\:bg-\[\#25D366\]\/20:hover { background-color: rgba(0, 180, 216, 0.16); }
+.hover\:bg-\[\#1877F2\]\/20:hover { background-color: rgba(0, 180, 216, 0.16); }
+.dark .dark\:bg-\[\#25D366\]\/15 { background-color: rgba(0, 180, 216, 0.12); }
+.dark .dark\:border-\[\#25D366\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
+/* Process, pricing and start sections stay light stages in both
+   themes: white cards, navy text, hairline borders. */
+.dark #process,
+.dark #pricing-preview,
+.dark #start-project {
+  background-color: #f7fafc;
+  color: #0a192f;
+}
+.dark #process .dark\:text-white,
+.dark #pricing-preview .dark\:text-white,
+.dark #start-project .dark\:text-white { color: #0a192f; }
+.dark #process .dark\:text-slate-300,
+.dark #pricing-preview .dark\:text-slate-300,
+.dark #start-project .dark\:text-slate-300 { color: #475d65; }
+.dark #process .dark\:bg-navy-900,
+.dark #pricing-preview .dark\:bg-navy-900,
+.dark #start-project .dark\:bg-navy-900 { background-color: #ffffff; }
+.dark #process .dark\:bg-navy-800,
+.dark #pricing-preview .dark\:bg-navy-800,
+.dark #start-project .dark\:bg-navy-800 { background-color: #ffffff; }
+.dark #process .dark\:border-white\/10,
+.dark #pricing-preview .dark\:border-white\/10,
+.dark #start-project .dark\:border-white\/10 { border-color: #d7e6ec; }
