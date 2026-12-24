@@ -6,8 +6,6 @@ type RevealProps = {
   delay?: number;
   className?: string;
   direction?: 'up' | 'left' | 'right' | 'none';
-  /** Above-the-fold content: render visible immediately so LCP is not delayed. */
-  immediate?: boolean;
 };
 
 /**
@@ -27,9 +25,8 @@ export default function Reveal({
   delay = 0,
   className = '',
   direction = 'up',
-  immediate = false,
 }: RevealProps) {
-  const [shown, setShown] = useState(immediate);
+  const [shown, setShown] = useState(false);
   const [reduced, setReduced] = useState(false);
   const ref = useReveal<HTMLDivElement>(() => setShown(true));
 
@@ -46,12 +43,12 @@ export default function Reveal({
 
   const offset =
     direction === 'left'
-      ? 'translateX(-12px)'
+      ? 'translateX(-16px)'
       : direction === 'right'
         ? 'translateX(16px)'
         : direction === 'none'
           ? 'none'
-          : 'translateY(12px)';
+          : 'translateY(16px)';
 
   return (
     <div
@@ -63,7 +60,7 @@ export default function Reveal({
           : {
               opacity: shown ? 1 : 0,
               transform: shown || offset === 'none' ? undefined : offset,
-              transition: 'opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)',
+              transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
               transitionDelay: `${delay}ms`,
             }
       }

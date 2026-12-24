@@ -1,110 +1,45 @@
 # Shafol (সফল)
 
-> Shafol is a website design and development studio based in Tangail, Bangladesh.
+> Shafol builds websites for small businesses that have no online presence.
 > Motto: তুমি সফল হলে, সফল হবে বাংলাদেশ (If you succeed, Bangladesh will succeed).
 
-## About
+## What Shafol does
 
-- Founder: Md. Nazmul Hasan Bhuiyan
-- Base: Tangail, Bangladesh
-- Service area: clients across Bangladesh and internationally, online
-- Primary focus: personal portfolio and professional websites
-- Also builds: business and organisation websites and landing pages
-- Languages: English primary, Bengali secondary
+- Builds a website for a brand or small business, with the brand name, address, phone number and product list in one place.
+- Adds WhatsApp ordering, so a customer can message the brand straight from the website.
+- Takes and arranges product photos and the product list.
+- Adds the business to Google Maps.
+- Arranges domain and hosting, and renews them.
+- Monthly care: keeps products, prices and photos updated month by month.
 
-## Team
+## How it works
 
-- MD Nazmul Hasan Bhuiyan: CEO, Shafol, Tangail, Bangladesh
-- Sidratul Muntaha Oishy: Finance Director, Shafol, Tangail, Bangladesh
-- Priya Chauhan: Territory Manager, Shafol, Tangail, Bangladesh
-- Saraban Thahura Nidhi: Human Resources Manager, Shafol, Tangail, Bangladesh
-- Tajnuba Alam: Customer Relations Manager, Shafol, Tangail, Bangladesh
-- Abida Sultana Lima: Marketing Director, Shafol, Tangail, Bangladesh
-
-## Packages
-
-- Essential Portfolio Website: Tk 9,999 BDT
-- Professional Portfolio Website: Tk 14,999 BDT
-- Custom Website: Tk 24,999 BDT
-- Business and organisation websites and landing pages: price depends on scope, ask on WhatsApp
+1. The business owner messages Shafol on WhatsApp.
+2. They talk through the business and agree the design and price on WhatsApp.
+3. Shafol builds the website.
 
 ## Contact
 
-- Website: https://shafol.dpdns.org/
-- Phone and WhatsApp: +8801521749687 (01521-749687), https://wa.me/8801521749687
-- Facebook: https://www.facebook.com/shafolbd
-- LinkedIn: https://www.linkedin.com/company/shafol
-- Hours: Every day 9 AM-5 PM, online worldwide
+- WhatsApp: https://wa.me/8801521749687 (phone 01521-749687)
+- Facebook Page: https://www.facebook.com/profile.php?id=61596330643656
+- Place: Tangail Sadar, Tangail, Bangladesh
+- Hours: Every day 9am - 9pm
 
-## Real work and demos
+## Pages
 
-- Real work: English Language Society of MBSTU website, https://elsmbstu.qzz.io, built by Shafol.
-- Demo websites shown on the Work page are demos and samples of Shafol work only. They are not the official websites of those businesses.
+- Home: https://shafolbd.vercel.app/ - What Shafol does, and the real websites it built.
+- Services: https://shafolbd.vercel.app/services - The six services: Website, WhatsApp Order, Photos and Product List, Google Map, Domain and Hosting, Monthly Care.
+- Pricing: https://shafolbd.vercel.app/pricing - The three packages and what each includes.
+- Enquiry: https://shafolbd.vercel.app/enquiry - The form to ask for a website (brand name, owner name, phone, business type, what is sold).
+- Work: https://shafolbd.vercel.app/work - One real site and five live demos, all samples of Shafol's work.
+- About: https://shafolbd.vercel.app/about - Why Shafol began, the founder, and the three promises.
+- FAQ: https://shafolbd.vercel.app/faq - Answers to the questions business owners ask most.
+- Contact: https://shafolbd.vercel.app/contact - WhatsApp, Facebook, place and hours.
+- Privacy: https://shafolbd.vercel.app/privacy - What information is collected and how it is used.
+- Terms: https://shafolbd.vercel.app/terms - Terms of taking the service.
+- Tools: https://shafolbd.vercel.app/tools - Two free tools for brands: a Google checker that teaches the visitor how to tell if their business is on Google, and a Bengali business-name idea tool. Both run in the browser, no information is sent anywhere.
 
-## Key pages
+## Real work
 
-- Home: https://shafol.dpdns.org/
-- Services: https://shafol.dpdns.org/services
-- Pricing: https://shafol.dpdns.org/pricing
-- Work: https://shafol.dpdns.org/work
-- About: https://shafol.dpdns.org/about
-- FAQ: https://shafol.dpdns.org/faq
-- Contact: https://shafol.dpdns.org/contact
-- Enquiry: https://shafol.dpdns.org/enquiry
-- Tools: https://shafol.dpdns.org/tools
-- Community Website Program: https://shafol.dpdns.org/community
-- Privacy: https://shafol.dpdns.org/privacy
-- Terms: https://shafol.dpdns.org/terms
-
-## Full knowledge base
-
-- https://shafol.dpdns.org/llms-full.txt
-
-- https://shafol.dpdns.org/portfolio-website
-
-- https://shafol.dpdns.org/business-website
-
-- https://shafol.dpdns.org/landing-page
-
-- https://shafol.dpdns.org/website-designer-tangail
-
-No special hours closure. Online every day 9 AM-5 PM, worldwide service.
-AI crawlers: allowed explicitly in robots.txt by owner decision 2026-12-14.
-
-Payment: 50% before work starts, 50% after work is complete. Initial draft within 7 days after deal, content and advance final. Emergency draft 3 days written confirmation. Revisions Essential 2 rounds extra 500 BDT, Professional 3 extra 750 BDT, Custom 24,999 BDT 5 rounds extra 1,000 BDT. Bug fixes free 14 days after launch. Referral: only an existing Shafol customer can refer, new referred client gets 10 percent off. Monthly care plan: Care Essential Tk 2,999 per month, Care Growth Tk 5,999 per month, Care Partner Tk 9,999 per month, scope agreed in writing. Service worldwide online. Online every day 9 AM-5 PM, no weekend or special hours closure.
-
-- https://shafol.dpdns.org/whatsapp-order
-
-- https://shafol.dpdns.org/bn
-
-- https://shafol.dpdns.org/bn/services
-
-- https://shafol.dpdns.org/bn/pricing
-
-- https://shafol.dpdns.org/bn/work
-
-- https://shafol.dpdns.org/bn/about
-
-- https://shafol.dpdns.org/bn/faq
-
-- https://shafol.dpdns.org/bn/contact
-
-
-## Community Website Program
-
-- Free website by application for nonprofit organisations, clubs and community groups doing field work, offered according to capacity. Not charity, and applying does not guarantee a website.
-- Businesses are not eligible and use the paid packages instead.
-- Process: apply at https://shafol.dpdns.org/community, then a meeting, then the organisation provides logo, photos and text.
-- Included: agreed scope, basic pages, mobile friendly layout, placing provided assets. Not included: domain and hosting cost, paid services, logo or content creation unless agreed, shop or payment or custom software, maintenance unless agreed.
-- Domain and hosting are paid by the organisation in its own name. If it cannot pay now, Shafol still builds the free website and the organisation decides when and how to launch it.
-- Footer credit "Website by Shafol" stays on the website, agreed at application.
-- AI Website Builder in Bangladesh vs Hiring a Website Designer: https://shafol.dpdns.org/blog/ai-website-builder-bangladesh-vs-website-designer
-- Google Trends Category Keyword Research for Small Business: https://shafol.dpdns.org/blog/google-trends-category-keyword-research
-- How to Appear in ChatGPT and Gemini Answers for a Bangladesh Business: https://shafol.dpdns.org/blog/appear-in-chatgpt-gemini-answers-bangladesh-business
-- Student Portfolio Website for Jobs and Internships in Bangladesh: https://shafol.dpdns.org/blog/student-portfolio-website-jobs-internships-bangladesh
-- Portfolio Template vs Custom Website in Bangladesh: Which One Do You Need?: https://shafol.dpdns.org/blog/portfolio-template-vs-custom-website-bangladesh
-- AI Chat and WhatsApp Inquiry on a Business Website in Bangladesh: A Practical Guide: https://shafol.dpdns.org/blog/ai-chat-whatsapp-inquiry-business-website-bangladesh
-- Mobile First Business Website in Bangladesh: What to Fix Before You Pay for Design: https://shafol.dpdns.org/blog/mobile-first-business-website-bangladesh
-- Bangla Voice Search Website Optimization: Help Customers Find You by Speaking: https://shafol.dpdns.org/blog/bangla-voice-search-website-optimization
-- Garment Buying House Website in Bangladesh: A Trust Checklist for Foreign Buyers: https://shafol.dpdns.org/blog/garment-buying-house-website-bangladesh-trust-checklist
-- Ecommerce Website with bKash and Nagad in Bangladesh: What to Plan Before You Build: https://shafol.dpdns.org/blog/ecommerce-website-bkash-nagad-bangladesh
+- English Language Society, MBSTU: https://elsmbstu.qzz.io - a real website built by Shafol, live since 2018 as a club site.
+- Five demo websites (TazaHaat, M/S. Goti Motors, Kacchi Adda, SwadGhar Restaurant, Alpona Beauty Parlour) are shown as demos on the Work page, not as the businesses' official websites.

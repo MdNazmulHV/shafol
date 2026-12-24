@@ -1,5 +1,4 @@
-export const FACEBOOK_URL = 'https://www.facebook.com/shafolbd';
-export const LINKEDIN_URL = 'https://www.linkedin.com/company/shafol';
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61596330643656';
 export const FACEBOOK_PAGE_NAME = 'সফল Shafol';
 
 export const WHATSAPP_NUMBER = '8801521749687';
@@ -15,9 +14,11 @@ export const FOUNDER_NAME = 'মোঃ নাজমুল হাসান ভূ
 export const FOUNDER_NAME_EN = 'Md. Nazmul Hasan Bhuiyan';
 export const ADDRESS = 'টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ';
 export const ADDRESS_EN = 'Tangail Sadar, Tangail, Bangladesh';
-export const HOURS = 'প্রতিদিন সকাল ৯টা - বিকাল ৫টা, সারা বিশ্বে অনলাইন সেবা';
-export const HOURS_EN = 'Every day 9 AM to 5 PM, online worldwide';
+export const HOURS = 'প্রতিদিন সকাল ৯টা - রাত ৯টা';
+export const HOURS_EN = 'Every day 9am - 9pm';
 
+export const STAT_TOTAL = 300;
+export const STAT_NO_SITE = 249;
 
 export function toBn(n: number | string): string {
   const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];

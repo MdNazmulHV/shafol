@@ -3,23 +3,23 @@ export default function Logo({ size = 44 }: { size?: number }) {
     <span className="flex shrink-0 select-none items-center gap-3">
       <img
         src="/logo-mark.png"
-        alt="সফল Shafol logo"
+        alt=""
         width={size}
         height={size}
-        className=""
+        className="dark:hidden"
         style={{ width: size, height: size }}
       />
       <img
         src="/logo-mark-dark.png"
-        alt="সফল Shafol logo"
+        alt=""
         width={size}
         height={size}
-        className="hidden"
+        className="hidden dark:block"
         style={{ width: size, height: size }}
       />
       <span className="flex flex-col leading-none max-[380px]:hidden">
-        <span className="font-inter text-lg font-semibold tracking-tight text-navy-900">Shafol</span>
-        <span className="mt-0.5 text-[11px] font-medium text-[#475D65]">সফল</span>
+        <span className="text-lg font-semibold text-navy-900 dark:text-white">সফল</span>
+        <span className="font-inter text-[10px] font-semibold tracking-[0.22em] text-aqua-600">SHAFOL</span>
       </span>
     </span>
   );

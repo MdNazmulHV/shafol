@@ -3,13 +3,13 @@ import { formatBnPrice } from '@/constants';
 
 export type Lang = 'bn' | 'en';
 
-const STORAGE_KEY = 'shafol-lang-v2';
+const STORAGE_KEY = 'shafol-lang';
 
 function readStored(): Lang {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'bn' ? 'bn' : 'en';
+    return localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'bn';
   } catch {
-    return 'en';
+    return 'bn';
   }
 }
 
@@ -26,15 +26,15 @@ type LanguageValue = {
   t: (bn: string, en: string) => string;
   /** A number as digits for the current language (grouped, e.g. 1,316 / ১,৩১৬). */
   num: (n: number | string) => string;
-  /** A price for the current language (৳৯,৯৯৯ / Tk 9,999). */
+  /** A price for the current language (৳৩,৯৯৯ / Tk 3,999). */
   price: (n: number) => string;
 };
 
 const LanguageContext = createContext<LanguageValue | null>(null);
 
-/** English is the default. Choice persists in localStorage, like the theme. */
-export function LanguageProvider({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) {
-  const [lang, setLangState] = useState<Lang>(() => initialLang ?? readStored());
+/** Bengali is the default. Choice persists in localStorage, like the theme. */
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(() => readStored());
 
   // Title and meta description are owned by the per-page meta effect in
   // App.tsx (src/lib/pageMeta.ts), which knows the current route.

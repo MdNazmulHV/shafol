@@ -1,19 +1,19 @@
 // Demo sites live on Netlify (verified public, HTTP 200, 9 Dec 2026).
 // Source files: ~/workspace/shafol-brand/demo-sites/<slug>/index.html
 // Screenshots taken 9 Dec 2026, when the Work page thumbnails were made.
-export const SADAIKHANA_URL = 'https://sadaikhana-demo.vercel.app';
-export const MAMUN_MOTORS_URL = 'https://mamun-motors-demo.vercel.app';
+export const SADAIKHANA_URL = 'https://sadaikhana-demo.netlify.app';
+export const MAMUN_MOTORS_URL = 'https://mamun-motors-demo.netlify.app';
 export const KACCHI_DINE_URL = 'https://kacchi-dine-demo.netlify.app';
-export const SUGANDHA_URL = 'https://sugandha-demo.vercel.app';
-export const RED_QUEEN_URL = 'https://red-queen-demo-eight.vercel.app';
+export const SUGANDHA_URL = 'https://sugandha-demo.netlify.app';
+export const RED_QUEEN_URL = 'https://red-queen-demo.netlify.app';
 export const FIZZHOUSE_URL = 'https://fizzhouse-demo.netlify.app';
-export const SHUFFLE_LABS_URL = 'https://shuffle-labs-demo.vercel.app/';
+export const SHUFFLE_LABS_URL = 'https://shuffle-labs-md-nazmul-hasan-bhuiyan-s-projects.vercel.app/';
 export const KINETIQ_URL = 'https://kinetiq-three-delta.vercel.app/';
 export const ORBIT_URL = 'https://orbit-inky-sigma.vercel.app/';
-export const PAYLANE_URL = 'https://paylane-demo.vercel.app/';
+export const PAYLANE_URL = 'https://paylane-gray.vercel.app/';
 export const NOVAMIND_URL = 'https://novamind-theta-one.vercel.app/';
-export const SAGE_URL = 'https://sage-demo-dusky.vercel.app/';
-export const QUEST_URL = 'https://quest-demo-three.vercel.app/';
+export const SAGE_URL = 'https://sage-virid-five.vercel.app/';
+export const QUEST_URL = 'https://quest-tau-red.vercel.app/';
 export const CANVASLY_URL = 'https://canvasly-sigma.vercel.app/';
 export const FLOWPAD_URL = 'https://flowpad-lac.vercel.app/';
 export const VECTORLY_URL = 'https://vectorly-theta.vercel.app/';
@@ -28,29 +28,6 @@ export const SHOPBASE_URL = 'https://shopbase-mu.vercel.app/';
 export const CODEBASE_URL = 'https://codebase-gray-iota.vercel.app/';
 export const ARTBOARD_URL = 'https://artboard-bay.vercel.app/';
 export const STAYNEST_URL = 'https://staynest-blond.vercel.app/';
-
-/**
- * Community projects, kept separate from DEMOS so every count stays
- * honest: DEMOS is exactly the 27 labelled demo projects, and the
- * Work page ItemList total is COMMUNITY_PROJECTS.length + DEMOS.length
- * (2 + 27 = 29). ELS MBSTU is a real live site. Come For Road Child
- * MBSTU is a community project whose linked site is demo-labelled,
- * never presented as that organisation's official live website.
- */
-export const ELS_URL = 'https://elsmbstu.qzz.io';
-export const COME_FOR_ROAD_CHILD_URL =
-  'https://come-for-road-child-mbstu-de-md-nazmul-hasan-bhuiyan-s-projects.vercel.app/';
-
-export type CommunityProject = {
-  name: string;
-  url: string;
-  status: 'real-live' | 'demo-labelled';
-};
-
-export const COMMUNITY_PROJECTS: CommunityProject[] = [
-  { name: 'English Language Society of MBSTU', url: ELS_URL, status: 'real-live' },
-  { name: 'Come For Road Child MBSTU', url: COME_FOR_ROAD_CHILD_URL, status: 'demo-labelled' },
-];
 
 export type Demo = {
   name: string;
@@ -129,10 +106,10 @@ export const DEMOS: Demo[] = [
     typeEn: 'AI lab, four apps',
     url: SHUFFLE_LABS_URL,
     shot: '/demo-shuffle-labs.jpg',
-    shotAltBn: 'শাফল ল্যাবসের কনসেপ্ট ডেমো ওয়েবসাইটের হোমপেজ',
-    shotAltEn: 'Homepage of the Shuffle Labs concept demo website',
-    noteBn: 'কাল্পনিক ব্র্যান্ডের কনসেপ্ট ডেমো, আমাদের ডিজাইন আর কাজের নমুনা।',
-    noteEn: 'Concept demo of a fictional brand, a sample of our design and build.',
+    shotAltBn: 'শাফল ল্যাবসের হোমপেজ',
+    shotAltEn: 'Homepage of Shuffle Labs',
+    noteBn: 'নতুন এআই দিয়ে বানানো চারটি অ্যাপ, আমাদের ডিজাইন আর কাজের নমুনা।',
+    noteEn: 'Four apps built from new AI, a sample of our design and build.',
   },
   {
     name: 'Kinetiq',

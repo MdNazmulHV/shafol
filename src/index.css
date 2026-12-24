@@ -3,7 +3,6 @@
 @tailwind utilities;
 
 html {
-  overflow-x: clip;
   scroll-behavior: smooth;
   color-scheme: light;
 }
@@ -20,17 +19,20 @@ html.lenis-active {
   scroll-behavior: auto;
 }
 
+html.dark {
+  color-scheme: dark;
+}
 
 body {
-  @apply bg-white text-navy-900;
+  @apply bg-white text-navy-900 dark:bg-navy-950 dark:text-white;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  overflow-x: hidden;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 /* Bengali typography, Unseen Bangladesh style: ONE typeface only,
-   Hind Siliguri. Body 400, headings one step thicker
+   Noto Sans Bengali Variable. Body 400, headings one step thicker
    (450), logo words 600 (Logo.tsx). English mode is untouched: the
    root is .font-inter there, so these rules never touch English.
    Bengali needs tall line-height (vowel signs above/below the matra)
@@ -49,37 +51,46 @@ body {
 .font-bengali h2,
 .font-bengali h3,
 .font-bengali .font-display {
-  font-family: 'Hind Siliguri', sans-serif;
-  font-weight: 600;
+  font-family: 'Noto Sans Bengali Variable', sans-serif;
+  font-weight: 450;
 }
 
-/* Hero motto + H1 only: Hind Siliguri ExtraBold (800), the display font
+/* Hero motto + H1 only: Baloo Da 2 ExtraBold (800), the display font
    with character, NOT the site-wide display family, so section
-   headings, stats and prices stay Hind Siliguri Sans Bengali 450. Placed
+   headings, stats and prices stay Noto Sans Bengali 450. Placed
    after the 450 rule so it wins on equal specificity. The motto
    also gets its white-to-cyan gradient + drop-shadow from the
    markup (Home.tsx); this rule only sets family + weight. */
 .font-bengali .font-hero {
-  font-family: 'Hind Siliguri', sans-serif;
-  font-weight: 700;
+  font-family: 'Baloo Da 2', sans-serif;
+  font-weight: 800;
 }
 
 /* English mode: display/headline text stays Inter (the English font),
-   with Hind Siliguri as fallback for any Bengali glyph
+   with Noto Sans Bengali Variable as fallback for any Bengali glyph
    (e.g. the ৳ sign in prices). Without this, .font-display would
-   render English headlines in Hind Siliguri, since the display family is
-   Hind Siliguri for Bangla mode. Weight stays 700 via font-bold, as before. */
+   render English headlines in Noto, since the display family is
+   Noto for Bangla mode. Weight stays 700 via font-bold, as before. */
 .font-inter .font-display {
-  font-family: Inter, 'Hind Siliguri', sans-serif;
+  font-family: Inter, 'Noto Sans Bengali Variable', sans-serif;
 }
 
-/* English hero: motto + H1 stay Inter, never Hind Siliguri, Hind Siliguri's Latin
+/* English hero: motto + H1 stay Inter, never Baloo, Baloo's Latin
    is a rounded display face and the English hero must match the
    rest of the English site. Weight stays 800 via font-extrabold. */
 .font-inter .font-hero {
   font-family: Inter, sans-serif;
 }
 
+/* English motto only, desktop: cap at 52px so "If you succeed,
+   Bangladesh will succeed" sits on two balanced lines. At the
+   Bengali 104px it flowed to three lines with "succeed" orphaned
+   alone on line 3. h1-only now (the motto is the page H1). */
+@media (min-width: 768px) {
+  .font-inter h1.font-hero {
+    font-size: 3.25rem;
+  }
+}
 .font-bengali .tracking-wide,
 .font-bengali .tracking-wider,
 .font-bengali .tracking-widest {
@@ -92,21 +103,11 @@ body {
 /* Theme changes cross-fade every surface, not just <body> and the header.
    Specificity 0-0-0: any element with its own transition rule keeps it
    (theme pill, buttons, cards, menu); this only fills in the surfaces
-   that would otherwise snap on layout switch. It also gives form
+   that would otherwise snap on light/dark switch. It also gives form
    focus rings and other colour/border changes a smooth 0.35s. Disabled
    for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  body,
-  header,
-  main,
-  footer,
-  section,
-  article,
-  a,
-  button,
-  input,
-  textarea,
-  select {
+  * {
     transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease,
       box-shadow 0.35s ease;
   }
@@ -132,6 +133,12 @@ body {
   background: #00b4d8;
   border-radius: 8px;
   border: 2px solid #f1f5f9;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #0a192f;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  border-color: #0a192f;
 }
 
 section {
@@ -204,7 +211,10 @@ section {
   .card-hover:hover {
     transform: none;
   }
-    .shot-zoom img {
+  .btn-aqua::after {
+    display: none;
+  }
+  .shot-zoom img {
     transition: none;
   }
   .shot-zoom:hover img {
@@ -217,29 +227,49 @@ section {
   overflow: hidden;
   background: #00b4d8;
   color: #0a192f;
-  box-shadow: 0 4px 14px rgba(0, 180, 216, 0.22);
+  box-shadow: 0 8px 20px rgba(0, 180, 216, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn-aqua::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
 }
 .btn-aqua:hover {
   background: #0096c7;
-  box-shadow: 0 6px 18px rgba(0, 180, 216, 0.28);
-  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(0, 180, 216, 0.35);
+  transform: translateY(-2px);
+}
+.btn-aqua:hover::after {
+  transform: translateX(120%);
 }
 .btn-aqua:active {
   transform: scale(0.97);
 }
 
 .btn-outline {
-  border: 1px solid #d7e6ec;
+  border: 1.5px solid #0a192f;
   color: #0a192f;
   background: #fff;
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 .btn-outline:hover {
-  background: #eef6f9;
-  border-color: rgba(0, 180, 216, 0.55);
+  background: #0a192f;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.dark .btn-outline {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+  background: transparent;
+}
+.dark .btn-outline:hover {
+  background: #fff;
   color: #0a192f;
-  transform: translateY(-1px);
 }
 .btn-outline:active {
   transform: scale(0.97);
@@ -249,8 +279,8 @@ section {
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(10, 25, 47, 0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(10, 25, 47, 0.1);
   border-color: rgba(0, 180, 216, 0.45);
 }
 
@@ -285,271 +315,14 @@ section {
 /* SHAFOL 2.0 design tokens. Light theme identity: white ground, soft
    cool white alternate sections, Shafol aqua accent, deep navy type,
    slate secondary text, light borders, soft aqua surfaces. Homepage
-   sections reference these values; variants stay navy based so
+   sections reference these values; dark variants stay navy based so
    the theme toggle never breaks the light design language. */
 :root {
   --shafol-bg: #ffffff;
   --shafol-bg-soft: #f4fafb;
   --shafol-aqua: #00b4d8;
   --shafol-navy: #0a192f;
-  --shafol-slate: #475d65;
+  --shafol-slate: #697c8a;
   --shafol-border: #e5eff1;
   --shafol-aqua-surface: #eaf7f7;
 }
-
-/* Visual redesign pass, 2026-12-13. Calm light system: no parallax,
-   no magnetic buttons, no tilt. Transform and opacity only. */
-
-
-
-
-/* Live studio status dot. */
-@keyframes status-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.45);
-  }
-  70% {
-    box-shadow: 0 0 0 7px rgba(0, 180, 216, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(0, 180, 216, 0);
-  }
-}
-.status-dot-open {
-  animation: status-pulse 2.2s ease-out infinite;
-}
-
-
-/* Explorer preview polish: the incoming section rises with a touch
-   more travel, and the segment rail under the preview fills. */
-@keyframes explorer-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.992);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-.explorer-in {
-  animation: explorer-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.explorer-segment {
-  transition: background-color 0.35s ease, transform 0.35s ease;
-}
-
-/* Problem section proportion bar grows when it scrolls into view.
-   Width is set inline from React once visible. */
-.proportion-bar {
-  transition: width 1.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Back to top button entrance. */
-.back-to-top {
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.2s ease, color 0.2s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .status-dot-open,
-  .explorer-in {
-    animation: none;
-  }
-  .proportion-bar,
-  .back-to-top {
-    transition: none;
-  }
-}
-
-/* Master creative direction phase 2, 2026-12-12. Digital Craft on the
-   approved light ground: 300-unit data field. Transform and opacity
-   only, reduced motion safe. */
-.data-dot {
-  opacity: 0.14;
-  transform: scale(0.55);
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1.2, 0.36, 1);
-}
-.data-dot-on {
-  opacity: 1;
-  transform: scale(1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .data-dot {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* DESIGN.md alignment, 2026-12-13. Light canvas, Hind Siliguri
-   Bengali, tight English headlines, mono section labels, aqua navy
-   white only. WhatsApp green stays on WhatsApp buttons only. */
-body {
-  background-color: #f7fafc;
-}
-.font-inter h1,
-.font-inter .font-hero {
-  letter-spacing: -0.04em;
-}
-.font-inter h2,
-.font-inter h3,
-.font-inter .font-display {
-  letter-spacing: -0.03em;
-}
-/* Bengali is never letter-spaced: tracking breaks the matra. */
-.font-bengali h1,
-.font-bengali h2,
-.font-bengali h3,
-.font-bengali .font-display,
-.font-bengali .font-hero {
-  letter-spacing: 0;
-}
-/* Extra colours reduced to aqua and navy. Solid WhatsApp green
-   buttons and the float button keep their green. */
-.text-\[\#25D366\] { color: #0077b6; }
-.text-\[\#1877F2\] { color: #0077b6; }
-.text-\[\#0B5ED7\] { color: #0077b6; }
-.text-\[\#075E54\] { color: #016a71; }
-.bg-\[\#25D366\]\/10 { background-color: rgba(0, 180, 216, 0.08); }
-.bg-\[\#25D366\]\/15 { background-color: rgba(0, 180, 216, 0.1); }
-.bg-\[\#25D366\]\/20 { background-color: rgba(0, 180, 216, 0.14); }
-.bg-\[\#1877F2\]\/10 { background-color: rgba(0, 180, 216, 0.08); }
-.bg-\[\#1877F2\]\/20 { background-color: rgba(0, 180, 216, 0.14); }
-.border-\[\#25D366\]\/30 { border-color: rgba(0, 180, 216, 0.3); }
-.border-\[\#25D366\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
-.border-\[\#1877F2\]\/40 { border-color: rgba(0, 180, 216, 0.4); }
-.hover\:bg-\[\#25D366\]\/20:hover { background-color: rgba(0, 180, 216, 0.16); }
-.hover\:bg-\[\#1877F2\]\/20:hover { background-color: rgba(0, 180, 216, 0.16); }
-/* Process, pricing and start sections stay light stages in both
-   themes: white cards, navy text, hairline borders. */
-
-/* ELS case study, Included and Promise are light stages too, and the
-   start-project form fields stay light inside the light stage. Dark
-   mode never turns these sections navy (DESIGN.md: light only). */
-
-/* Mobile optimization pass, 2026-12-13. Prevent iOS input zoom and
-   turn the demo marquee into a touch snap scroller on phones. */
-@media (max-width: 767px) {
-  input,
-  textarea,
-  select {
-    font-size: 16px;
-  }
-  .marquee {
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .marquee::-webkit-scrollbar {
-    display: none;
-  }
-  .marquee-track {
-    animation: none;
-  }
-}
-
-@media (max-width:767px){button,input,select,textarea{min-height:48px}body{padding-bottom:64px}}
-.text-aqua-400{color:#0077b6}
-
-@media print{header,footer,.fixed{display:none!important}body{padding:0!important}a{color:#0A192F;text-decoration:underline}}
-:focus-visible{outline:3px solid #0077b6;outline-offset:2px}
-
-/* Premium patch 2026-12-19: light hero mesh drift, fine-pointer card
-   lift, all transform and opacity only, reduced motion stops it. */
-@keyframes hero-mesh-drift {
-  from { transform: translate3d(-1.5%, -1%, 0) scale(1.04); }
-  to { transform: translate3d(1.5%, 1.5%, 0) scale(1.08); }
-}
-.hero-mesh {
-  animation: hero-mesh-drift 11s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@media (hover: hover) and (pointer: fine) {
-  .work-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 2px 4px rgba(10, 25, 47, 0.05), 0 24px 48px rgba(0, 119, 182, 0.12);
-  }
-  .work-card .shot-zoom img {
-    transition: transform 0.45s ease;
-  }
-  .work-card:hover .shot-zoom img {
-    transform: scale(1.035);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-mesh {
-    animation: none;
-  }
-  .work-card:hover,
-  .work-card:hover .shot-zoom img {
-    transform: none;
-  }
-}
-
-/* Inner-page hero patterns: each page its own quiet geometry, light only. */
-html{scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
-@media (max-width:767px){body{overscroll-behavior-y:none}img{max-width:100%}}
-
-/* Mobile scroll polish: transform/opacity only, reduced motion safe. */
-@media (max-width:767px){
-  .card-hover{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
-  .card-hover:active{transform:scale(.985)}
-  section{scroll-margin-top:76px}
-}
-@media (prefers-reduced-motion:reduce){
-  .hero-mesh,.marquee-track{animation:none!important}
-  .card-hover:active{transform:none}
-}
-
-/* Visual restore 2026-12-20: saturated colour fields, layered depth,
-   big type. Light base stays; aqua and navy carry whole stages so the
-   decluttered layout reads bold instead of pale. Transform and
-   opacity motion only, reduced motion stops it. */
-.field-aqua{background:#0096C7}
-.field-navy{background:#0A192F}
-.field-mesh{background:#F7FAFC}
-.ghost-word{position:absolute;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(0,119,182,.16);pointer-events:none;user-select:none;white-space:nowrap}
-.disc-aqua{background:#0096C7}
-.frame-lift{box-shadow:0 2px 8px rgba(10,25,47,.08)}
-.card-deep{box-shadow:0 1px 3px rgba(10,25,47,.06)}
-.card-deep:hover{box-shadow:0 4px 14px rgba(10,25,47,.10)}
-.shot-rich img{filter:saturate(1.12) contrast(1.03)}
-@keyframes ticker-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-track{animation:ticker-left 30s linear infinite;will-change:transform}
-.ticker:hover .ticker-track{animation-play-state:paused}
-@keyframes float-slow{0%,100%{transform:translateY(0) rotate(var(--tilt,0deg))}50%{transform:translateY(-8px) rotate(var(--tilt,0deg))}}
-.float-slow{animation:float-slow 7s ease-in-out infinite}
-.title-accent{position:relative}
-.title-accent::after{content:"";position:absolute;left:0;bottom:-14px;height:6px;width:72px;border-radius:9999px;background:#00B4D8}
-/* Inner heroes: same geometry, stronger presence. */
-.card-hover:hover{box-shadow:0 4px 10px rgba(10,25,47,.07),0 24px 48px rgba(0,119,182,.16)}
-/* Navy footer stage. */
-.site-footer{background:#0A192F;color:#fff}
-.site-footer p,.site-footer li,.site-footer span{color:rgba(255,255,255,.78)}
-.site-footer a{color:rgba(255,255,255,.85)}
-.site-footer a:hover{color:#48CAE4}
-.site-footer .font-mono{color:#48CAE4}
-.site-footer .font-hero{color:#48CAE4}
-.site-footer .bg-white{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important;color:#fff}
-.site-footer button{color:#fff}
-@media (prefers-reduced-motion:reduce){.ticker-track,.float-slow{animation:none!important}}
-.card-hover{box-shadow:0 1px 3px rgba(10,25,47,.05)}
-
-details > summary::-webkit-details-marker { display: none; }
-
-/* Tasteful photo motion, performance safe */
-.photo-zoom img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.photo-zoom:hover img{transform:scale(1.03)}
-@media (prefers-reduced-motion:reduce){.photo-zoom img{transition:none}.photo-zoom:hover img{transform:none}}
-
-/* 90 push: glass controls only, hero settle, services loop */
-.glass-header{background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
-@media (max-width:767px){.glass-header{background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}}
-@media (prefers-reduced-transparency:reduce){.glass-header{background:#fff;backdrop-filter:none}}
-@keyframes hero-settle{from{transform:scale(1.04)}to{transform:scale(1)}}
-.hero-settle img{animation:hero-settle .9s cubic-bezier(.22,1,.36,1) both}
-@keyframes services-loop{to{transform:translateX(-50%)}}
-.services-track{animation:services-loop 42s linear infinite}
-.services-strip:hover .services-track,.services-strip:focus-within .services-track{animation-play-state:paused}
-html{scroll-padding-top:88px}
-@media (prefers-reduced-motion:reduce){.hero-settle img,.services-track{animation:none!important}}

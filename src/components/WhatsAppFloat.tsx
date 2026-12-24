@@ -27,6 +27,8 @@ const PAGE_MESSAGES: Record<string, { bn: string; en: string }> = {
 export default function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
+  const [greeted, setGreeted] = useState(false);
+  const [autoOpened, setAutoOpened] = useState(false);
   const [openedAt, setOpenedAt] = useState<Date | null>(null);
   const interactedRef = useRef(false);
   const floatBtnRef = useRef<HTMLButtonElement>(null);
@@ -39,28 +41,37 @@ export default function WhatsAppFloat() {
   );
 
   useEffect(() => {
-    let raf = 0;
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      setVisible(window.scrollY > 300);
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        raf = requestAnimationFrame(update);
-      }
-    };
-    update();
+    const onScroll = () => setVisible(window.scrollY > 300);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(raf);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!visible || greeted) return;
+    const t = setTimeout(() => {
+      setOpen(true);
+      setGreeted(true);
+      setAutoOpened(true);
+    }, 6000);
+    return () => clearTimeout(t);
+  }, [visible, greeted]);
+
+  // An auto-opened popup must never sit on top of content: close it after
+  // 8s unless the user touched it. A popup the user opened by hand stays.
+  useEffect(() => {
+    if (!autoOpened || !open) return;
+    const t = setTimeout(() => {
+      if (!interactedRef.current) {
+        setOpen(false);
+        setAutoOpened(false);
+      }
+    }, 8000);
+    return () => clearTimeout(t);
+  }, [autoOpened, open]);
 
   const closePopup = (returnFocus = false) => {
     setOpen(false);
+    setAutoOpened(false);
     if (returnFocus) floatBtnRef.current?.focus();
   };
 
@@ -79,16 +90,10 @@ export default function WhatsAppFloat() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  // Mobile already has the sticky WhatsApp Chat + View Packages bar
-  // (Layout.tsx, driven by useMobileStickyBar in InteractiveChrome),
-  // so this float is desktop only. Two WhatsApp buttons stacked on a
-  // phone would cover content for no gain.
-  const shown = visible || open;
   return (
     <div
-      aria-hidden={!shown}
-      className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 hidden flex-col items-end gap-3 transition-[transform,opacity] duration-500 motion-reduce:transition-none md:flex md:bottom-5 md:right-5 ${
-        shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
+      className={`fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 transition-all duration-500 ${
+        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >
       {open && (
@@ -99,7 +104,7 @@ export default function WhatsAppFloat() {
           onPointerDown={() => {
             interactedRef.current = true;
           }}
-          className="wa-popup w-[min(320px,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift"
+          className="wa-popup w-[320px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift dark:border-white/10 dark:bg-navy-900"
         >          <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
             <img
               src="/logo-mark.png"
@@ -121,11 +126,11 @@ export default function WhatsAppFloat() {
               <X size={18} />
             </button>
           </div>
-          <div className="bg-[#ECE5DD] px-4 py-4">
-            <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-base leading-relaxed text-navy-900 shadow-sm">
+          <div className="bg-[#ECE5DD] px-4 py-4 dark:bg-navy-950">
+            <div className="max-w-[85%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-base leading-relaxed text-navy-900 shadow-sm dark:bg-navy-800 dark:text-slate-100">
               {t('আসসালামু আলাইকুম! আপনার ব্র্যান্ডের নামটা লিখে পাঠান।', 'Hello! Send us your brand name.')}
             </div>
-            <p className="mt-2 text-right text-xs text-navy-900/70">
+            <p className="mt-2 text-right text-xs text-navy-900/70 dark:text-slate-400">
               {openedAt
                 ? openedAt.toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-BD', { hour: '2-digit', minute: '2-digit' })
                 : ''}
@@ -136,7 +141,7 @@ export default function WhatsAppFloat() {
               href={chatLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-[transform,opacity] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 font-bold text-navy-950 transition-colors hover:bg-[#1eb856]"
             >
               <WhatsAppIcon size={22} />
               {t('WhatsApp-এ চ্যাট শুরু করুন', 'Start a WhatsApp chat')}
@@ -152,13 +157,12 @@ export default function WhatsAppFloat() {
           if (open) {
             closePopup(true);
           } else {
-                    setOpen(true);
+            setAutoOpened(false);
+            setOpen(true);
           }
         }}
         aria-label={t('WhatsApp-এ মেসেজ করুন', 'Message on WhatsApp')}
-        aria-expanded={open}
-        tabIndex={shown ? 0 : -1}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-navy-950 shadow-[0_6px_16px_rgba(37,211,102,0.3)] transition-transform duration-200 hover:scale-105 active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-navy-950 shadow-[0_10px_28px_rgba(37,211,102,0.45)] transition-transform hover:scale-105 active:scale-95"
       >
         {open ? <X size={26} /> : <WhatsAppIcon size={30} />}
       </button>
