@@ -326,6 +326,22 @@ h1{font-size:1.95rem}
 .prevnext{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 0}.prevnext a{background:#123528;color:#fff;border-radius:999px;padding:12px 20px;text-decoration:none;font-weight:700}
 .foot-sitemap{position:relative;max-width:1180px;margin:44px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}.foot-sitemap h3{color:#fff}.foot-sitemap .linkcloud a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#e9dcc4}.foot-sitemap .linkcloud a:hover{background:#F4763F;color:#fff}
 @media(max-width:760px){.crumbs{padding:14px 18px 0}.prevnext a{flex:1;text-align:center}}
+/* compact organization management */
+body{line-height:1.55}h1{font-size:clamp(1.9rem,5vw,3.8rem)}h2{font-size:clamp(1.45rem,3vw,2.2rem);margin:.1em 0 .35em}h3{font-size:1.05rem}
+.wrap{padding:42px 6vw}.grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:16px}
+.card{border-radius:16px}.card img{height:158px}.card div{padding:13px}.card p{margin:.25em 0;font-size:.92rem}
+.hero{min-height:72svh;padding:104px 6vw 44px}.hero.hero-pic{min-height:88svh}
+.stats{padding:22px 6vw}.stats b{font-size:1.8rem}
+.split{gap:24px}.split img{aspect-ratio:16/10}
+.finish img{height:230px;object-fit:cover;object-position:center}
+footer{padding:48px 6vw 84px}.foot-grid{gap:28px}.foot-bottom{margin-top:30px}.foot-sitemap{margin-top:28px}
+.linkcloud{gap:6px}.linkcloud a{padding:5px 11px;font-size:.86rem}
+details.deep{padding:14px 18px;margin:12px 0;border-radius:16px}
+.shop{padding:16px;border-radius:16px}.shop-grid{gap:14px}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:12px}
+.hub{background:#123528;color:#fff;border-radius:16px;padding:18px;text-decoration:none}.hub b{display:block;font-size:1.08rem}.hub span{opacity:.85;font-size:.9rem}
+@media(max-width:760px){.wrap{padding:30px 18px}.grid{gap:12px}.card img{height:112px}.hero{min-height:300px;padding:104px 18px 34px}.hero.hero-pic{min-height:max(72svh,560px)}footer{padding:38px 18px 92px}.finish img{height:150px}.hubgrid{grid-template-columns:1fr 1fr}}
+
 '''
 
 GLASS='''<div class="glass"><label for="hq">জেলা বা পণ্য খুঁজুন</label><input id="hq" type="search" placeholder="টাঙ্গাইল, জামদানি, Tangail, jamdani"><div class="chips"><a href="/districts/tangail/">টাঙ্গাইল শাড়ি</a><a href="/gi/jamdani-saree/">জামদানি</a><a href="/districts/jamalpur/">নকশি কাঁথা</a><a href="/districts/sylhet/">শীতল পাটি</a><a href="/districts/rajshahi/">রাজশাহী সিল্ক</a><a href="/map/">সব জেলা</a></div></div><script>document.getElementById("hq").addEventListener("keydown",e=>{if(e.key==="Enter")location.href="/map/?q="+encodeURIComponent(e.target.value)})</script>'''
@@ -335,7 +351,7 @@ SWAPJS='const swap=im=>{if(!im.dataset.src)return;const f=new Image();f.onload=(
 LANGJS="const DICT={'হোম': 'Home', 'মানচিত্র': 'Map', 'জেলা': 'Districts', 'GI পণ্য': 'GI Products', 'পণ্য': 'Products', 'কারিগর': 'Artisans', 'শিল্পের গ্রাম': 'Craft Villages', 'বাংলাদেশের শিল্পের গ্রাম': 'Craft villages of Bangladesh', 'সাপ্লায়ার': 'Suppliers', 'গল্প': 'Stories', 'যোগাযোগ': 'Contact', 'কারিগরের গল্প,': 'The artisan story,', 'হাতে তৈরি পণ্য।': 'handmade products.', 'বাংলাদেশের 64 জেলা। প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায়।': '64 districts of Bangladesh. Each district famous product, in one place.', 'জেলা ধরে ঘুরুন': 'Explore by district', 'কোন জেলা কিসের জন্য বিখ্যাত, মানচিত্রে দেখুন।': 'See what each district is famous for, on the map.', 'মানচিত্র খুলুন': 'Open the map', 'বাংলাদেশের স্বীকৃত GI পণ্য, জায়গার নামসহ।': 'Recognised GI products of Bangladesh, with their place names.', 'সব GI পণ্য': 'All GI products', 'কারিগরের হাত, জেলার নাম': 'Artisan hands, district names', 'জেলার গিফট বক্স': 'District gift box', 'হাতে তৈরি জিনিস': 'Handmade things', 'সব জেলা': 'All districts', 'হস্তশিল্পের মানচিত্র': 'Craft map', 'আমাদের কথা': 'About us', 'সাধারণ প্রশ্ন': 'FAQ', 'কাস্টম অর্ডার': 'Custom order', 'ছবির কৃতিত্ব': 'Image credits', 'WhatsApp করুন': 'Message on WhatsApp', 'আমার craft passport': 'My craft passport', 'ছোট্ট quiz': 'Small quiz', 'বাংলাদেশের 67 GI পণ্য': '67 GI products of Bangladesh', 'জায়গার নামে স্বীকৃত পণ্য।': 'Products recognised by their place name.', 'কথা বলুন': 'Talk to us', 'যাঁরা শুরু করেছিলেন': 'The creators','ঐতিহ্য':'Heritage','উদ্যোক্তা':'Entrepreneurs','জেলা বা পণ্য খুঁজুন':'Search district or product','টাঙ্গাইল শাড়ি':'Tangail saree','জামদানি':'Jamdani','নকশি কাঁথা':'Nakshi kantha','শীতল পাটি':'Shital pati','রাজশাহী সিল্ক':'Rajshahi silk','জেলা':'Districts','GI পণ্য':'GI Products','জেলাভিত্তিক পণ্যের তথ্য':'district product records','মানচিত্র':'Craft Map','কারিগরের গল্প, হাতে তৈরি পণ্য।':'The artisan story, handmade products.','গিফট বক্স':'Gift box','কাস্টম অর্ডার':'Custom order','সাধারণ প্রশ্ন':'FAQ','ছবির কৃতিত্ব':'Image credits','আমাদের কথা':'About us','বিলুপ্ত শিল্প':'Lost Arts','শিল্পের গ্রাম':'Craft Villages','Explore':'Explore','Heritage':'Heritage','কোন জেলা কিসের জন্য বিখ্যাত':'What each district is famous for','বাংলাদেশের 67 GI পণ্য':'67 GI products of Bangladesh','জায়গার নামে স্বীকৃত পণ্য।':'Products recognised by their place name.','সব জেলা':'All districts','হস্তশিল্পের মানচিত্র':'Craft map','জেলায় যান। বিখ্যাত পণ্যটা চিনুন।':'Go to a district. Know its famous product.','প্রতিটা জেলার নিজের পরিচিতি আছে।':'Every district has its own identity.','64 জেলা':'64 districts','গল্প':'Stories','ইতিহাস':'History','বিস্তারিত':'Details','সূত্র':'Sources','কোথায় পাবেন':'Where to get it','বিখ্যাত দোকান ও storefront':'Famous shops and storefronts','গভীর ইতিহাস':'Deep history','সব':'All'};let lang=localStorage.getItem('shilpo-lang')||'en';const orig=new Map();document.querySelectorAll('body *:not(script):not(style)').forEach(el=>{if(el.children.length===0&&el.textContent.trim())orig.set(el,el.textContent)});const h1=document.querySelector('h1');const h1orig=h1?h1.innerHTML:'';const apply=()=>{document.documentElement.lang=lang;if(h1&&h1orig.includes('কারিগরের'))h1.innerHTML=lang==='en'?'The artisan story,<br>handmade products.':h1orig;document.getElementById('lang').textContent=lang==='en'?'বাংলা':'EN';orig.forEach((t,el)=>{el.textContent=lang==='en'?(DICT[t.trim()]||t):t});document.querySelectorAll('input[placeholder]').forEach(i=>{if(!i.dataset.ph)i.dataset.ph=i.placeholder;i.placeholder=lang==='en'?'Tangail, Jamdani, doi':i.dataset.ph})};apply();document.getElementById('lang').onclick=()=>{lang=lang==='en'?'bn':'en';localStorage.setItem('shilpo-lang',lang);apply()};"
 FILTERJS="document.querySelectorAll('.grid:not([data-filtered])').forEach(g=>{const cards=[...g.querySelectorAll('.card')];if(cards.length<8)return;const cats=['সব','বস্ত্র','কারুশিল্প','খাবার','কৃষি','শাড়ি','আম','মিষ্টি'];const bar=document.createElement('div');bar.className='filters';cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(i===0)b.classList.add('on');b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cards.forEach(card=>card.style.display=(i===0||(card.dataset.cat||card.textContent).includes(c))?'':'none')};bar.appendChild(b)});g.before(bar)});"
 def page(path,title,body,hero=None,herotitle=None,herosub='',hero_set=None,search=False):
- nav=''.join(f'<a href="{u}">{t}</a>' for t,u in [('হোম','/'),('মানচিত্র','/map/'),('জেলা','/districts/'),('GI পণ্য','/gi/'),('পণ্য','/products/'),('কারিগর','/artisans/'),('শিল্পের গ্রাম','/craft-villages/'),('সাপ্লায়ার','/suppliers/'),('গল্প','/stories/'),('ঐতিহ্য','/heritage/'),('উদ্যোক্তা','/entrepreneurs/'),('যোগাযোগ','/contact/')])
+ nav=''.join(f'<a href="{u}">{t}</a>' for t,u in [('হোম','/'),('মানচিত্র','/map/'),('জেলা','/districts/'),('GI পণ্য','/gi/'),('পণ্য','/products/'),('ঐতিহ্য','/heritage/'),('উদ্যোক্তা','/entrepreneurs/'),('যোগাযোগ','/contact/')])
  if hero_set:
   d,t,m=hero_set
   slides=['hero-desktop-river-delta-craft-textiles','artisan-man-weaver','artisan-woman-kantha-hijab','artisan-woman-shital-hijab','jamdani-saree','clay-pottery','artisan-man-brass-worker','rajshahi-silk-saree','jute-bag','cane-basket','wooden-craft','tangail-saree']
@@ -409,9 +425,9 @@ def gi_shops_html(g):
  if e.get('deep_history'):
   paras=''.join(f'<p>{esc(p)}</p>' for p in e['deep_history'].split(chr(10)+chr(10)) if p.strip())
   deep=f'<details class="deep"><summary>গভীর ইতিহাস / Deep history</summary>{paras}</details>'
- return (f'<div class="wrap"><h2>কোথায় পাবেন</h2><p>{esc(e.get("where_available",""))}</p>'
-  f'<h3>বিখ্যাত দোকান ও storefront</h3><div class="shop-grid">{cards}</div>{deep}'
-  f'<h3>সূত্র ও backlink</h3><ul>{srcs}</ul></div>')
+ return (f'<div class="wrap"><details class="deep"><summary>কোথায় পাবেন, বিখ্যাত দোকান ও সূত্র</summary><p>{esc(e.get("where_available",""))}</p>'
+  f'<div class="shop-grid">{cards}</div>{deep}'
+  f'<h3>সূত্র ও backlink</h3><ul>{srcs}</ul></details></div>')
 def gi_detail_html(g):
  h=GI_HISTORY.get(g['no']); place=place_bn(g['place'])
  if not h: return f'<div class="wrap"><h2>বিস্তারিত</h2><p>{esc(place)}-এর GI পণ্য।</p></div>'+gi_shops_html(g)
@@ -420,12 +436,12 @@ def gi_detail_html(g):
   return f'<li><a href="{esc(u)}" rel="noopener">{esc(t)}</a></li>'
  src=''.join(_src(x) for x in h['sources'])
  return (f'<div class="wrap"><h2>গল্প</h2><p>{esc(h["story_bn"])}</p>'
- f'<h2>ইতিহাস</h2><p>{esc(h["history_bn"])}</p>'
- f'<h2>বিস্তারিত</h2><p><b>উপকরণ:</b> {esc(h["material_bn"])}</p>'
+ f'<details class="deep"><summary>ইতিহাস</summary><p>{esc(h["history_bn"])}</p></details>'
+ f'<details class="deep"><summary>বিস্তারিত, উপকরণ ও তৈরির পদ্ধতি</summary><p><b>উপকরণ:</b> {esc(h["material_bn"])}</p>'
  f'<p><b>তৈরির পদ্ধতি:</b> {esc(h["process_bn"])}</p>'
  f'<p><b>কারিগর ও উৎপাদক সম্প্রদায়:</b> {esc(h["community_bn"])}</p>'
  f'<p><b>কোথায় পাবেন:</b> {esc(place)} ও Shilpo BD-তে খোঁজ নিন WhatsApp-এ।</p>'
- f'<h3>সূত্র</h3><ul>{src}</ul></div>'+gi_shops_html(g))
+ f'<h3>সূত্র</h3><ul>{src}</ul></details></div>'+gi_shops_html(g))
 
 GI_REAL={}
 _rp=os.path.join(ROOT,'gi-real-images.json')
@@ -478,16 +494,13 @@ def card(url,img,title,sub,badge='',tall=False,cat=''):
  tiny=img.replace('/assets/','/assets/tiny/')
  return f'<a class="card{" tall" if tall else ""}" data-cat="{esc(cat)}" href="{url}"><img src="{tiny}" data-src="{img}" alt="{esc(title)}" loading="lazy" decoding="async" width="800" height="600"><div><h3>{esc(title)}</h3>{f"<span class=badge>{esc(badge)}</span>" if badge else ""}<p>{esc(sub)}</p></div></a>'
 # home
-feat=[g for g in gi if g['no'] in (1,31,30,12,8,37)]
+feat=[g for g in gi if g['no'] in (1,31,30,12)]
 body=f'''<section class="stats"><div><b>64</b><span>জেলা</span></div><div><b>67</b><span>GI পণ্য</span></div><div><b>170</b><span>জেলাভিত্তিক পণ্যের তথ্য</span></div><div><b>1</b><span>মানচিত্র</span></div></section>
-<div class="wrap"><h2>জেলা ধরে ঘুরুন</h2><p>কোন জেলা কিসের জন্য বিখ্যাত, মানচিত্রে দেখুন।</p><div class="grid">{''.join(card('/districts/'+slug(d)+'/',district_img(d,img_for(v[0]['product'])),bn(d),prodbn(v[0])+' · '+d) for d,v in list(districts.items())[:6])}</div><p><a class="btn" href="/map/">মানচিত্র খুলুন</a></p></div>
+<div class="wrap"><h2>জেলা ধরে ঘুরুন</h2><p>কোন জেলা কিসের জন্য বিখ্যাত, মানচিত্রে দেখুন।</p><div class="grid">{''.join(card('/districts/'+slug(d)+'/',district_img(d,img_for(v[0]['product'])),bn(d),prodbn(v[0])+' · '+d) for d,v in list(districts.items())[:4])}</div><p><a class="btn" href="/map/">মানচিত্র খুলুন</a></p></div>
 <div class="wrap"><h2>GI পণ্য</h2><p>বাংলাদেশের স্বীকৃত GI পণ্য, জায়গার নামসহ।</p><div class="grid">{''.join(card('/gi/'+slug(g['name'])+'/',gi_img(g),gibn(g),place_bn(g['place'])+' · '+g['name'],'GI '+str(g['no'])) for g in feat)}</div><p><a class="btn" href="/gi/">সব GI পণ্য</a></p></div>
 <div class="wrap split"><img src="{IMG['artisan-man-weaver']}" alt="তাঁতি তাঁতে কাজ করছেন"><div><h2>কারিগরের হাত, জেলার নাম</h2><p>প্রতিটা পণ্যের পেছনে একজন মানুষ আছেন। তাঁর গ্রাম আছে, তাঁর কাজের ধরন আছে। Shilpo BD সেই পরিচয়টাই সামনে আনে।</p><a class="btn" href="/artisans/">কারিগরদের কথা</a></div></div>
-<div class="wrap split"><div><h2>জেলার গিফট বক্স</h2><p>এক জেলার পরিচিত জিনিস এক বাক্সে। কার জন্য, কোন উপলক্ষে, WhatsApp-এ জানান।</p><a class="btn" href="/gift-box/">গিফট বক্স দেখুন</a></div><img src="{IMG['gift-box-district-products']}" alt="জেলার পণ্যের গিফট বক্স"></div>
-<div class="wrap"><h2>হাতে তৈরি জিনিস</h2><p>বেত, মাটি, চামড়া, কাঠ আর পাটের কাজ। কাস্টম অর্ডারে নিজের মতো করে বানানো যায়।</p><div class="grid">{card('/custom-order/',IMG['cane-basket'],'বেতের ঝুড়ি','বেতের কাজ')}{card('/products/bijoypur-pottery/',IMG['clay-pottery'],'মাটির পাত্র','কুমোরের কাজ')}{card('/custom-order/',IMG['leather-bag'],'চামড়ার ব্যাগ','হাতে সেলাই')}{card('/custom-order/',IMG['wooden-craft'],'কাঠের কাজ','খোদাই করা জিনিস')}{card('/products/jute-goods/',IMG['jute-bag'],'পাটের ব্যাগ','সোনালি আঁশের কাজ')}</div></div>'''
-body+=f'<div class="wrap"><h2>বাংলাদেশের শিল্পের গ্রাম</h2><p>কোন গ্রাম কোন কাজের জন্য বিখ্যাত, {len(VILLAGES)}টি যাচাই করা গ্রাম ও cluster এক জায়গায়।</p><p><a class="btn" href="/craft-villages/">শিল্পের গ্রাম ঘুরুন</a></p></div>'
+<div class="wrap"><h2>সব hub এক জায়গায়</h2><div class="hubgrid"><a class="hub" href="/craft-villages/"><b>শিল্পের গ্রাম</b><span>95 গ্রাম ও cluster</span></a><a class="hub" href="/heritage/"><b>ঐতিহ্য</b><span>চলমান ঐতিহাসিক পণ্য</span></a><a class="hub" href="/lost-arts/"><b>বিলুপ্ত শিল্প</b><span>হারানো ও বিপন্ন শিল্প</span></a><a class="hub" href="/entrepreneurs/"><b>উদ্যোক্তা</b><span>Entrepreneur Journey</span></a><a class="hub" href="/stories/"><b>গল্প</b><span>মানুষ আর জায়গা</span></a><a class="hub" href="/passport/"><b>Craft Passport</b><span>64 জেলা tick ও quiz</span></a><a class="hub" href="/gift-box/"><b>গিফট বক্স</b><span>জেলার জিনিস এক বাক্সে</span></a><a class="hub" href="/custom-order/"><b>কাস্টম অর্ডার</b><span>নিজের মতো বানানো</span></a></div></div>'''
 passport=''.join(f'<label><input type="checkbox" class="pp" value="{slug(d)}">{esc(bn(d))} · <a href="/districts/{slug(d)}/">{esc(d)}</a></label>' for d in districts)
-body+='<div class="wrap"><div class="passport"><h2>My craft passport</h2><p>64 জেলার বিখ্যাত পণ্য চিনুন, tick দিন, quiz খেলুন।</p><p><a class="btn" href="/passport/">Craft passport খুলুন</a> <a class="btn" href="/sitemap/">সব page দেখুন</a></p></div></div>'
 PASSPORT_BODY=open(os.path.join(ROOT,'home_extra.tmpl')).read().replace('{passport}',passport)
 # hero with search injected via body top? use hero param + search in first wrap
 page('index.html','Shilpo BD',body,hero_set=(IMG['hero-desktop-river-delta-craft-textiles'],IMG['hero-tablet-river-delta-loom'],IMG['hero-mobile-safe']),herotitle='কারিগরের গল্প,<br>হাতে তৈরি পণ্য।',herosub='বাংলাদেশের 64 জেলা। প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায়।',search=True)
