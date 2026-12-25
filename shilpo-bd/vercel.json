@@ -1,1 +1,1 @@
-{"cleanUrls": true, "trailingSlash": true, "buildCommand": "python3 decode_assets.py", "outputDirectory": ".", "framework": null}
+{"cleanUrls":true,"trailingSlash":true}
