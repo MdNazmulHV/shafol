@@ -1,4 +1,4 @@
-import {mkdir,copyFile,writeFile} from 'node:fs/promises'
+import {mkdir,copyFile,writeFile,cp} from 'node:fs/promises'
 import {origin,layout} from './components.mjs'
 import {pages} from './pages.mjs'
 import {demos} from './portfolio.mjs'
@@ -11,8 +11,11 @@ for (const [slug,page] of Object.entries(pages)) {
 for (const file of ['logo-mark.png','els-homepage.webp',...demos.map(d=>'demo-'+d[3]+'.jpg')]) {
   await copyFile('public/'+file,'dist/'+file)
 }
-for (const file of ['site.css','site.js','shore.svg']) {
+for (const file of ['site.css','site.js','scene.js','cove.js']) {
   await copyFile('flagship/'+file,'dist/'+file)
+}
+for (const name of ['media','fonts']) {
+  await cp('flagship/'+name,'dist/'+name,{recursive:true})
 }
 
 const paths = Object.keys(pages).filter(slug=>slug!=='404').map(slug=>slug==='index'?'/':'/'+slug)

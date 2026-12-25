@@ -24,7 +24,9 @@ test('all pages have real HTML, unique titles and headings, reachable assets and
     assert.equal((body.match(/<h1>/g)||[]).length,1,path)
     assert.doesNotMatch(body,/undefined|NaN|1,316|৳|\u2014|\bMNC\b/)
     titles.add(body.match(/<title>(.+?)<\/title>/)[1])
-    for(const [,link] of body.matchAll(/(?:href|src)="(.*?)"/g)){
+    assert.doesNotMatch(body,/<(?:i|em)\b|\beyebrow\b/i)
+    assert.match(body,/href="https:\/\/wa\.me\/8801521749687\?text=/,path)
+    for(const [,link] of body.matchAll(/(?:href|src|srcset)="(.*?)"/g)){
       const url=new URL(link,root+path)
       if (url.origin===root) hrefs.add(url.pathname+url.hash)
       else assert.equal(url.protocol,'https:')
@@ -37,7 +39,11 @@ test('all pages have real HTML, unique titles and headings, reachable assets and
     if (hash) assert.ok(pages.get(path).includes('id="'+hash+'"'),href)
     if (!pages.has(path)) assert.equal((await fetch(root+path,{method:'HEAD'})).status,200,href)
   }
-  assert.equal((await fetch(root+'/shore.svg')).status,200)
+  for(const asset of ['media/sea.webp','media/tide.webp','media/bay.webp','media/horizon.webp','scene.js','cove.js']){
+    const response=await fetch(root+'/'+asset)
+    assert.equal(response.status,200,asset)
+    assert.match(response.headers.get('content-type'),asset.endsWith('.js')?/javascript/:/image\/webp/)
+  }
   assert.equal((await fetch(root+'/robots.txt')).status,200)
   const map=await (await fetch(root+'/sitemap.xml')).text()
   assert.deepEqual([...map.matchAll(/<loc>https:\/\/shafol\.dpdns\.org(.*?)<\/loc>/g)].map(m=>m[1]).sort(),routes)

@@ -1,4 +1,4 @@
-import {link,button,tagline,intro,rows,questions,closing,preview,communityFeature} from './components.mjs'
+import {link,button,tagline,intro,rows,questions,closing,preview,communityFeature,scene} from './components.mjs'
 import {collections} from './portfolio.mjs'
 import {contact,planner} from './contact.mjs'
 
@@ -25,12 +25,12 @@ const faq = [
 
 const home = `<section class="hero">
   <div class="wrap hero-copy">
-    <h1>A digital home <span>for your business.</span></h1>
+    <h1>Your Digital <span>Business Solution.</span></h1>
     ${tagline}
-    <p class="lead">We build websites that bring your work, business profiles and enquiries together in one place.</p>
+    <p class="lead">We build websites and connect your business profiles so customers can find you and get in touch.</p>
     ${button()}
   </div>
-  <div class="scene" aria-hidden="true"></div>
+  ${scene}
 </section>
 <section class="wrap section">
   <div class="section-head"><h2>What your website can do</h2>${link('/services','All services')}</div>
@@ -77,7 +77,7 @@ const demos = intro('Website demos','Choose a concept to open its live demo. The
   closing('Which idea fits your business?','new')
 
 export const pages = {
-  index:page('Websites for businesses','Shafol builds websites that bring your services, products, business profiles and customer enquiries together.',home),
+  index:page('Your Digital Business Solution','Shafol builds websites and connects search, social profiles and WhatsApp for businesses in Bangladesh and beyond.',home),
   work:page('Our work','See Shafol’s community work, free projects and website demos.',work),
   demos:page('Website demos','Explore fictional websites for local businesses, creative tools, technology, commerce and travel.',demos),
   services:standard('Services','Websites and digital services','Start with what your customers need to do. We’ll shape the pages, content and tools around that task.',services,closing('Tell us about your business.')),
