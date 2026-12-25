@@ -233,6 +233,17 @@ footer{padding-top:0;background:#fff}
 .launch input{margin:0;flex:none;width:20px;height:20px;align-self:start;margin-top:.27em;cursor:pointer}
 .launch input:checked+span{color:var(--blue);text-decoration:line-through}
 .startup+.closing p{max-width:48ch;text-wrap:balance}
+.consulting .questions{margin:0}
+.consulting summary{font-size:clamp(18px,1.5vw,23px);padding-block:17px}
+.consulting details:not([open]) summary span:after{content:'Show'}
+.consulting details p{padding-block:10px 24px}
+.action-plan{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;margin:0;padding:clamp(18px,2.5vw,36px);background:var(--ice);font-size:clamp(17px,1.3vw,20px)}
+.action-plan dt{font-weight:750;color:var(--blue)}
+.action-plan dd{margin:0;color:var(--text);text-wrap:pretty}
+@media(max-width:480px){
+  .action-plan{grid-template-columns:1fr;gap:2px}
+  .action-plan dd+dt{margin-top:14px}
+}
 @media(max-width:900px) and (min-width:741px),(max-width:450px){
   .offer{grid-template-columns:minmax(0,1fr);gap:14px}
 }

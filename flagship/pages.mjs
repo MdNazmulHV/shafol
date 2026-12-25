@@ -49,15 +49,37 @@ const start=opener('Start a business','Bring the idea you have, even if you have
     ['Review the first enquiries','Compare the questions people asked with the information you shared. If customers keep asking about sleeve length, show the measurement beside each size. Check whether the next buyers still need to ask.','/business-consulting','Investigate a recurring problem']
   ])+'</div>'+closing('Discuss my starting point','start',`<p>Tell us your idea, who might buy it and what you’re most unsure about.</p>${button('start')}`)
 
-const consulting=intro('Where is your business getting stuck?','Maybe customers can’t find your offer, messages go unanswered or deliveries are hard to track. Tell us what you expected, what happened and what you’ve tried.',
-  `<div class="jump">${button('consulting','Discuss a business problem')}</div>`)+
-  '<div class="wrap">'+rows([
-    ['Follow one customer','Think back to a recent enquiry. How did the customer find you? What did they compare, ask and order? Follow the replies through to delivery. Where did progress stop, and whose turn was it to act?'],
-    ['Find the cause','For example, a clothing seller keeps getting size questions. Can buyers find the size guide? Can staff check stock? Does someone know it’s their turn to reply? Each answer points to a different fix.'],
-    ['Choose the first fix','Suppose buyers say they missed the size guide. Ask the person who updates the catalogue to put measurements next to the size selector. Agree when to review the next batch of enquiries.'],
-    ['Put the change into practice','We can coach you through a reply, help your team share an order list or set up a tool if that’s what the work needs.','/services#digital','Explore digital setup'],
-    ['Review what changed','Compare similar groups of enquiries before and after the change. How many buyers still asked for measurements? How many questions went unanswered? Use your own records to decide what to keep.']
-  ])+'</div>'+closing('What have you tried so far?','consulting')
+const customerChecks=questions([
+  ['Can people find my offer?', 'Ask a customer where they looked first. Try the same search on a phone. Can you find the product and a way to ask about it?'],
+  ['Why do buyers ask but never order?', 'Read the last exchange. What was the buyer comparing? Check whether your reply covered availability, the full cost and how to order.'],
+  ['Why are replies late?', 'Check when the message arrived and who saw it. If a colleague had to check stock, who was meant to get back to the buyer?'],
+  ['Where is the delivery?', 'Follow one confirmed order from packing to the courier. Who recorded the handover? Could the person answering the buyer find the latest update?']
+])
+
+const sizeGuidePlan=`<dl class="action-plan">
+  <dt>Problem</dt><dd>Buyers keep asking how long the sleeves are.</dd>
+  <dt>Evidence</dt><dd>Buyers say they missed the size guide below the photos.</dd>
+  <dt>Change</dt><dd>Show sleeve length beside each size.</dd>
+  <dt>Who</dt><dd>The person who updates the catalogue.</dd>
+  <dt>Review</dt><dd>At the next order review, count how many buyers still ask about sleeve length.</dd>
+</dl>`
+
+const consultingMeeting=button('consulting','Request a meeting')
+const consulting=opener('Where is your business getting stuck?','Are replies late, orders falling through or deliveries hard to track? We’ll follow one enquiry with you and choose a change to test.',
+  model('consulting',true),consultingMeeting)+
+  '<div class="wrap startup consulting">'+rows([
+    ['Follow one customer',{
+      intro:'Think about the last person who tried to buy from you. Where did they stop, and whose turn was it to act? Choose the question closest to your experience.',
+      exercise:customerChecks
+    }],
+    ['Find the cause','Imagine you sell hoodies. Several buyers ask about sizes, then go quiet. Can they find the measurements? Can your team check stock? Who replies once they know what’s available?'],
+    ['Choose the first fix',{
+      intro:'Suppose the hoodies are in stock and your team replies promptly. Here’s a sample plan for the clothing shop.',
+      exercise:sizeGuidePlan
+    }],
+    ['Put the change into practice','We can practise answering a size question with you. Your team can add a measurement check before listing each hoodie. If the catalogue makes sizes hard to find, we can help you update the layout.','/services#digital','Explore digital setup'],
+    ['Review what changed','Use your own records. Compare the same number of hoodie enquiries before and after the update. How many buyers asked about sleeve length in each group? If the question keeps coming up, ask a buyer to show you where they looked.']
+  ])+'</div>'+closing('Discuss a business problem','consulting',`<p>Tell us what you expected, what happened and what you’ve tried. Leave out customer details and private business records.</p>${consultingMeeting}`)
 
 function work(copy){
   return intro('Our work','Visit a university society’s website, try our free projects or explore a design for a fictional business.',

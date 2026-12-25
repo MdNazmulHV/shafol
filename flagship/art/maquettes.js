@@ -371,7 +371,41 @@ function start(root){
   }
   return {target:2.32,span:9.13,azimuth:.365,tilt:.32}
 }
-const makers={address,catalogue,connect,plan,bridge,start}
+function consulting(root){
+  plinth(root)
+  // A shipping label under a brass inspection lens.
+  function parcel(x,y,z,w,h,d,color,tape){
+    const p=group(root,x,y,z)
+    box(p,color,0,h/2,0,w,h,d,.065)
+    box(p,tape,-w*.26,h/2,0,w*.16,h+.018,d+.018,.047)
+    box(p,navy,0,h+.006,0,w-.14,.012,.018)
+    return p
+  }
+  const carton=parcel(-1.15,.42,-.47,3.55,3.21,2.67,teal,deep)
+  const label=group(carton,.465,1.57,1.22)
+  box(label,ivory,0,0,.13,1.98,1.62,.06,.03)
+  for(const [y,w] of [[.51,1.18],[.29,1.53],[.07,.88]])
+    box(label,navy,w/2-.77,y,.17,w,.077,.02,.009)
+  for(let i=0;i<19;i++)box(label,navy,-.745+i*.082,-.32,.17,i%3?.031:.066,.44,.02)
+  parcel(1.83,.42,-.74,2.16,1.38,2.22,0xd49052,ivory)
+  parcel(1.85,1.8,-.82,1.95,1.02,1.97,0xffbd6a,deep).rotation.y=-.14
+  const lens=group(root,-.69,1.93,1.51,.11)
+  lens.rotation.x=-.22
+  ring(lens,brass,0,0,0,1.42,.13)
+  ring(lens,navy,0,0,.03,1.304,.054)
+  const glass=new T.MeshPhysicalMaterial({color:0x8befff,transparent:true,opacity:.19,roughness:.1})
+  globe(lens,glass,0,0,0,1.31,1.31,.11).castShadow=false
+  for(const [angle,arc] of [[1.9,.71],[2.74,.14]])
+    mesh(lens,new T.TorusGeometry(1.09,.035,12,40,arc),snow,0,0,.077).rotation.z=angle
+  const grip=group(lens)
+  grip.rotation.z=1.204
+  drum(grip,brass,0,-1.76,0,.174,.57)
+  drum(grip,navy,0,-2.76,0,.265,1.65)
+  for(const y of [-1.99,-2.16,-3.55])drum(grip,brass,0,y,0,.277,.091)
+  return {target:1.86,span:9.2,azimuth:.37,tilt:.38}
+}
+
+const makers={address,catalogue,connect,plan,bridge,start,consulting}
 
 export async function render(name,width,count){
   const root=group(scene)

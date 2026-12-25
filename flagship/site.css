@@ -93,7 +93,7 @@ p{color:var(--text);font-size:clamp(1rem,1.2vw,1.155rem);text-wrap:pretty}
 .link:hover,footer nav a:hover,.header nav a:hover{text-decoration:underline;text-decoration-color:currentColor}
 .skip{position:absolute;left:14px;top:-110px;z-index:10;background:white;padding:16px}
 .skip:focus{top:12px}
-.brand{font-size:32px;font-weight:800;letter-spacing:-.067em;line-height:1;gap:8px;color:var(--ink)}
+.brand{min-height:44px;font-size:32px;font-weight:800;letter-spacing:-.067em;line-height:1;gap:8px;color:var(--ink)}
 .brand img{width:43px}
 .header{display:flex;justify-content:space-between;align-items:center;height:var(--bar);position:relative;z-index:3}
 .header .desktop{display:flex;align-items:center;gap:clamp(24px,2.7vw,45px)}

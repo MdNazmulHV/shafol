@@ -57,10 +57,13 @@ if (form) {
   const submit = form.querySelector('button')
   const messageLabel = form.querySelector('label[for="message"]')
   const defaultLabel = messageLabel.textContent
+  const prompts = {
+    start: 'What’s your idea, who might buy it and what are you unsure about?',
+    consulting: 'What did you expect, what happened and what have you tried? Leave out customer details and private business records.'
+  }
   const setLabel = () => {
     submit.textContent = form.elements.intent.value === 'question' ? 'Send question' : 'Send request'
-    messageLabel.textContent = form.elements.need.selectedOptions[0]?.dataset.topic === 'start'
-      ? 'What’s your idea, who might buy it and what are you unsure about?' : defaultLabel
+    messageLabel.textContent = prompts[form.elements.need.selectedOptions[0]?.dataset.topic] || defaultLabel
   }
   if (query.get('intent') === 'question') form.elements.intent.value = 'question'
   setLabel()
