@@ -34,10 +34,10 @@ export default function Work() {
             <ElsShowcase />
           </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {DEMOS.map((d, i) => (
-              <Reveal key={d.name} delay={100 + (i % 3) * 100}>
-                <article className="card-hover h-full overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
+              <Reveal key={d.name} delay={100 + (i % 3) * 100} className="min-w-0">
+                <article className="card-hover h-full min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-navy-900">
                   <BrowserMockup
                     url={d.url}
                     href={d.url}

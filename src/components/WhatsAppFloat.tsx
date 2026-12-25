@@ -48,6 +48,8 @@ export default function WhatsAppFloat() {
 
   useEffect(() => {
     if (!visible || greeted) return;
+    // Mobile: never auto-open, the card would cover most of the screen.
+    if (window.matchMedia('(max-width: 767px)').matches) return;
     const t = setTimeout(() => {
       setOpen(true);
       setGreeted(true);

@@ -93,9 +93,9 @@ export default function Header() {
           : 'bg-white dark:bg-navy-950'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[72px] lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-5 md:h-[72px] lg:px-10">
         <Link to="/" aria-label={t('সফল হোম', 'Shafol home')}>
-          <Logo size={40} />
+          <Logo size={40} compact />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={t('প্রধান মেনু', 'Main menu')}>
