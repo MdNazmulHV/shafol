@@ -111,3 +111,42 @@ EN+BN. Footer all 6 pages: TeaVerse is a Shafol Ventures business, by Shafol,
 Your Digital Business Solution, linked https://shafol.dpdns.org EN/BN.
 Deploy attempt blocked: Vercel 402 api-deployments-free-per-day, retry 24h.
 Local ready, live still previous deployment.
+
+Teas enriched 25 Dec 2026: 74 authentic teas (18 Bangladesh, 56 world), click card opens modal with documented history, recipe steps with quantities EN/BN, 1-2 real shop/Map links each, source per tea. Videos: 61 verified YouTube how-to embeds (lazy facade), remaining 13 YouTube search link. Data js/teas-data-1..6.js, source data ~/workspace/t-verse/teas-data/teas-all.json. Images assets/teas/ generated tea-only no humans, real tandoori/malai/kashmiri kept. Deployed Vercel production dpl_9d7oE6P5nEkivY4uF6R7wBd8hdJS, live 200 all pages + teas data + new images. Screenshots screenshots/teas-enriched/.
+
+Final polish 25 Dec 2026: founders labels only Founder EN / ফাউন্ডার BN home+story, order Emon Al-Amin Sharif Fazle, FB links kept. Footer decorated finish all 6 pages incl teas: full-width night visual, gradient, ornament divider, pill Shafol Ventures backlink. Deployed dpl_Avkbhqd22aFBEooZxnBeoqdf93wY production, live 200 all pages, screenshots/final-polish/.
+
+## Mobile optimization audit + fix, 25 Dec 2026
+
+Audit: Playwright Chromium, all 6 pages, 390x844 and 360 width, EN and BN,
+top + full-page screenshots, overflow/tap-target measurement, nav-open,
+pour 0/50/100, teas modal, gallery lightbox, menu tab states.
+Before: screenshots/mobile-audit-before/ (report.json)
+After: screenshots/mobile-audit-after/ (report.json, interact/, desktop-*.png)
+
+Faults found and fixed:
+- Home dish images overflowed viewport (3 elements, both widths/languages). Now overflow 0 everywhere.
+- Teas 1-column cards: 45,952px tall at 390 EN. Now compact 2-column, 17,123px.
+- Gallery 1-column masonry under 540px: 36,519px. Now 2-column mobile, 10,982px. Desktop masonry 3-column.
+- Home 13,721px: hero, stats date wrap, 1-column features/signatures/founders, pour 340vh blank track.
+  Now 9,611px: compact hero, 2-column features/tiles/founders, caption below tile image, pour 230vh.
+- Menu tile captions covered near-black cropped images. Caption now below a 4:3 image. Menu item grid fixed.
+- Small tap targets: home 20, story 15, others 11. Now 5-7 (inline text links only); nav, filters, tabs,
+  dish dots, founder and footer links at 44px class.
+- Teas modal sat under nav; z-index raised, margin fixed. Gallery lightbox caption was dark on dark
+  (var(--cream) in light theme); now cream text, readable. Prev/next moved inside.
+- Reveal could leave content invisible on fast scroll (Ramadan 2023 timeline entry). Earlier trigger + fallback.
+- "পুরা See the menu" mixed-language button fixed to "See the full menu" so BN toggle translates it.
+- Heading sizes, section padding, footer 2-column, timeline columns, bento labels tightened for 360/390.
+
+Heights 390 EN before -> after: index 13721->9611, menu 6625->5518, teas 45952->17123,
+story 6298->5482, gallery 36519->10982, visit 3894->3302. Overflow 0 all pages/widths/languages.
+Desktop 1440 spot check: no horizontal overflow on any page.
+
+Deploy: changed files uploaded by SHA, unchanged referenced from previous deployment.
+First create_deployment (dpl_8WEgkdKHNgix2nKncuMQREWM3zQ3) missed projectSettings rootDirectory "src"
+and served 404; immediately redeployed same files with rootDirectory src:
+dpl_26gyHQjRuJiKBov4XfwTJgn9cjra READY, alias teaverse-website.vercel.app.
+Live verified 200: home, menu, teas, story, gallery, visit, css, js, teas-data-1, gallery image.
+Live CSS contains mobile audit block; home contains See the full menu, Shafol Ventures, Founder labels;
+menu contains no Dudh. No payment.

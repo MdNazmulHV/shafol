@@ -1,268 +1,501 @@
-assets/apple-touch-icon.png
-assets/chaap.webp
-assets/chocolate.webp
-assets/dudh-cha-4x5.webp
-assets/favicon-32.png
-assets/favicon.ico
-assets/gallery/g000.webp
-assets/gallery/g001.webp
-assets/gallery/g002.webp
-assets/gallery/g003.webp
-assets/gallery/g004.webp
-assets/gallery/g005.webp
-assets/gallery/g006.webp
-assets/gallery/g007.webp
-assets/gallery/g008.webp
-assets/gallery/g009.webp
-assets/gallery/g010.webp
-assets/gallery/g011.webp
-assets/gallery/g012.webp
-assets/gallery/g013.webp
-assets/gallery/g014.webp
-assets/gallery/g015.webp
-assets/gallery/g016.webp
-assets/gallery/g017.webp
-assets/gallery/g018.webp
-assets/gallery/g020.webp
-assets/gallery/g021.webp
-assets/gallery/g022.webp
-assets/gallery/g023.webp
-assets/gallery/g024.webp
-assets/gallery/g025.webp
-assets/gallery/g026.webp
-assets/gallery/g027.webp
-assets/gallery/g028.webp
-assets/gallery/g029.webp
-assets/gallery/g030.webp
-assets/gallery/g031.webp
-assets/gallery/g032.webp
-assets/gallery/g033.webp
-assets/gallery/g034.webp
-assets/gallery/g035.webp
-assets/gallery/g036.webp
-assets/gallery/g037.webp
-assets/gallery/g038.webp
-assets/gallery/g041.webp
-assets/gallery/g042.webp
-assets/gallery/g043.webp
-assets/gallery/g044.webp
-assets/gallery/g045.webp
-assets/gallery/g046.webp
-assets/gallery/g047.webp
-assets/gallery/g049.webp
-assets/gallery/g052.webp
-assets/gallery/g055.webp
-assets/gallery/g063.webp
-assets/gallery/g064.webp
-assets/gallery/g066.webp
-assets/gallery/g072.webp
-assets/gallery/g073.webp
-assets/gallery/g074.webp
-assets/gallery/g077.webp
-assets/gallery/g080.webp
-assets/gallery/g087.webp
-assets/gallery/g092.webp
-assets/gallery/g093.webp
-assets/gallery/g096.webp
-assets/gallery/g101.webp
-assets/gallery/g102.webp
-assets/gallery/g103.webp
-assets/gallery/g105.webp
-assets/gallery/g106.webp
-assets/gallery/g107.webp
-assets/gallery/g108.webp
-assets/gallery/g109.webp
-assets/gallery/g111.webp
-assets/gallery/g112.webp
-assets/gallery/g113.webp
-assets/gallery/g114.webp
-assets/gallery/g115.webp
-assets/gallery/g117.webp
-assets/gallery/g118.webp
-assets/gallery/g125.webp
-assets/gallery/g131.webp
-assets/gallery/g132.webp
-assets/gallery/g133.webp
-assets/gallery/g134.webp
-assets/gallery/g136.webp
-assets/gallery/g138.webp
-assets/hero-chaap-desktop.webp
-assets/hero-chaap-mobile.webp
-assets/hero-chaap-tablet.webp
-assets/hero-desktop-16x9.webp
-assets/hero-malai-desktop.webp
-assets/hero-malai-mobile.webp
-assets/hero-malai-tablet.webp
-assets/hero-mobile-4x5.webp
-assets/hero-pasta-desktop.webp
-assets/hero-pasta-mobile.webp
-assets/hero-pasta-tablet.webp
-assets/hero-premium/hero-chaap-desktop.webp
-assets/hero-premium/hero-chaap-mobile.webp
-assets/hero-premium/hero-chaap-tablet.webp
-assets/hero-premium/hero-malai-desktop.webp
-assets/hero-premium/hero-malai-mobile.webp
-assets/hero-premium/hero-malai-tablet.webp
-assets/hero-premium/hero-pasta-desktop.webp
-assets/hero-premium/hero-pasta-mobile.webp
-assets/hero-premium/hero-pasta-tablet.webp
-assets/hero-premium/hero-tandoori-desktop.webp
-assets/hero-premium/hero-tandoori-mobile.webp
-assets/hero-premium/hero-tandoori-tablet.webp
-assets/hero-tandoori-desktop.webp
-assets/hero-tandoori-mobile.webp
-assets/hero-tandoori-tablet.webp
-assets/ingredients-flatlay-4x5.webp
-assets/kaju-badam-cha-4x5.webp
-assets/kaju.webp
-assets/lemon.webp
-assets/luchi-only-4x5.webp
-assets/malai.webp
-assets/night-exterior-16x9.webp
-assets/overhead-spread-16x9.webp
-assets/owners/al-amin.jpg
-assets/owners/fazle-siam.jpg
-assets/owners/mahadi-hassan-eimon.jpg
-assets/owners/sharif.jpg
-assets/pasta.webp
-assets/pour-1.webp
-assets/pour-2.webp
-assets/pour-3.webp
-assets/pour-4.webp
-assets/pour-seq/pour-01.webp
-assets/pour-seq/pour-02.webp
-assets/pour-seq/pour-03.webp
-assets/pour-seq/pour-04.webp
-assets/pour-seq/pour-05.webp
-assets/pour-seq/pour-06.webp
-assets/pour-seq/pour-07.webp
-assets/pour-seq/pour-08.webp
-assets/real/alamin-sharif.webp
-assets/real/alamin-smoke-play.webp
-assets/real/boni-amin-at-stall.webp
-assets/real/chaap-luchi-carousel-1.webp
-assets/real/chaap-masala-fb.webp
-assets/real/chicken-pasta-ig.webp
-assets/real/chocolate-tea-tk30.webp
-assets/real/chocolate-tea.webp
-assets/real/cover-photo-unapproved.webp
-assets/real/customers-2feb.webp
-assets/real/food-corner-launch-fb.webp
-assets/real/honey-nuts-last-post-fb.webp
-assets/real/horlicks-tea.webp
-assets/real/inauguration-fb.webp
-assets/real/kashmiri-cha.webp
-assets/real/lemon-mint-fb.webp
-assets/real/location-change-fb.webp
-assets/real/location-video-fb.webp
-assets/real/menu-card.webp
-assets/real/model-top-ig.webp
-assets/real/nazmul-at-teaverse.webp
-assets/real/owners-portrait.webp
-assets/real/place-gallery-fb-158116573412948.webp
-assets/real/place-gallery-fb-159030746683186.webp
-assets/real/place-gallery-fb-159030750016519.webp
-assets/real/place-gallery-fb-223432553576338.webp
-assets/real/place-gallery-fb-244804151439178.webp
-assets/real/place-gallery-fb-246120337974226.webp
-assets/real/place-gallery-fb-260849593167967.webp
-assets/real/place-gallery-ig-1.webp
-assets/real/place-gallery-ig-2.webp
-assets/real/pour-slowmo-fb.webp
-assets/real/pour-slowmo-ig.webp
-assets/real/profile-facebook-200.webp
-assets/real/profile-instagram.webp
-assets/real/robotic-alamin.webp
-assets/real/stall-random-moment.webp
-assets/real/tandoori-cha.webp
-assets/real/tandoori-coffee.webp
-assets/real/tandoori-malai-tea.webp
-assets/real/tandoori-stadium-cups.webp
-assets/real/tandori-24likes.webp
-assets/real/winter-luchi-masala-fb.webp
-assets/special.webp
-assets/spices.webp
-assets/tandoori.webp
-assets/teas/ada-cha.webp
-assets/teas/adeni-chai.webp
-assets/teas/afghan-chai.webp
-assets/teas/afternoon-tea.webp
-assets/teas/assam.webp
-assets/teas/barley-tea.webp
-assets/teas/biluochun.webp
-assets/teas/bubble-tea.webp
-assets/teas/butter-tea.webp
-assets/teas/ceylon.webp
-assets/teas/chai-latte.webp
-assets/teas/chamomile.webp
-assets/teas/chrysanthemum-tea.webp
-assets/teas/ctc-black.webp
-assets/teas/cutting-chai.webp
-assets/teas/da-hong-pao.webp
-assets/teas/darjeeling.webp
-assets/teas/dudh-cha.webp
-assets/teas/earl-grey.webp
-assets/teas/english-breakfast.webp
-assets/teas/genmaicha.webp
-assets/teas/ginger-turmeric-tea.webp
-assets/teas/green-tea-leaves.webp
-assets/teas/green-tea.webp
-assets/teas/gyokuro.webp
-assets/teas/hibiscus-tea.webp
-assets/teas/hojicha.webp
-assets/teas/honeybush.webp
-assets/teas/hong-kong-milk-tea.webp
-assets/teas/horlicks-cha.webp
-assets/teas/iced-lemon-tea.webp
-assets/teas/indian-masala-chai.webp
-assets/teas/irani-chai.webp
-assets/teas/irish-breakfast.webp
-assets/teas/jasmine.webp
-assets/teas/kahwa.webp
-assets/teas/kaju-badam-cha.webp
-assets/teas/karak-chai.webp
-assets/teas/kashmiri-cha.webp
-assets/teas/kenyan-purple-tea.webp
-assets/teas/koshary-tea.webp
-assets/teas/lapsang-souchong.webp
-assets/teas/lavender-tea.webp
-assets/teas/lebu-cha.webp
-assets/teas/london-fog.webp
-assets/teas/longjing.webp
-assets/teas/malawi-tea.webp
-assets/teas/masala-cha.webp
-assets/teas/matcha.webp
-assets/teas/moroccan-mint.webp
-assets/teas/nepal-tea.webp
-assets/teas/noon-chai.webp
-assets/teas/oolong.webp
-assets/teas/orthodox-black.webp
-assets/teas/peppermint-tea.webp
-assets/teas/persian-chai.webp
-assets/teas/pu-erh.webp
-assets/teas/rong-cha.webp
-assets/teas/rooibos.webp
-assets/teas/russian-caravan.webp
-assets/teas/sencha.webp
-assets/teas/seven-layer.webp
-assets/teas/silver-needle.webp
-assets/teas/sulaimani-tea.webp
-assets/teas/sweet-tea.webp
-assets/teas/sylhet-garden.webp
-assets/teas/tandoori-cha.webp
-assets/teas/tandoori-chocolate-cha.webp
-assets/teas/tandoori-malai-tea.webp
-assets/teas/teh-tarik.webp
-assets/teas/tetulia-tea.webp
-assets/teas/thai-iced.webp
-assets/teas/tieguanyin.webp
-assets/teas/tulsi-cha.webp
-assets/teas/turkish-cay.webp
-assets/teas/white-peony.webp
-assets/teas/white-tea.webp
-assets/teas/yerba-mate.webp
-assets/teas/yuja-cha.webp
-assets/teaverse-icon-dark.svg
-assets/teaverse-logo-dark.svg
-assets/teaverse-logo-light.svg
-assets/teaverse-special-cha-4x5.webp
+TeaVerse website binary manifest
+Generated 2026-12-25 for GitHub snapshot push (UTF-8 text only via Muse GitHub connector).
+Binaries below are NOT in this GitHub snapshot. They live in the local build ~/workspace/teaverse-website-v2 and the existing deployment.
+
+Total local files: 504
+UTF-8 text files pushed from local build: 20
+Binary files not pushed: 484 (271214195 bytes)
+  Site asset binaries: 265 (15112063 bytes)
+  Screenshot/audit binaries: 219 (256102132 bytes)
+  .ico: 1
+  .jpg: 29
+  .png: 196
+  .webp: 258
+
+Site asset binaries (path, bytes):
+assets/apple-touch-icon.png	8484
+assets/chaap.webp	182672
+assets/chocolate.webp	46324
+assets/dudh-cha-4x5.webp	119706
+assets/favicon-32.png	1222
+assets/favicon.ico	3792
+assets/gallery/g000.webp	77544
+assets/gallery/g001.webp	91324
+assets/gallery/g002.webp	84220
+assets/gallery/g003.webp	63886
+assets/gallery/g004.webp	70374
+assets/gallery/g005.webp	35162
+assets/gallery/g006.webp	94888
+assets/gallery/g007.webp	230682
+assets/gallery/g008.webp	88008
+assets/gallery/g009.webp	53462
+assets/gallery/g010.webp	78364
+assets/gallery/g011.webp	137160
+assets/gallery/g012.webp	52924
+assets/gallery/g013.webp	106344
+assets/gallery/g014.webp	55646
+assets/gallery/g015.webp	56242
+assets/gallery/g016.webp	63772
+assets/gallery/g017.webp	164286
+assets/gallery/g018.webp	65028
+assets/gallery/g020.webp	98508
+assets/gallery/g021.webp	53618
+assets/gallery/g022.webp	47484
+assets/gallery/g023.webp	78334
+assets/gallery/g024.webp	28012
+assets/gallery/g025.webp	35634
+assets/gallery/g026.webp	16430
+assets/gallery/g027.webp	28036
+assets/gallery/g028.webp	28310
+assets/gallery/g029.webp	49524
+assets/gallery/g030.webp	23834
+assets/gallery/g031.webp	53556
+assets/gallery/g032.webp	40596
+assets/gallery/g033.webp	22360
+assets/gallery/g034.webp	12168
+assets/gallery/g035.webp	45352
+assets/gallery/g036.webp	17822
+assets/gallery/g037.webp	31932
+assets/gallery/g038.webp	66304
+assets/gallery/g041.webp	41414
+assets/gallery/g042.webp	57732
+assets/gallery/g043.webp	34828
+assets/gallery/g044.webp	22940
+assets/gallery/g045.webp	30214
+assets/gallery/g046.webp	70090
+assets/gallery/g047.webp	31260
+assets/gallery/g049.webp	48506
+assets/gallery/g052.webp	36938
+assets/gallery/g055.webp	45256
+assets/gallery/g063.webp	24694
+assets/gallery/g064.webp	33952
+assets/gallery/g066.webp	27372
+assets/gallery/g072.webp	25544
+assets/gallery/g073.webp	24976
+assets/gallery/g074.webp	14472
+assets/gallery/g077.webp	12666
+assets/gallery/g080.webp	25490
+assets/gallery/g087.webp	59060
+assets/gallery/g092.webp	42664
+assets/gallery/g093.webp	51548
+assets/gallery/g096.webp	39924
+assets/gallery/g101.webp	17276
+assets/gallery/g102.webp	25922
+assets/gallery/g103.webp	60008
+assets/gallery/g105.webp	21448
+assets/gallery/g106.webp	43140
+assets/gallery/g107.webp	14666
+assets/gallery/g108.webp	25918
+assets/gallery/g109.webp	16598
+assets/gallery/g111.webp	42152
+assets/gallery/g112.webp	34444
+assets/gallery/g113.webp	58302
+assets/gallery/g114.webp	47526
+assets/gallery/g115.webp	56026
+assets/gallery/g117.webp	33676
+assets/gallery/g118.webp	50588
+assets/gallery/g125.webp	37114
+assets/gallery/g131.webp	30702
+assets/gallery/g132.webp	28392
+assets/gallery/g133.webp	20346
+assets/gallery/g134.webp	17736
+assets/gallery/g136.webp	14436
+assets/gallery/g138.webp	27856
+assets/hero-chaap-desktop.webp	120784
+assets/hero-chaap-mobile.webp	104904
+assets/hero-chaap-tablet.webp	113344
+assets/hero-desktop-16x9.webp	73004
+assets/hero-malai-desktop.webp	53928
+assets/hero-malai-mobile.webp	46224
+assets/hero-malai-tablet.webp	57390
+assets/hero-mobile-4x5.webp	87300
+assets/hero-pasta-desktop.webp	64070
+assets/hero-pasta-mobile.webp	55614
+assets/hero-pasta-tablet.webp	67268
+assets/hero-premium/hero-chaap-desktop.webp	136934
+assets/hero-premium/hero-chaap-mobile.webp	127562
+assets/hero-premium/hero-chaap-tablet.webp	137132
+assets/hero-premium/hero-malai-desktop.webp	65860
+assets/hero-premium/hero-malai-mobile.webp	54898
+assets/hero-premium/hero-malai-tablet.webp	79482
+assets/hero-premium/hero-pasta-desktop.webp	119474
+assets/hero-premium/hero-pasta-mobile.webp	97690
+assets/hero-premium/hero-pasta-tablet.webp	127078
+assets/hero-premium/hero-tandoori-desktop.webp	67322
+assets/hero-premium/hero-tandoori-mobile.webp	50562
+assets/hero-premium/hero-tandoori-tablet.webp	59726
+assets/hero-tandoori-desktop.webp	34092
+assets/hero-tandoori-mobile.webp	28748
+assets/hero-tandoori-tablet.webp	30382
+assets/ingredients-flatlay-4x5.webp	282916
+assets/kaju-badam-cha-4x5.webp	121418
+assets/kaju.webp	38944
+assets/lemon.webp	63100
+assets/luchi-only-4x5.webp	142324
+assets/malai.webp	104984
+assets/night-exterior-16x9.webp	165470
+assets/overhead-spread-16x9.webp	257690
+assets/owners/al-amin.jpg	6416
+assets/owners/fazle-siam.jpg	9981
+assets/owners/mahadi-hassan-eimon.jpg	7430
+assets/owners/sharif.jpg	10886
+assets/pasta.webp	151570
+assets/pour-1.webp	55748
+assets/pour-2.webp	58812
+assets/pour-3.webp	60152
+assets/pour-4.webp	41052
+assets/pour-seq/pour-01.webp	60152
+assets/pour-seq/pour-02.webp	60616
+assets/pour-seq/pour-03.webp	61968
+assets/pour-seq/pour-04.webp	63018
+assets/pour-seq/pour-05.webp	64930
+assets/pour-seq/pour-06.webp	65676
+assets/pour-seq/pour-07.webp	68238
+assets/pour-seq/pour-08.webp	61626
+assets/real/alamin-sharif.webp	125564
+assets/real/alamin-smoke-play.webp	78884
+assets/real/boni-amin-at-stall.webp	162574
+assets/real/chaap-luchi-carousel-1.webp	84016
+assets/real/chaap-masala-fb.webp	48196
+assets/real/chicken-pasta-ig.webp	68176
+assets/real/chocolate-tea-tk30.webp	160088
+assets/real/chocolate-tea.webp	197252
+assets/real/cover-photo-unapproved.webp	35380
+assets/real/customers-2feb.webp	52248
+assets/real/food-corner-launch-fb.webp	30484
+assets/real/honey-nuts-last-post-fb.webp	13652
+assets/real/horlicks-tea.webp	466816
+assets/real/inauguration-fb.webp	34978
+assets/real/kashmiri-cha.webp	93398
+assets/real/lemon-mint-fb.webp	20252
+assets/real/location-change-fb.webp	37754
+assets/real/location-video-fb.webp	17718
+assets/real/menu-card.webp	135548
+assets/real/model-top-ig.webp	118724
+assets/real/nazmul-at-teaverse.webp	163964
+assets/real/owners-portrait.webp	104590
+assets/real/place-gallery-fb-158116573412948.webp	42972
+assets/real/place-gallery-fb-159030746683186.webp	6818
+assets/real/place-gallery-fb-159030750016519.webp	31194
+assets/real/place-gallery-fb-223432553576338.webp	12800
+assets/real/place-gallery-fb-244804151439178.webp	26842
+assets/real/place-gallery-fb-246120337974226.webp	57390
+assets/real/place-gallery-fb-260849593167967.webp	24756
+assets/real/place-gallery-ig-1.webp	96042
+assets/real/place-gallery-ig-2.webp	153674
+assets/real/pour-slowmo-fb.webp	30344
+assets/real/pour-slowmo-ig.webp	53350
+assets/real/profile-facebook-200.webp	2594
+assets/real/profile-instagram.webp	1892
+assets/real/robotic-alamin.webp	145884
+assets/real/stall-random-moment.webp	127690
+assets/real/tandoori-cha.webp	62234
+assets/real/tandoori-coffee.webp	269274
+assets/real/tandoori-malai-tea.webp	92186
+assets/real/tandoori-stadium-cups.webp	216166
+assets/real/tandori-24likes.webp	191944
+assets/real/winter-luchi-masala-fb.webp	70060
+assets/special.webp	112278
+assets/spices.webp	92400
+assets/tandoori.webp	109326
+assets/teas/ada-cha.webp	25172
+assets/teas/adeni-chai.webp	19900
+assets/teas/afghan-chai.webp	27308
+assets/teas/afternoon-tea.webp	11410
+assets/teas/assam.webp	22994
+assets/teas/barley-tea.webp	25852
+assets/teas/biluochun.webp	29080
+assets/teas/bubble-tea.webp	21414
+assets/teas/butter-tea.webp	23056
+assets/teas/ceylon.webp	29582
+assets/teas/chai-latte.webp	35504
+assets/teas/chamomile.webp	26664
+assets/teas/chrysanthemum-tea.webp	21434
+assets/teas/ctc-black.webp	26498
+assets/teas/cutting-chai.webp	13710
+assets/teas/da-hong-pao.webp	29594
+assets/teas/darjeeling.webp	36226
+assets/teas/dudh-cha.webp	23738
+assets/teas/earl-grey.webp	22706
+assets/teas/english-breakfast.webp	27206
+assets/teas/genmaicha.webp	25846
+assets/teas/ginger-turmeric-tea.webp	23282
+assets/teas/green-tea-leaves.webp	24038
+assets/teas/green-tea.webp	30282
+assets/teas/gyokuro.webp	18580
+assets/teas/hibiscus-tea.webp	28804
+assets/teas/hojicha.webp	23176
+assets/teas/honeybush.webp	27406
+assets/teas/hong-kong-milk-tea.webp	13772
+assets/teas/horlicks-cha.webp	23526
+assets/teas/iced-lemon-tea.webp	22052
+assets/teas/indian-masala-chai.webp	27254
+assets/teas/irani-chai.webp	28012
+assets/teas/irish-breakfast.webp	13240
+assets/teas/jasmine.webp	17318
+assets/teas/kahwa.webp	31212
+assets/teas/kaju-badam-cha.webp	23504
+assets/teas/karak-chai.webp	24110
+assets/teas/kashmiri-cha.webp	93398
+assets/teas/kenyan-purple-tea.webp	20992
+assets/teas/koshary-tea.webp	25978
+assets/teas/lapsang-souchong.webp	42442
+assets/teas/lavender-tea.webp	21154
+assets/teas/lebu-cha.webp	32260
+assets/teas/london-fog.webp	17118
+assets/teas/longjing.webp	20340
+assets/teas/malawi-tea.webp	21412
+assets/teas/masala-cha.webp	28262
+assets/teas/matcha.webp	29932
+assets/teas/moroccan-mint.webp	36862
+assets/teas/nepal-tea.webp	24870
+assets/teas/noon-chai.webp	21860
+assets/teas/oolong.webp	28410
+assets/teas/orthodox-black.webp	29336
+assets/teas/peppermint-tea.webp	19450
+assets/teas/persian-chai.webp	22358
+assets/teas/pu-erh.webp	38134
+assets/teas/rong-cha.webp	24632
+assets/teas/rooibos.webp	34870
+assets/teas/russian-caravan.webp	26506
+assets/teas/sencha.webp	28288
+assets/teas/seven-layer.webp	27712
+assets/teas/silver-needle.webp	24072
+assets/teas/sulaimani-tea.webp	25276
+assets/teas/sweet-tea.webp	22508
+assets/teas/sylhet-garden.webp	95782
+assets/teas/tandoori-cha.webp	62234
+assets/teas/tandoori-chocolate-cha.webp	31854
+assets/teas/tandoori-malai-tea.webp	92186
+assets/teas/teh-tarik.webp	18438
+assets/teas/tetulia-tea.webp	25480
+assets/teas/thai-iced.webp	26900
+assets/teas/tieguanyin.webp	24776
+assets/teas/tulsi-cha.webp	23804
+assets/teas/turkish-cay.webp	17808
+assets/teas/white-peony.webp	20896
+assets/teas/white-tea.webp	23322
+assets/teas/yerba-mate.webp	26050
+assets/teas/yuja-cha.webp	19192
+assets/teaverse-special-cha-4x5.webp	129050
+
+Screenshot/audit binaries (path, bytes):
+screenshots/desktop-gallery.png	452827
+screenshots/desktop-index.png	1088042
+screenshots/desktop-menu.png	501168
+screenshots/desktop-pour.png	630318
+screenshots/desktop-story.png	498326
+screenshots/desktop-visit.png	544752
+screenshots/final-polish/desktop-footer.png	195392
+screenshots/final-polish/desktop-index.png	797525
+screenshots/final-polish/desktop-story.png	880820
+screenshots/final-polish/mobile-index.png	298209
+screenshots/final-polish/mobile-story.png	360127
+screenshots/gallery-archive-desktop-tall.png	3462660
+screenshots/gallery-archive-desktop.png	451097
+screenshots/gallery-archive-mobile-tall.png	1107587
+screenshots/gallery-archive-mobile.png	301973
+screenshots/light/desktop-gallery.png	881595
+screenshots/light/desktop-index-bn.png	830350
+screenshots/light/desktop-index.png	821136
+screenshots/light/desktop-menu.png	981377
+screenshots/light/desktop-story.png	802107
+screenshots/light/desktop-teas.png	687688
+screenshots/light/desktop-visit.png	956842
+screenshots/light/mobile-gallery.png	287884
+screenshots/light/mobile-index-bn.png	306767
+screenshots/light/mobile-index.png	298217
+screenshots/light/mobile-menu.png	275235
+screenshots/light/mobile-story.png	272433
+screenshots/light/mobile-teas.png	165702
+screenshots/light/mobile-visit.png	361662
+screenshots/menu-restore/desktop-menu-tall.png	1575765
+screenshots/menu-restore/desktop-menu.png	627633
+screenshots/menu-restore/desktop-tiles.png	908128
+screenshots/menu-restore/mobile-menu-tall.png	614413
+screenshots/menu-restore/mobile-menu.png	301860
+screenshots/menu-restore/mobile-tiles.png	257926
+screenshots/mobile-audit-after/desktop-gallery.png	881595
+screenshots/mobile-audit-after/desktop-index.png	821136
+screenshots/mobile-audit-after/desktop-menu.png	471506
+screenshots/mobile-audit-after/desktop-story.png	880804
+screenshots/mobile-audit-after/desktop-teas.png	713516
+screenshots/mobile-audit-after/desktop-visit.png	956842
+screenshots/mobile-audit-after/gallery-360-bn-full.png	4080725
+screenshots/mobile-audit-after/gallery-360-bn-top.png	344291
+screenshots/mobile-audit-after/gallery-360-en-full.png	4074623
+screenshots/mobile-audit-after/gallery-360-en-top.png	319772
+screenshots/mobile-audit-after/gallery-390-bn-full.png	4794001
+screenshots/mobile-audit-after/gallery-390-bn-top.png	366764
+screenshots/mobile-audit-after/gallery-390-en-full.png	4788018
+screenshots/mobile-audit-after/gallery-390-en-top.png	339967
+screenshots/mobile-audit-after/index-360-bn-full.png	1848952
+screenshots/mobile-audit-after/index-360-bn-top.png	277635
+screenshots/mobile-audit-after/index-360-en-full.png	1811026
+screenshots/mobile-audit-after/index-360-en-top.png	276000
+screenshots/mobile-audit-after/index-390-bn-full.png	1999784
+screenshots/mobile-audit-after/index-390-bn-top.png	307678
+screenshots/mobile-audit-after/index-390-en-full.png	1959683
+screenshots/mobile-audit-after/index-390-en-top.png	303432
+screenshots/mobile-audit-after/interact/gallery-lightbox-390.png	260214
+screenshots/mobile-audit-after/interact/menu-food-390.png	263728
+screenshots/mobile-audit-after/interact/nav-open-390.png	221039
+screenshots/mobile-audit-after/interact/pour-0-390.png	266487
+screenshots/mobile-audit-after/interact/pour-100-390.png	406659
+screenshots/mobile-audit-after/interact/pour-50-390.png	258135
+screenshots/mobile-audit-after/interact/teas-modal-360-bn.png	155477
+screenshots/mobile-audit-after/interact/teas-modal-390.png	156381
+screenshots/mobile-audit-after/menu-360-bn-full.png	858773
+screenshots/mobile-audit-after/menu-360-bn-top.png	284607
+screenshots/mobile-audit-after/menu-360-en-full.png	852621
+screenshots/mobile-audit-after/menu-360-en-top.png	243146
+screenshots/mobile-audit-after/menu-390-bn-full.png	894888
+screenshots/mobile-audit-after/menu-390-bn-top.png	293170
+screenshots/mobile-audit-after/menu-390-en-full.png	880016
+screenshots/mobile-audit-after/menu-390-en-top.png	258578
+screenshots/mobile-audit-after/story-360-bn-full.png	977998
+screenshots/mobile-audit-after/story-360-bn-top.png	350624
+screenshots/mobile-audit-after/story-360-en-full.png	972176
+screenshots/mobile-audit-after/story-360-en-top.png	341419
+screenshots/mobile-audit-after/story-390-bn-full.png	1036886
+screenshots/mobile-audit-after/story-390-bn-top.png	382120
+screenshots/mobile-audit-after/story-390-en-full.png	1019091
+screenshots/mobile-audit-after/story-390-en-top.png	367046
+screenshots/mobile-audit-after/teas-360-bn-full.png	3730569
+screenshots/mobile-audit-after/teas-360-bn-top.png	135175
+screenshots/mobile-audit-after/teas-360-en-full.png	3547169
+screenshots/mobile-audit-after/teas-360-en-top.png	126480
+screenshots/mobile-audit-after/teas-390-bn-full.png	4202397
+screenshots/mobile-audit-after/teas-390-bn-top.png	146065
+screenshots/mobile-audit-after/teas-390-en-full.png	3994488
+screenshots/mobile-audit-after/teas-390-en-top.png	139972
+screenshots/mobile-audit-after/visit-360-bn-full.png	612958
+screenshots/mobile-audit-after/visit-360-bn-top.png	325509
+screenshots/mobile-audit-after/visit-360-en-full.png	611772
+screenshots/mobile-audit-after/visit-360-en-top.png	331828
+screenshots/mobile-audit-after/visit-390-bn-full.png	652002
+screenshots/mobile-audit-after/visit-390-bn-top.png	356589
+screenshots/mobile-audit-after/visit-390-en-full.png	648452
+screenshots/mobile-audit-after/visit-390-en-top.png	356359
+screenshots/mobile-audit-before/gallery-360-bn-full.png	12729654
+screenshots/mobile-audit-before/gallery-360-bn-top.png	303865
+screenshots/mobile-audit-before/gallery-360-en-full.png	12722027
+screenshots/mobile-audit-before/gallery-360-en-top.png	277688
+screenshots/mobile-audit-before/gallery-390-bn-full.png	14757669
+screenshots/mobile-audit-before/gallery-390-bn-top.png	315637
+screenshots/mobile-audit-before/gallery-390-en-full.png	14750518
+screenshots/mobile-audit-before/gallery-390-en-top.png	287884
+screenshots/mobile-audit-before/index-360-bn-full.png	2297919
+screenshots/mobile-audit-before/index-360-bn-top.png	296720
+screenshots/mobile-audit-before/index-360-en-full.png	2223495
+screenshots/mobile-audit-before/index-360-en-top.png	282013
+screenshots/mobile-audit-before/index-390-bn-full.png	2487172
+screenshots/mobile-audit-before/index-390-bn-top.png	305945
+screenshots/mobile-audit-before/index-390-en-full.png	2431512
+screenshots/mobile-audit-before/index-390-en-top.png	298217
+screenshots/mobile-audit-before/interact/gallery-lightbox-390.png	263045
+screenshots/mobile-audit-before/interact/menu-food-390.png	247722
+screenshots/mobile-audit-before/interact/nav-open-390.png	221828
+screenshots/mobile-audit-before/interact/pour-0-390.png	256807
+screenshots/mobile-audit-before/interact/pour-100-390.png	243546
+screenshots/mobile-audit-before/interact/pour-50-390.png	250025
+screenshots/mobile-audit-before/interact/teas-modal-360-bn.png	169215
+screenshots/mobile-audit-before/interact/teas-modal-390.png	173809
+screenshots/mobile-audit-before/menu-360-bn-full.png	929140
+screenshots/mobile-audit-before/menu-360-bn-top.png	249883
+screenshots/mobile-audit-before/menu-360-en-full.png	925999
+screenshots/mobile-audit-before/menu-360-en-top.png	239195
+screenshots/mobile-audit-before/menu-390-bn-full.png	989009
+screenshots/mobile-audit-before/menu-390-bn-top.png	267239
+screenshots/mobile-audit-before/menu-390-en-full.png	980131
+screenshots/mobile-audit-before/menu-390-en-top.png	245577
+screenshots/mobile-audit-before/story-360-bn-full.png	1015432
+screenshots/mobile-audit-before/story-360-bn-top.png	348676
+screenshots/mobile-audit-before/story-360-en-full.png	1005230
+screenshots/mobile-audit-before/story-360-en-top.png	338765
+screenshots/mobile-audit-before/story-390-bn-full.png	1081589
+screenshots/mobile-audit-before/story-390-bn-top.png	369312
+screenshots/mobile-audit-before/story-390-en-full.png	1062564
+screenshots/mobile-audit-before/story-390-en-top.png	360155
+screenshots/mobile-audit-before/teas-360-bn-full.png	11214050
+screenshots/mobile-audit-before/teas-360-bn-top.png	171036
+screenshots/mobile-audit-before/teas-360-en-full.png	10949083
+screenshots/mobile-audit-before/teas-360-en-top.png	134934
+screenshots/mobile-audit-before/teas-390-bn-full.png	12742979
+screenshots/mobile-audit-before/teas-390-bn-top.png	175083
+screenshots/mobile-audit-before/teas-390-en-full.png	12480404
+screenshots/mobile-audit-before/teas-390-en-top.png	158900
+screenshots/mobile-audit-before/visit-360-bn-full.png	663553
+screenshots/mobile-audit-before/visit-360-bn-top.png	339246
+screenshots/mobile-audit-before/visit-360-en-full.png	654992
+screenshots/mobile-audit-before/visit-360-en-top.png	338833
+screenshots/mobile-audit-before/visit-390-bn-full.png	700410
+screenshots/mobile-audit-before/visit-390-bn-top.png	366557
+screenshots/mobile-audit-before/visit-390-en-full.png	700382
+screenshots/mobile-audit-before/visit-390-en-top.png	361662
+screenshots/mobile-gallery.png	309682
+screenshots/mobile-index.png	432645
+screenshots/mobile-menu.png	362449
+screenshots/mobile-pour.png	353175
+screenshots/mobile-story.png	310198
+screenshots/mobile-visit.png	395273
+screenshots/owners/story-owners-desktop.png	783291
+screenshots/owners/story-owners-mobile.png	838390
+screenshots/pour-seq/desktop-0.png	517288
+screenshots/pour-seq/desktop-100.png	501649
+screenshots/pour-seq/desktop-25.png	487251
+screenshots/pour-seq/desktop-50.png	490525
+screenshots/pour-seq/desktop-75.png	487616
+screenshots/pour-seq/mobile-0.png	257625
+screenshots/pour-seq/mobile-100.png	248866
+screenshots/pour-seq/mobile-25.png	244782
+screenshots/pour-seq/mobile-50.png	247776
+screenshots/pour-seq/mobile-75.png	245171
+screenshots/premium/desktop-index-rotated.png	1023526
+screenshots/premium/desktop-index.png	1056774
+screenshots/premium/mobile-index-rotated.png	423969
+screenshots/premium/mobile-index.png	427846
+screenshots/premium/tablet-index-rotated.png	874383
+screenshots/premium/tablet-index.png	867534
+screenshots/premium/thumbnail.png	69602
+screenshots/story-audit/after-desktop-bn-1.jpg	164131
+screenshots/story-audit/after-desktop-bn-2.jpg	45106
+screenshots/story-audit/after-desktop-bn-3.jpg	165031
+screenshots/story-audit/after-desktop-bn-4.jpg	33658
+screenshots/story-audit/after-desktop-bn.png	3046250
+screenshots/story-audit/after-desktop-full-1.jpg	169177
+screenshots/story-audit/after-desktop-full-2.jpg	144722
+screenshots/story-audit/after-desktop-full-3.jpg	157299
+screenshots/story-audit/after-desktop-full-4.jpg	48376
+screenshots/story-audit/after-desktop-full.png	3478424
+screenshots/story-audit/after-mobile-bn-1.jpg	85067
+screenshots/story-audit/after-mobile-bn-2.jpg	81477
+screenshots/story-audit/after-mobile-bn-3.jpg	77993
+screenshots/story-audit/after-mobile-bn-4.jpg	35483
+screenshots/story-audit/after-mobile-bn.png	1862675
+screenshots/story-audit/after-mobile-full-1.jpg	85364
+screenshots/story-audit/after-mobile-full-2.jpg	78932
+screenshots/story-audit/after-mobile-full-3.jpg	77479
+screenshots/story-audit/after-mobile-full-4.jpg	50061
+screenshots/story-audit/after-mobile-full.png	1871137
+screenshots/story-audit/before-desktop-full-1.jpg	170529
+screenshots/story-audit/before-desktop-full-2.jpg	134453
+screenshots/story-audit/before-desktop-full-3.jpg	115467
+screenshots/story-audit/before-desktop-full-4.jpg	134839
+screenshots/story-audit/before-desktop-full.png	3685019
+screenshots/story-audit/before-mobile-full-1.jpg	80383
+screenshots/story-audit/before-mobile-full-2.jpg	71621
+screenshots/story-audit/before-mobile-full-3.jpg	72365
+screenshots/story-audit/before-mobile-full-4.jpg	58151
+screenshots/story-audit/before-mobile-full-5.jpg	41488
+screenshots/story-audit/before-mobile-full.png	2154937
+screenshots/teas/desktop-teas-bn.png	680832
+screenshots/teas/desktop-teas.png	687657
+screenshots/teas/mobile-teas.png	165716
+screenshots/teas-enriched/desktop-modal.png	559542
+screenshots/teas-enriched/desktop-teas.png	738810
+screenshots/teas-enriched/mobile-modal.png	178393
+screenshots/teas-enriched/mobile-teas.png	139613
+screenshots/unseen/desktop-index.png	1758551
+screenshots/unseen/desktop-menu.png	501322
+screenshots/unseen/mobile-index.png	481028
