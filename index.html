@@ -1,122 +1,178 @@
-<!doctype html>
-<html lang="bn">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo-mark.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Shafol" />
-    <title>সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে।</title>
-    <meta name="description" content="সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই, আমাদের করা ওয়েবসাইটগুলো দেখুন।" />
-    <link rel="canonical" href="https://shafolbd.vercel.app/" />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="preload" as="image" href="/hero-video-poster.jpg" />
-    <script>
-      try {
-        if (localStorage.getItem('shafol-theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', '#0A192F');
-        }
-        if (localStorage.getItem('shafol-lang') === 'en') {
-          document.documentElement.setAttribute('lang', 'en');
-          document.title = 'Shafol, Invisible shops, now online.';
-          var d = document.querySelector('meta[name="description"]');
-          if (d) d.setAttribute('content', 'Shafol, Invisible shops, now online. For those with no presence on the internet, only for them. We build websites. See the websites we have made.');
-        }
-      } catch (e) {}
-    </script>
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://shafolbd.vercel.app/">
-    <meta property="og:title" content="সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে।">
-    <meta property="og:description" content="সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই, আমাদের করা ওয়েবসাইটগুলো দেখুন।">
-    <meta property="og:image" content="https://shafolbd.vercel.app/logo.jpg">
-    <meta name="twitter:title" content="সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে।">
-    <meta name="twitter:description" content="সফল Shafol, অদৃশ্য দোকান, এবার অনলাইনে। যাদের ইন্টারনেটে কোনো অস্তিত্ব নেই, শুধু তাদের জন্য। আমরা ওয়েবসাইট বানাই, আমাদের করা ওয়েবসাইটগুলো দেখুন।">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://shafolbd.vercel.app/logo.jpg">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "Organization"],
-      "name": "Shafol",
-      "alternateName": "সফল",
-      "description": "Shafol, Invisible shops, now online. For those with no presence on the internet, only for them. We build websites. See the websites we have made.",
-      "url": "https://shafolbd.vercel.app/",
-      "telephone": "+8801521749687",
-      "sameAs": ["https://www.facebook.com/profile.php?id=61596330643656"],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Tangail",
-        "addressCountry": "BD"
-      }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "ওয়েবসাইট বানাতে কী করতে হবে?",
-          "acceptedAnswer": { "@type": "Answer", "text": "WhatsApp-এ মেসেজ করুন বা এই সাইটের ফর্মটি পূরণ করুন, দোকানের নাম আর কী বিক্রি করেন জানালেই হবে। আমরা কথা বলে দাম আর ডিজাইন ঠিক করব, তারপর কাজ শুরু করব।" }
-        },
-        {
-          "@type": "Question",
-          "name": "দাম কত? পরে কোনো লুকানো খরচ আছে?",
-          "acceptedAnswer": { "@type": "Answer", "text": "প্যাকেজ অনুযায়ী ৳৩,৯৯৯, ৳৬,৯৯৯ ও ৳৯,৯৯৯, একবারের খরচ। প্যাকেজ পেজে সব স্পষ্ট লেখা আছে। পরে কোনো লুকানো বিল আসবে না। ডোমেইন-হোস্টিং দ্বিতীয় বছর থেকে বছরে ৳১,২০০ থেকে রিনিউ হয়।" }
-        },
-        {
-          "@type": "Question",
-          "name": "টাকা কীভাবে দেব? বিকাশ বা নগদ চলবে?",
-          "acceptedAnswer": { "@type": "Answer", "text": "জি চলবে। বিকাশ, নগদ অথবা হাতে হাতে ক্যাশ, যেটা আপনার সুবিধা। কাজ শুরুর আগে ৫০%, কাজ শেষে বাকি ৫০%।" }
-        },
-        {
-          "@type": "Question",
-          "name": "কত দিনে ওয়েবসাইট পাব?",
-          "acceptedAnswer": { "@type": "Answer", "text": "প্যাকেজ অনুযায়ী, জনপ্রিয় প্যাকেজ ৩ দিনে, শুরু ও প্রিমিয়াম ৫ দিনে সম্পূর্ণ ওয়েবসাইট হাতে পাবেন।" }
-        },
-        {
-          "@type": "Question",
-          "name": "ডোমেইন কী? আমার কি দরকার?",
-          "acceptedAnswer": { "@type": "Answer", "text": "ডোমেইন মানে আপনার দোকানের নিজের ওয়েব ঠিকানা, যেমন apnardokan.com। এতে কাস্টমার সহজে খুঁজে পায় এবং বিশ্বাস বাড়ে। আমরাই সব সেটআপ করে দেব, আপনাকে কিছু করতে হবে না।" }
-        },
-        {
-          "@type": "Question",
-          "name": "এক মাস পরে কী হবে? ওয়েবসাইট বন্ধ হয়ে যাবে?",
-          "acceptedAnswer": { "@type": "Answer", "text": "না। ওয়েবসাইট আপনারই থাকবে, বন্ধ হবে না। মাসিক যত্ন (৳৫০০/মাস থেকে) নিলে আমরা নতুন পণ্য, দাম, ছবি নিয়মিত আপডেট করে রাখব। না নিলেও ওয়েবসাইট চলবে, শুধু আপডেট আপনাকে বলতে হবে।" }
-        },
-        {
-          "@type": "Question",
-          "name": "পছন্দ না হলে পরিবর্তন করা যাবে? কতবার?",
-          "acceptedAnswer": { "@type": "Answer", "text": "জি যাবে। ওয়েবসাইট দেখে রং, সাজানো, লেখা, যা বদলাতে চান বলবেন। প্যাকেজ অনুযায়ী ১ থেকে ৬ বার ফ্রি পরিবর্তন আছে। এরপরেও ছোটখাটো পরিবর্তন নিয়ে আমরা কথা বলব, অন্যায্য কিছু চার্জ করব না।" }
-        },
-        {
-          "@type": "Question",
-          "name": "পণ্যের ছবি আমার কাছে না থাকলে কী হবে?",
-          "acceptedAnswer": { "@type": "Answer", "text": "সমস্যা নেই। আপনার মোবাইলে তোলা ছবি দিলেই আমরা পরিষ্কার করে সাজিয়ে দেব। প্রিমিয়াম প্যাকেজে আমরা দোকানে এসে পণ্যের প্রফেশনাল ছবি তুলে দেই। ছবি ছাড়াও শুধু নাম-দাম দিয়ে শুরু করা যায়, পরে ছবি যোগ করা যাবে।" }
-        },
-        {
-          "@type": "Question",
-          "name": "WhatsApp-এ অর্ডার মানে কী? কীভাবে কাজ করে?",
-          "acceptedAnswer": { "@type": "Answer", "text": "কাস্টমার আপনার ওয়েবসাইটে পণ্য দেখে \"অর্ডার করুন\" বাটনে চাপলে আপনার WhatsApp-এ সরাসরি মেসেজ আসবে, কোন পণ্য চায় তা লেখা অবস্থায়। আপনি মেসেজে উত্তর দেবেন। কোনো মাঝখানের অ্যাপ বা কমিশন নেই।" }
-        },
-        {
-          "@type": "Question",
-          "name": "স্মার্টফোন বা কম্পিউটার না থাকলে কি করব?",
-          "acceptedAnswer": { "@type": "Answer", "text": "স্মার্টফোন থাকলেই যথেষ্ট, বেশিরভাগ কাজ আমরাই করব। ওয়েবসাইট কাস্টমার মোবাইলেই দেখবে। কম্পিউটার লাগবেই না। আপনাকে শুধু WhatsApp-এ ছবি-তথ্য পাঠাতে হবে, বাকি সব আমরা সামলাব।" }
-        }
-      ]
-    }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shafol Store - Digital Products by Shafol</title>
+<meta name="description" content="Digital products by Shafol: poster packs, carousel templates and planners. Browse here, buy securely on Gumroad.">
+<link rel="canonical" href="https://shafol-store.vercel.app/">
+<meta property="og:title" content="Shafol Store - Digital Products by Shafol">
+<meta property="og:description" content="Poster packs, carousel templates and planners by Shafol.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","itemListElement":[
+{"@type":"Product","name":"Conceptual Poster Pack","description":"Conceptual posters for social media, designed around one clear idea per poster.","offers":{"@type":"Offer","price":"9","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}},
+{"@type":"Product","name":"LinkedIn Carousel Pack","description":"LinkedIn carousel designs for clear, professional posts.","offers":{"@type":"Offer","price":"12","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}},
+{"@type":"Product","name":"Tongue Twister Poster Pack","description":"Fun tongue twister posters for English learning pages.","offers":{"@type":"Offer","price":"5","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}}
+]}
+</script>
+<style>
+:root{--navy:#0A192F;--aqua:#00B4D8;--ink:#10233f;--muted:#5a6b82;--bg:#f4f9fc;--card:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:26px;font-weight:700;letter-spacing:3px}
+.logo span{color:var(--aqua)}
+nav a{margin-left:22px;font-size:16px}
+nav a:hover{color:var(--aqua)}
+.hero{background:linear-gradient(160deg,var(--navy) 55%,#0d3a5c);color:#fff;text-align:center;padding:72px 24px 64px}
+.hero h1{font-size:52px;line-height:1.12;max-width:820px;margin:0 auto}
+.hero h1 span{color:var(--aqua)}
+.tagline{margin-top:18px;font-size:20px;color:#cfe9f5}
+.hero p.sub{margin:16px auto 0;max-width:620px;font-size:18px;color:#a9c6da;line-height:1.55}
+.cta{display:inline-block;margin-top:30px;background:var(--aqua);color:#04263a;font-weight:700;padding:14px 34px;border-radius:999px;font-size:17px}
+main{max-width:1120px;margin:0 auto;padding:56px 24px}
+h2{font-size:34px;color:var(--navy);text-align:center}
+.section-sub{text-align:center;color:var(--muted);margin:12px auto 36px;max-width:560px;font-size:17px;line-height:1.55}
+.filters{text-align:center;margin-bottom:34px}
+.filters button{font-family:inherit;font-size:15px;padding:9px 20px;margin:4px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.filters button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(10,25,47,.10);display:flex;flex-direction:column}
+.card img{width:100%;height:210px;object-fit:contain;background:#eef6fa;display:block}
+.cover-fallback{height:210px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:700;text-align:center;padding:20px;line-height:1.25}
+.body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cat{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.card h3{font-size:23px;color:var(--navy)}
+.card p{color:var(--muted);line-height:1.55;font-size:16px;flex:1}
+.price{font-size:24px;font-weight:700;color:var(--navy)}
+.buy{display:block;text-align:center;background:var(--aqua);color:#04263a;font-weight:700;padding:13px;border-radius:12px;font-size:16px}
+.buy.disabled{background:#dbe6ee;color:#7d90a5;pointer-events:none}
+.soon{display:inline-block;background:#fff3d6;color:#8a6100;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.how{background:#fff;border-radius:20px;padding:40px 32px;margin-top:64px;box-shadow:0 8px 28px rgba(10,25,47,.08)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;margin-top:28px;text-align:center}
+.steps b{display:block;font-size:20px;color:var(--navy);margin-bottom:8px}
+.steps p{color:var(--muted);line-height:1.55}
+footer{background:var(--navy);color:#cfe9f5;text-align:center;padding:44px 24px;margin-top:72px}
+footer .logo{color:#fff}
+footer p{margin-top:12px;font-size:15px}
+footer a{color:var(--aqua)}
+@media(max-width:640px){.hero h1{font-size:36px}h2{font-size:28px}nav a{margin-left:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SHAFOL <span>STORE</span></div>
+<nav>
+<a href="#products">Products</a>
+<a href="#planners">Planners</a>
+<a href="https://shafol.dpdns.org">Shafol</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Digital products, made with <span>one clear idea</span> each.</h1>
+<p class="tagline">তুমি সফল হলে, সফল হবে বাংলাদেশ</p>
+<p class="sub">Poster packs, carousel templates and planners by Shafol. Browse here, then buy securely on Gumroad where payment and delivery are handled for you.</p>
+<a class="cta" href="#products">Browse products</a>
+</section>
+
+<main>
+<h2 id="products">Products</h2>
+<p class="section-sub">Every product is designed by Shafol and sold through our Gumroad shop, Shafol Studio.</p>
+
+<div class="filters">
+<button class="active" data-filter="all">All</button>
+<button data-filter="posters">Poster Packs</button>
+<button data-filter="templates">Templates</button>
+<button data-filter="planners">Planners</button>
+</div>
+
+<div class="grid">
+<article class="card" data-cat="posters">
+<img src="assets/cover-conceptual-poster-pack.webp" alt="Conceptual Poster Pack cover">
+<div class="body">
+<span class="cat">Poster Packs</span>
+<h3>Conceptual Poster Pack</h3>
+<p>Conceptual posters for social media, designed around one clear idea per poster.</p>
+<div class="price">$9</div>
+<a class="buy disabled" href="#" aria-disabled="true">Buy on Gumroad - link pending</a>
+</div>
+</article>
+
+<article class="card" data-cat="templates">
+<img src="assets/cover-linkedin-carousel-pack.webp" alt="LinkedIn Carousel Pack cover">
+<div class="body">
+<span class="cat">Templates</span>
+<h3>LinkedIn Carousel Pack</h3>
+<p>LinkedIn carousel designs for clear, professional posts. 17 slides.</p>
+<div class="price">$12</div>
+<a class="buy disabled" href="#" aria-disabled="true">Buy on Gumroad - link pending</a>
+</div>
+</article>
+
+<article class="card" data-cat="posters">
+<img src="assets/cover-tongue-twister-pack.webp" alt="Tongue Twister Poster Pack cover">
+<div class="body">
+<span class="cat">Poster Packs</span>
+<h3>Tongue Twister Poster Pack</h3>
+<p>Fun tongue twister posters for English learning pages.</p>
+<div class="price">$5</div>
+<a class="buy disabled" href="#" aria-disabled="true">Buy on Gumroad - link pending</a>
+</div>
+</article>
+
+<article class="card" data-cat="planners" id="planners">
+<div class="cover-fallback" style="background:linear-gradient(140deg,#0A192F,#00B4D8)">Bangla New Year Planner</div>
+<div class="body">
+<span class="cat">Planners</span>
+<h3>Bangla New Year Planner</h3>
+<p>A full year planner in Bangla: monthly goals, weekly plans, habit tracking and reflection pages, made for Bangladeshi life.</p>
+<span class="soon">Coming soon</span>
+<a class="buy disabled" href="#" aria-disabled="true">Coming soon</a>
+</div>
+</article>
+
+<article class="card" data-cat="planners">
+<div class="cover-fallback" style="background:linear-gradient(140deg,#00B4D8,#0A192F)">MBSTU Student Planner</div>
+<div class="body">
+<span class="cat">Planners</span>
+<h3>MBSTU Student Planner</h3>
+<p>A semester planner for MBSTU students: class routine, CT and exam tracking, assignment deadlines and study goals.</p>
+<span class="soon">Coming soon</span>
+<a class="buy disabled" href="#" aria-disabled="true">Coming soon</a>
+</div>
+</article>
+</div>
+
+<section class="how">
+<h2>How buying works</h2>
+<div class="steps">
+<div><b>1. Browse here</b><p>See every Shafol digital product in one place.</p></div>
+<div><b>2. Buy on Gumroad</b><p>The Buy button takes you to our Gumroad shop, Shafol Studio, where payment is secure.</p></div>
+<div><b>3. Download instantly</b><p>Gumroad delivers your files right after payment.</p></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="logo">SHAFOL</div>
+<p>তুমি সফল হলে, সফল হবে বাংলাদেশ</p>
+<p>Digital products by <a href="https://shafol.dpdns.org">Shafol</a>, Your Digital Business Solution.</p>
+</footer>
+
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+b.addEventListener('click',function(){
+document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('active')});
+b.classList.add('active');
+var f=b.dataset.filter;
+document.querySelectorAll('.card').forEach(function(c){
+c.style.display=(f==='all'||c.dataset.cat===f)?'flex':'none';
+});
+});
+});
+</script>
+</body>
 </html>
