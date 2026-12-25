@@ -8,15 +8,46 @@ const page=(title,description,content)=>({title,description,content})
 const article=(title,heading,description,items)=>page(title,description,
   intro(heading,description)+'<div class="wrap">'+rows(items)+'</div>')
 
-const start=intro('Start a business','Bring the idea you have, even if you haven’t chosen a name yet. We’ll work with you on the steps from finding a buyer to taking an order.',
-  `<div class="jump">${button('start','Talk about my idea')}${link('/ventures#founders','Looking for a co-founder?')}</div>`)+
-  '<div class="wrap">'+rows([
-    ['Who will buy it?','Imagine you want to make hoodies. Ask a few potential buyers to show you their favourite hoodie. What do they like about the fit, fabric and size? Find out what they would change before you order stock.'],
-    ['Shape the first offer','Try filling in this sentence. “I’ll sell ___ to ___, source it from ___ and charge ___.” List your costs for making, packing and delivering one order. Compare the total with your proposed price.'],
-    ['Practise running the business','We play the customer. You answer a question, record a size and colour, check availability and confirm delivery. Then we ask to change the size. Practise updating the order and telling the buyer what happens next.'],
-    ['Prepare for launch','Choose a name, a product photo and a short description. Put the price and contact details where buyers can find them. Agree who will reply, pack the item and arrange delivery.','/services#digital','Set up your digital channels'],
-    ['Review the first enquiries','Compare the questions people asked with the information you shared. If customers keep asking about sleeve length, try showing the measurement beside each size.','/business-consulting','Investigate a recurring problem']
-  ])+'</div>'+closing('Who would buy your first product?','start')
+const offer=`<fieldset class="offer" id="offer">
+  <legend>Try your own idea</legend>
+  <label>What will you sell?<input type="text" autocomplete="off"></label>
+  <label>Who will buy it?<input type="text" autocomplete="off"></label>
+  <label class="wide">How will you make or source it?<input type="text" autocomplete="off"></label>
+  <label>Cost per order<input type="number" inputmode="decimal" id="cost" min="0" step="0.01" autocomplete="off"></label>
+  <label>Selling price<input type="number" inputmode="decimal" id="price" min="0" step="0.01" autocomplete="off"></label>
+  <output class="wide" for="cost price">Compare your price with your cost in the same currency.</output>
+  <p class="wide">This is a practice sheet. We don’t save or send these details.</p>
+</fieldset>`
+
+const practice=`<ol>
+  <li><strong>Answer the buyer.</strong> We ask, “Does the teal hoodie come in medium?” Check stock before you reply.</li>
+  <li><strong>Record the order.</strong> Note the size and colour. Confirm the total and agree on delivery with the buyer.</li>
+  <li><strong>Handle a change.</strong> We ask for a large instead. Check availability, update the order and confirm the change before packing.</li>
+</ol>`
+
+const launch=`<fieldset class="launch" aria-label="Launch checklist">
+  ${['Choose a name and a photo that shows the product.',
+    'Write a short description with the price and delivery terms.',
+    'Test the phone number or chat link customers will use.',
+    'Decide who replies, packs the order and arranges delivery.'
+  ].map(task=>`<label><input type="checkbox"><span>${task}</span></label>`).join('')}
+</fieldset>`
+
+const start=opener('Start a business','Bring the idea you have, even if you haven’t chosen a name yet. We’ll agree on what you want to learn and practise taking your first order together.',
+  model('start',true),button('start','Talk about my idea')+link('/ventures#founders','Looking for a co-founder?'))+
+  '<div class="wrap startup training">'+rows([
+    ['Who will buy it?','Imagine you want to make hoodies for students on campus. Ask a few students about the fit, fabric and size of their favourite hoodie. Before buying stock, show them a sample and ask who would like to try it on.'],
+    ['Shape the first offer',{
+      intro:'Start with one product or service. Add up what it costs to make, pack and deliver one order. Try a price and see what’s left to cover your other expenses.',
+      exercise:offer
+    }],
+    ['Practise running the business',{
+      intro:'You run the shop. We play the customer, then review your reply and order notes with you to catch anything you missed.',
+      exercise:practice
+    }],
+    ['Prepare for launch',{intro:'Check each step before inviting customers to order.',exercise:launch},'/services#digital','Set up your digital channels'],
+    ['Review the first enquiries','Compare the questions people asked with the information you shared. If customers keep asking about sleeve length, show the measurement beside each size. Check whether the next buyers still need to ask.','/business-consulting','Investigate a recurring problem']
+  ])+'</div>'+closing('Discuss my starting point','start',`<p>Tell us your idea, who might buy it and what you’re most unsure about.</p>${button('start')}`)
 
 const consulting=intro('Where is your business getting stuck?','Maybe customers can’t find your offer, messages go unanswered or deliveries are hard to track. Tell us what you expected, what happened and what you’ve tried.',
   `<div class="jump">${button('consulting','Discuss a business problem')}</div>`)+

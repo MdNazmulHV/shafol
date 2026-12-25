@@ -15,6 +15,32 @@ if (menu) {
   window.addEventListener('pageshow', () => {menu.open = false})
 }
 
+const offer = document.querySelector('#offer')
+if (offer) {
+  const cost = offer.querySelector('#cost')
+  const price = offer.querySelector('#price')
+  const result = offer.querySelector('output')
+  const hint = result.textContent
+  const compare = () => {
+    if (!cost.validity.valid || !price.validity.valid) {
+      result.value = 'Use zero or a positive amount with up to two decimal places.'
+    } else if (!cost.value || !price.value) {
+      result.value = hint
+    } else {
+      const amounts = [price,cost].map(input=>Math.round(input.valueAsNumber*100))
+      if (!amounts.every(Number.isSafeInteger)) {
+        result.value = 'Enter smaller amounts to compare them accurately.'
+        return
+      }
+      const difference = amounts[0] - amounts[1]
+      result.value = difference === 0 ? 'Your price just covers the cost you entered.'
+        : 'Your price is '+(Math.abs(difference)/100).toFixed(2)+(difference>0?' above':' below')+' your cost per order.'
+    }
+  }
+  offer.addEventListener('input',compare)
+  window.addEventListener('pageshow',compare)
+}
+
 const form = document.querySelector('#meeting')
 if (form) {
   const query = new URLSearchParams(location.search)
@@ -29,8 +55,12 @@ if (form) {
 
   const alert = form.querySelector('[role="alert"]')
   const submit = form.querySelector('button')
+  const messageLabel = form.querySelector('label[for="message"]')
+  const defaultLabel = messageLabel.textContent
   const setLabel = () => {
     submit.textContent = form.elements.intent.value === 'question' ? 'Send question' : 'Send request'
+    messageLabel.textContent = form.elements.need.selectedOptions[0]?.dataset.topic === 'start'
+      ? 'What’s your idea, who might buy it and what are you unsure about?' : defaultLabel
   }
   if (query.get('intent') === 'question') form.elements.intent.value = 'question'
   setLabel()

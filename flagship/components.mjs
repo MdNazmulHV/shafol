@@ -101,8 +101,12 @@ export function layout(slug,{title,description,content}){
 export const intro=(heading,lead,extra='')=>`<div class="wrap intro">
   <h1>${heading}</h1><p class="lead">${lead}</p>${extra}</div>`
 
-export const rows=items=>`<div class="rows">${items.map(([heading,detail,url,label])=>
-  `<section><h2>${heading}</h2><div><p>${detail}</p>${url?link(url,label):''}</div></section>`).join('')}</div>`
+export const rows=items=>`<div class="rows">${items.map(([heading,detail,url,label])=>{
+  const title=`<h2>${heading}</h2>`
+  const action=url?link(url,label):''
+  if (typeof detail==='string') return `<section>${title}<div><p>${detail}</p>${action}</div></section>`
+  return `<section><div>${title}<p>${detail.intro}</p></div><div>${detail.exercise}${action}</div></section>`
+}).join('')}</div>`
 
 export const closing=(heading='What are you building?',topic='',action=button(topic))=>
   `<section class="closing"><div class="wrap"><h2>${heading}</h2>${action}</div></section>`

@@ -315,7 +315,63 @@ function bridge(root){
   }
   return {target:1.69,span:9.516,azimuth:-.531,tilt:.45}
 }
-const makers={address,catalogue,connect,plan,bridge}
+// A sample garment, a second colourway and the first packed order.
+function start(root){
+  plinth(root)
+  const rack=group(root,-.12,.42,-.68)
+  for(const x of [-2.64,2.64]){
+    box(rack,deep,x,.09,0,.28,.18,1.92,.08)
+    drum(rack,brass,x,.22,0,.13,.14)
+    drum(rack,deep,x,2.27,0,.077,4.14)
+    globe(rack,brass,x,4.33,0,.116)
+  }
+  drum(rack,brass,0,4.33,0,.081,5.24).rotation.z=pi/2
+  for(const [offset,cloth,trim] of [[-1.25,teal,deep],[1.23,0xffb554,0xce6c31]]){
+    const garment=group(rack,offset,.77,0,-.12)
+    pipe(garment,brass,.032,[0,2.84,0],[0,3.36,0],[-.16,3.55,0],[0,3.74,0],[.16,3.59,0])
+    pipe(garment,wood,.06,[-.74,2.3,0],[0,2.65,0],[.74,2.3,0])
+    box(garment,cloth,0,1.34,0,1.51,2.15,.44,.21)
+    box(garment,trim,0,.28,0,1.38,.21,.37,.075)
+    for(const side of [-1,1]){
+      const sleeve=group(garment,side*.61,2.19,0)
+      sleeve.rotation.z=side*.21
+      box(sleeve,cloth,side*.02,-.68,0,.52,1.78,.42,.205)
+      box(sleeve,trim,side*.02,-1.62,0,.382,.21,.33,.065)
+    }
+    globe(garment,cloth,0,2.52,-.025,.58,.57,.3)
+    globe(garment,trim,0,2.55,.112,.467,.413,.145)
+    globe(garment,cloth===teal?navy:0x834224,0,2.54,.19,.4,.348,.093)
+    box(garment,ivory,0,2.38,.283,.177,.09,.018,.009)
+    pipe(garment,cloth,.079,[0,2.02,.27],[-.41,2.33,.26],[-.46,2.66,.19],[0,2.98,.135],[.46,2.66,.19],[.41,2.33,.26],[0,2.02,.27])
+    for(const side of [-1,1]){
+      const y=1.56+side*.067
+      pipe(garment,ivory,.02,[side*.116,2.17,.337],[side*.121,1.91,.285],[side*.173,y,.26])
+      drum(garment,brass,side*.173,y,.26,.029,.10)
+    }
+    const pocket=new T.Shape()
+    pocket.moveTo(-.51,.54)
+    pocket.lineTo(-.51,.71)
+    pocket.quadraticCurveTo(-.34,.86,-.286,1.1)
+    pocket.lineTo(.286,1.1)
+    pocket.quadraticCurveTo(.34,.86,.51,.71)
+    pocket.lineTo(.51,.54)
+    shape(garment,cloth,0,0,.213,pocket,.066,.032)
+  }
+  const order=group(root,1.42,.42,1.23,-.17)
+  box(order,0xd79758,0,.43,0,2.06,.85,1.42,.053)
+  box(order,0xefbc82,0,.79,0,2.12,.24,1.46,.039)
+  box(order,teal,0,.46,0,.28,.93,1.48,.023)
+  box(order,snow,.56,.92,.1,.6,.026,.46,.012)
+  for(let i=0;i<8;i++)box(order,navy,.365+i*.055,.935,.18,i%3?.018:.041,.01,.19)
+  pot(root,-2.56,.421,1.12,1.13)
+  for(let i=0;i<3;i++){
+    const folded=group(root,-.81,.555+i*.264,1.24,.15-i*.064)
+    box(folded,[navy,ivory,teal][i],0,0,0,1.66,.28,1.19,.126)
+    box(folded,stone,.41,0,.597,.17,.094,.017,.008)
+  }
+  return {target:2.32,span:9.13,azimuth:.365,tilt:.32}
+}
+const makers={address,catalogue,connect,plan,bridge,start}
 
 export async function render(name,width,count){
   const root=group(scene)

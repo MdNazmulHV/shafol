@@ -213,6 +213,29 @@ footer{padding-top:0;background:#fff}
 .training li::marker{color:var(--blue);font-weight:800}
 .training .jump{margin-top:14px;gap:0 24px}
 .training .jump .link{margin-top:0}
+.startup .rows{margin-bottom:0}
+.startup .rows>section{padding-block:clamp(40px,5.2vw,84px)}
+.startup .rows>section:last-child{border-bottom:0}
+.startup .rows>section>div,.startup fieldset{min-width:0}
+.startup h2+p{margin-top:18px}
+.startup ol{margin:0}
+.startup li strong{color:var(--ink)}
+.offer,.launch{border:0;padding:0}
+.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.offer legend{padding:0;margin-bottom:16px}
+.offer .wide{grid-column:1/-1}
+.offer label{font-weight:650}
+.offer input{display:block;width:100%;padding:11px 12px;margin-top:6px;font-weight:500;border:1px solid #78909c;border-radius:6px}
+.offer output{padding:14px 16px;background:var(--ice);color:var(--blue);font-weight:700}
+.startup .offer p{font-size:15px}
+.launch label:first-child{padding-top:0}
+.launch label{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--text);font-size:clamp(16px,1.2vw,19px)}
+.launch input{margin:0;flex:none;width:20px;height:20px;align-self:start;margin-top:.27em;cursor:pointer}
+.launch input:checked+span{color:var(--blue);text-decoration:line-through}
+.startup+.closing p{max-width:48ch;text-wrap:balance}
+@media(max-width:900px) and (min-width:741px),(max-width:450px){
+  .offer{grid-template-columns:minmax(0,1fr);gap:14px}
+}
 @media(max-width:374px){
   .solutions.support{padding-block:34px;row-gap:25px}
   .solutions .lead{margin-top:12px;font-size:17px}
@@ -302,6 +325,8 @@ footer{padding-top:0;background:#fff}
   .filter{gap:18px 14px}
 }
 @media(max-width:740px){
+  .startup .rows>section{gap:24px}
+  .startup h2+p{margin-top:12px}
   .opener,.improvement,.service-list>section,.founder,.founders,.map-list>section{grid-template-columns:1fr;gap:28px}
   .opener{padding-block:56px 48px}
   .opener h1,.inside .intro h1{font-size:clamp(43px,11.5vw,64px)}
