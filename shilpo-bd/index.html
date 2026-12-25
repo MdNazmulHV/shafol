@@ -67,7 +67,87 @@ footer h3{color:#fff;font-size:1.12rem;margin:0 0 16px}
 .shop h3{margin-top:0}.shop a{color:#b44a1b;font-weight:700}
 details.deep{background:#fff;border:1px dashed #d9a05b;border-radius:20px;padding:20px 24px;margin:18px 0}
 details.deep summary{cursor:pointer;font-weight:800;font-size:1.1rem}
-@media(max-width:760px){.nav img{height:50px}.dots{right:20px;left:20px;bottom:16px;justify-content:center}.hero{padding-bottom:72px}.wa{width:54px;height:54px}}</style></head><body>
+@media(max-width:760px){.nav img{height:50px}.dots{right:20px;left:20px;bottom:16px;justify-content:center}.hero{padding-bottom:72px}.wa{width:54px;height:54px}}/* mobile optimize 390px */
+@media(max-width:760px){
+html{-webkit-text-size-adjust:100%}
+body{font-size:16px;line-height:1.6}
+h1{font-size:2.15rem;line-height:1.14}
+h2{font-size:1.65rem;line-height:1.2}
+h3{font-size:1.18rem}
+.nav{top:10px;left:10px;right:10px;padding:6px 8px 6px 14px;gap:8px}
+.nav img{height:44px}
+.nav.scrolled{padding:6px 12px 6px 14px}
+.nav .burger{width:48px;height:48px;font-size:1.6rem;display:flex;align-items:center;justify-content:center}
+.nav .links{gap:2px;padding:10px 14px;max-height:calc(100svh - 96px);overflow-y:auto}
+.nav .links a{padding:13px 10px;font-size:1.05rem;width:100%;border-bottom:1px solid #efe0c8}
+.nav .links .langbtn{min-height:48px;margin:10px 0 4px;font-size:1rem}
+.nav .links .navwa-icon{width:48px;height:48px;margin:6px 0}
+.hero{min-height:0;padding:104px 18px 44px}
+.hero.hero-pic{min-height:78svh;padding-bottom:58px}
+.hero p{font-size:1.02rem;margin:.4em 0}
+.glass{padding:14px;margin-top:18px;border-radius:18px}
+.glass label{font-weight:700}
+.glass input{min-height:52px;font-size:16px;padding:12px 14px}
+.chips{gap:8px}
+.chips a{padding:11px 16px;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem}
+.dots{bottom:14px;gap:4px}
+.dots button{width:22px;height:22px;background:transparent;position:relative}
+.dots button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.55)}
+.dots button.on{width:34px}
+.dots button.on::after{width:24px;background:#F4763F}
+.stats{grid-template-columns:1fr 1fr;padding:26px 18px 30px;gap:20px 12px}
+.stats b{font-size:1.9rem}
+.wrap{padding:40px 18px}
+.grid{grid-template-columns:1fr 1fr;gap:14px}
+.card{border-radius:16px}
+.card img{height:128px}
+.card.tall img{height:190px}
+.card div{padding:12px}
+.card h3{font-size:1rem;margin:.1em 0 .3em}
+.card p{font-size:.88rem;line-height:1.5;margin:.3em 0}
+.badge{font-size:.72rem;padding:2px 9px}
+.filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:14px -18px;padding:2px 18px 8px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;min-height:46px;padding:11px 18px}
+input,select,textarea{min-height:52px;font-size:16px;padding:12px 14px}
+.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:13px 24px}
+.shop-grid{grid-template-columns:1fr;gap:14px}
+.shop{padding:18px}
+.shop a{display:inline-block;padding:6px 2px}
+details.deep{padding:16px 18px}
+details.deep summary{min-height:44px;display:flex;align-items:center}
+.gi-car{aspect-ratio:4/3;border-radius:18px}
+.gi-dots button{width:22px;height:22px;background:transparent;position:relative}
+.gi-dots button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:99px;background:#d8c6a8}
+.gi-dots button.on{width:34px}
+.gi-dots button.on::after{width:24px;background:#F4763F}
+.split{gap:22px}
+.passport,.quiz{padding:22px 18px;border-radius:20px}
+.quiz button{min-height:48px;padding:12px 18px}
+.creators{grid-template-columns:1fr;gap:14px}
+.finish img{aspect-ratio:16/7;object-fit:cover}
+footer{padding:44px 18px 104px}
+.foot-grid{grid-template-columns:1fr 1fr;gap:30px 18px}
+.foot-grid>div:first-child{grid-column:1/-1}
+footer .flogo{height:72px}
+.foot-tag{font-size:1.22rem}
+.foot-links{gap:2px}
+.foot-links a{display:block;padding:9px 0}
+.socials a{min-height:46px;display:inline-flex;align-items:center;padding:11px 18px}
+.foot-bottom{flex-direction:column;gap:8px;margin-top:36px}
+.wa{width:54px;height:54px;right:14px;bottom:14px}
+.wa svg{width:28px;height:28px}
+}
+@media(max-width:380px){
+.grid{grid-template-columns:1fr}
+.card img{height:180px}
+h1{font-size:1.95rem}
+}@media(max-width:760px){
+.hero:not(.hero-pic){min-height:330px;padding-top:126px}
+.dots{left:0;right:0;justify-content:center}
+.reveal{opacity:1;transform:none;transition:none}
+}
+</style></head><body>
 <nav class="nav" id="nav" aria-label="প্রধান মেনু"><a class="brand" href="/"><img src="/assets/logo.webp" alt="Shilpo BD"></a><div class="links"><a href="/">হোম</a><a href="/map/">মানচিত্র</a><a href="/districts/">জেলা</a><a href="/gi/">GI পণ্য</a><a href="/products/">পণ্য</a><a href="/artisans/">কারিগর</a><a href="/craft-villages/">শিল্পের গ্রাম</a><a href="/suppliers/">সাপ্লায়ার</a><a href="/stories/">গল্প</a><a href="/heritage/">ঐতিহ্য</a><a href="/entrepreneurs/">উদ্যোক্তা</a><a href="/contact/">যোগাযোগ</a><button id="lang" class="langbtn" aria-label="Switch language">বাংলা</button><a class="navwa-icon" href="https://wa.me/8801521749687" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.8C11.5 28.3 13.7 29 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm6 16.7c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6L12.2 9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.4z"/></svg></a></div><button class="burger" id="burger" aria-label="মেনু খুলুন" aria-expanded="false">&#9776;</button></nav><section class="hero hero-pic"><div class="carousel" id="car"><img class="on" src="/assets/hero-desktop-river-delta-craft-textiles.webp" alt="" fetchpriority=high><img class="" src="/assets/artisan-man-weaver.webp" alt="" loading=lazy><img src="/assets/tiny/artisan-woman-kantha-hijab.webp" data-src="/assets/artisan-woman-kantha-hijab.webp" alt="" decoding="async"><img src="/assets/tiny/artisan-woman-shital-hijab.webp" data-src="/assets/artisan-woman-shital-hijab.webp" alt="" decoding="async"><img src="/assets/tiny/jamdani-saree.webp" data-src="/assets/jamdani-saree.webp" alt="" decoding="async"><img src="/assets/tiny/clay-pottery.webp" data-src="/assets/clay-pottery.webp" alt="" decoding="async"><img src="/assets/tiny/artisan-man-brass-worker.webp" data-src="/assets/artisan-man-brass-worker.webp" alt="" decoding="async"><img src="/assets/tiny/rajshahi-silk-saree.webp" data-src="/assets/rajshahi-silk-saree.webp" alt="" decoding="async"><img src="/assets/tiny/jute-bag.webp" data-src="/assets/jute-bag.webp" alt="" decoding="async"><img src="/assets/tiny/cane-basket.webp" data-src="/assets/cane-basket.webp" alt="" decoding="async"><img src="/assets/tiny/wooden-craft.webp" data-src="/assets/wooden-craft.webp" alt="" decoding="async"><img src="/assets/tiny/tangail-saree.webp" data-src="/assets/tangail-saree.webp" alt="" decoding="async"></div><div class="dots" id="dots"><button class="on" aria-label="ছবি 1"></button><button class="" aria-label="ছবি 2"></button><button class="" aria-label="ছবি 3"></button><button class="" aria-label="ছবি 4"></button><button class="" aria-label="ছবি 5"></button><button class="" aria-label="ছবি 6"></button><button class="" aria-label="ছবি 7"></button><button class="" aria-label="ছবি 8"></button><button class="" aria-label="ছবি 9"></button><button class="" aria-label="ছবি 10"></button><button class="" aria-label="ছবি 11"></button><button class="" aria-label="ছবি 12"></button></div><picture style="display:none"><source media="(max-width:640px)" srcset="/assets/hero-mobile-river-delta-craft-textiles.webp"><source media="(max-width:1024px)" srcset="/assets/hero-tablet-river-delta-loom.webp"><img src="/assets/hero-desktop-river-delta-craft-textiles.webp" alt="" fetchpriority="high"></picture><div><h1>কারিগরের গল্প,<br>হাতে তৈরি পণ্য।</h1><p>বাংলাদেশের 64 জেলা। প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায়।</p><div class="glass"><label for="hq">জেলা বা পণ্য খুঁজুন</label><input id="hq" type="search" placeholder="টাঙ্গাইল, জামদানি, Tangail, jamdani"><div class="chips"><a href="/districts/tangail/">টাঙ্গাইল শাড়ি</a><a href="/gi/jamdani-saree/">জামদানি</a><a href="/districts/jamalpur/">নকশি কাঁথা</a><a href="/districts/sylhet/">শীতল পাটি</a><a href="/districts/rajshahi/">রাজশাহী সিল্ক</a><a href="/map/">সব জেলা</a></div></div><script>document.getElementById("hq").addEventListener("keydown",e=>{if(e.key==="Enter")location.href="/map/?q="+encodeURIComponent(e.target.value)})</script></div></section><main><section class="stats"><div><b>64</b><span>জেলা</span></div><div><b>67</b><span>GI পণ্য</span></div><div><b>170</b><span>জেলাভিত্তিক পণ্যের তথ্য</span></div><div><b>1</b><span>মানচিত্র</span></div></section>
 <div class="wrap"><h2>জেলা ধরে ঘুরুন</h2><p>কোন জেলা কিসের জন্য বিখ্যাত, মানচিত্রে দেখুন।</p><div class="grid"><a class="card" data-cat="" href="/districts/bagerhat/"><img src="/assets/tiny/food-shrimp.webp" data-src="/assets/food-shrimp.webp" alt="বাগেরহাট" loading="lazy" decoding="async" width="800" height="600"><div><h3>বাগেরহাট</h3><p>গলদা ও বাগদা চিংড়ি · Bagerhat</p></div></a><a class="card" data-cat="" href="/districts/bandarban/"><img src="/assets/tiny/food-pineapple.webp" data-src="/assets/food-pineapple.webp" alt="বান্দরবান" loading="lazy" decoding="async" width="800" height="600"><div><h3>বান্দরবান</h3><p>পাহাড়ি আনারস ও কলা · Bandarban</p></div></a><a class="card" data-cat="" href="/districts/barguna/"><img src="/assets/tiny/food-ilish.webp" data-src="/assets/food-ilish.webp" alt="বরগুনা" loading="lazy" decoding="async" width="800" height="600"><div><h3>বরগুনা</h3><p>পাথরঘাটার সামুদ্রিক ইলিশ ও মাছ · Barguna</p></div></a><a class="card" data-cat="" href="/districts/barishal/"><img src="/assets/tiny/district-barishal-shital-pati-river.webp" data-src="/assets/district-barishal-shital-pati-river.webp" alt="বরিশাল" loading="lazy" decoding="async" width="800" height="600"><div><h3>বরিশাল</h3><p>আমড়া · Barishal</p></div></a><a class="card" data-cat="" href="/districts/bhola/"><img src="/assets/tiny/food-doi.webp" data-src="/assets/food-doi.webp" alt="ভোলা" loading="lazy" decoding="async" width="800" height="600"><div><h3>ভোলা</h3><p>মহিষের দই · Bhola</p></div></a><a class="card" data-cat="" href="/districts/bogura/"><img src="/assets/tiny/food-doi.webp" data-src="/assets/food-doi.webp" alt="বগুড়া" loading="lazy" decoding="async" width="800" height="600"><div><h3>বগুড়া</h3><p>বগুড়ার মিষ্টি দই · Bogura</p></div></a><a class="card" data-cat="" href="/districts/brahmanbaria/"><img src="/assets/tiny/food-sweets.webp" data-src="/assets/food-sweets.webp" alt="ব্রাহ্মণবাড়িয়া" loading="lazy" decoding="async" width="800" height="600"><div><h3>ব্রাহ্মণবাড়িয়া</h3><p>ছানামুখী মিষ্টি · Brahmanbaria</p></div></a><a class="card" data-cat="" href="/districts/chandpur/"><img src="/assets/tiny/food-ilish.webp" data-src="/assets/food-ilish.webp" alt="চাঁদপুর" loading="lazy" decoding="async" width="800" height="600"><div><h3>চাঁদপুর</h3><p>ইলিশ · Chandpur</p></div></a><a class="card" data-cat="" href="/districts/chapainawabganj/"><img src="/assets/tiny/food-mango.webp" data-src="/assets/food-mango.webp" alt="চাঁপাইনবাবগঞ্জ" loading="lazy" decoding="async" width="800" height="600"><div><h3>চাঁপাইনবাবগঞ্জ</h3><p>ক্ষীরসাপাত, ল্যাংড়া, ফজলি ও আশ্বিনা আম · Chapainawabganj</p></div></a></div><p><a class="btn" href="/map/">মানচিত্র খুলুন</a></p></div>
 <div class="wrap"><h2>GI পণ্য</h2><p>বাংলাদেশের স্বীকৃত GI পণ্য, জায়গার নামসহ।</p><div class="grid"><a class="card" data-cat="" href="/gi/jamdani-saree/"><img src="/assets/tiny/jamdani-saree.webp" data-src="/assets/jamdani-saree.webp" alt="জামদানি শাড়ী" loading="lazy" decoding="async" width="800" height="600"><div><h3>জামদানি শাড়ী</h3><span class=badge>GI 1</span><p>ঢাকা - নারায়ণগঞ্জ অঞ্চল · Jamdani saree</p></div></a><a class="card" data-cat="" href="/gi/rajshahi-silk/"><img src="/assets/tiny/rajshahi-silk-saree.webp" data-src="/assets/rajshahi-silk-saree.webp" alt="রাজশাহী সিল্ক" loading="lazy" decoding="async" width="800" height="600"><div><h3>রাজশাহী সিল্ক</h3><span class=badge>GI 8</span><p>রাজশাহী · Rajshahi silk</p></div></a><a class="card" data-cat="" href="/gi/dhakai-muslin/"><img src="/assets/tiny/dhakai-muslin.webp" data-src="/assets/dhakai-muslin.webp" alt="ঢাকাই মসলিন" loading="lazy" decoding="async" width="800" height="600"><div><h3>ঢাকাই মসলিন</h3><span class=badge>GI 9</span><p>ঢাকা · Dhakai muslin</p></div></a><a class="card" data-cat="" href="/gi/bangladesh-shital-pati/"><img src="/assets/tiny/shital-pati.webp" data-src="/assets/shital-pati.webp" alt="বাংলাদেশের শীতল পাটি" loading="lazy" decoding="async" width="800" height="600"><div><h3>বাংলাদেশের শীতল পাটি</h3><span class=badge>GI 12</span><p>বাংলাদেশ · Bangladesh shital pati</p></div></a><a class="card" data-cat="" href="/gi/nakshi-kantha-of-jamalpur/"><img src="/assets/tiny/nakshi-kantha.webp" data-src="/assets/nakshi-kantha.webp" alt="জামালপুরের নকশিকাঁথা" loading="lazy" decoding="async" width="800" height="600"><div><h3>জামালপুরের নকশিকাঁথা</h3><span class=badge>GI 30</span><p>জামালপুর · Nakshi kantha of Jamalpur</p></div></a><a class="card" data-cat="" href="/gi/tangail-saree/"><img src="/assets/tiny/tangail-saree.webp" data-src="/assets/tangail-saree.webp" alt="টাঙ্গাইল শাড়ি" loading="lazy" decoding="async" width="800" height="600"><div><h3>টাঙ্গাইল শাড়ি</h3><span class=badge>GI 31</span><p>টাঙ্গাইল · Tangail saree</p></div></a><a class="card" data-cat="" href="/gi/manipuri-saree-of-sylhet/"><img src="/assets/tiny/manipuri-saree.webp" data-src="/assets/manipuri-saree.webp" alt="সিলেটের মণিপুরি শাড়ি" loading="lazy" decoding="async" width="800" height="600"><div><h3>সিলেটের মণিপুরি শাড়ি</h3><span class=badge>GI 37</span><p>সিলেট · Manipuri saree of Sylhet</p></div></a><a class="card" data-cat="" href="/gi/bronze-jewellery-of-gopalganj/"><img src="/assets/tiny/gopalganj-brass-jewellery.webp" data-src="/assets/gopalganj-brass-jewellery.webp" alt="গোপালগঞ্জের ব্রোঞ্জের গহনা" loading="lazy" decoding="async" width="800" height="600"><div><h3>গোপালগঞ্জের ব্রোঞ্জের গহনা</h3><span class=badge>GI 42</span><p>গোপালগঞ্জ · Bronze jewellery of Gopalganj</p></div></a></div><p><a class="btn" href="/gi/">সব GI পণ্য</a></p></div>
