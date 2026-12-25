@@ -1,0 +1,2382 @@
+[
+ {
+  "name": "index",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 13721,
+  "over": [
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 394,
+    "w": 396,
+    "text": ""
+   },
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 394,
+    "w": 396,
+    "text": ""
+   },
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 394,
+    "w": 396,
+    "text": ""
+   }
+  ],
+  "overCount": 3,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "active",
+    "w": 15,
+    "h": 15,
+    "text": "Tandoori Cha"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Malai Cha"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Chicken Pasta"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Chaap and Luchi"
+   },
+   {
+    "cls": "",
+    "w": 85,
+    "h": 16,
+    "text": "@teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   }
+  ],
+  "smallTapCount": 20,
+  "tinyText": []
+ },
+ {
+  "name": "menu",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 6625,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "teas",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 45952,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "story",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 6298,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 15,
+  "tinyText": []
+ },
+ {
+  "name": "gallery",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 36519,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "visit",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 3894,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "index",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 13388,
+  "over": [
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 394,
+    "w": 396,
+    "text": ""
+   },
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 394,
+    "w": 396,
+    "text": ""
+   },
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 394,
+    "w": 396,
+    "text": ""
+   }
+  ],
+  "overCount": 3,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "active",
+    "w": 15,
+    "h": 15,
+    "text": "Tandoori Cha"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Malai Cha"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Chicken Pasta"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Chaap and Luchi"
+   },
+   {
+    "cls": "",
+    "w": 85,
+    "h": 16,
+    "text": "@teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 44,
+    "h": 17,
+    "text": "ভিজিট"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   }
+  ],
+  "smallTapCount": 20,
+  "tinyText": []
+ },
+ {
+  "name": "menu",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 6275,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 65,
+    "h": 17,
+    "text": "যোগাযোগ"
+   },
+   {
+    "cls": "",
+    "w": 150,
+    "h": 17,
+    "text": "ফেসবুক, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "ইনস্টাগ্রাম, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "teas",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 45329,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 44,
+    "h": 17,
+    "text": "ভিজিট"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "story",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 5925,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 65,
+    "h": 17,
+    "text": "যোগাযোগ"
+   },
+   {
+    "cls": "",
+    "w": 150,
+    "h": 17,
+    "text": "ফেসবুক, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "ইনস্টাগ্রাম, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 15,
+  "tinyText": []
+ },
+ {
+  "name": "gallery",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 36446,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 39,
+    "h": 17,
+    "text": "আসুন"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "visit",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 3725,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 65,
+    "h": 17,
+    "text": "যোগাযোগ"
+   },
+   {
+    "cls": "",
+    "w": 150,
+    "h": 17,
+    "text": "ফেসবুক, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "ইনস্টাগ্রাম, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "index",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 13609,
+  "over": [
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 363,
+    "w": 364,
+    "text": ""
+   },
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 363,
+    "w": 364,
+    "text": ""
+   },
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 363,
+    "w": 364,
+    "text": ""
+   }
+  ],
+  "overCount": 3,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "active",
+    "w": 15,
+    "h": 15,
+    "text": "Tandoori Cha"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Malai Cha"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Chicken Pasta"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Chaap and Luchi"
+   },
+   {
+    "cls": "",
+    "w": 85,
+    "h": 16,
+    "text": "@teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   }
+  ],
+  "smallTapCount": 20,
+  "tinyText": []
+ },
+ {
+  "name": "menu",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 6600,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "teas",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 44512,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "story",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 6481,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 15,
+  "tinyText": []
+ },
+ {
+  "name": "gallery",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 34041,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "visit",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 3956,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 43,
+    "h": 17,
+    "text": "Home"
+   },
+   {
+    "cls": "",
+    "w": 40,
+    "h": 17,
+    "text": "Menu"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 17,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 51,
+    "h": 17,
+    "text": "Gallery"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 17,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "index",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 13449,
+  "over": [
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 363,
+    "w": 364,
+    "text": ""
+   },
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 363,
+    "w": 364,
+    "text": ""
+   },
+   {
+    "tag": "img",
+    "cls": "dish-img",
+    "left": -1,
+    "right": 363,
+    "w": 364,
+    "text": ""
+   }
+  ],
+  "overCount": 3,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "active",
+    "w": 15,
+    "h": 15,
+    "text": "Tandoori Cha"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Malai Cha"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Chicken Pasta"
+   },
+   {
+    "cls": "",
+    "w": 11,
+    "h": 11,
+    "text": "Chaap and Luchi"
+   },
+   {
+    "cls": "",
+    "w": 85,
+    "h": 16,
+    "text": "@teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 44,
+    "h": 17,
+    "text": "ভিজিট"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   }
+  ],
+  "smallTapCount": 20,
+  "tinyText": []
+ },
+ {
+  "name": "menu",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 6432,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 65,
+    "h": 17,
+    "text": "যোগাযোগ"
+   },
+   {
+    "cls": "",
+    "w": 150,
+    "h": 17,
+    "text": "ফেসবুক, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "ইনস্টাগ্রাম, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "teas",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 43810,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 44,
+    "h": 17,
+    "text": "ভিজিট"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "story",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 6016,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 109,
+    "h": 40,
+    "text": "Facebook"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 65,
+    "h": 17,
+    "text": "যোগাযোগ"
+   },
+   {
+    "cls": "",
+    "w": 150,
+    "h": 17,
+    "text": "ফেসবুক, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "ইনস্টাগ্রাম, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 15,
+  "tinyText": []
+ },
+ {
+  "name": "gallery",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 33995,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 39,
+    "h": 17,
+    "text": "আসুন"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "Facebook, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 175,
+    "h": 17,
+    "text": "Instagram, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ },
+ {
+  "name": "visit",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 3935,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "brand",
+    "w": 76,
+    "h": 34,
+    "text": "TeaVerse home"
+   },
+   {
+    "cls": "",
+    "w": 127,
+    "h": 19,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 17,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 17,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 17,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 17,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 49,
+    "h": 17,
+    "text": "গ্যালারি"
+   },
+   {
+    "cls": "",
+    "w": 65,
+    "h": 17,
+    "text": "যোগাযোগ"
+   },
+   {
+    "cls": "",
+    "w": 150,
+    "h": 17,
+    "text": "ফেসবুক, TeaVerseBD"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "ইনস্টাগ্রাম, @teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 168,
+    "h": 17,
+    "text": "teaversebd@gmail.com"
+   }
+  ],
+  "smallTapCount": 11,
+  "tinyText": []
+ }
+]

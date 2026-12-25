@@ -178,8 +178,13 @@ if (list) {
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
+}), { threshold: 0.02, rootMargin: '0px 0px 18% 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* mobile safety: never leave content invisible if observer misses on fast scroll */
+setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => {
+  const r = el.getBoundingClientRect();
+  if (r.top < innerHeight * 1.4) el.classList.add('in');
+}), 1600);
 
 /* EN/BN toggle: English default, Bangla translates UI and headings */
 const I18N = {

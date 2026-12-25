@@ -1,0 +1,1238 @@
+[
+ {
+  "name": "index",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 9611,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 86,
+    "h": 33,
+    "text": "@teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": [
+   {
+    "fs": 11.52,
+    "cls": "hero-meta",
+    "text": "FROM 28 JANUARY 2022, SENAKALYAN MARKET,"
+   }
+  ]
+ },
+ {
+  "name": "menu",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 5518,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "teas",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 17123,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "story",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 5482,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "gallery",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 10982,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "visit",
+  "width": 390,
+  "lang": "en",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 3302,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "index",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 9502,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 86,
+    "h": 33,
+    "text": "@teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   }
+  ],
+  "smallTapCount": 7,
+  "tinyText": [
+   {
+    "fs": 11.52,
+    "cls": "hero-meta",
+    "text": "28 JANUARY 2022 থেকে, সেনাকল্যাণ মার্কেট"
+   }
+  ]
+ },
+ {
+  "name": "menu",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 5162,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": []
+ },
+ {
+  "name": "teas",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 16521,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": []
+ },
+ {
+  "name": "story",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 5131,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": []
+ },
+ {
+  "name": "gallery",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 10884,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 39,
+    "h": 42,
+    "text": "আসুন"
+   }
+  ],
+  "smallTapCount": 7,
+  "tinyText": []
+ },
+ {
+  "name": "visit",
+  "width": 390,
+  "lang": "bn",
+  "errors": [],
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "docH": 3099,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": []
+ },
+ {
+  "name": "index",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 9677,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 86,
+    "h": 33,
+    "text": "@teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": [
+   {
+    "fs": 11.52,
+    "cls": "hero-meta",
+    "text": "FROM 28 JANUARY 2022, SENAKALYAN MARKET,"
+   }
+  ]
+ },
+ {
+  "name": "menu",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 5718,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "teas",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 17580,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   },
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "story",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 5665,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "gallery",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 10357,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "visit",
+  "width": 360,
+  "lang": "en",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 3393,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 37,
+    "h": 42,
+    "text": "Story"
+   },
+   {
+    "cls": "",
+    "w": 30,
+    "h": 42,
+    "text": "Visit"
+   }
+  ],
+  "smallTapCount": 5,
+  "tinyText": []
+ },
+ {
+  "name": "index",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 9490,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 86,
+    "h": 33,
+    "text": "@teaversebd"
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   }
+  ],
+  "smallTapCount": 7,
+  "tinyText": [
+   {
+    "fs": 11.52,
+    "cls": "hero-meta",
+    "text": "28 JANUARY 2022 থেকে, সেনাকল্যাণ মার্কেট"
+   }
+  ]
+ },
+ {
+  "name": "menu",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 5301,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": []
+ },
+ {
+  "name": "teas",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 16682,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": []
+ },
+ {
+  "name": "story",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 5280,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": []
+ },
+ {
+  "name": "gallery",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 10260,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   },
+   {
+    "cls": "",
+    "w": 39,
+    "h": 42,
+    "text": "আসুন"
+   }
+  ],
+  "smallTapCount": 7,
+  "tinyText": []
+ },
+ {
+  "name": "visit",
+  "width": 360,
+  "lang": "bn",
+  "errors": [],
+  "vw": 360,
+  "scrollW": 360,
+  "bodyScrollW": 360,
+  "docH": 3245,
+  "over": [],
+  "overCount": 0,
+  "smallTaps": [
+   {
+    "cls": "",
+    "w": 116,
+    "h": 31,
+    "text": "Shafol Ventures"
+   },
+   {
+    "cls": "",
+    "w": 279,
+    "h": 31,
+    "text": "Shafol, Your Digital Business "
+   },
+   {
+    "cls": "",
+    "w": 28,
+    "h": 42,
+    "text": "হোম"
+   },
+   {
+    "cls": "",
+    "w": 25,
+    "h": 42,
+    "text": "মেনু"
+   },
+   {
+    "cls": "",
+    "w": 34,
+    "h": 42,
+    "text": "Teas"
+   },
+   {
+    "cls": "",
+    "w": 22,
+    "h": 42,
+    "text": "গল্প"
+   }
+  ],
+  "smallTapCount": 6,
+  "tinyText": []
+ }
+]
