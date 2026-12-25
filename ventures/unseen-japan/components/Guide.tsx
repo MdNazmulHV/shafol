@@ -14,7 +14,7 @@ export default function Guide({ lang }: { lang: Lang }) {
   const [q, setQ] = useState('');
   const [region, setRegion] = useState('All');
   const [selected, setSelected] = useState<Prefecture | null>(null);
-  const images = useHubImages();
+  const images = useHubImages(true, ['hub:prefecture-']);
   const prefImage = (p: Prefecture) =>
     hubKeyImage(images, `prefecture-${clientImageSlug(p.name)}-hero`);
 

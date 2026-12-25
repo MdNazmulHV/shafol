@@ -10,7 +10,7 @@ import { firstImage, ogImages } from '@/src/lib/images';
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export const metadata: Metadata = {
-  title: 'Knowledge Map — 919 places pin by pin | Unseen Japan',
+  title: 'Knowledge Map — 917 places pin by pin | Unseen Japan',
   description:
     'Every Unseen Japan place on one interactive map: filter by region, '
     + 'prefecture, category and season, tap a pin for its story, hidden '
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${BASE}/knowledge-map` },
   openGraph: {
     title: 'Knowledge Map | Unseen Japan',
-    description: '919 places, 47 prefectures, one map. Filter, tap a pin, build your itinerary.',
+    description: '917 places, 47 prefectures, one map. Filter, tap a pin, build your itinerary.',
     url: `${BASE}/knowledge-map`,
     type: 'website',
     siteName: 'Unseen Japan',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Knowledge Map | Unseen Japan',
-    description: '919 places across all 47 prefectures of Japan, pin by pin.',
+    description: '917 places across all 47 prefectures of Japan, pin by pin.',
     images: ogImages(firstImage(['hub:knowledge-map-hero', 'hub:hub-index-hero', 'hub:home-hero']))
       ?.map((image) => image.url),
   },

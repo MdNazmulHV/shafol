@@ -141,7 +141,7 @@ export function queryPlaces(query: PlaceQuery): {
   const prefecture = (query.prefecture ?? '').trim();
   const category = (query.category ?? '').trim();
   const season = (query.season ?? '').trim().toLowerCase();
-  const limit = Math.min(2000, Math.max(1, Math.floor(query.limit ?? 60) || 60));
+  const limit = Math.min(1000, Math.max(1, Math.floor(query.limit ?? 60) || 60));
   const offset = Math.max(0, Math.floor(query.offset ?? 0) || 0);
 
   const sameFacet = (value: string, wanted: string) =>
@@ -173,8 +173,13 @@ export function queryPlaces(query: PlaceQuery): {
   return { total, limit, offset, results };
 }
 
-/** Counts for filter chips / region stats, computed over the full dataset. */
+let facetsCache: ReturnType<typeof computeFacets> | null = null;
+/** Counts for filter chips / region stats; dataset is static, compute once. */
 export function knowledgeFacets() {
+  if (!facetsCache) facetsCache = computeFacets();
+  return facetsCache;
+}
+function computeFacets() {
   const count = (pick: (p: KnowledgePlace) => string[]) => {
     const acc: Record<string, number> = {};
     for (const p of KNOWLEDGE_PLACES) for (const k of pick(p)) acc[k] = (acc[k] ?? 0) + 1;

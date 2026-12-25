@@ -42,11 +42,11 @@ export default function Diary({ lang }: { lang: Lang }) {
   const [entryNote, setEntryNote] = useState('');
   const [savingEntry, setSavingEntry] = useState(false);
   const [picks, setPicks] = useState<Array<{ label: string; labelBn: string; place: DiaryPick }>>([]);
-  const images = useHubImages();
+  const images = useHubImages(true, ['hub:diary-']);
   const articleImage = (a: Article) =>
     hubKeyImage(images, `diary-${clientImageSlug(a.slug || a.id)}`);
 
-  // Knowledge-driven diary cards from the 919-place hub: place of the
+  // Knowledge-driven diary cards from the 917-place hub: place of the
   // day, a hidden pick and a seasonal pick, rotating daily. The dataset
   // stays server-side; these come from /api/places.
   useEffect(() => {
@@ -140,8 +140,8 @@ export default function Diary({ lang }: { lang: Lang }) {
             </div>
             <p className="small muted" style={{ marginBottom: 22 }}>
               {bn
-                ? 'প্রতিদিন নতুন পছন্দ — ৯১৯টি স্থানের জ্ঞান হাব থেকে।'
-                : 'Fresh picks every day, from the 919-place Knowledge Hub.'}{' '}
+                ? 'প্রতিদিন নতুন পছন্দ — ৯১৭টি স্থানের জ্ঞান হাব থেকে।'
+                : 'Fresh picks every day, from the 917-place Knowledge Hub.'}{' '}
               <a href={`${BASE}/hub`} style={{ fontWeight: 700, color: 'var(--vermilion-dark)' }}>
                 {bn ? 'জ্ঞান হাব খুলুন →' : 'Open the Knowledge Hub →'}
               </a>

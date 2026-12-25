@@ -12,7 +12,7 @@ export default function Trains({ lang }: { lang: Lang }) {
   const t = strings(lang);
   const [q, setQ] = useState('');
   const [line, setLine] = useState('All');
-  const images = useHubImages();
+  const images = useHubImages(true, ['hub:train-']);
   const lines = useMemo(() => Array.from(new Set(ALL.map((x) => x.line))).sort(), []);
   const list = useMemo(() => ALL.filter((x) => {
     const hit = `${x.name} ${x.line} ${x.from} ${x.to} ${x.notes}`.toLowerCase().includes(q.trim().toLowerCase());

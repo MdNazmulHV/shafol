@@ -13,7 +13,7 @@
  * so the assistant works with no key and no external service.
  *
  * Knowledge Hub grounding: every question is also matched against the
- * 919-place knowledge base (src/data/knowledge.ts, server-only) by place
+ * 917-place knowledge base (src/data/knowledge.ts, server-only) by place
  * name, prefecture/region, category intent (food, onsen, hidden, …),
  * station and season. The top matches are woven into the answer as
  * markdown-style links — [Name](/places/id) — with why-famous, station
@@ -335,7 +335,7 @@ const FALLBACK =
   '"How much budget per day in Okinawa?", or "Emergency numbers in Japan".';
 
 // ---------------------------------------------------------------------------
-// Knowledge Hub grounding (919 places, server-side only)
+// Knowledge Hub grounding (917 places, server-side only)
 // ---------------------------------------------------------------------------
 
 export interface AssistantPlace {

@@ -83,8 +83,8 @@ export default function FloatingAssistant({ lang }: { lang: Lang }) {
           </div>
           <p className="small muted" style={{ marginTop: 6 }}>
             {lang === 'bn'
-              ? 'কোন্নিচিওয়া! আমি আনসিন গাইড — ৯১৯টি স্থানের জ্ঞানভাণ্ডার থেকে উত্তর দিই, প্রতিটি উত্তরে স্থানের পেজের লিংকসহ।'
-              : 'Konnichiwa! I am Unseen Guide — I answer from the 919-place Knowledge Hub, with links to each place page.'}
+              ? 'কোন্নিচিওয়া! আমি আনসিন গাইড — ৯১৭টি স্থানের জ্ঞানভাণ্ডার থেকে উত্তর দিই, প্রতিটি উত্তরে স্থানের পেজের লিংকসহ।'
+              : 'Konnichiwa! I am Unseen Guide — I answer from the 917-place Knowledge Hub, with links to each place page.'}
           </p>
           <AskBox lang={lang} dark={false} />
         </div>

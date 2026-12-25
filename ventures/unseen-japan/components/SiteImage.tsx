@@ -1,13 +1,16 @@
 import React from 'react';
+import OptimizedImage from './OptimizedImage';
 import type { SiteImage as SiteImageData } from '@/src/lib/images';
 
 /**
  * One wired manifest image (or its gradient fallback) in the site look.
  *
- * Plain <img> on purpose: manifest files are pre-sized WebP under
- * public/images, and a plain tag keeps NEXT_PUBLIC_BASE_PATH handling
- * exact (the src arrives BASE-resolved from src/lib/images.ts or the
- * /api/images + /api/places payloads). The wrapper carries the
+ * Optimizer srcset on purpose: the manifest masters are 1600px q88 WebP
+ * under public/images, and the Next/Vercel optimizer serves each device
+ * a right-sized AVIF/WebP variant at the same q88 (a phone card
+ * downloads ~40 KB, not the ~400 KB master) with no extra binary files
+ * in the repo and no next/image client runtime in the bundle. The
+ * wrapper carries the
  * aspect-ratio so lazy loading never shifts layout; missing images get
  * the brand gradient/pattern with a label, never a wrong photo.
  *
@@ -36,6 +39,7 @@ export default function SiteImage({
   ratio = '16-9',
   className = '',
   eager = false,
+  sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px',
   credit = false,
   fallbackLabel,
   fallbackMark = '✿',
@@ -48,6 +52,8 @@ export default function SiteImage({
   className?: string;
   /** Hero images load eagerly; everything else lazy. */
   eager?: boolean;
+  /** Responsive sizes hint; heroes pass 100vw, cards the default. */
+  sizes?: string;
   /** Small credit caption overlaid on the image (heroes). */
   credit?: boolean;
   /** Label shown on the gradient fallback; omit for a plain gradient. */
@@ -71,14 +77,13 @@ export default function SiteImage({
   const creditText = credit ? imageCreditText(image) : '';
   return (
     <figure className={`site-img ratio-${ratio} ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={image.url}
+      <OptimizedImage
+        src={image.src.startsWith('/') ? image.src : image.url}
         alt={imageAltText(image, lang, alt)}
+        sizes={sizes}
+        eager={eager}
         width={image.width}
         height={image.height}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
       />
       {creditText ? (
         <figcaption className="img-credit">

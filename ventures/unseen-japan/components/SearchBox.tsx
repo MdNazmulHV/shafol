@@ -32,7 +32,7 @@ interface PlacesResponse {
 
 export default function SearchBox({
   initialQuery = '',
-  placeholder = 'Search 919 places — a name, station, food, prefecture…',
+  placeholder = 'Search 917 places — a name, station, food, prefecture…',
   autoFocus = false,
 }: {
   initialQuery?: string;

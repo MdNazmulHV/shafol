@@ -28,8 +28,8 @@ const CARDS: HubCard[] = [
   {
     href: `${BASE}/hub`, imageKeys: ['hub:hub-index-hero'], tag: 'Start here', tagBn: 'এখান থেকে শুরু',
     title: 'Knowledge Hub', titleBn: 'জ্ঞান হাব',
-    body: 'All 919 places in one hub — regions, prefectures, categories, seasons, station hubs and curated itineraries.',
-    bodyBn: '৯১৯টি স্থান এক হাবে — অঞ্চল, প্রিফেকচার, ক্যাটাগরি, মৌসুম, স্টেশন হাব আর সাজানো ভ্রমণসূচি।',
+    body: 'All 917 places in one hub — regions, prefectures, categories, seasons, station hubs and curated itineraries.',
+    bodyBn: '৯১৭টি স্থান এক হাবে — অঞ্চল, প্রিফেকচার, ক্যাটাগরি, মৌসুম, স্টেশন হাব আর সাজানো ভ্রমণসূচি।',
     cta: 'Open the hub', ctaBn: 'হাব খুলুন',
   },
   {
@@ -55,7 +55,7 @@ const CARDS: HubCard[] = [
   },
   {
     href: `${BASE}/search`, imageKeys: ['hub:search-hero'], tag: 'Search', tagBn: 'খুঁজুন',
-    title: 'Search 919 Places', titleBn: '৯১৯টি স্থান খুঁজুন',
+    title: 'Search 917 Places', titleBn: '৯১৭টি স্থান খুঁজুন',
     body: 'Search by name, Japanese name, prefecture, station or the food nearby — every result opens its full story.',
     bodyBn: 'নাম, জাপানি নাম, প্রিফেকচার, স্টেশন বা কাছের খাবার দিয়ে খুঁজুন — প্রতিটি ফলাফলে পুরো গল্প।',
     cta: 'Start searching', ctaBn: 'খোঁজা শুরু করুন',
@@ -67,7 +67,7 @@ export default function HubSection({ lang, images: provided }: { lang: Lang; ima
   const fetched = useHubImages(!provided);
   const images: ImageMap = provided ?? fetched;
   const stats: Array<[string, string]> = [
-    ['919', bn ? 'টি স্থান, গল্পসহ' : 'places with stories'],
+    ['917', bn ? 'টি স্থান, গল্পসহ' : 'places with stories'],
     ['47', bn ? 'টি প্রিফেকচার' : 'prefectures'],
     ['13', bn ? 'টি ক্যাটাগরি' : 'categories'],
     ['9', bn ? 'টি অঞ্চল' : 'regions'],

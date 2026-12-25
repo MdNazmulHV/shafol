@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${BASE}/` },
   openGraph: {
     title: 'Unseen Japan — by Shafol Ventures',
-    description: '919 places across all 47 prefectures: knowledge map, stories, hidden tips, stations, food, festivals and ready itineraries.',
+    description: '917 places across all 47 prefectures: knowledge map, stories, hidden tips, stations, food, festivals and ready itineraries.',
     url: `${BASE}/`,
     type: 'website',
     siteName: 'Unseen Japan',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Unseen Japan — by Shafol Ventures',
-    description: '919 places across all 47 prefectures of Japan, on one knowledge map.',
+    description: '917 places across all 47 prefectures of Japan, on one knowledge map.',
     images: ogImages(homeHeroImage())?.map((image) => image.url),
   },
 };

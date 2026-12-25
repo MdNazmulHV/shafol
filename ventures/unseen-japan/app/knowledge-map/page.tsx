@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import Image from 'next/image';
+import OptimizedImage from '@/components/OptimizedImage';
 import KnowledgeMap from '@/components/KnowledgeMap';
 import Footer from '@/components/Footer';
 import { BASE, type Lang } from '@/components/shared';
@@ -10,7 +10,7 @@ import { imageAltText, imageCreditText } from '@/components/SiteImage';
 export default function KnowledgeMapPage() {
   const [lang, setLang] = useState<Lang>('en');
   const bn = lang === 'bn';
-  const headerImage = firstKeyImage(useHubImages(), [
+  const headerImage = firstKeyImage(useHubImages(true, ['hub:knowledge-map-hero', 'hub:hub-index-hero']), [
     'hub:knowledge-map-hero', 'hub:hub-index-hero',
   ]);
   const headerCredit = headerImage ? imageCreditText(headerImage) : '';
@@ -37,15 +37,14 @@ export default function KnowledgeMapPage() {
 
       <header className={`km-page-head${headerImage ? ' has-img' : ''}`}>
         {headerImage ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
+          <OptimizedImage
             className="hub-hero-img"
-            src={headerImage.url}
+            src={headerImage.src.startsWith('/') ? headerImage.src : headerImage.url}
             alt={imageAltText(headerImage, lang, bn ? 'জ্ঞান মানচিত্র' : 'Knowledge Map')}
+            sizes="100vw"
+            eager
             width={headerImage.width}
             height={headerImage.height}
-            loading="eager"
-            decoding="async"
           />
         ) : null}
         <div className="wrap">

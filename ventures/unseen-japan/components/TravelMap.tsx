@@ -183,7 +183,7 @@ export default function TravelMap({ lang }: { lang: Lang }) {
               {photo && (
                 <div className="photo-preview" style={{ marginTop: 16 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo} alt="Your uploaded Japan photo" />
+                  <img src={photo} alt="Your uploaded Japan photo" decoding="async" />
                   <div className="photo-overlay">
                     <b>{pct}% {bn ? 'জাপান ঘোরা' : 'of Japan explored'}</b>
                     <div>{visitedPrefs.length ? visitedPrefs.map((p) => p.name).join(' · ') : (bn ? 'এখনো কোনো প্রিফেকচার চিহ্নিত হয়নি' : 'No prefectures marked yet')}</div>

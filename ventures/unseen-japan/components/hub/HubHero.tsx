@@ -1,4 +1,5 @@
 import React from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import type { Crumb } from '@/src/lib/hub';
 import type { SiteImage } from '@/src/lib/images';
 import { imageAltText, imageCreditText } from '@/components/SiteImage';
@@ -32,15 +33,14 @@ export default function HubHero({
   return (
     <header className={`km-page-head${image ? ' has-img' : ''}`}>
       {image ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img
+        <OptimizedImage
           className="hub-hero-img"
-          src={image.url}
+          src={image.src.startsWith('/') ? image.src : image.url}
           alt={imageAltText(image, 'en', imageAlt ?? title)}
+          sizes="100vw"
+          eager
           width={image.width}
           height={image.height}
-          loading="eager"
-          decoding="async"
         />
       ) : null}
       <div className="wrap">

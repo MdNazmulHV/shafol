@@ -1,4 +1,5 @@
 import React from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import type { Metadata } from 'next';
 import SearchBox from '@/components/SearchBox';
 import Footer from '@/components/Footer';
@@ -7,7 +8,7 @@ import { firstImage, placeImage } from '@/src/lib/images';
 import SiteImage, { imageAltText, imageCreditText } from '@/components/SiteImage';
 
 /**
- * /search — server-rendered search over the 919-place knowledge base.
+ * /search — server-rendered search over the 917-place knowledge base.
  *
  * Reads ?q= (name / Japanese / prefecture / station / food) plus optional
  * region, prefecture, category and season filters via queryPlaces, so
@@ -17,7 +18,7 @@ import SiteImage, { imageAltText, imageCreditText } from '@/components/SiteImage
  */
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-const PAGE_SIZE = 60;
+const PAGE_SIZE = 24;
 
 const POPULAR = [
   'Kyoto', 'onsen', 'ramen', 'Mt. Fuji', 'hidden island', 'anime',
@@ -38,7 +39,7 @@ export function generateMetadata({ searchParams }: { searchParams: SearchParams 
       ? `“${q}” — Search the Knowledge Hub | Unseen Japan`
       : 'Search the Knowledge Hub | Unseen Japan',
     description:
-      'Search 919 places across all 47 prefectures of Japan by name, Japanese name, prefecture, station or food — stories, hidden tips, nearest stations and what to eat nearby.',
+      'Search 917 places across all 47 prefectures of Japan by name, Japanese name, prefecture, station or food — stories, hidden tips, nearest stations and what to eat nearby.',
     // Query/filter variants consolidate to the bare search page, and
     // search-results pages stay out of the index.
     alternates: { canonical: `${BASE}/search` },
@@ -140,15 +141,14 @@ export default function SearchPage({ searchParams }: { searchParams: SearchParam
 
       <header className={`km-page-head${headerImage ? ' has-img' : ''}`}>
         {headerImage ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
+          <OptimizedImage
             className="hub-hero-img"
-            src={headerImage.url}
+            src={headerImage.src.startsWith('/') ? headerImage.src : headerImage.url}
             alt={imageAltText(headerImage, 'en', 'Search Japan')}
+            sizes="100vw"
+            eager
             width={headerImage.width}
             height={headerImage.height}
-            loading="eager"
-            decoding="async"
           />
         ) : null}
         <div className="wrap">

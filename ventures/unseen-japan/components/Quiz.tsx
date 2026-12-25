@@ -20,7 +20,7 @@ interface KnowledgeSummaryLike {
 const KNOWLEDGE_GAME: QuizGame = {
   id: 'knowledge',
   name: 'Knowledge Quiz',
-  description: 'Generated live from the 919-place Knowledge Hub — prefectures, stations and why each place is famous.',
+  description: 'Generated live from the 917-place Knowledge Hub — prefectures, stations and why each place is famous.',
 };
 
 const shortText = (text: string, max = 110): string => {
@@ -182,7 +182,7 @@ export default function Quiz({ lang }: { lang: Lang }) {
         <SectionHead no="07" eyebrow={bn ? 'জ্ঞান যাচাই' : 'Test yourself'}
           title={bn ? 'জাপান কুইজ' : 'Japan Quiz'}
           sub={bn ? `${GAMES.length}টি গেম মোড, ${QUESTIONS.length}+ প্রশ্ন। প্রতি রাউন্ডে ${ROUND}টি প্রশ্ন — স্কোর লিডারবোর্ডে তুলুন।`
-                  : `${GAMES.length + 1} game modes and ${QUESTIONS.length}+ questions, plus a Knowledge Quiz generated from 919 places. ${ROUND} questions a round — get your name on the leaderboard.`} />
+                  : `${GAMES.length + 1} game modes and ${QUESTIONS.length}+ questions, plus a Knowledge Quiz generated from 917 places. ${ROUND} questions a round — get your name on the leaderboard.`} />
 
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(330px,1fr))', alignItems: 'start' }}>
           <Reveal>
@@ -200,7 +200,7 @@ export default function Quiz({ lang }: { lang: Lang }) {
                       {knowledgeBusy
                         ? (bn ? 'প্রশ্ন তৈরি হচ্ছে…' : 'Generating questions…')
                         : (bn
-                          ? '৯১৯টি স্থানের জ্ঞানভাণ্ডার থেকে সরাসরি তৈরি প্রশ্ন — প্রিফেকচার, স্টেশন আর কেন বিখ্যাত।'
+                          ? '৯১৭টি স্থানের জ্ঞানভাণ্ডার থেকে সরাসরি তৈরি প্রশ্ন — প্রিফেকচার, স্টেশন আর কেন বিখ্যাত।'
                           : KNOWLEDGE_GAME.description)}
                     </p>
                   </div>

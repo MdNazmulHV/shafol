@@ -1,4 +1,5 @@
 'use client';
+import OptimizedImage from './OptimizedImage';
 import React, { useEffect, useState } from 'react';
 import { SectionHead, Reveal, type Lang } from './shared';
 import { heroPhoto } from './Hero';
@@ -66,8 +67,7 @@ export default function AppSection({ lang }: { lang: Lang }) {
             <div className="phone" aria-hidden="true">
               <div className="phone-screen">
                 <div className="phone-notch" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={wired ? wired.url : hero.url} alt="" loading="lazy" decoding="async" />
+                <OptimizedImage src={wired ? (wired.src.startsWith('/') ? wired.src : wired.url) : hero.url} alt="" width={640} height={480} sizes="320px" />
                 <div className="phone-body">
                   <span className="tag">✿ Unseen Japan</span>
                   <h4 style={{ margin: '10px 0 4px', fontSize: '1.25rem' }}>{bn ? 'আপনার জাপান, আপনার মানচিত্র' : 'Your Japan, your map'}</h4>

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import Image from 'next/image';
+import OptimizedImage from './OptimizedImage';
 import dynamic from 'next/dynamic';
 import { HERO_PHOTO } from '@/src/data/photos';
 import { strings, BASE, type Lang, type Photo } from './shared';
@@ -26,16 +26,16 @@ export default function Hero({ lang, showAssistant = true, image }: { lang: Lang
   const wiredCredit = wired ? imageCreditText(wired) : '';
   return (
     <header className="hero" id="top">
-      <Image
+      <OptimizedImage
         className="hero-img"
         src={wired ? (wired.src.startsWith('/') ? wired.src : wired.url) : hero.url}
         alt={wired
           ? imageAltText(wired, lang, hero.location || 'Mount Fuji, Japan')
           : hero.location || 'Mount Fuji, Japan'}
-        fill
         sizes="100vw"
-        quality={88}
-        priority
+        eager
+        width={wired?.width}
+        height={wired?.height}
       />
       <div className="hero-inner">
         <span className="hero-kicker">✿ {t.heroKicker}</span>
@@ -49,7 +49,7 @@ export default function Hero({ lang, showAssistant = true, image }: { lang: Lang
         ) : (
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
             <a className="btn btn-light" href={`${BASE}/map`}>{lang === 'bn' ? 'মানচিত্র খুলুন' : 'Open the map'}</a>
-            <a className="btn" href={`${BASE}/hub`}>{lang === 'bn' ? '৯১৯টি স্থান দেখুন' : 'Explore 919 places'}</a>
+            <a className="btn" href={`${BASE}/hub`}>{lang === 'bn' ? '৯১৭টি স্থান দেখুন' : 'Explore 917 places'}</a>
             <a className="btn" href={`${BASE}/guide`} style={{ background: 'rgba(255,255,255,.16)', border: '1.5px solid rgba(255,255,255,.55)', boxShadow: 'none' }}>{lang === 'bn' ? 'আনসিন গাইডকে জিজ্ঞেস করুন' : 'Ask Unseen Guide'}</a>
           </div>
         )}

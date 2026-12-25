@@ -427,3 +427,11 @@ a.card>.site-img{display:block}
 .footer-art-dots button:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
 @media (max-width:560px){.footer-art-caption{left:18px;right:18px;bottom:44px}.footer-art-dots{right:18px;bottom:16px}}
 @media (prefers-reduced-motion:reduce){.footer-art-img{transition:none;transform:none}}
+
+/* Performance: skip rendering work for off-screen cards/sections. */
+.card,.credit-card{content-visibility:auto;contain-intrinsic-size:auto 320px}
+@media (prefers-reduced-motion:reduce){
+  .hero-img{animation:none;transform:none}
+  .reveal{transition:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}

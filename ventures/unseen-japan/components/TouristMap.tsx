@@ -1,4 +1,5 @@
 'use client';
+import OptimizedImage from './OptimizedImage';
 import React, { useMemo, useState } from 'react';
 import { PLACES, PLACE_CATEGORIES } from '@/src/data/places';
 import { SectionHead, Reveal, project, strings, type Lang, type Place } from './shared';
@@ -52,8 +53,7 @@ export default function TouristMap({ lang }: { lang: Lang }) {
           <Reveal delay={100}>
             {selected ? (
               <div className="card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="card-img" style={{ height: 230 }} src={selected.image} alt={selected.name} />
+                <OptimizedImage className="card-img" style={{ height: 230 }} src={selected.image} alt={selected.name} width={800} height={460} sizes="(max-width: 900px) 100vw, 560px" />
                 <div className="card-body">
                   <span className="tag">{selected.category}</span>{' '}
                   <span className="tag tag-indigo">{selected.prefecture}</span>{' '}
@@ -81,8 +81,7 @@ export default function TouristMap({ lang }: { lang: Lang }) {
           {list.map((p, i) => (
             <Reveal key={p.id} delay={(i % 4) * 50}>
               <button type="button" className="card pref-card" onClick={() => setSelected(p)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="card-img" style={{ height: 140 }} src={p.image} alt={p.name} loading="lazy" />
+                <OptimizedImage className="card-img" style={{ height: 140 }} src={p.image} alt={p.name} width={560} height={280} sizes="(max-width: 640px) 100vw, 300px" />
                 <div className="card-body">
                   <span className="tag">{p.category}</span>
                   <h3 style={{ margin: '8px 0 2px', fontSize: '1.08rem' }}>{p.name}</h3>

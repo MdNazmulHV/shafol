@@ -227,8 +227,8 @@ export default function Planner({ lang }: { lang: Lang }) {
             </h3>
             <p className="small" style={{ color: '#c3cdea', marginBottom: 16 }}>
               {bn
-                ? '৯১৯টি স্থান থেকে বাছাই — পরিকল্পনায় যোগ করুন অথবা পুরো গল্প পড়ুন।'
-                : 'Picked from the 919 places — add them to your plan or read the full story.'}{' '}
+                ? '৯১৭টি স্থান থেকে বাছাই — পরিকল্পনায় যোগ করুন অথবা পুরো গল্প পড়ুন।'
+                : 'Picked from the 917 places — add them to your plan or read the full story.'}{' '}
               <a href={`${BASE}/hub`} style={{ fontWeight: 700, color: '#ffd9a0' }}>
                 {bn ? 'জ্ঞান হাব →' : 'Knowledge Hub →'}
               </a>

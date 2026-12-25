@@ -15,7 +15,10 @@ export const runtime = 'nodejs';
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
-  const prefix = (params.get('prefix') ?? '').trim();
+  const prefixes = [
+    (params.get('prefix') ?? '').trim(),
+    ...(params.get('prefixes') ?? '').split(',').map((x) => x.trim()),
+  ].filter(Boolean).slice(0, 8);
   const keys = (params.get('keys') ?? '')
     .split(',')
     .map((key) => key.trim())
@@ -23,9 +26,9 @@ export async function GET(request: Request) {
     .slice(0, 200);
 
   const images: Record<string, SiteImage> = {};
-  if (prefix) {
+  if (prefixes.length) {
     for (const image of allImages()) {
-      if (image.key.startsWith(prefix)) images[image.key] = image;
+      if (prefixes.some((prefix) => image.key.startsWith(prefix))) images[image.key] = image;
     }
   }
   for (const key of keys) {
@@ -35,6 +38,6 @@ export async function GET(request: Request) {
 
   return NextResponse.json(
     { images },
-    { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600' } },
+    { headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' } },
   );
 }

@@ -21,8 +21,8 @@ export default function GuidePage() {
           </h1>
           <p className="muted" style={{ maxWidth: 760, marginBottom: 24 }}>
             {bn
-              ? '৯১৯টি স্থানের জ্ঞানভাণ্ডার থেকে গাইড উত্তর দেয়, লিংকসহ। নিচে ৪৭টি প্রিফেকচারের পুরো গাইডও আছে।'
-              : 'The guide answers from the 919-place knowledge base, with linked places. The full 47-prefecture guide is below.'}
+              ? '৯১৭টি স্থানের জ্ঞানভাণ্ডার থেকে গাইড উত্তর দেয়, লিংকসহ। নিচে ৪৭টি প্রিফেকচারের পুরো গাইডও আছে।'
+              : 'The guide answers from the 917-place knowledge base, with linked places. The full 47-prefecture guide is below.'}
           </p>
           <div className="assistant-box" style={{ maxWidth: 760 }}>
             <h3><span className="assistant-dot" />{t.assistant}</h3>

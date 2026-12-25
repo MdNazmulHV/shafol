@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import OptimizedImage from './OptimizedImage';
 import { PHOTOS } from '@/src/data/photos';
 import { BASE, postJson, isApiOk, Reveal, type Lang, type Photo } from './shared';
 
@@ -72,8 +72,8 @@ function FooterArt({ lang }: { lang: Lang }) {
     <div className="footer-art" ref={artRef} role="img" aria-label={bn ? current.labelBn : current.label}>
       {/* Only the active season is in the DOM: four stacked heroes meant
           four full-size downloads for one visible banner. */}
-      <Image key={current.src} src={current.src} alt="" aria-hidden="true"
-        fill sizes="(max-width: 1240px) 100vw, 1220px" quality={88} loading="lazy"
+      <OptimizedImage key={current.src} src={current.src} alt="" ariaHidden
+        sizes="(max-width: 1240px) 100vw, 1220px"
         className="footer-art-img is-active" />
       <div className="footer-art-shade" aria-hidden="true" />
       <div className="footer-art-caption">

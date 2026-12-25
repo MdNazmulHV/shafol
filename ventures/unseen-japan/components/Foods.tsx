@@ -14,7 +14,7 @@ export default function Foods({ lang }: { lang: Lang }) {
   const [cat, setCat] = useState('All');
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [showSaved, setShowSaved] = useState(false);
-  const images = useHubImages();
+  const images = useHubImages(true, ['hub:food-']);
 
   useEffect(() => {
     api<{ foodIds?: string[] }>('/api/saved-foods').then((d) => { if (d?.foodIds) setSavedIds(d.foodIds); });

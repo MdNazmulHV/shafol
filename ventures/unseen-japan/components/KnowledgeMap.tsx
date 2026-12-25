@@ -107,9 +107,9 @@ export default function KnowledgeMap({ lang, variant = 'section' }: { lang: Lang
     const controller = new AbortController();
     abortRef.current = controller;
     setLoading(true);
-    // 1000 still covers the full current dataset (919 places) for pins,
+    // 1000 still covers the full current dataset (917 places) for pins,
     // without asking the API for double its size on first load.
-    const params = new URLSearchParams({ limit: '1000' });
+    const params = new URLSearchParams({ limit: '1000', ...(facets ? {} : { facets: '1' }) });
     if (q.trim()) params.set('q', q.trim());
     if (region) params.set('region', region);
     if (prefecture) params.set('prefecture', prefecture);
@@ -120,7 +120,7 @@ export default function KnowledgeMap({ lang, variant = 'section' }: { lang: Lang
     setLoading(false);
     if (!res) { setFailed(true); return; }
     setFailed(false);
-    setRows(res.results); setTotal(res.total); setFacets(res.facets);
+    setRows(res.results); setTotal(res.total); if (res.facets) setFacets(res.facets);
     setShown(24);
   }, [q, region, prefecture, category, season]);
 

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${BASE}/practical` },
   openGraph: {
     title: 'Practical Japan | Unseen Japan',
-    description: 'Japan know-how guides from the 919-place knowledge base.',
+    description: 'Japan know-how guides from the 917-place knowledge base.',
     url: `${BASE}/practical`,
     type: 'website',
     siteName: 'Unseen Japan',

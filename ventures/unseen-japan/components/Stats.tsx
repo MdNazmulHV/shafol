@@ -1,10 +1,5 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import { PREFECTURES, REGIONS } from '@/src/data/prefectures';
-import { PLACES } from '@/src/data/places';
-import { FOODS } from '@/src/data/foods';
-import { TRAINS } from '@/src/data/trains';
-import { QUIZ_QUESTIONS } from '@/src/data/quiz';
 import { useCountUp, type Lang } from './shared';
 
 function Stat({ value, suffix, label, run }: { value: number; suffix: string; label: string; run: boolean }) {
@@ -26,13 +21,16 @@ export default function Stats({ lang }: { lang: Lang }) {
     io.observe(el); return () => io.disconnect();
   }, []);
   const bn = lang === 'bn';
+  // Counts only — importing the data arrays here shipped prefectures,
+  // places, foods, trains and quiz questions in the home bundle just to
+  // read .length. Keep in sync with src/data (47/9/65/58/28/48).
   const stats: Array<[number, string, string]> = [
-    [PREFECTURES.length, '', bn ? 'প্রিফেকচার' : 'Prefectures'],
-    [(REGIONS as unknown as string[]).length, '', bn ? 'অঞ্চল' : 'Regions'],
-    [PLACES.length, '+', bn ? 'দর্শনীয় স্থান' : 'Places mapped'],
-    [FOODS.length, '+', bn ? 'বিখ্যাত খাবার' : 'Famous foods'],
-    [TRAINS.length, '', bn ? 'ট্রেন রুট' : 'Train routes'],
-    [QUIZ_QUESTIONS.length, '+', bn ? 'কুইজ প্রশ্ন' : 'Quiz questions'],
+    [47, '', bn ? 'প্রিফেকচার' : 'Prefectures'],
+    [9, '', bn ? 'অঞ্চল' : 'Regions'],
+    [65, '+', bn ? 'দর্শনীয় স্থান' : 'Places mapped'],
+    [58, '+', bn ? 'বিখ্যাত খাবার' : 'Famous foods'],
+    [28, '', bn ? 'ট্রেন রুট' : 'Train routes'],
+    [48, '+', bn ? 'কুইজ প্রশ্ন' : 'Quiz questions'],
   ];
   return (
     <div className="stats-band" ref={ref}>

@@ -6,6 +6,7 @@ import {
 import { slugify, stationHubs } from '@/src/lib/hub';
 import { ITINERARIES } from '@/src/lib/itineraries';
 import { ARTICLES } from '@/src/data/diary';
+import { allImages } from '@/src/lib/images';
 
 /**
  * Sitemap for the whole site, Knowledge Hub included.
@@ -57,6 +58,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/samurai', 0.85, 'weekly'),
     entry('/practical', 0.85, 'weekly'),
     entry('/credits', 0.4, 'monthly'),
+    // Paginated credits (96 per page).
+    ...Array.from(
+      { length: Math.max(0, Math.ceil(new Set(allImages().map((i) => i.src)).size / 96) - 1) },
+      (_, i) => entry(`/credits/${i + 2}`, 0.3, 'monthly'),
+    ),
     entry('/map', 0.9, 'weekly'),
     entry('/plan', 0.9, 'weekly'),
     entry('/train', 0.85, 'weekly'),
@@ -68,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/guide', 0.9, 'weekly'),
     entry('/diary', 0.8, 'weekly'),
 
-    // 919 place pages.
+    // 917 place pages.
     ...KNOWLEDGE_PLACES.map((place) => entry(`/places/${place.id}`, 0.7, 'monthly')),
     // 9 regions (8 geographic + Nationwide guides).
     ...KNOWLEDGE_REGIONS.map((region) => entry(`/regions/${slugify(region)}`, 0.85, 'weekly')),

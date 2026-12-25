@@ -4,7 +4,7 @@ import { placeImage } from '@/src/lib/images';
 
 /**
  * GET /api/places — Knowledge Map search.
- * Query params: q, region, prefecture, category, season, limit (1–2000,
+ * Query params: q, region, prefecture, category, season, limit (1–1000,
  * default 60), offset. Season filters also match year-round places.
  * Returns { total, limit, offset, results, facets } where results are
  * summaries; full records come from GET /api/places/[id].
@@ -32,8 +32,9 @@ export async function GET(request: Request) {
     {
       total, limit, offset,
       results: results.map((place) => ({ ...place, image: placeImage(place.id) })),
-      facets: knowledgeFacets(),
+      // Facets are ~3 KB and only the map filters need them; opt-in.
+      ...(params.get('facets') === '1' ? { facets: knowledgeFacets() } : {}),
     },
-    { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600' } },
+    { headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' } },
   );
 }

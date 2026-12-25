@@ -43,7 +43,7 @@ function buildProducts(): Product[] {
 export default function Shop({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   const products = useMemo(buildProducts, []);
-  const images: ImageMap = useHubImages();
+  const images: ImageMap = useHubImages(true, ['hub:shop-', 'hub:region-', 'hub:hub-index-hero']);
   const productImage = (p: Product) => firstKeyImage(images, [
     `hub:shop-${clientImageSlug(p.id)}`,
     ...(p.region ? [`hub:region-${clientImageSlug(p.region)}-hero`] : []),
