@@ -1,0 +1,5 @@
+assets-src/
+assets/*.webp
+__pycache__/
+assets/new/
+screenshots-new/
