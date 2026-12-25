@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto'
+import {isIP} from 'node:net'
 
 const fields = ['name', 'contact', 'business', 'need', 'message', 'website', 'intent']
 export const needs = ['A new website', 'Improve an existing site', 'Business profiles and content', 'A venture conversation', 'A B2B partnership', 'A community website', 'Something else']
@@ -40,8 +41,7 @@ export function hostedWriter(env=process.env, send=fetch) {
   }
 }
 
-export function intake({save, local=false, now=Date.now}) {
-  const attempts=new Map()
+export function intake({save, limit, local=false, now=Date.now}) {
   return async function handle(req,res) {
     const json = (req.headers.accept || '').includes('application/json')
     res.setHeader('Cache-Control','no-store')
@@ -65,11 +65,17 @@ export function intake({save, local=false, now=Date.now}) {
     if (!['application/json','application/x-www-form-urlencoded'].includes(type)) return result(415,'Unsupported form type.')
     if (Number(req.headers['content-length']) > 16384) return result(413,'Please shorten your request.')
     const time=now()
-    for (const [key,value] of attempts) if (time>=value.until) attempts.delete(key)
-    const key=local ? req.socket.remoteAddress : req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress
-    const slot=attempts.get(key) || {count:0,until:time+60000}
-    if (attempts.size>=4096 || ++slot.count>10) return result(429,'Please wait a minute before trying again.')
-    attempts.set(key,slot)
+    const address=local ? req.socket?.remoteAddress : req.headers['x-vercel-forwarded-for']
+    // A missing or unavailable shared limiter must never allow a write.
+    const unavailable=()=>result(503,'We could not confirm your request. Please try again.')
+    if (typeof limit!=='function' || !isIP(address)) return unavailable()
+    let wait
+    try { wait=await limit(address,time) } catch { return unavailable() }
+    if (!Number.isSafeInteger(wait) || wait<0) return unavailable()
+    if (wait>0) {
+      res.setHeader('Retry-After',String(wait))
+      return result(429,'Please wait '+wait+' second'+(wait===1?'':'s')+' before trying again.')
+    }
     let data
     try {
       let raw=''
@@ -91,7 +97,7 @@ export function intake({save, local=false, now=Date.now}) {
     try {
       await save({...record, request_key:fingerprint})
     } catch {
-      return result(503,'We could not confirm your request. Please try again.')
+      return unavailable()
     }
     const reply=record.intent==='question' ? 'We’ll use the contact details you provided to answer your question.' : 'We’ll contact you to agree on a time.'
     return result(201,local ? 'Test request saved locally. No meeting has been arranged.' : reply)

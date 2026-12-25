@@ -4,18 +4,20 @@ import {mkdirSync} from 'node:fs'
 import {resolve,extname} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {intake} from './intake.mjs'
+import {localRateLimit} from './rate-limit.mjs'
 import {DatabaseSync} from 'node:sqlite'
 
 export function localStore(filename) {
   const db=new DatabaseSync(filename)
+  db.exec('PRAGMA busy_timeout=1000')
   db.exec('CREATE TABLE IF NOT EXISTS meeting_requests (request_key TEXT PRIMARY KEY, name TEXT, contact TEXT, business TEXT, need TEXT, message TEXT, intent TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)')
   const insert=db.prepare('INSERT INTO meeting_requests (request_key,name,contact,business,need,message,intent) VALUES (?,?,?,?,?,?,?) ON CONFLICT(request_key) DO NOTHING')
-  return {db,save:r=>insert.run(r.request_key,r.name,r.contact,r.business,r.need,r.message,r.intent)}
+  return {db,limit:localRateLimit(db),save:r=>insert.run(r.request_key,r.name,r.contact,r.business,r.need,r.message,r.intent)}
 }
 
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain','.woff2':'font/woff2','.glb':'model/gltf-binary'}
-export function application({save,root='dist'}) {
-  const respond=intake({save,local:true})
+export function application({save,limit,now,root='dist'}) {
+  const respond=intake({save,limit,now,local:true})
   return createServer(async (req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff')
     res.setHeader('Referrer-Policy','strict-origin-when-cross-origin')

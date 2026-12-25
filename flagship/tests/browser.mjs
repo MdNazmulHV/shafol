@@ -12,7 +12,7 @@ const out=process.argv[2] || '.preview'
 await mkdir(out,{recursive:true})
 const database=localStore(':memory:')
 let simulateFailure=false
-const server=application({save(record){
+const server=application({...database,save(record){
   if(simulateFailure) throw Error('Simulated outage')
   database.save(record)
 }})

@@ -1,21 +1,28 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {mkdtempSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {application,localStore} from '../server.mjs'
-import {validate,hostedWriter} from '../intake.mjs'
+import {intake,validate,hostedWriter} from '../intake.mjs'
 
 const example = {name:'Test Visitor',contact:'test@example.invalid',need:'A new website',business:'',message:'Local test only.',intent:'meeting'}
 
-async function setup(t, save) {
-  const store = localStore(':memory:')
-  const server = application({save:save || store.save})
+async function setup(t, {filename=':memory:',...options}={}) {
+  const store = localStore(filename)
+  const server = application({...store,...options})
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-  t.after(()=>{server.close();store.db.close()})
+  const close=()=>{
+    if (server.listening) server.close()
+    if (store.db.isOpen) store.db.close()
+  }
+  t.after(close)
   const origin = 'http://127.0.0.1:'+server.address().port
   const post = (body,headers={})=>fetch(origin+'/api/meeting',{
     method:'POST',headers:{origin,accept:'application/json','content-type':'application/json',...headers},
     body:typeof body==='string'?body:JSON.stringify(body)
   })
-  return {origin,post,rows:()=>store.db.prepare('select * from meeting_requests').all()}
+  return {origin,post,close,db:store.db,rows:()=>store.db.prepare('select * from meeting_requests').all()}
 }
 
 test('normalises phone digits, accepts multilingual goals, rejects unknown fields and spam',()=>{
@@ -54,13 +61,87 @@ test('method, origin, type, size and field guards all run before storage',async 
 })
 
 test('limits bursts and avoids disclosing provider failures',async t=>{
-  const {post}=await setup(t,()=>{ throw Error('sensitive details') })
+  const {post}=await setup(t,{save(){ throw Error('sensitive details') }})
   for (let i=0;i<10;i++) {
     const res=await post(example)
     assert.equal(res.status,503)
     assert.doesNotMatch(await res.text(),/sensitive details/)
   }
   assert.equal((await post(example)).status,429)
+})
+
+test('two local servers and a restart share one limit, ignoring forwarded addresses',async t=>{
+  let time=1234
+  const filename=join(mkdtempSync(join(tmpdir(),'shafol-test-')),'limits.sqlite')
+  const options={filename,now:()=>time}
+  const first=await setup(t,options)
+  const second=await setup(t,options)
+  const results=await Promise.all(Array.from({length:16},(_,i)=>
+    (i%2 ? first : second).post({...example,message:'Sample '+i},{
+      'x-vercel-forwarded-for':'192.0.2.'+i,'x-forwarded-for':'192.0.2.'+i
+    })))
+  assert.equal(results.filter(res=>res.status===201).length,10)
+  assert.equal(results.filter(res=>res.status===429 && res.headers.get('retry-after')==='60').length,6)
+  assert.equal(first.rows().length,10)
+  first.close()
+  second.close()
+
+  time+=59001
+  const restarted=await setup(t,options)
+  const blocked=await restarted.post(new URLSearchParams(example).toString(),{
+    accept:'text/html','content-type':'application/x-www-form-urlencoded'
+  })
+  assert.equal(blocked.status,429)
+  assert.equal(blocked.headers.get('retry-after'),'1')
+  assert.match(await blocked.text(),/wait 1 second /)
+  assert.equal(restarted.rows().length,10)
+  time+=999
+  assert.equal((await restarted.post(example)).status,201)
+  assert.equal(restarted.rows().length,11)
+})
+
+test('only pseudonymous counters are retained, with bounded capacity and expiry',t=>{
+  const {db,limit}=localStore(':memory:')
+  t.after(()=>db.close())
+  const count=()=>db.prepare('SELECT count(*) AS n FROM meeting_rate_limits').get().n
+  assert.equal(limit('192.0.2.1',0),0)
+  const counter=db.prepare('SELECT * FROM meeting_rate_limits').get()
+  assert.deepEqual(Object.keys(counter),['client_id','attempts','expires_at'])
+  assert.match(counter.client_id,/^[a-f0-9]{64}$/)
+  for (let i=1;i<4096;i++) assert.equal(limit('2001:db8::'+i,1000),0)
+  assert.equal(limit('192.0.2.2',5000),55)
+  assert.equal(limit('192.0.2.1',5000),0)
+  assert.equal(count(),4096)
+  assert.equal(limit('192.0.2.2',60000),0)
+  assert.equal(count(),4096)
+  assert.equal(limit('192.0.2.2',61000),0)
+  assert.equal(count(),1)
+})
+
+test('a limiter outage prevents storage and rolls back before retry',async t=>{
+  let writes=0
+  const {post,db}=await setup(t,{save(){ writes++ }})
+  db.exec('PRAGMA query_only=ON')
+  const failed=await post(example)
+  assert.equal(failed.status,503)
+  assert.doesNotMatch(await failed.text(),/sqlite|readonly|meeting_rate/i)
+  assert.equal(writes,0)
+  db.exec('PRAGMA query_only=OFF')
+  assert.equal((await post(example)).status,201)
+  assert.equal(writes,1)
+})
+
+test('hosted intake cannot write without an approved shared limiter',async()=>{
+  let writes=0
+  const handle=intake({save(){ writes++ }})
+  const req={method:'POST',body:example,headers:{
+    origin:'https://shafol.dpdns.org',accept:'application/json',
+    'content-type':'application/json','x-vercel-forwarded-for':'192.0.2.1'
+  },async *[Symbol.asyncIterator](){}}
+  const res={setHeader(){},end(){}}
+  await handle(req,res)
+  assert.equal(res.statusCode,503)
+  assert.equal(writes,0)
 })
 
 test('hosted writer requires matching server settings and explicit write confirmation, with no live fetches',async()=>{
