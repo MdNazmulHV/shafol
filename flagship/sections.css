@@ -187,6 +187,10 @@ footer{padding-top:0;background:#fff}
 .opener .jump{align-items:center;gap:10px 27px;margin-top:32px}
 .opener .devices{margin-block:42px}
 .opener .model{max-width:580px;justify-self:end}
+.support.solutions{padding-block:clamp(50px,5.4vw,88px);border-bottom:0}
+#digital .lead a,.training p a{color:var(--blue);font-weight:700;white-space:nowrap}
+#digital .lead a:hover,.training p a:hover{color:var(--ink)}
+#digital .opener{padding-block:clamp(48px,4.5vw,74px)}
 .inside .jump .link{font-size:17px;letter-spacing:-.015em}
 .inside .show-text .kind,.founder .kind{color:var(--blue);font-size:16px;font-weight:700}
 .case,.past,.improvement,.founders{gap:8%}
@@ -195,6 +199,26 @@ footer{padding-top:0;background:#fff}
 .service-list>section,.improvement,.founders{align-items:start;gap:8%}
 .service-list>section h2{display:flex;align-items:flex-start;gap:22px;font-size:clamp(36px,3.25vw,52px)}
 .service-list .service-icon{color:var(--blue);width:.84em;height:.84em;margin-top:.048em}
+.service-list>section:first-child{border-top:0}
+.service-list h2+p{margin-top:22px}
+.service-list .model{width:min(78%,340px);margin:24px auto 0}
+.service-list dl{margin:0}
+.service-list dt{font-size:clamp(18px,1.45vw,23px);font-weight:750;letter-spacing:-.025em}
+.service-list dd{margin:4px 0 0;color:var(--text);font-size:clamp(16px,1.2vw,19px);text-wrap:pretty}
+.service-list dd+dt{margin-top:21px}
+.service-list blockquote{margin:24px 0;color:var(--blue);font:480 clamp(25px,2.05vw,32px)/1.26 var(--display);letter-spacing:-.02em;text-wrap:pretty}
+.training ol{margin:24px 0;padding-left:1.45em;color:var(--text);font-size:clamp(17px,1.31vw,20px)}
+.training li{padding-left:.35em;text-wrap:pretty}
+.training li+li{margin-top:12px}
+.training li::marker{color:var(--blue);font-weight:800}
+.training .jump{margin-top:14px;gap:0 24px}
+.training .jump .link{margin-top:0}
+@media(max-width:374px){
+  .solutions.support{padding-block:34px;row-gap:25px}
+  .solutions .lead{margin-top:12px;font-size:17px}
+  .solutions .owner-choices a{padding-block:16px}
+  .solutions .owner-choices span{font-size:25px}
+}
 .service-list p,.improvement p,.founders p,.past p,.founder p,.scope-examples p{
   max-width:50ch;font-size:clamp(17px,1.31vw,20px)
 }
@@ -283,6 +307,8 @@ footer{padding-top:0;background:#fff}
   .opener h1,.inside .intro h1{font-size:clamp(43px,11.5vw,64px)}
   .opener .jump{margin-top:25px;gap:10px 22px}
   .opener .model{max-width:450px;justify-self:center}
+  .service-list>section:not(#catalogue)>div:first-child{display:contents}
+  .service-list .model{order:1;width:min(76%,300px);margin-top:4px}
   .opener .devices{margin-block:10px 0}
   .opener .lead{margin-top:19px;font-size:18px}
   .inside .jump{margin-top:19px}

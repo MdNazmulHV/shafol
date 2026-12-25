@@ -26,13 +26,13 @@ export const projects=[
 export const journeys=[
   {id:'address',label:'Help people find you',title:'Business profiles and content',
     example:'Someone searches Google for handmade pottery in Tangail. Your shop profile leads them to your website.',
-    text:'Connect your website to Google, Facebook and LinkedIn. Give customers the same directions, hours and contact details wherever they look.'},
+    text:'Choose the channels your customers use. That could be a Facebook page, a LinkedIn page or a Google Business Profile.'},
   {id:'catalogue',label:'Show what you offer',title:'Websites and catalogues',
     example:'They open the page for a blue vase, check its height and compare it with the other colours.',
     text:'Turn the questions you hear every day into useful pages. Let visitors compare services or look through products on their phones.'},
   {id:'connect',label:'Make it easy to get in touch',title:'WhatsApp, bookings and automation',
     example:'They tap WhatsApp on the product page and ask, “Can I pick up the blue vase on Friday?”',
-    text:'Let customers ask about a product on WhatsApp, request a quote or suggest a time to meet. Choose where each enquiry goes.'}
+    text:'Our WhatsApp link opens a draft you can edit before sending. For bookings, a form can send preferred times to your team for confirmation.'}
 ]
 
 const edit=(key,label,text,path,max=240)=>({key,label,text,path,max})

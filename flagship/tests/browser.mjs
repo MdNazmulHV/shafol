@@ -143,6 +143,27 @@ try {
     await call('Page.reload')
     await until('document.body && !document.body.dataset.beforeReload')
     await ready('/services')
+    assert.equal(await evaluate('document.querySelectorAll("main section").length'),8)
+    for (const id of ['digital','address','catalogue','connect']){
+      await click('main a[href="#'+id+'"]')
+      await until(`location.hash==="#${id}" && document.activeElement.id==="${id}"`)
+    }
+    await click('#catalogue a')
+    await ready('/demos')
+    assert.equal(await evaluate('location.hash'),'#local')
+    assert.ok(await evaluate('!!document.querySelector("#local .project:not([hidden])")'))
+    for (const [selector,topic,intent='meeting'] of [
+      ['#address a','profiles'],['#connect a','digital'],['.improvement a','existing'],
+      ['.training p a','digital','question'],['.closing a','digital']
+    ]){
+      await visit('/services')
+      await click(selector)
+      await ready('/contact')
+      assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),topic)
+      assert.equal(await evaluate('document.querySelector("#meeting").elements.intent.value'),intent)
+    }
+    console.log(w+' Solutions section links, demo gallery and enquiry topics passed')
+    await visit('/services')
     await click('main a[href="/tools"]')
     await ready('/tools')
     await click('[name=goal][value="1"]')
