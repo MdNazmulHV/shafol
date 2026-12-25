@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+import os,re,shutil,html,base64,sys
+sys.path.insert(0,os.path.expanduser('~/workspace/shilpo-bd-website'))
+from translations import GI_BN,PROD_BN,TYPE_BN,note_bn
+from dpdt_gi import OFFICIAL,NEW_GI,DPDT_URL,DPDT_UPDATED
+from PIL import Image
+ROOT=os.path.expanduser('~/workspace/shilpo-bd-website'); SRC=os.path.join(ROOT,'assets-src'); OUT=ROOT
+RESEARCH=os.path.expanduser('~/workspace/shafol-ventures/research/gi-and-district-products.md')
+WA='https://wa.me/8801521749687'
+# image mapping by hash fragment
+KNOWN={'jamdani':'5c597b63','tangail':'c64c05b1','muslin':'1953721a','gift':'b7920ee8','kantha':'45422810','shital':'a12fcbb3','silk':'985b3ba5','manipuri':'25ca1b24'}
+def find(frag):
+ for f in os.listdir(SRC):
+  if frag in f and f.endswith('.webp'): return os.path.join(SRC,f)
+ return None
+# second batch files unknown order: assign remaining webp sorted by mtime after build list in manifest if present
+extra=[]
+man=os.path.join(ROOT,'extra-images.txt')
+if os.path.exists(man):
+ extra=[l.strip() for l in open(man) if l.strip()]
+# extra order: jute, brass-clay, sweets, loom
+for k,i in [('jute',0),('brass',1),('sweets',2),('loom',3)]:
+ if i<len(extra): KNOWN[k]=extra[i]
+os.makedirs(os.path.join(OUT,'assets'),exist_ok=True)
+def save_webp(dst,im,quality=72):
+ im.save(dst,'WEBP',quality=quality,method=6)
+ # b64 twin is what the push manifest ships; decode_assets.py restores the webp
+ open(dst+'.b64','w').write(base64.b64encode(open(dst,'rb').read()).decode())
+def emit_img(key):
+ p=find(KNOWN[key]) if key in KNOWN else None
+ if not p: p=find(KNOWN['jamdani'])
+ dst=os.path.join(OUT,'assets',key+'.webp')
+ im=Image.open(p).convert('RGB'); im.thumbnail((900,675)); save_webp(dst,im,62)
+ return '/assets/'+key+'.webp'
+IMG={k:emit_img(k) for k in KNOWN}
+# logo + icon to webp with alpha
+for src,name in [(os.path.expanduser('~/workspace/your_files/shilpo-bd/logo-pack/shilpo-bd-logo-transparent.png'),'logo'),
+ (os.path.expanduser('~/workspace/your_files/shilpo-bd/logo-pack/media-generation-trace-this-logo-artwork-exactl-0-bdb7ffbd-4cd6-4e0f-99bc-fa26234389b5.webp'),'icon')]:
+ im=Image.open(src).convert('RGBA'); im.thumbnail((600,600)); save_webp(os.path.join(OUT,'assets',name+'.webp'),im,90)
+IMG['logo']='/assets/logo.webp'; IMG['icon']='/assets/icon.webp'
+# existing mockups as webp
+for src,key in [('media-generation-proper-product-photograph-of-h-0-eb091763-4c71-40c0-bec3-08903e1fca09.webp','packaging'),
+('media-generation-two-panel-photograph-left-pane-0-0337a84e-5ca1-4464-8631-9acc093b4863.webp','showroom')]:
+ p=os.path.expanduser('~/workspace/your_files/shilpo-bd/logo-mockups/'+src)
+ im=Image.open(p).convert('RGB'); im.thumbnail((900,675)); save_webp(os.path.join(OUT,'assets',key+'.webp'),im,62)
+ IMG[key]='/assets/'+key+'.webp'
+
+# new specific images (42): hero set, 12 districts, GI/product, artisans, pages
+NEWDIR=os.path.join(ROOT,'assets','new')
+for f in sorted(os.listdir(NEWDIR)):
+ if f.endswith('.webp'):
+  stem=f[:-5]; dst=os.path.join(OUT,'assets',f)
+  im=Image.open(os.path.join(NEWDIR,f)).convert('RGB'); im.thumbnail((1600,1600) if stem.startswith('hero-') else (1100,1100)); save_webp(dst,im,62)
+  IMG[stem]='/assets/'+f
+_ff=os.path.join(OUT,'assets','footer-finish-craft-waves.webp')
+if os.path.exists(_ff):
+ im=Image.open(_ff).convert('RGB'); im.thumbnail((1600,900)); save_webp(_ff,im,62)
+os.makedirs(os.path.join(OUT,'assets','tiny'),exist_ok=True)
+for f in os.listdir(os.path.join(OUT,'assets')):
+ if f.endswith('.webp'):
+  im=Image.open(os.path.join(OUT,'assets',f)).convert('RGB'); im.thumbnail((32,32))
+  save_webp(os.path.join(OUT,'assets','tiny',f),im,30)
+print('new images',sum(1 for k in IMG if '-' in k))
+DISTRICT_IMG={'barishal':'district-barishal-shital-pati-river','chattogram':'district-chattogram-cane-bamboo',
+'cumilla':'district-cumilla-khadi','jamalpur':'district-jamalpur-nakshi-kantha','khulna':'district-khulna-sundarbans-honey-jute',
+'kushtia':'district-kushtia-kumarkhali-textile','narayanganj':'district-narayanganj-jamdani','rajshahi':'district-rajshahi-silk',
+'rangpur':'district-rangpur-shataranji','sirajganj':'district-sirajganj-tant','sylhet':'district-sylhet-shital-pati',
+'tangail':'district-tangail-handloom-saree','dhaka':'dhakai-muslin','gopalganj':'gopalganj-brass-jewellery'}
+def district_img(d,fallback=None):
+ k=DISTRICT_IMG.get(slug(d))
+ return IMG[k] if k and k in IMG else (fallback or IMG['sweets'])
+def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
+def esc(s): return html.escape(str(s))
+# parse GI
+gi=[]; districts={}
+for line in open(RESEARCH):
+ cells=[c.strip() for c in line.strip().strip('|').split('|')]
+ if len(cells)>=6 and cells[0].isdigit() and int(cells[0])<=64:
+  gi.append(dict(no=int(cells[0]),name=cells[1],place=cells[2],type=cells[3],year=cells[4]))
+ elif len(cells)>=6 and cells[0] not in ('District','---') and not cells[0].isdigit() and (cells[5].startswith('http') or cells[4].startswith('http')):
+  conf,src=(cells[4],cells[5]) if cells[5].startswith('http') else (cells[5],cells[4])
+  districts.setdefault(cells[0],[]).append(dict(product=cells[1],type=cells[2],note=cells[3],conf=conf,src=src))
+gi=sorted(gi+NEW_GI,key=lambda g:g['no'])
+print('GI',len(gi),'districts',len(districts))
+def img_for(name):
+ n=name.lower()
+ # specific new images first; order matters (katan before silk, gamcha before generic textile)
+ specific=[('gi-rajbari-kheer-chomchom',['kheer chomchom']),('gi-satkhira-clay-tile',['clay tile']),('gi-chapainawabganj-gopalbhog-mango',['gopalbhog']),('jamdani-saree',['jamdani']),('dhakai-muslin',['muslin','phuti']),
+ ('tangail-saree',['tangail saree','tangail sari']),('mirpur-katan-saree',['katan']),
+ ('rajshahi-silk-saree',['rajshahi silk','silk']),('manipuri-saree',['manipuri']),
+ ('nakshi-kantha',['nakshi kantha','nakshi-kantha']),('shital-pati',['shital','shitalpati','cane mat']),
+ ('shataranji-rug',['shataranji']),('cumilla-khadi',['khadi']),
+ ('sirajganj-gamcha-lungi',['gamcha','gamchha','lungi']),
+ ('gopalganj-brass-jewellery',['bronze jewellery','brass jewellery']),
+ ('district-kushtia-kumarkhali-textile',['kumarkhali']),
+ ('district-khulna-sundarbans-honey-jute',['sundarbans honey']),
+ ('food-doi',['doi','curd','ghee','dairy']),('food-spices',['sweet betel','mishti paan','misti pan']),
+ ('food-sweets',['sweet','rasmalai','rasgolla','chomchom','sandesh','monda','khaja','kachagolla','payesh','misti','mishti','langcha','jilapi','kotkoti','kheerpuri','ras kadam','rasmanjari','rosmonjori','chanamukhi','chhanamukhi','bakarkhani','biscuit','pitha','kulfi','patkhir','patakhir','lal chini','red sugar','sugar','bora','kheer']),
+ ('food-doi',['doi','curd','ghee','dairy']),('food-mango',['mango']),('food-rice',['rice','paddy']),
+ ('food-ilish',['hilsa','ilish','sea fish','haor fish','freshwater fish','fish and']),
+ ('food-shrimp',['shrimp','prawn']),('food-pineapple',['pineapple']),('food-banana',['banana']),
+ ('food-litchi',['litchi']),('food-honey',['honey']),('food-gur',['gur','molasses','jaggery']),
+ ('food-tea',['tea']),('food-ponir',['cheese','ponir','paneer']),('food-jackfruit',['jackfruit']),
+ ('food-spices',['chilli','turmeric','ginger','garlic','mustard','satkora','hatkora','chui','agar','betel','paan','lime']),
+ ('food-vegetables',['potato','onion','kachu','kochu','taro','guava','coconut','watermelon','amra','hog plum','lotkon','latkon','maize','peanut','cashew','wheat','mung','dal','soybean','sugarcane','vegetable','roti','chira','papad','pickle','goat','beef','meat','chicken','curry','biryani','shutki','dried fish','dry fish']),
+ ('clay-pottery',['pottery','white clay','china clay']),('jute-bag',['jute goods','jute bag']),
+ ('cane-basket',['cane basket','basket']),('leather-bag',['leather']),
+ ('wooden-craft',['wooden','wood craft'])]
+ for k,words in specific:
+  if any(w in n for w in words) and k in IMG: return IMG[k]
+ rules=[('kantha',['kantha','bedsheet','embroidery','stitch']),
+ ('manipuri',['towel','shawl','pinon','hadi']),
+ ('jute',['jute','flower']),('brass',['bronze','brass','clay','jewellery','lime']),
+ ('loom',['handloom','textile','cloth','saree','sari','taant','hosiery','knitwear','handicraft','cotton']),
+ ('sweets',['doi','curd','mango','sweet','ras','misti','mishti','gur','molasses','jaggery','banana','litchi','pineapple','jackfruit','rice','hilsa','ilish','shrimp','prawn','fish','shutki','cheese','ponir','honey','khaja','monda','sandesh','payesh','amra','lotkon','latkon','kachu','kochu','goat','paan','betel','agar','chomchom','langcha','jilapi','pitha','biscuit','bakarkhani','biryani','beef','meat','chicken','curry','tea','guava','potato','onion','chilli','garlic','turmeric','ginger','maize','peanut','cashew','coconut','watermelon','wheat','sugar','ghee','dairy','roti','chira','papad','pickle','satkora','hatkora','bora','kotkoti','kheer','kulfi','dal','mustard','oil','soybean','sugarcane'])]
+ for k,words in rules:
+  if any(w in n for w in words) and k in IMG: return IMG[k]
+ return IMG.get('food-sweets',IMG.get('sweets',IMG['jamdani']))
+# Bangla district names
+BN={'Bagerhat':'বাগেরহাট','Bandarban':'বান্দরবান','Barguna':'বরগুনা','Barishal':'বরিশাল','Bhola':'ভোলা','Bogura':'বগুড়া','Brahmanbaria':'ব্রাহ্মণবাড়িয়া','Chandpur':'চাঁদপুর','Chapainawabganj':'চাঁপাইনবাবগঞ্জ','Chattogram':'চট্টগ্রাম','Chuadanga':'চুয়াডাঙ্গা','Cox\'s Bazar':'কক্সবাজার','Cumilla':'কুমিল্লা','Dhaka':'ঢাকা','Dinajpur':'দিনাজপুর','Faridpur':'ফরিদপুর','Feni':'ফেনী','Gaibandha':'গাইবান্ধা','Gazipur':'গাজীপুর','Gopalganj':'গোপালগঞ্জ','Habiganj':'হবিগঞ্জ','Jamalpur':'জামালপুর','Jashore':'যশোর','Jhalokati':'ঝালকাঠি','Jhenaidah':'ঝিনাইদহ','Joypurhat':'জয়পুরহাট','Khagrachhari':'খাগড়াছড়ি','Khulna':'খুলনা','Kishoreganj':'কিশোরগঞ্জ','Kurigram':'কুড়িগ্রাম','Kushtia':'কুষ্টিয়া','Lakshmipur':'লক্ষ্মীপুর','Lalmonirhat':'লালমনিরহাট','Madaripur':'মাদারীপুর','Magura':'মাগুরা','Manikganj':'মানিকগঞ্জ','Meherpur':'মেহেরপুর','Moulvibazar':'মৌলভীবাজার','Munshiganj':'মুন্সীগঞ্জ','Mymensingh':'ময়মনসিংহ','Naogaon':'নওগাঁ','Narail':'নড়াইল','Narayanganj':'নারায়ণগঞ্জ','Narsingdi':'নরসিংদী','Natore':'নাটোর','Netrokona':'নেত্রকোণা','Nilphamari':'নীলফামারী','Noakhali':'নোয়াখালী','Pabna':'পাবনা','Panchagarh':'পঞ্চগড়','Patuakhali':'পটুয়াখালী','Pirojpur':'পিরোজপুর','Rajbari':'রাজবাড়ী','Rajshahi':'রাজশাহী','Rangamati':'রাঙামাটি','Rangpur':'রংপুর','Satkhira':'সাতক্ষীরা','Shariatpur':'শরীয়তপুর','Sherpur':'শেরপুর','Sirajganj':'সিরাজগঞ্জ','Sunamganj':'সুনামগঞ্জ','Sylhet':'সিলেট','Tangail':'টাঙ্গাইল','Thakurgaon':'ঠাকুরগাঁও'}
+def bn(d): return BN.get(d,d)
+def gibn(g): return OFFICIAL.get(g['no'],(GI_BN.get(g['name'],g['name']),))[0]
+def prodbn(x): return PROD_BN.get(x['product'] if isinstance(x,dict) else x, x['product'] if isinstance(x,dict) else x)
+def place_bn(t):
+ t=clean(t)
+ for en,b in sorted(BN.items(),key=lambda kv:-len(kv[0])): t=t.replace(en,b)
+ reps={'Bangladesh (national, coastal)':'বাংলাদেশ, উপকূল','Bangladesh (national)':'বাংলাদেশ','Sundarbans':'সুন্দরবন','applicant:':'আবেদনকারী:','district administration':'জেলা প্রশাসন','region':'অঞ্চল','national':'জাতীয়','coastal':'উপকূল','inferred, see notes':'',' and ':' ও '}
+ for a,b in reps.items(): t=t.replace(a,b)
+ return t.strip(' ,')
+def clean(t):
+ t=re.sub(r'\s*\(inferred[^)]*\)','',str(t))
+ t=t.replace(', check before public use','').replace(', also listed in the 64 district list','')
+ t=re.sub(r', note .*check.*$','',t)
+ return t.strip()
+CSS='''*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:Inter,"Hind Siliguri",sans-serif;background:#FBF3E8;color:#151513;line-height:1.65}img{max-width:100%}h1,h2,h3{font-family:"Hind Siliguri",Inter,sans-serif;line-height:1.2;margin:.2em 0 .5em;overflow-wrap:break-word}h1{font-size:clamp(2rem,6vw,4.8rem)}h2{font-size:clamp(1.7rem,4vw,3rem)}a{color:inherit}a:focus-visible,input:focus-visible{outline:3px solid #F4763F;outline-offset:2px}.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(251,243,232,.96);border:1px solid #e5d5bd;border-radius:999px;padding:8px 18px;display:flex;gap:16px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.12);width:max-content;max-width:96vw;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto}.nav img{height:42px;width:auto;display:block;flex:none}.nav a{text-decoration:none;font-weight:600;font-size:.92rem}.hero{min-height:92svh;display:flex;align-items:flex-end;padding:120px 6vw 60px;background:linear-gradient(rgba(10,25,20,.18),rgba(10,25,20,.74)),var(--bg) center/cover no-repeat;color:#fff}.hero>div{max-width:820px;min-width:0}.hero-pic{position:relative;background:none;isolation:isolate}.hero-pic picture{position:absolute;inset:0;z-index:0}.hero-pic picture img{width:100%;height:100%;object-fit:cover;display:block}.hero-pic::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(10,25,20,.18),rgba(10,25,20,.74))}.hero-pic>div{position:relative;z-index:2}.card.tall img{height:340px;object-position:top center}.hero p{font-size:1.2rem;max-width:640px;overflow-wrap:break-word}.btn{display:inline-block;background:#F4763F;color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:0}.wrap{max-width:1180px;margin:auto;padding:70px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:22px}.card{background:#fff;border-radius:20px;overflow:hidden;border:1px dashed #d9a05b;text-decoration:none;display:block;min-width:0}.card img{width:100%;height:210px;object-fit:cover;display:block}.card div{padding:18px}.card p{overflow-wrap:break-word}.en{font-size:.82rem;color:#6b5a44}.badge{display:inline-block;background:#151513;color:#fff;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;margin:2px 0 8px}.badge.o{background:#F4763F}.stats{background:#123528;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,42vw),1fr));text-align:center;padding:34px 6vw;gap:18px}.stats b{font-size:2.2rem;display:block}.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.split>*{min-width:0}.split img{width:100%;border-radius:24px;aspect-ratio:4/3;object-fit:cover;display:block}.finish{line-height:0;background:#FBF3E8}.finish img{width:100%;height:auto;display:block}footer{background:#151513;color:#f5ead8;padding:56px 6vw 120px}footer a{color:#ffb287}footer .flogo{height:56px;width:auto;border-radius:12px;display:block}.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;background:#25D366;color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.25)}input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #d8c6a8;margin:6px 0 16px;font:inherit}.search{background:rgba(255,255,255,.95);border-radius:18px;padding:14px;max-width:640px;color:#151513}
+.glass{background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.45);border-radius:22px;padding:16px;max-width:680px;margin-top:26px;color:#fff}
+.glass input{background:rgba(255,255,255,.94);border:0;margin:0;font-size:1.05rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips a{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;font-size:.9rem;font-weight:600}
+.chips a:hover{background:#F4763F;border-color:#F4763F}
+.card{transition:transform .35s ease,box-shadow .35s ease}.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(21,21,19,.16)}
+.card img{transition:transform .6s ease}.card:hover img{transform:scale(1.05)}
+.btn:hover{filter:brightness(1.08)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.hero{min-height:100svh}
+.nav{background:rgba(251,243,232,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav{top:16px;width:min(1180px,94vw);justify-content:space-between;padding:10px 14px 10px 20px;transition:all .45s cubic-bezier(.4,0,.2,1);overflow:visible;white-space:normal}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.nav .links{display:flex;gap:18px;align-items:center}
+.nav .links a{padding:6px 2px;border-bottom:2px solid transparent}
+.nav .links a:hover{border-color:#F4763F}
+.nav .navwa{background:#25D366;color:#fff!important;padding:9px 18px;border-radius:999px;font-weight:800}
+.nav .burger{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;padding:4px 8px;line-height:1}
+.nav.scrolled{top:0;width:100%;max-width:none;border-radius:0;border-left:0;border-right:0;border-top:0;background:rgba(251,243,232,.97);box-shadow:0 6px 24px rgba(21,21,19,.14);padding:8px 4vw}
+@media(max-width:900px){.nav .links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;background:rgba(251,243,232,.98);border:1px solid #e5d5bd;border-radius:20px;padding:16px 20px;flex-direction:column;align-items:flex-start;gap:14px;box-shadow:0 18px 40px rgba(21,21,19,.18)}
+.nav.open .links{display:flex}.nav .burger{display:block}.nav.scrolled .links{top:100%;border-radius:0 0 20px 20px}}
+
+.carousel{position:absolute;inset:0;z-index:0}
+.carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.carousel img.on{opacity:1}
+.dots{position:absolute;left:auto;right:6vw;bottom:34px;z-index:3;display:flex;gap:7px}
+.dots button{width:9px;height:9px;border-radius:99px;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
+.dots button.on{background:#F4763F;width:26px}
+@media(max-width:760px){.dots{right:20px;bottom:22px}}
+.card img[data-src]{filter:blur(14px);transform:scale(1.04);transition:filter .7s ease,transform .7s ease}img.loaded{filter:none;transform:none}
+.wa{width:60px;height:60px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%}.wa svg{width:32px;height:32px;fill:#fff}
+.creators{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px}.creator{background:#fff;border:1px dashed #d9a05b;border-radius:20px;padding:26px;text-align:center}.avatar{width:84px;height:84px;border-radius:50%;background:#123528;color:#fff;font-size:1.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}.passport{background:#123528;color:#fff;border-radius:26px;padding:34px}.passport .grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}.passport label{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px;cursor:pointer;display:block}.passport input{width:auto;margin:0 8px 0 0}.quiz{background:#fff;border:1px dashed #d9a05b;border-radius:26px;padding:34px}.quiz button{margin:6px 6px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #d8c6a8;background:#FBF3E8;cursor:pointer;font:inherit;font-weight:600}.quiz button.right{background:#123528;color:#fff}
+.langbtn{border:1px solid #d8c6a8;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.filters button{padding:9px 18px;border-radius:999px;border:1px solid #d8c6a8;background:#fff;cursor:pointer;font:inherit;font-weight:700}.filters button.on{background:#123528;color:#fff}
+@media(max-width:760px){.split{grid-template-columns:1fr}.nav{left:10px;right:10px;transform:none;width:auto;max-width:none;gap:13px;padding:8px 14px}.hero{padding:110px 20px 48px;min-height:88svh}.hero p{font-size:1.05rem}.wrap{padding:48px 20px}footer{padding:44px 20px 120px}.stats{padding:28px 20px}}'''
+
+GLASS='''<div class="glass"><label for="hq">জেলা বা পণ্য খুঁজুন</label><input id="hq" type="search" placeholder="টাঙ্গাইল, জামদানি, Tangail, jamdani"><div class="chips"><a href="/districts/tangail/">টাঙ্গাইল শাড়ি</a><a href="/gi/jamdani-saree/">জামদানি</a><a href="/districts/jamalpur/">নকশি কাঁথা</a><a href="/districts/sylhet/">শীতল পাটি</a><a href="/districts/rajshahi/">রাজশাহী সিল্ক</a><a href="/map/">সব জেলা</a></div></div><script>document.getElementById("hq").addEventListener("keydown",e=>{if(e.key==="Enter")location.href="/map/?q="+encodeURIComponent(e.target.value)})</script>'''
+CARJS='const car=document.getElementById("car");if(car){const ims=[...car.querySelectorAll("img")],dts=[...document.querySelectorAll("#dots button")];let ci=0,timer;const show=n=>{ci=(n+ims.length)%ims.length;ims.forEach((im,i)=>{if(i===ci&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}im.classList.toggle("on",i===ci)});dts.forEach((d,i)=>d.classList.toggle("on",i===ci))};const play=()=>timer=setInterval(()=>show(ci+1),4500);play();car.parentElement.addEventListener("pointerenter",()=>clearInterval(timer));car.parentElement.addEventListener("pointerleave",play);car.parentElement.addEventListener("touchstart",()=>clearInterval(timer),{passive:true});dts.forEach((d,i)=>d.onclick=()=>show(i))}'
+SWAPJS='const swap=im=>{if(!im.dataset.src)return;const f=new Image();f.onload=()=>{im.src=im.dataset.src;delete im.dataset.src;im.classList.add("loaded")};f.src=im.dataset.src};const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){swap(e.target);io2.unobserve(e.target)}}),{rootMargin:"300px"});document.querySelectorAll("img[data-src]").forEach(im=>io2.observe(im));'
+LANGJS="const DICT={'হোম': 'Home', 'মানচিত্র': 'Map', 'জেলা': 'Districts', 'GI পণ্য': 'GI Products', 'পণ্য': 'Products', 'কারিগর': 'Artisans', 'সাপ্লায়ার': 'Suppliers', 'গল্প': 'Stories', 'যোগাযোগ': 'Contact', 'কারিগরের গল্প,': 'The artisan story,', 'হাতে তৈরি পণ্য।': 'handmade products.', 'বাংলাদেশের 64 জেলা। প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায়।': '64 districts of Bangladesh. Each district famous product, in one place.', 'জেলা ধরে ঘুরুন': 'Explore by district', 'কোন জেলা কিসের জন্য বিখ্যাত, মানচিত্রে দেখুন।': 'See what each district is famous for, on the map.', 'মানচিত্র খুলুন': 'Open the map', 'বাংলাদেশের স্বীকৃত GI পণ্য, জায়গার নামসহ।': 'Recognised GI products of Bangladesh, with their place names.', 'সব GI পণ্য': 'All GI products', 'কারিগরের হাত, জেলার নাম': 'Artisan hands, district names', 'জেলার গিফট বক্স': 'District gift box', 'হাতে তৈরি জিনিস': 'Handmade things', 'সব জেলা': 'All districts', 'হস্তশিল্পের মানচিত্র': 'Craft map', 'আমাদের কথা': 'About us', 'সাধারণ প্রশ্ন': 'FAQ', 'কাস্টম অর্ডার': 'Custom order', 'ছবির কৃতিত্ব': 'Image credits', 'WhatsApp করুন': 'Message on WhatsApp', 'আমার craft passport': 'My craft passport', 'ছোট্ট quiz': 'Small quiz', 'বাংলাদেশের 67 GI পণ্য': '67 GI products of Bangladesh', 'জায়গার নামে স্বীকৃত পণ্য।': 'Products recognised by their place name.', 'কথা বলুন': 'Talk to us', 'যাঁরা শুরু করেছিলেন': 'The creators'};let lang=localStorage.getItem('shilpo-lang')||'en';const orig=new Map();document.querySelectorAll('body *:not(script):not(style)').forEach(el=>{if(el.children.length===0&&el.textContent.trim())orig.set(el,el.textContent)});const apply=()=>{document.documentElement.lang=lang;document.getElementById('lang').textContent=lang==='en'?'বাংলা':'EN';orig.forEach((t,el)=>{el.textContent=lang==='en'?(DICT[t.trim()]||t):t})};apply();document.getElementById('lang').onclick=()=>{lang=lang==='en'?'bn':'en';localStorage.setItem('shilpo-lang',lang);apply()};"
+FILTERJS="document.querySelectorAll('.grid').forEach(g=>{const cards=[...g.querySelectorAll('.card')];if(cards.length<8)return;const cats=['সব','বস্ত্র','কারুশিল্প','খাবার','কৃষি','শাড়ি','আম','মিষ্টি'];const bar=document.createElement('div');bar.className='filters';cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(i===0)b.classList.add('on');b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cards.forEach(card=>card.style.display=(i===0||card.textContent.includes(c))?'':'none')};bar.appendChild(b)});g.before(bar)});"
+def page(path,title,body,hero=None,herotitle=None,herosub='',hero_set=None,search=False):
+ nav=''.join(f'<a href="{u}">{t}</a>' for t,u in [('হোম','/'),('মানচিত্র','/map/'),('জেলা','/districts/'),('GI পণ্য','/gi/'),('পণ্য','/products/'),('কারিগর','/artisans/'),('সাপ্লায়ার','/suppliers/'),('গল্প','/stories/'),('যোগাযোগ','/contact/')])
+ if hero_set:
+  d,t,m=hero_set
+  slides=['hero-desktop-river-delta-craft-textiles','artisan-man-weaver','artisan-woman-kantha-hijab','artisan-woman-shital-hijab','jamdani-saree','clay-pottery','artisan-man-brass-worker','rajshahi-silk-saree','jute-bag','cane-basket','wooden-craft','tangail-saree']
+  car_html=''
+  if search:
+   imgs=''.join(f'<img class="{"on" if i==0 else ""}" src="{IMG[k]}" alt="" {"fetchpriority=high" if i==0 else "loading=lazy"}>' if i<2 else f'<img src="{IMG[k].replace(chr(47)+"assets"+chr(47),chr(47)+"assets/tiny"+chr(47))}" data-src="{IMG[k]}" alt="" decoding="async">' for i,k in enumerate(slides))
+   dots=''.join(f'<button class="{"on" if i==0 else ""}" aria-label="ছবি {i+1}"></button>' for i in range(len(slides)))
+   car_html=f'<div class="carousel" id="car">{imgs}</div><div class="dots" id="dots">{dots}</div>'
+  h=(f'<section class="hero hero-pic">'+car_html+'<picture style="display:none">'
+     f'<source media="(max-width:640px)" srcset="{m}">'
+     f'<source media="(max-width:1024px)" srcset="{t}">'
+     f'<img src="{d}" alt="" fetchpriority="high"></picture>'
+     f'<div><h1>{herotitle}</h1><p>{herosub}</p>'+(GLASS if search else '')+'</div></section>')
+ elif hero:
+  h=f'<section class="hero" style="--bg:url({hero})"><div><h1>{herotitle}</h1><p>{herosub}</p></div></section>'
+ else:
+  h=''
+ doc=f'''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Shilpo BD</title><meta name="description" content="{esc(title)}. Shilpo BD. কারিগরের গল্প, হাতে তৈরি পণ্য।"><link rel="icon" href="/assets/icon.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><style>{CSS}</style></head><body>
+<nav class="nav" id="nav" aria-label="প্রধান মেনু"><a class="brand" href="/"><img src="/assets/logo.webp" alt="Shilpo BD"></a><div class="links">{nav}<button id="lang" class="langbtn" aria-label="Switch language">বাংলা</button><a class="navwa" href="{WA}">WhatsApp</a></div><button class="burger" id="burger" aria-label="মেনু খুলুন" aria-expanded="false">&#9776;</button></nav>{h}<main>{body}</main>
+<section class="finish"><img src="/assets/footer-finish-craft-waves.webp" alt="বাংলাদেশের হাতে তৈরি শাড়ি, কাঁথা আর কারিগরি পণ্য নদীর ধারে" loading="lazy"></section><footer><p style="letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:#ffb287">A Shafol Ventures product</p><img class="flogo" src="/assets/logo.webp" alt="Shilpo BD"><p>কারিগরের গল্প, হাতে তৈরি পণ্য।</p><p><a href="{WA}">WhatsApp 01521-749687</a> · <a href="https://facebook.com/ShilpoBD.Official">Facebook</a> · <a href="https://instagram.com/shilpobd">Instagram @shilpobd</a></p><p>Shilpo BD is a <a href="https://shafol.dpdns.org">Shafol Ventures</a> product.</p><p>Creators: Nazmul, Asif Afroz, ABS Osman</p><p><a href="/about/">আমাদের কথা</a> · <a href="/faq/">সাধারণ প্রশ্ন</a> · <a href="/gift-box/">গিফট বক্স</a> · <a href="/custom-order/">কাস্টম অর্ডার</a> · <a href="/credits/">ছবির কৃতিত্ব</a></p></footer>
+<a class="wa" href="{WA}" aria-label="WhatsApp 01521749687"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.8C11.5 28.3 13.7 29 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.1 1.1-4-.3-.4C5.6 20 5 18 5 16 5 9.9 9.9 5 16 5s11 4.9 11 11-4.9 10.7-11 10.7zm6-8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6L12.2 9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.4z"/></svg></a><script>const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}}),{{threshold:.08}});{CARJS}{SWAPJS}{LANGJS}{FILTERJS}const nv=document.getElementById("nav");const onscroll=()=>nv.classList.toggle("scrolled",scrollY>40);addEventListener("scroll",onscroll,{{passive:true}});onscroll();const bg=document.getElementById("burger");bg.onclick=()=>{{const o=nv.classList.toggle("open");bg.setAttribute("aria-expanded",o)}};document.querySelectorAll(".wrap,.card,.split,.stats").forEach(el=>{{el.classList.add("reveal");io.observe(el)}})</script></body></html>'''
+ assert '\u2014' not in doc and 'eyebrow' not in doc.lower()
+ full=os.path.join(OUT,path); os.makedirs(os.path.dirname(full),exist_ok=True); open(full,'w').write(doc)
+
+def official_html(g):
+ o=OFFICIAL.get(g['no'])
+ if not o: return ''
+ name,app,date,applicant,cls=o
+ return (f'<p><b>রেজিস্ট্রেশন নং:</b> {g["no"]}</p><p><b>আবেদন নং:</b> {esc(app)}</p>'
+ f'<p><b>আবেদনের তারিখ:</b> {esc(date)}</p><p><b>আবেদনকারী:</b> {esc(applicant)}</p>'
+ f'<p><b>পণ্যের শ্রেণী:</b> {esc(cls)}</p>'
+ f'<p class="en">তথ্য: <a href="{DPDT_URL}">DPDT অফিসিয়াল GI তালিকা</a>, হালনাগাদ {DPDT_UPDATED}</p>')
+
+GI_DETAIL={
+1:('রূপগঞ্জ ও সোনারগাঁও, শীতলক্ষ্যা নদীর পাড়','মসলিন সুতো','পিট তাঁতে দুই তাঁতি পাশাপাশি বসে বাড়তি বুননে নকশা তোলেন। একটা শাড়িতে সপ্তাহ থেকে মাস লাগে।','জামদানি তাঁতি পরিবার','UNESCO 2013: Traditional art of Jamdani weaving'),
+31:('টাঙ্গাইলের পাথরাইল ও দেলদুয়ার','হালকা তুলা ও হাফ সিল্ক','তাঁতে বোনা, চওড়া পাড়ের নকশা। করটিয়ার হাট মঙ্গল ও বুধবার।','বসাক তাঁতি সম্প্রদায়','UNESCO 2025: Tangail saree weaving'),
+37:('সিলেট অঞ্চল, মণিপুরি সম্প্রদায়ের গ্রাম, কামালগঞ্জ ও শ্রীমঙ্গল এলাকায়ও বোনা হয়','হালকা তুলা','দুই নারী এক তাঁতে বসে বোনেন, উজ্জ্বল মন্দির পাড়ের নকশা ওঠে।','মণিপুরি নারী তাঁতিরা','DPDT GI 37'),
+12:('সিলেট অঞ্চলসহ বাংলাদেশ','মুর্তা বেত','বেতের ফালি বুনে ঠান্ডা মসৃণ পাটি তৈরি হয়, পরিবারের কাজ, নারীরা নেতৃত্ব দেন।','পাটিকর পরিবার','UNESCO 2017: Shital Pati weaving of Sylhet'),
+30:('জামালপুর','পুরনো কাপড় ও রঙিন সুতো','হাতে সেলাই করা নকশি কাজ, স্তরে স্তরে কাপড় জুড়ে নকশা ওঠে।','জামালপুরের নারী শিল্পীরা','DPDT GI 30'),
+9:('ঢাকা','ফুটি কার্পাস তুলা','অতি সূক্ষ্ম সুতোয় হাতে বোনা মসলিন।','ঢাকার তাঁতি ঐতিহ্য','DPDT GI 9'),
+8:('রাজশাহী','রেশম সুতো','রেশম পোকা থেকে সুতো, তারপর তাঁতে বুনন।','রাজশাহীর রেশম চাষি ও তাঁতিরা','DPDT GI 8'),
+}
+def gi_detail_html(g):
+ d=GI_DETAIL.get(g['no'])
+ place=place_bn(g['place'])
+ if d:
+  origin,material,process,community,note=d
+ else:
+  origin=place; material='স্থানীয় উপকরণ, GI জার্নালে নির্দিষ্ট'; process='জেলার ঐতিহ্যবাহী পদ্ধতিতে তৈরি, বিস্তারিত যাচাই চলছে।'; community=place+'-এর উৎপাদক ও কারিগর'; note='DPDT GI '+str(g['no'])
+ return (f'<div class="wrap"><h2>বিস্তারিত</h2><p><b>উৎপত্তি:</b> {esc(origin)}</p>'
+ f'<p><b>উপকরণ:</b> {esc(material)}</p><p><b>তৈরির পদ্ধতি:</b> {esc(process)}</p>'
+ f'<p><b>কারিগর সম্প্রদায়:</b> {esc(community)}</p><p><b>কোথায় পাবেন:</b> {esc(place)} ও Shilpo BD-তে খোঁজ নিন WhatsApp-এ।</p>'
+ f'<p class="en">সূত্র: {esc(note)} · <a href="{DPDT_URL}">DPDT অফিসিয়াল তালিকা</a></p></div>')
+def card(url,img,title,sub,badge='',tall=False):
+ tiny=img.replace('/assets/','/assets/tiny/')
+ return f'<a class="card{" tall" if tall else ""}" href="{url}"><img src="{tiny}" data-src="{img}" alt="{esc(title)}" loading="lazy" decoding="async" width="800" height="600"><div><h3>{esc(title)}</h3>{f"<span class=badge>{esc(badge)}</span>" if badge else ""}<p>{esc(sub)}</p></div></a>'
+# home
+feat=[g for g in gi if g['no'] in (1,31,9,30,12,8,37,42)]
+body=f'''<section class="stats"><div><b>64</b>জেলা</div><div><b>67</b>GI পণ্য</div><div><b>170</b>জেলাভিত্তিক পণ্যের তথ্য</div><div><b>1</b>মানচিত্র</div></section>
+<div class="wrap"><h2>জেলা ধরে ঘুরুন</h2><p>কোন জেলা কিসের জন্য বিখ্যাত, মানচিত্রে দেখুন।</p><div class="grid">{''.join(card('/districts/'+slug(d)+'/',district_img(d,img_for(v[0]['product'])),bn(d),prodbn(v[0])+' · '+d) for d,v in list(districts.items())[:9])}</div><p><a class="btn" href="/map/">মানচিত্র খুলুন</a></p></div>
+<div class="wrap"><h2>GI পণ্য</h2><p>বাংলাদেশের স্বীকৃত GI পণ্য, জায়গার নামসহ।</p><div class="grid">{''.join(card('/gi/'+slug(g['name'])+'/',img_for(g['name']),gibn(g),place_bn(g['place'])+' · '+g['name'],'GI '+str(g['no'])) for g in feat)}</div><p><a class="btn" href="/gi/">সব GI পণ্য</a></p></div>
+<div class="wrap split"><img src="{IMG['artisan-man-weaver']}" alt="তাঁতি তাঁতে কাজ করছেন"><div><h2>কারিগরের হাত, জেলার নাম</h2><p>প্রতিটা পণ্যের পেছনে একজন মানুষ আছেন। তাঁর গ্রাম আছে, তাঁর কাজের ধরন আছে। Shilpo BD সেই পরিচয়টাই সামনে আনে।</p><a class="btn" href="/artisans/">কারিগরদের কথা</a></div></div>
+<div class="wrap split"><div><h2>জেলার গিফট বক্স</h2><p>এক জেলার পরিচিত জিনিস এক বাক্সে। কার জন্য, কোন উপলক্ষে, WhatsApp-এ জানান।</p><a class="btn" href="/gift-box/">গিফট বক্স দেখুন</a></div><img src="{IMG['gift-box-district-products']}" alt="জেলার পণ্যের গিফট বক্স"></div>
+<div class="wrap"><h2>হাতে তৈরি জিনিস</h2><p>বেত, মাটি, চামড়া, কাঠ আর পাটের কাজ। কাস্টম অর্ডারে নিজের মতো করে বানানো যায়।</p><div class="grid">{card('/custom-order/',IMG['cane-basket'],'বেতের ঝুড়ি','বেতের কাজ')}{card('/products/bijoypur-pottery/',IMG['clay-pottery'],'মাটির পাত্র','কুমোরের কাজ')}{card('/custom-order/',IMG['leather-bag'],'চামড়ার ব্যাগ','হাতে সেলাই')}{card('/custom-order/',IMG['wooden-craft'],'কাঠের কাজ','খোদাই করা জিনিস')}{card('/products/jute-goods/',IMG['jute-bag'],'পাটের ব্যাগ','সোনালি আঁশের কাজ')}</div></div>'''
+passport=''.join(f'<label><input type="checkbox" class="pp" value="{slug(d)}">'+'{bn(d)}</label>' for d in districts)
+body+=open(os.path.join(ROOT,'home_extra.tmpl')).read().replace('{passport}',passport)
+# hero with search injected via body top? use hero param + search in first wrap
+page('index.html','Shilpo BD',body,hero_set=(IMG['hero-desktop-river-delta-craft-textiles'],IMG['hero-tablet-river-delta-loom'],IMG['hero-mobile-river-delta-craft-textiles']),herotitle='কারিগরের গল্প,<br>হাতে তৈরি পণ্য।',herosub='বাংলাদেশের 64 জেলা। প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায়।',search=True)
+# map
+pins=''.join(card('/districts/'+slug(d)+'/',district_img(d,img_for(v[0]['product'])),bn(d),' · '.join(prodbn(x) for x in v[:3])+' · '+d) for d,v in districts.items())
+page('map/index.html','হস্তশিল্পের মানচিত্র',f'<div class="wrap"><h2>কোন জেলা কিসের জন্য বিখ্যাত</h2><div class="search"><label for="q">জেলা বা পণ্য খুঁজুন</label><input id="q" type="search" placeholder="যেমন টাঙ্গাইল, Tangail, jamdani"><div id="r"></div></div><br><div class="grid" id="all">{pins}</div></div><script>const q=document.getElementById("q");q.oninput=()=>{{let s=q.value.toLowerCase();document.querySelectorAll("#all .card").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(s)?"":"none")}}</script>',hero=IMG['district-khulna-sundarbans-honey-jute'],herotitle='হস্তশিল্পের মানচিত্র',herosub='জেলায় যান। বিখ্যাত পণ্যটা চিনুন।')
+page('districts/index.html','সব জেলা',f'<div class="wrap"><h2>64 জেলা</h2><div class="grid">{pins}</div></div>',hero=IMG['hero-tablet-river-delta-loom'],herotitle='সব জেলা',herosub='প্রতিটা জেলার নিজের পরিচিতি আছে।')
+for d,v in districts.items():
+ rel=[g for g in gi if d.lower() in g['place'].lower()]
+ b=f'<div class="wrap"><h2>{esc(bn(d))} কিসের জন্য বিখ্যাত</h2><div class="grid">{"".join(card("/products/"+slug(x["product"])+"/",img_for(x["product"]),prodbn(x),note_bn(clean(x["note"])) or x["product"]) for x in v)}</div>'
+ if rel: b+=f'<h2>GI পণ্য</h2><div class="grid">{"".join(card("/gi/"+slug(g["name"])+"/",img_for(g["name"]),gibn(g),place_bn(g["place"])+" · "+g["name"],"GI "+str(g["no"])) for g in rel)}</div>'
+ b+=f'<p>এই জেলার কোনো পণ্য নিয়ে জানতে চাইলে <a href="{WA}">WhatsApp করুন</a>।</p></div>'
+ page(f'districts/{slug(d)}/index.html',bn(d)+' ('+d+')',b,hero=district_img(d,img_for(v[0]['product'])),herotitle=esc(bn(d)),herosub=esc(prodbn(v[0])+' · '+d))
+page('gi/index.html','GI পণ্য',f'<div class="wrap"><h2>বাংলাদেশের 67 GI পণ্য</h2><p>DPDT-র নিবন্ধিত তালিকার ক্রমে সাজানো। তালিকা হালনাগাদ: ৪ নভেম্বর ২০২৬। <a href="https://dpdt.gov.bd/pages/static-pages/6922dff0933eb65569e24bcf">অফিসিয়াল তালিকা দেখুন</a></p><div class="grid">{"".join(card("/gi/"+slug(g["name"])+"/",img_for(g["name"]),gibn(g),place_bn(g["place"])+" · "+g["name"],"GI "+str(g["no"])) for g in gi)}</div></div>',hero=IMG['jamdani-saree'],herotitle='GI পণ্য',herosub='জায়গার নামে স্বীকৃত পণ্য।')
+for g in gi:
+ b=f'''<div class="wrap split"><img src="{img_for(g['name'])}" alt="{esc(gibn(g))}"><div><h2>{esc(gibn(g))}</h2><p class="en">{esc(g['name'])}</p><span class="badge o">GI {g['no']}</span><p><b>জায়গা:</b> {esc(place_bn(g['place']))}</p><p><b>ধরন:</b> {esc(TYPE_BN.get(g['type'],g['type']))}</p><p><b>স্বীকৃতি:</b> {esc(g['year'])}</p>{official_html(g)}<p>এই পণ্যের কারিগর ও সরবরাহ নিয়ে জানতে WhatsApp করুন।</p><a class="btn" href="{WA}">WhatsApp করুন</a></div></div>'''
+ page(f"gi/{slug(g['name'])}/index.html",gibn(g),b+gi_detail_html(g),hero=img_for(g['name']),herotitle=esc(gibn(g)),herosub=esc(place_bn(g['place'])+' · '+g['name']))
+# products: district products dedup, cap pages all
+prods={}
+for d,v in districts.items():
+ for x in v:
+  e=prods.setdefault(slug(x['product']),dict(x,district=d,districts=[]))
+  if d not in e['districts']: e['districts'].append(d)
+page('products/index.html','পণ্য',f'<div class="wrap"><h2>জেলার পণ্য</h2><div class="grid">{"".join(card("/products/"+s+"/",img_for(x["product"]),prodbn(x),bn(x['district'])+" · "+x["product"]) for s,x in prods.items())}</div></div>',hero=IMG['shataranji-rug'],herotitle='পণ্য',herosub='হাতে তৈরি, জায়গার পরিচয়ে।')
+for s,x in prods.items():
+ b=f'''<div class="wrap split"><img src="{img_for(x['product'])}" alt="{esc(prodbn(x))}"><div><h2>{esc(prodbn(x))}</h2><p class="en">{esc(x['product'])}</p><p><b>জেলা:</b> {' · '.join(f'<a href="/districts/{slug(dd)}/">{esc(bn(dd))} ({esc(dd)})</a>' for dd in x['districts'])}</p><p>{esc(note_bn(clean(x['note'])) or clean(x['note']))}</p><p class="en">{esc(clean(x['note']))}</p><a class="btn" href="{WA}">WhatsApp-এ জানুন</a></div></div>'''
+ page(f'products/{s}/index.html',prodbn(x),b,hero=img_for(x['product']),herotitle=esc(prodbn(x)),herosub=esc(bn(x['district'])+' · '+x['product']))
+simple=[
+('artisans/index.html','কারিগর',IMG['artisan-woman-weaver-hijab'],'কারিগর','যাঁদের হাতে এই কাজ বেঁচে আছে।','<p>টাঙ্গাইলের তাঁতি, জামালপুরের কাঁথা শিল্পী, সিলেটের শীতল পাটির কারিগর। প্রতিটা জেলায় কাজটা পরিবার ধরে চলে আসছে।</p><p>আমরা কারিগরের নাম, গ্রাম আর কাজের গল্প সামনে রাখি। নিচের ছবিগুলো কাজের ধরন বোঝাতে তৈরি করা, যাচাই করা কারিগরের ছবি নামসহ ধাপে ধাপে যোগ হবে।</p><div class="grid">'+card('/districts/tangail/',IMG['artisan-elderly-master-weaver'],'প্রবীণ তাঁতি','তাঁতের কাজ',tall=True)+card('/districts/narayanganj/',IMG['artisan-man-weaver'],'তাঁতি','জামদানি বুনন',tall=True)+card('/districts/tangail/',IMG['artisan-woman-weaver-hijab'],'নারী তাঁতি','তাঁতের কাজ',tall=True)+card('/districts/jamalpur/',IMG['artisan-woman-kantha-hijab'],'কাঁথা শিল্পী','নকশি কাঁথা সেলাই',tall=True)+card('/districts/sylhet/',IMG['artisan-woman-shital-hijab'],'শীতল পাটির কারিগর','মুর্তা বেত বোনা',tall=True)+card('/districts/gopalganj/',IMG['artisan-man-brass-worker'],'কাঁসা ও পিতলের কারিগর','গয়না তৈরির কাজ',tall=True)+'</div>'),
+('suppliers/index.html','সাপ্লায়ার',IMG['packaging-paper-bag'],'সাপ্লায়ার নেটওয়ার্ক','জেলা ধরে যাচাই করা সরবরাহ।','<p>প্রতিটা পণ্যের জন্য জেলার ভেতরের সরবরাহকারী যাচাই করা হবে। নমুনা দেখা, কাজের মান বোঝা, তারপর তালিকায় নাম।</p><p>আপনি কারিগর বা সরবরাহকারী হলে WhatsApp-এ আপনার জেলা আর পণ্যের কথা জানান।</p>'),
+('stories/index.html','গল্প',IMG['nakshi-kantha'],'গল্প','পণ্যের পেছনের মানুষ আর জায়গা।','<div class="grid">'+card('/stories/tangail-saree/',IMG['tangail-saree'],'টাঙ্গাইল শাড়ি','তাঁতের শহর')+card('/stories/jamdani/',IMG['jamdani-saree'],'জামদানি','শীতলক্ষ্যার পাড়ের বুনন')+card('/stories/nakshi-kantha/',IMG['nakshi-kantha'],'নকশি কাঁথা','সুঁই সুতোয় গল্প')+card('/stories/shital-pati/',IMG['shital-pati'],'শীতল পাটি','মুর্তা বেতের কাজ')+'</div>'),
+('gift-box/index.html','গিফট বক্স',IMG['gift-box-district-products'],'জেলার গিফট বক্স','এক জেলার পরিচিত জিনিস এক বাক্সে।','<p>টাঙ্গাইল বক্স, জামালপুর বক্স, সিলেট বক্স। উপলক্ষ আর বাজেট জানালে আমরা সাজিয়ে দেব।</p><div class="grid">'+card('/districts/tangail/',IMG['district-tangail-handloom-saree'],'টাঙ্গাইল বক্স','শাড়ি আর জেলার জিনিস')+card('/districts/jamalpur/',IMG['district-jamalpur-nakshi-kantha'],'জামালপুর বক্স','নকশি কাঁথা আর হাতের কাজ')+card('/districts/sylhet/',IMG['district-sylhet-shital-pati'],'সিলেট বক্স','শীতল পাটি আর জেলার জিনিস')+'</div>'),
+('custom-order/index.html','কাস্টম অর্ডার',IMG['custom-order-consultation'],'কাস্টম অর্ডার','নিজের মতো করে বানানো।','<p>রং, নকশা, মাপ। কী চান, WhatsApp-এ ছবি বা বর্ণনা পাঠান। কারিগরের সঙ্গে কথা বলে সময় জানানো হবে।</p><div class="grid">'+card('/products/manipuri-handloom-shawl-and-saree/',IMG['manipuri-saree'],'মণিপুরি শাড়ি','রং আর নকশা বেছে নিন')+card('/products/khadi-cloth/',IMG['cumilla-khadi'],'কুমিল্লার খাদি','কাপড় বেছে অর্ডার করুন')+card('/products/nakshi-kantha/',IMG['nakshi-kantha'],'নকশি কাঁথা','নিজের নকশায় সেলাই')+'</div>'),
+('about/index.html','আমাদের কথা',IMG['showroom-interior'],'আমাদের কথা','Shilpo BD, Shafol Ventures-এর একটি product।','<p>বাংলাদেশের প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায় আনা, কারিগরের পরিচয়সহ। এটাই Shilpo BD।</p><p>তিন বন্ধু মিলে যাত্রা শুরু হয়েছিল। এখন Shilpo BD একটি Shafol Ventures product।</p><h2>যাঁরা শুরু করেছিলেন</h2><div class="creators"><div class="creator"><div class="avatar">N</div><h3>Nazmul</h3><p>Creator, Management</p></div><div class="creator"><div class="avatar">AA</div><h3>Asif Afroz</h3><p>Creator, Management</p></div><div class="creator"><div class="avatar">AO</div><h3>ABS Osman</h3><p>Creator, Management</p></div></div>'),
+('faq/index.html','সাধারণ প্রশ্ন',IMG['packaging-paper-bag'],'সাধারণ প্রশ্ন','সাধারণ প্রশ্নের উত্তর।','<h3>কীভাবে যোগাযোগ করব?</h3><p>WhatsApp 01521-749687 নম্বরে মেসেজ করুন।</p><h3>GI পণ্য মানে কী?</h3><p>নির্দিষ্ট জায়গার নামে স্বীকৃত পণ্য। তালিকা DPDT-র, এখন 67টি নিবন্ধিত GI পণ্য।</p><h3>আমি কারিগর, যুক্ত হব কীভাবে?</h3><p>WhatsApp-এ জেলা, পণ্য আর কাজের ছবি পাঠান।</p>'),
+('credits/index.html','ছবির কৃতিত্ব',IMG['custom-order-consultation'],'ছবির কৃতিত্ব','স্বচ্ছতা আমাদের নিয়ম।','<p>পণ্য, জেলা, কারিগর ও শোরুমের ছবি Shilpo BD-র জন্য তৈরি করা ছবি। এগুলো নির্দিষ্ট বাস্তব কারিগর, দোকান বা পণ্যের ছবি নয়। বাস্তব কারিগর ও পণ্যের ছবি যাচাই ও অনুমতির পর ধাপে ধাপে যোগ হবে।</p>'),
+]
+for path,t,hero,ht,hs,inner in simple:
+ page(path,t,f'<div class="wrap">{inner}<p><a class="btn" href="{WA}">WhatsApp করুন</a></p></div>',hero=hero,herotitle=ht,herosub=hs)
+for s,t,img,hero_img,txt in [('tangail-saree','টাঙ্গাইল শাড়ি',IMG['tangail-saree'],IMG['district-tangail-handloom-saree'],'পাথরাইল আর করটিয়ার হাট ঘিরে তাঁতিদের জীবন। 2025 সালে টাঙ্গাইল শাড়ি বুনন UNESCO তালিকায় উঠেছে।'),('jamdani','জামদানি',IMG['jamdani-saree'],IMG['district-narayanganj-jamdani'],'রূপগঞ্জ আর সোনারগাঁওয়ের বুনন। 2013 সালে UNESCO স্বীকৃতি পেয়েছে।'),('nakshi-kantha','নকশি কাঁথা',IMG['nakshi-kantha'],IMG['district-jamalpur-nakshi-kantha'],'জামালপুরের নারীদের হাতে পুরনো কাপড় নতুন গল্প পায়।'),('shital-pati','শীতল পাটি',IMG['shital-pati'],IMG['district-sylhet-shital-pati'],'সিলেটের মুর্তা বেতের পাটি। 2017 সালে UNESCO তালিকায় উঠেছে।')]:
+ page(f'stories/{s}/index.html',t,f'<div class="wrap split"><img src="{img}" alt="{t}"><div><h2>{t}</h2><p>{txt}</p><a class="btn" href="{WA}">WhatsApp করুন</a></div></div>',hero=hero_img,herotitle=t,herosub='')
+page('contact/index.html','যোগাযোগ',f'''<div class="wrap split"><img src="{IMG['packaging-paper-bag']}" alt="Shilpo BD প্যাকেজিং"><div><h2>কথা বলুন</h2><p>WhatsApp: <a href="{WA}">01521-749687</a></p><p>Facebook: <a href="https://facebook.com/ShilpoBD.Official">ShilpoBD.Official</a></p><p>Instagram: <a href="https://instagram.com/shilpobd">@shilpobd</a></p><a class="btn" href="{WA}">WhatsApp খুলুন</a></div></div>''',hero=IMG['packaging-paper-bag'],herotitle='যোগাযোগ',herosub='মেসেজ করুন, উত্তর পাবেন।')
+open(os.path.join(OUT,'assets/style.css'),'w').write(CSS)
+open(os.path.join(OUT,'README.md'),'w').write('# Shilpo BD\n\nMulti-page website. Bangladesh district craft map, GI products, artisans, suppliers.\n\nWhatsApp 01521-749687. A Shafol venture: https://shafol.dpdns.org\n')
+open(os.path.join(OUT,'vercel.json'),'w').write('{"cleanUrls":true,"trailingSlash":true,"buildCommand":"python3 decode_assets.py","headers":[{"source":"/assets/(.*)" ,"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},{"source":"/(.*).html" ,"headers":[{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}]}]}\n')
+pages=sum(len([f for f in fs if f.endswith('.html')]) for _,_,fs in os.walk(OUT))
+imgs=len([f for f in os.listdir(os.path.join(OUT,'assets')) if f.endswith('.webp')])
+print('pages',pages,'webp',imgs)

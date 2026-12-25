@@ -1,5 +1,6 @@
 import base64,os
-for f in os.listdir('assets'):
- if f.endswith('.webp.b64'):
-  open('assets/'+f[:-4],'wb').write(base64.b64decode(open('assets/'+f).read()))
+for root,dirs,files in os.walk('assets'):
+ for f in files:
+  if f.endswith('.webp.b64'):
+   p=os.path.join(root,f); open(p[:-4],'wb').write(base64.b64decode(open(p).read()))
 print('assets decoded')
