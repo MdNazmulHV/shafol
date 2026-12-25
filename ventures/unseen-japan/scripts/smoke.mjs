@@ -176,6 +176,26 @@ await checkHub('home page says "Unseen Guide", never "AI Assistant"', async () =
     : false;
 });
 
+await checkHub("home hero uses optimizer srcset, no /api/images swap", async () => {
+  const res = await fetch(`${BASE_URL}/`);
+  const text = await res.text();
+  return res.ok && text.includes('/_next/image?url=') && text.includes('srcSet') || text.includes('srcset')
+    ? `-> HTTP ${res.status}` : false;
+});
+
+await checkHub("credits pagination page 2", async () => {
+  const res = await fetch(`${BASE_URL}/credits/2`);
+  const text = await res.text();
+  return res.ok && /CC BY|Public domain/i.test(text) ? `-> HTTP ${res.status}` : false;
+});
+
+await checkHub("api/places facets are opt-in", async () => {
+  const plain = await (await fetch(`${BASE_URL}/api/places?q=Kyoto&limit=2`)).json().catch(() => null);
+  const withFacets = await (await fetch(`${BASE_URL}/api/places?q=Kyoto&limit=2&facets=1`)).json().catch(() => null);
+  return plain && !('facets' in plain) && withFacets?.facets?.total > 0
+    ? `-> total ${withFacets.facets.total}` : false;
+});
+
 if (failures > 0) {
   console.error(`\nSmoke test failed: ${failures}/${checks.length + placeChecks + hubChecks} check(s) failed against ${BASE_URL}`);
   process.exit(1);
