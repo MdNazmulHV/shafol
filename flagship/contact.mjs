@@ -1,7 +1,6 @@
-import {needs} from './intake.mjs'
+import {topics} from './intake.mjs'
 import {link,tagline} from './components.mjs'
 
-const topics = ['new','existing','profiles','venture','partner','community','other']
 const goals = ['Understand our services','Browse a catalogue','Ask for a quote','Request an appointment','Find our location','Get in touch on WhatsApp']
 function field(name,label,input) {
   return `<div class="field"><label for="${name}">${label}</label>
@@ -13,9 +12,9 @@ export const contact = `<div class="wrap enquiry">
   <div>
     <h1>Book a meeting</h1>
     ${tagline}
-    <p class="lead">Tell us what you want to build or ask a question. If you’d like a meeting, include a time that suits you and your time zone.</p>
+    <p class="lead">Tell us about your idea, where your business is stuck or what you need online. For a meeting, suggest a time and include your time zone.</p>
     <p>We’ll use your contact details to reply. A meeting is booked once we agree on a time.</p>
-    ${link('/tools','Plan your project first')}
+    ${link('/tools','Plan a website first')}
   </div>
   <div>
     <p class="local" hidden>Local preview. Use sample details only. Requests stay on this device.</p>
@@ -27,7 +26,7 @@ export const contact = `<div class="wrap enquiry">
       ${field('name','Your name','<input FIELD autocomplete="name" required maxlength="80">')}
       ${field('contact','Email or phone number','<input FIELD required maxlength="200" autocapitalize="none" spellcheck="false">')}
       ${field('business','Business or organisation (optional)','<input FIELD autocomplete="organization" maxlength="120">')}
-      ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${needs.map((need,i)=>`<option data-topic="${topics[i]}">${need}</option>`).join('')}</select>`)}
+      ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${Object.entries(topics).map(([id,need])=>`<option data-topic="${id}">${need}</option>`).join('')}</select>`)}
       ${field('message','Your message','<textarea FIELD rows="4" maxlength="1500" required></textarea>')}
       <div hidden><label>Leave empty<input name="website" autocomplete="off" tabindex="-1"></label></div>
       <p class="small">Please leave out passwords, payment details and private documents. <a href="/privacy">How we use your details</a></p>

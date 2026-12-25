@@ -1,14 +1,14 @@
 import {demos} from './portfolio.mjs'
 
 export const origin='https://shafol.dpdns.org'
-export const nav={services:'Services',work:'Work',pricing:'Pricing',ventures:'Ventures',about:'About',contact:'Contact'}
-export const connections={partners:'B2B partners',community:'Community',demos:'Website demos',tools:'Project planner',faq:'FAQs'}
+const nav={services:'Solutions',ventures:'Businesses',work:'Work',community:'Community',about:'About',contact:'Contact'}
+const connections={'start-a-business':'Start a business','business-consulting':'Business consulting',pricing:'Pricing',tools:'Project planner',demos:'Website demos',partners:'B2B partnerships',faq:'FAQ'}
 export const tagline='<p class="brand-line" lang="bn">তুমি সফল হলে, সফল হবে বাংলাদেশ</p>'
 export const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 
 const calendar=`<svg class="calendar" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18M9 15l2 2 4-4"/></svg>`
 const chat=`<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.12 1a10.83 10.83 0 0 0-9.4 16.24L1.2 22.92l5.82-1.53A10.88 10.88 0 1 0 12.12 1Zm0 1.94a8.93 8.93 0 1 1-4.54 16.63l-.34-.2-3.29.86.86-3.23-.22-.36a8.93 8.93 0 0 1 7.53-13.7Z"/><path d="M9 6.95c-.19-.43-.4-.48-.66-.49h-.68c-.24 0-.56.1-.85.42-.3.33-1.11 1.1-1.11 2.67 0 1.58 1.15 3.1 1.31 3.31.16.22 2.24 3.43 5.45 4.8 2.68 1.17 3.32.9 3.94.85.78-.08 2.25-.92 2.56-1.82.33-.88.33-1.65.24-1.81-.1-.16-.36-.25-.75-.45-.39-.19-2.26-1.12-2.61-1.25-.36-.12-.62-.19-.87.21-.25.39-1 1.25-1.22 1.5-.23.27-.44.29-.82.1a9.14 9.14 0 0 1-2.27-1.4 9.5 9.5 0 0 1-1.55-1.93c-.17-.29-.02-.48.13-.65.3-.32.58-.68.79-1.04.12-.25.07-.48-.03-.68Z" transform="translate(1 1) scale(.91)"/></svg>`
-export const whatsappURL='https://wa.me/8801521749687?text='+encodeURIComponent('Hello Shafol, I would like to discuss a website for my business.')
+export const whatsappURL='https://wa.me/8801521749687?text='+encodeURIComponent('Hello Shafol, I’d like to discuss my business.')
 export const whatsapp=(label='WhatsApp')=>`<a href="${whatsappURL}" class="button whatsapp" rel="noreferrer">${chat}${label}</a>`
 export const link=(url,label)=>`<a class="link" href="${url}">${label}</a>`
 export const button=(topic='',label='Book a meeting')=>`<a class="button" href="/contact${topic?'?topic='+topic:''}">${calendar}${label}</a>`
@@ -31,15 +31,20 @@ function header(slug){
     </details>
   </header>`
 }
-export const legal={privacy:'Privacy',terms:'Terms',accessibility:'Accessibility',sitemap:'Site map'}
+const {demos:demoLabel,partners,...support}=connections
+export const siteGroups={
+  'Business support':{services:nav.services,...support},
+  'Explore':{ventures:nav.ventures,work:nav.work,demos:demoLabel,community:'Community and CSR'},
+  'Shafol':{about:nav.about,partners,contact:nav.contact},
+  'Site information':{privacy:'Privacy',terms:'Terms',accessibility:'Accessibility',sitemap:'Site map'}
+}
 const footer=slug=>`<footer>
   <div class="wrap">
     <div class="footer-main">
       <div>${wordmark()}<p>Tangail, Bangladesh</p>${whatsapp('Chat on WhatsApp')}</div>
-      <nav aria-label="Company">${links(slug,nav)}</nav>
-      <nav aria-label="More from Shafol">${links(slug,connections)}</nav>
+      ${Object.entries(siteGroups).map(([name,items])=>`<nav aria-label="${name}"><h2>${name}</h2>${links(slug,items)}</nav>`).join('')}
     </div>
-    <div class="footer-base"><span>© Shafol</span>${links(slug,legal)}<a href="#top">Back to top</a></div>
+    <div class="footer-base"><span>© Shafol</span><a href="#top">Back to top</a></div>
   </div>
 </footer>`
 
@@ -99,8 +104,8 @@ export const intro=(heading,lead,extra='')=>`<div class="wrap intro">
 export const rows=items=>`<div class="rows">${items.map(([heading,detail,url,label])=>
   `<section><h2>${heading}</h2><div><p>${detail}</p>${url?link(url,label):''}</div></section>`).join('')}</div>`
 
-export const closing=(heading='What are you building?',topic='')=>
-  `<section class="closing"><div class="wrap"><h2>${heading}</h2>${button(topic)}</div></section>`
+export const closing=(heading='What are you building?',topic='',action=button(topic))=>
+  `<section class="closing"><div class="wrap"><h2>${heading}</h2>${action}</div></section>`
 
 export const questions=items=>`<div class="questions">${items.map(([heading,answer])=>
   `<details><summary>${heading}<span aria-hidden="true"></span></summary><p>${answer}</p></details>`).join('')}</div>`

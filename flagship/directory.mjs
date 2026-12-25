@@ -1,13 +1,13 @@
 // Business facts, ownership labels and approved destinations stay separate from editable copy.
 export const ventures=[
-  {id:'jazura',name:'Jazura',sector:'Custom footwear',state:'Co-founded venture',
+  {id:'jazura',name:'Jazura',sector:'Custom footwear',state:'Shafol is a founding partner',
     url:'https://jazura.vercel.app/',action:'Visit Jazura',logo:[1536,1024],
     fact:'Shafol is a founding partner alongside Jazura’s individual founders.',
     text:'Jazura turns denim from old jeans into custom flip-flop straps. Explore the different colours and finishes in its design catalogue.'},
-  {id:'shilpo',name:'Shilpo BD',sector:'Handmade crafts',state:'Paused',logo:[1544,976],
+  {id:'shilpo',name:'Shilpo BD',sector:'Handmade crafts',state:'Nazmul and two friends · Paused',logo:[1544,976],
     fact:'Shilpo BD is paused. There is no live shop.',
     text:'Three friends started Shilpo BD in Tangail to connect local craftspeople with customers and share the stories behind their work.'},
-  {id:'teaverse',name:'TeaVerse',sector:'Tea and food',state:'Paused',logo:[960,560],
+  {id:'teaverse',name:'TeaVerse',sector:'Tea and food',state:'Nazmul and partners · Inactive',logo:[960,560],
     fact:'TeaVerse has been inactive since 2023. There is no confirmed reopening date.',
     text:'TeaVerse began in Cumilla as a place to meet over tea and food. Nazmul ran it with partners.'}
 ]
@@ -24,18 +24,21 @@ export const projects=[
 ]
 
 export const journeys=[
-  {id:'address',label:'Help people find you',title:'Business profiles',
+  {id:'address',label:'Help people find you',title:'Business profiles and content',
+    example:'Someone searches Google for handmade pottery in Tangail. Your shop profile leads them to your website.',
     text:'Connect your website to Google, Facebook and LinkedIn. Give customers the same directions, hours and contact details wherever they look.'},
   {id:'catalogue',label:'Show what you offer',title:'Websites and catalogues',
+    example:'They open the page for a blue vase, check its height and compare it with the other colours.',
     text:'Turn the questions you hear every day into useful pages. Let visitors compare services or look through products on their phones.'},
-  {id:'connect',label:'Make it easy to get in touch',title:'Bookings and enquiries',
+  {id:'connect',label:'Make it easy to get in touch',title:'WhatsApp, bookings and automation',
+    example:'They tap WhatsApp on the product page and ask, “Can I pick up the blue vase on Friday?”',
     text:'Let customers ask about a product on WhatsApp, request a quote or suggest a time to meet. Choose where each enquiry goes.'}
 ]
 
 const edit=(key,label,text,path,max=240)=>({key,label,text,path,max})
 export const fields={
   pages:[
-    edit('intro','Homepage introduction','We build websites and connect your business profiles so customers can find you and get in touch.','/',128),
+    edit('intro','Homepage introduction','We help you start a business, solve problems as you grow and reach customers online.','/',128),
     edit('about','About Shafol','Shafol began in Tangail, Bangladesh. We build websites and connect the places where customers find, compare and contact a business.','/about'),
     edit('scope','Pricing introduction','We quote for the work your business needs. Start with what visitors should be able to do and what you already have.','/pricing'),
     edit('team','B2B introduction','Bring Shafol into a client project when your team needs help planning a website, building it or connecting its enquiry forms.','/partners'),

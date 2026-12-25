@@ -1,5 +1,5 @@
-import {link,button,intro,rows,questions,closing,preview,escapeText,nav,connections,legal} from './components.mjs'
-import {home,display,devices,model,opener,go,servicePage,venturePage} from './features.mjs'
+import {link,button,intro,rows,questions,closing,preview,escapeText,siteGroups} from './components.mjs'
+import {home,display,devices,model,opener,go,servicePage,venturePage,firstQuestions} from './features.mjs'
 import {projects,editable} from './directory.mjs'
 import {collections} from './portfolio.mjs'
 import {contact,planner} from './contact.mjs'
@@ -7,6 +7,26 @@ import {contact,planner} from './contact.mjs'
 const page=(title,description,content)=>({title,description,content})
 const article=(title,heading,description,items)=>page(title,description,
   intro(heading,description)+'<div class="wrap">'+rows(items)+'</div>')
+
+const start=intro('Start a business','Bring the idea you have, even if you haven’t chosen a name yet. We’ll work with you on the steps from finding a buyer to taking an order.',
+  `<div class="jump">${button('start','Talk about my idea')}${link('/ventures#founders','Looking for a co-founder?')}</div>`)+
+  '<div class="wrap">'+rows([
+    ['Who will buy it?','Imagine you want to make hoodies. Ask a few potential buyers to show you their favourite hoodie. What do they like about the fit, fabric and size? Find out what they would change before you order stock.'],
+    ['Shape the first offer','Try filling in this sentence. “I’ll sell ___ to ___, source it from ___ and charge ___.” List your costs for making, packing and delivering one order. Compare the total with your proposed price.'],
+    ['Practise running the business','We play the customer. You answer a question, record a size and colour, check availability and confirm delivery. Then we ask to change the size. Practise updating the order and telling the buyer what happens next.'],
+    ['Prepare for launch','Choose a name, a product photo and a short description. Put the price and contact details where buyers can find them. Agree who will reply, pack the item and arrange delivery.','/services#digital','Set up your digital channels'],
+    ['Review the first enquiries','Compare the questions people asked with the information you shared. If customers keep asking about sleeve length, try showing the measurement beside each size.','/business-consulting','Investigate a recurring problem']
+  ])+'</div>'+closing('Who would buy your first product?','start')
+
+const consulting=intro('Where is your business getting stuck?','Maybe customers can’t find your offer, messages go unanswered or deliveries are hard to track. Tell us what you expected, what happened and what you’ve tried.',
+  `<div class="jump">${button('consulting','Discuss a business problem')}</div>`)+
+  '<div class="wrap">'+rows([
+    ['Follow one customer','Think back to a recent enquiry. How did the customer find you? What did they compare, ask and order? Follow the replies through to delivery. Where did progress stop, and whose turn was it to act?'],
+    ['Find the cause','For example, a clothing seller keeps getting size questions. Can buyers find the size guide? Can staff check stock? Does someone know it’s their turn to reply? Each answer points to a different fix.'],
+    ['Choose the first fix','Suppose buyers say they missed the size guide. Ask the person who updates the catalogue to put measurements next to the size selector. Agree when to review the next batch of enquiries.'],
+    ['Put the change into practice','We can coach you through a reply, help your team share an order list or set up a tool if that’s what the work needs.','/services#digital','Explore digital setup'],
+    ['Review what changed','Compare similar groups of enquiries before and after the change. How many buyers still asked for measurements? How many questions went unanswered? Use your own records to decide what to keep.']
+  ])+'</div>'+closing('What have you tried so far?','consulting')
 
 function work(copy){
   return intro('Our work','Visit a university society’s website, try our free projects or explore a design for a fictional business.',
@@ -104,15 +124,15 @@ function about(copy){
 
 const faq=intro('Frequently asked questions','What to bring, how quotes work and what happens when you ask for a meeting.')+
   `<div class="wrap faq">${questions([
-    ['What does Shafol build?','We build websites, organise content and connect business profiles. Customers can look at your work, find directions, request an appointment or ask about a product.'],
+    ...firstQuestions,
+    ['How can Shafol help a running business?','We can help you trace a problem from the first enquiry to delivery. You may need a clearer reply process, a website or a change to how your team handles orders. <a href="/business-consulting">Explore business consulting</a>.'],
     ['Can we start with one page?','Yes. A single page can explain a service, answer common questions and collect enquiries. Separate pages help people compare several services or product ranges.'],
     ['What should I bring to a first meeting?','Bring a description of your business, questions customers often ask and any public links you already use. A rough idea is enough to start.'],
-    ['How much will my website cost?','We quote after discussing the pages, features and materials involved. <a href="/pricing">See what shapes the quote</a>.'],
     ['How long will it take?','The schedule depends on the work, the content you have ready and who approves it. We agree on timing with you before we start.'],
     ['Who looks after my domain and hosting?','You register and pay for these services directly. Keep ownership of the accounts. We can help you choose the setup and discuss ongoing support.'],
     ['Can I approach Shafol as a founder?','Yes. Start by explaining the product, who needs it and what you can contribute. <a href="/ventures#founders">Read how Shafol Ventures works</a>.'],
     ['Does the form reserve a meeting?','It sends a request. We still need to agree on a time and a way to meet. You can also send a question on its own.']
-  ])}</div>`+closing('Still have a question?','other')
+  ])}</div>`+closing('Still have a question?','',go('/contact?topic=other&amp;intent=question','Ask a question','primary'))
 
 const privacy=article('Privacy','How we use your details','This page covers the information you share through Shafol’s meeting and enquiry form.',[
   ['What we collect','When you submit the form, we store your name, contact details, topic and message. We also record the time and any business name you provide.'],
@@ -131,14 +151,16 @@ const accessibility=article('Accessibility','Using Shafol comfortably','Use your
   ['Report an issue','Tell us the page, what you tried to do and which browser or device you used. Please leave out private details.','/contact?topic=other','Report an issue']
 ])
 const sitemap=intro('Site map','Find a service, visit a project or get in touch.')+
-  `<div class="wrap map-list">${[['Shafol',{index:'Home',...nav}],['More from Shafol',connections],['Site information',legal]].map(([name,items])=>
-    `<section><h2>${name}</h2><nav aria-label="${name}">${Object.entries(items).map(([slug,label])=>link(slug==='index'?'/':'/'+slug,label)).join('')}</nav></section>`).join('')}</div>`
+  `<div class="wrap map-list">${link('/','Home')}${Object.entries(siteGroups).map(([name,items])=>
+    `<section><h2>${name}</h2><nav aria-label="${name}">${Object.entries(items).map(([slug,label])=>link('/'+slug,label)).join('')}</nav></section>`).join('')}</div>`
 
 export function pagesFor({copy:changes={},featured='els'}={}){
   const copy=key=>escapeText(changes[key]??editable[key].text)
   return {
-    index:page('Your Digital Business Solution','Shafol builds websites and connects Google, Facebook, LinkedIn and WhatsApp for businesses in Bangladesh and beyond.',home(copy,featured)),
-    services:page('Business websites and digital services','Explore website design, product catalogues, business profiles, content and customer enquiry forms from Shafol.',servicePage(copy)),
+    index:page('Your Digital Business Solution','Start a business, solve problems with orders and enquiries, or connect your website, business profiles and WhatsApp with Shafol.',home(copy,featured)),
+    services:page('Business solutions','Explore founder training, business consulting and digital setup, including websites, business profiles and WhatsApp.',servicePage(copy)),
+    'start-a-business':page('Start a business','Learn to test a business idea, plan your first offer and practise fulfilling an order with Shafol.',start),
+    'business-consulting':page('Business consulting','Trace missed enquiries, delayed replies and delivery problems with Shafol. Choose one change and check what improves.',consulting),
     work:page('Our work','Explore the ELS MBSTU community website, Unseen Japan travel project, OmniMorph image converter and website demos.',work(copy)),
     demos:page('Website demos','Explore fictional websites for local businesses, creative tools, technology, commerce and travel.',demos),
     pricing:page('Website pricing and quotes','Learn what affects website pricing, from content and catalogue size to booking forms, hosting and ongoing support.',pricing(copy)),

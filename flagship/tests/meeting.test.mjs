@@ -33,6 +33,13 @@ test('normalises phone digits, accepts multilingual goals, rejects unknown field
     assert.ok(Object.keys(validate({...example,...patch}).errors).length)
 })
 
+test('all three owner journeys accept a local meeting request with its topic intact',async t=>{
+  const {post,rows}=await setup(t)
+  const topics=['Starting a business','Business consulting','Digital setup']
+  for (const need of topics) assert.equal((await post({...example,need})).status,201)
+  assert.deepEqual(rows().map(row=>row.need).sort(),topics.sort())
+})
+
 test('JSON and plain HTML share a deduplicating writer and honest local result',async t=>{
   const {post,rows}=await setup(t)
   const first=await post(example)

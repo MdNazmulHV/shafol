@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises'
 import {application} from '../server.mjs'
 import {demos,collections} from '../portfolio.mjs'
 
-const routes=['/','/about','/accessibility','/community','/contact','/demos','/faq','/partners','/pricing','/privacy','/services','/sitemap','/terms','/tools','/ventures','/work']
+const routes=['/','/about','/accessibility','/business-consulting','/community','/contact','/demos','/faq','/partners','/pricing','/privacy','/services','/sitemap','/start-a-business','/terms','/tools','/ventures','/work']
 const config=JSON.parse(await readFile('vercel.json','utf8'))
 const server=application({})
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))

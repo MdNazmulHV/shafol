@@ -24,7 +24,7 @@ if (form) {
   const tasks = form.dataset.goals.split('|').filter((_,i) => choices.includes(String(i)))
   if (tasks.length && !form.elements.message.value) {
     form.elements.message.value = 'I want visitors to be able to:\n' + tasks.map(task => '• '+task).join('\n')
-    form.elements.need.options[1].selected = true
+    form.querySelector('[data-topic="new"]').selected = true
   }
 
   const alert = form.querySelector('[role="alert"]')
@@ -32,6 +32,8 @@ if (form) {
   const setLabel = () => {
     submit.textContent = form.elements.intent.value === 'question' ? 'Send question' : 'Send request'
   }
+  if (query.get('intent') === 'question') form.elements.intent.value = 'question'
+  setLabel()
   form.addEventListener('change', () => {if (!submit.disabled) setLabel()})
   const result = document.querySelector('#confirmation')
   form.addEventListener('input', ({target}) => {

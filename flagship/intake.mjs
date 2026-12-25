@@ -2,7 +2,12 @@ import {createHash} from 'node:crypto'
 import {isIP} from 'node:net'
 
 const fields = ['name', 'contact', 'business', 'need', 'message', 'website', 'intent']
-export const needs = ['A new website', 'Improve an existing site', 'Business profiles and content', 'A venture conversation', 'A B2B partnership', 'A community website', 'Something else']
+export const topics = {
+  start:'Starting a business', consulting:'Business consulting', digital:'Digital setup',
+  new:'A new website', existing:'Improve an existing site', profiles:'Business profiles and content',
+  venture:'A venture conversation', partner:'A B2B partnership', community:'A community website', other:'Something else'
+}
+export const needs = Object.values(topics)
 const text = (value) => typeof value === 'string' ? value.trim().normalize('NFC') : ''
 
 export function validate(data) {

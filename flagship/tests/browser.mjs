@@ -149,6 +149,7 @@ try {
     await click('[name=goal][value="3"]')
     await click('#planner button')
     await ready('/contact')
+    assert.equal(await evaluate('document.querySelector("#need").value'),'A new website')
     assert.match(await evaluate('document.querySelector("textarea").value'),/catalogue[\s\S]+appointment/)
     if (w===390) {
       await click('input[value="question"]')
@@ -172,6 +173,35 @@ try {
     await click('.hero a')
     await ready('/contact')
     assert.ok(await evaluate('document.querySelector("#meeting").checkValidity()===false'))
+    for (const [url,topic] of [['/start-a-business','start'],['/business-consulting','consulting'],['/services#digital','digital']]){
+      await visit('/')
+      await click('.owner-choices a[href="'+url+'"]')
+      await ready(url.split('#')[0])
+      assert.equal(await evaluate('location.pathname+location.hash'),url)
+      await click('main a[href="/contact?topic='+topic+'"]')
+      await ready('/contact')
+      assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),topic)
+    }
+    await visit('/')
+    assert.equal(await evaluate('document.querySelectorAll("main>section").length'),8)
+    for(const id of ['catalogue','connect','address']){
+      await click('#show-'+id)
+      await until('document.getElementById("show-'+id+'").checked && getComputedStyle(document.querySelector(".models img[src=\\\"/media/'+id+'.webp\\\"]")).opacity==="1"')
+    }
+    for(const id of ['japan','omni','els']){
+      await click('button[aria-controls="view-'+id+'"]')
+      assert.equal(await evaluate('document.querySelector(".showcase article:not([hidden])").id'),'view-'+id)
+    }
+    for(const dest of ['/start-a-business','/pricing']){
+      await click('.before-talk details:has(a[href="'+dest+'"]) summary')
+      assert.ok(await evaluate('document.querySelector(\'.before-talk details[open] a[href="'+dest+'"]\')!==null'))
+    }
+    await click('.before-talk>.link')
+    await ready('/faq')
+    await click('.closing a')
+    await ready('/contact')
+    assert.equal(await evaluate('document.querySelector("#meeting button").textContent'),'Send question')
+    console.log(w+' homepage choices, meeting topics, illustrations, work switcher, FAQ and question mode passed')
     await visit('/ventures')
     await click('.closing a')
     await ready('/contact')
@@ -183,6 +213,12 @@ try {
   await visit('/')
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".hero .button")).transitionDuration'),'0s')
   await call('Emulation.setScriptExecutionDisabled',{value:true})
+  await visit('/about')
+  await visit('/')
+  assert.equal(await evaluate('document.querySelectorAll(".showcase article:not([hidden])").length'),3)
+  assert.ok(await evaluate('[...document.querySelectorAll(".choice p")].every(p=>p.offsetHeight>0)'))
+  await click('.before-talk summary')
+  assert.ok(await evaluate('!!document.querySelector(".before-talk details[open]")'))
   await visit('/contact')
   assert.equal(await evaluate('document.querySelector("#meeting").method'),'post')
   assert.ok(await evaluate('!document.querySelector(".local").hidden'))
