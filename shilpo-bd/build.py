@@ -58,6 +58,13 @@ for f in sorted(os.listdir(NEWDIR)):
   stem=f[:-5]; dst=os.path.join(OUT,'assets',f)
   im=Image.open(os.path.join(NEWDIR,f)).convert('RGB'); im.thumbnail((1400,1400) if stem.startswith('hero-') else (800,800)); save_webp(dst,im,58 if stem.startswith('hero-') else 55)
   IMG[stem]='/assets/'+f
+# mobile-specific hero: safe crop of the portrait hero so both people stay fully
+# in frame on a phone (faces in the top third, clear of nav and headline)
+_ms=os.path.join(NEWDIR,'hero-mobile-river-delta-craft-textiles.webp')
+if os.path.exists(_ms):
+ im=Image.open(_ms).convert('RGB').crop((60,200,896,1600)); im.thumbnail((780,1400))
+ save_webp(os.path.join(OUT,'assets','hero-mobile-safe.webp'),im,62)
+ IMG['hero-mobile-safe']='/assets/hero-mobile-safe.webp'
 _ff=os.path.join(OUT,'assets','footer-finish-craft-waves.webp')
 if os.path.exists(_ff):
  im=Image.open(_ff).convert('RGB'); im.thumbnail((1400,800)); save_webp(_ff,im,58)
@@ -74,9 +81,19 @@ DISTRICT_IMG={'barishal':'district-barishal-shital-pati-river','chattogram':'dis
 'kushtia':'district-kushtia-kumarkhali-textile','narayanganj':'district-narayanganj-jamdani','rajshahi':'district-rajshahi-silk',
 'rangpur':'district-rangpur-shataranji','sirajganj':'district-sirajganj-tant','sylhet':'district-sylhet-shital-pati',
 'tangail':'district-tangail-handloom-saree','dhaka':'dhakai-muslin','gopalganj':'gopalganj-brass-jewellery'}
+DISTRICT_REAL={}
+_dp=os.path.join(ROOT,'district-images.json')
+if os.path.exists(_dp):
+ for _e in json.load(open(_dp)): DISTRICT_REAL[_e['slug']]=_e
 def district_img(d,fallback=None):
+ e=DISTRICT_REAL.get(slug(d))
+ if e: return e['file']
  k=DISTRICT_IMG.get(slug(d))
  return IMG[k] if k and k in IMG else (fallback or IMG['sweets'])
+def district_credit(d):
+ e=DISTRICT_REAL.get(slug(d))
+ if not e: return ''
+ return f'<p class="en">জেলার ছবি: {esc(e["title"])} · {esc(e["author"])} · {esc(e["license"])} · <a href="{esc(e["source_url"])}" rel="noopener">Wikimedia Commons</a></p>'
 def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 def esc(s): return html.escape(str(s))
 # parse GI
@@ -289,6 +306,21 @@ h1{font-size:1.95rem}
 .dots{left:0;right:0;justify-content:center}
 .reveal{opacity:1;transform:none;transition:none}
 }
+.carousel picture{display:contents}
+@media(max-width:760px){
+/* mobile hero: portrait safe crop, faces above the headline, text zone darkened */
+.hero.hero-pic{min-height:max(78svh,620px)}
+.carousel img{object-position:50% 22%}
+.carousel img.hero-first{object-position:50% 18%}
+.hero-pic::after{background:linear-gradient(rgba(10,25,20,.04),rgba(10,25,20,.28) 36%,rgba(10,25,20,.76) 60%,rgba(10,25,20,.86))}
+.hero-pic h1,.hero-pic p{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+/* mobile nav: transparent glass pill, stays floating when scrolled, never a solid block */
+.nav{background:rgba(251,243,232,.36);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 34px rgba(10,25,20,.22)}
+.nav.scrolled{top:10px;left:10px;right:10px;width:auto;max-width:none;border-radius:999px;background:rgba(251,243,232,.46);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 34px rgba(10,25,20,.24);padding:6px 8px 6px 14px}
+.nav .links{background:rgba(251,243,232,.82);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 44px rgba(10,25,20,.26)}
+.nav .links a{color:#151513}
+.nav .burger{color:#151513}
+}
 '''
 
 GLASS='''<div class="glass"><label for="hq">জেলা বা পণ্য খুঁজুন</label><input id="hq" type="search" placeholder="টাঙ্গাইল, জামদানি, Tangail, jamdani"><div class="chips"><a href="/districts/tangail/">টাঙ্গাইল শাড়ি</a><a href="/gi/jamdani-saree/">জামদানি</a><a href="/districts/jamalpur/">নকশি কাঁথা</a><a href="/districts/sylhet/">শীতল পাটি</a><a href="/districts/rajshahi/">রাজশাহী সিল্ক</a><a href="/map/">সব জেলা</a></div></div><script>document.getElementById("hq").addEventListener("keydown",e=>{if(e.key==="Enter")location.href="/map/?q="+encodeURIComponent(e.target.value)})</script>'''
@@ -304,7 +336,15 @@ def page(path,title,body,hero=None,herotitle=None,herosub='',hero_set=None,searc
   slides=['hero-desktop-river-delta-craft-textiles','artisan-man-weaver','artisan-woman-kantha-hijab','artisan-woman-shital-hijab','jamdani-saree','clay-pottery','artisan-man-brass-worker','rajshahi-silk-saree','jute-bag','cane-basket','wooden-craft','tangail-saree']
   car_html=''
   if search:
-   imgs=''.join(f'<img class="{"on" if i==0 else ""}" src="{IMG[k]}" alt="" {"fetchpriority=high" if i==0 else "loading=lazy"}>' if i<2 else f'<img src="{IMG[k].replace(chr(47)+"assets"+chr(47),chr(47)+"assets/tiny"+chr(47))}" data-src="{IMG[k]}" alt="" decoding="async">' for i,k in enumerate(slides))
+   parts=[]
+   for i,k in enumerate(slides):
+    if i==0:
+     parts.append(f'<picture><source media="(max-width:760px)" srcset="{m}"><img class="on hero-first" src="{IMG[k]}" alt="" fetchpriority="high"></picture>')
+    elif i==1:
+     parts.append(f'<img src="{IMG[k]}" alt="" loading="lazy">')
+    else:
+     parts.append(f'<img src="{IMG[k].replace(chr(47)+"assets"+chr(47),chr(47)+"assets/tiny"+chr(47))}" data-src="{IMG[k]}" alt="" decoding="async">')
+   imgs=''.join(parts)
    dots=''.join(f'<button class="{"on" if i==0 else ""}" aria-label="ছবি {i+1}"></button>' for i in range(len(slides)))
    car_html=f'<div class="carousel" id="car">{imgs}</div><div class="dots" id="dots">{dots}</div>'
   h=(f'<section class="hero hero-pic">'+car_html+'<picture style="display:none">'
@@ -383,6 +423,36 @@ GI_REAL={}
 _rp=os.path.join(ROOT,'gi-real-images.json')
 if os.path.exists(_rp):
  for _e in json.load(open(_rp)): GI_REAL.setdefault(_e['no'],[]).append(_e)
+# Lane B dedupe: one unique licensed Wikimedia image per product / craft village /
+# heritage / lost-arts item (lane_b_harvest.py -> lane-b-images.json). No file is
+# shared between two different items; representative photos are labelled as such.
+LANE_B={}
+_lb=os.path.join(ROOT,'lane-b-images.json')
+if os.path.exists(_lb):
+ for _e in json.load(open(_lb)):
+  if _e.get('file'): LANE_B[(_e['section'],_e['slug'])]=_e
+def lane_b_img(section,slug_,fallback):
+ _e=LANE_B.get((section,slug_))
+ return _e['file'] if _e else fallback
+def lane_b_credit(section,slug_):
+ _e=LANE_B.get((section,slug_))
+ if not _e: return ''
+ _lab='একই ধরনের কাজের প্রতিনিধিত্বমূলক ছবি · ' if _e.get('kind')=='representative' else 'ছবি: '
+ return (f'<p class="en">{_lab}{esc(_e.get("author",""))} · {esc(_e.get("license",""))} · '
+         f'<a href="{esc(_e.get("source_url",""))}" rel="noopener">Wikimedia Commons</a></p>')
+LANE_B_CREDIT_LIST=''
+if LANE_B:
+ _rows=''.join(f'<li>{esc(_e["section"])} / {esc(_e["name"])}: {esc(_e.get("author",""))} · '
+               f'{esc(_e.get("license",""))} · <a href="{esc(_e.get("source_url",""))}" rel="noopener">'
+               f'{esc(_e.get("title",""))}</a>{" (representative)" if _e.get("kind")=="representative" else ""}</li>'
+               for _e in sorted(LANE_B.values(),key=lambda x:(x['section'],x['slug'])))
+ LANE_B_CREDIT_LIST=(f'<h2>পণ্য, শিল্পের গ্রাম ও ঐতিহ্যের ছবি ({len(LANE_B)}টি)</h2>'
+  '<p>প্রতিটা পণ্য, গ্রাম ও ঐতিহ্যের জন্য আলাদা Wikimedia Commons ছবি। '
+  'যেখানে নির্দিষ্ট জায়গার ছবি পাওয়া যায়নি, সেখানে একই ধরনের কাজের '
+  'প্রতিনিধিত্বমূলক ছবি দেওয়া হয়েছে এবং তা লেখা আছে।</p><ul>'+_rows+'</ul>')
+def gi_img(g):
+ imgs=GI_REAL.get(g['no'],[])
+ return imgs[0]['file'] if imgs else img_for(g['name'])
 def gi_carousel(g):
  imgs=GI_REAL.get(g['no'],[])
  if not imgs:
@@ -403,7 +473,7 @@ def card(url,img,title,sub,badge='',tall=False,cat=''):
 feat=[g for g in gi if g['no'] in (1,31,9,30,12,8,37,42)]
 body=f'''<section class="stats"><div><b>64</b><span>জেলা</span></div><div><b>67</b><span>GI পণ্য</span></div><div><b>170</b><span>জেলাভিত্তিক পণ্যের তথ্য</span></div><div><b>1</b><span>মানচিত্র</span></div></section>
 <div class="wrap"><h2>জেলা ধরে ঘুরুন</h2><p>কোন জেলা কিসের জন্য বিখ্যাত, মানচিত্রে দেখুন।</p><div class="grid">{''.join(card('/districts/'+slug(d)+'/',district_img(d,img_for(v[0]['product'])),bn(d),prodbn(v[0])+' · '+d) for d,v in list(districts.items())[:9])}</div><p><a class="btn" href="/map/">মানচিত্র খুলুন</a></p></div>
-<div class="wrap"><h2>GI পণ্য</h2><p>বাংলাদেশের স্বীকৃত GI পণ্য, জায়গার নামসহ।</p><div class="grid">{''.join(card('/gi/'+slug(g['name'])+'/',img_for(g['name']),gibn(g),place_bn(g['place'])+' · '+g['name'],'GI '+str(g['no'])) for g in feat)}</div><p><a class="btn" href="/gi/">সব GI পণ্য</a></p></div>
+<div class="wrap"><h2>GI পণ্য</h2><p>বাংলাদেশের স্বীকৃত GI পণ্য, জায়গার নামসহ।</p><div class="grid">{''.join(card('/gi/'+slug(g['name'])+'/',gi_img(g),gibn(g),place_bn(g['place'])+' · '+g['name'],'GI '+str(g['no'])) for g in feat)}</div><p><a class="btn" href="/gi/">সব GI পণ্য</a></p></div>
 <div class="wrap split"><img src="{IMG['artisan-man-weaver']}" alt="তাঁতি তাঁতে কাজ করছেন"><div><h2>কারিগরের হাত, জেলার নাম</h2><p>প্রতিটা পণ্যের পেছনে একজন মানুষ আছেন। তাঁর গ্রাম আছে, তাঁর কাজের ধরন আছে। Shilpo BD সেই পরিচয়টাই সামনে আনে।</p><a class="btn" href="/artisans/">কারিগরদের কথা</a></div></div>
 <div class="wrap split"><div><h2>জেলার গিফট বক্স</h2><p>এক জেলার পরিচিত জিনিস এক বাক্সে। কার জন্য, কোন উপলক্ষে, WhatsApp-এ জানান।</p><a class="btn" href="/gift-box/">গিফট বক্স দেখুন</a></div><img src="{IMG['gift-box-district-products']}" alt="জেলার পণ্যের গিফট বক্স"></div>
 <div class="wrap"><h2>হাতে তৈরি জিনিস</h2><p>বেত, মাটি, চামড়া, কাঠ আর পাটের কাজ। কাস্টম অর্ডারে নিজের মতো করে বানানো যায়।</p><div class="grid">{card('/custom-order/',IMG['cane-basket'],'বেতের ঝুড়ি','বেতের কাজ')}{card('/products/bijoypur-pottery/',IMG['clay-pottery'],'মাটির পাত্র','কুমোরের কাজ')}{card('/custom-order/',IMG['leather-bag'],'চামড়ার ব্যাগ','হাতে সেলাই')}{card('/custom-order/',IMG['wooden-craft'],'কাঠের কাজ','খোদাই করা জিনিস')}{card('/products/jute-goods/',IMG['jute-bag'],'পাটের ব্যাগ','সোনালি আঁশের কাজ')}</div></div>'''
@@ -411,36 +481,37 @@ body+=f'<div class="wrap"><h2>বাংলাদেশের শিল্পে�
 passport=''.join(f'<label><input type="checkbox" class="pp" value="{slug(d)}">'+'{bn(d)}</label>' for d in districts)
 body+=open(os.path.join(ROOT,'home_extra.tmpl')).read().replace('{passport}',passport)
 # hero with search injected via body top? use hero param + search in first wrap
-page('index.html','Shilpo BD',body,hero_set=(IMG['hero-desktop-river-delta-craft-textiles'],IMG['hero-tablet-river-delta-loom'],IMG['hero-mobile-river-delta-craft-textiles']),herotitle='কারিগরের গল্প,<br>হাতে তৈরি পণ্য।',herosub='বাংলাদেশের 64 জেলা। প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায়।',search=True)
+page('index.html','Shilpo BD',body,hero_set=(IMG['hero-desktop-river-delta-craft-textiles'],IMG['hero-tablet-river-delta-loom'],IMG['hero-mobile-safe']),herotitle='কারিগরের গল্প,<br>হাতে তৈরি পণ্য।',herosub='বাংলাদেশের 64 জেলা। প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায়।',search=True)
 # map
 pins=''.join(card('/districts/'+slug(d)+'/',district_img(d,img_for(v[0]['product'])),bn(d),' · '.join(prodbn(x) for x in v[:3])+' · '+d) for d,v in districts.items())
 page('map/index.html','হস্তশিল্পের মানচিত্র',f'<div class="wrap"><h2>কোন জেলা কিসের জন্য বিখ্যাত</h2><div class="search"><label for="q">জেলা বা পণ্য খুঁজুন</label><input id="q" type="search" placeholder="যেমন টাঙ্গাইল, Tangail, jamdani"><div id="r"></div></div><br><div class="grid" id="all">{pins}</div></div><script>const q=document.getElementById("q");q.oninput=()=>{{let s=q.value.toLowerCase();document.querySelectorAll("#all .card").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(s)?"":"none")}}</script>',hero=IMG['district-khulna-sundarbans-honey-jute'],herotitle='হস্তশিল্পের মানচিত্র',herosub='জেলায় যান। বিখ্যাত পণ্যটা চিনুন।')
 page('districts/index.html','সব জেলা',f'<div class="wrap"><h2>64 জেলা</h2><div class="grid">{pins}</div></div>',hero=IMG['hero-tablet-river-delta-loom'],herotitle='সব জেলা',herosub='প্রতিটা জেলার নিজের পরিচিতি আছে।')
 for d,v in districts.items():
  rel=[g for g in gi if d.lower() in g['place'].lower()]
- b=f'<div class="wrap"><h2>{esc(bn(d))} কিসের জন্য বিখ্যাত</h2><div class="grid">{"".join(card("/products/"+slug(x["product"])+"/",img_for(x["product"]),prodbn(x),note_bn(clean(x["note"])) or x["product"]) for x in v)}</div>'
- if rel: b+=f'<h2>GI পণ্য</h2><div class="grid">{"".join(card("/gi/"+slug(g["name"])+"/",img_for(g["name"]),gibn(g),place_bn(g["place"])+" · "+g["name"],"GI "+str(g["no"])) for g in rel)}</div>'
- b+=f'<p>এই জেলার কোনো পণ্য নিয়ে জানতে চাইলে <a href="{WA}">WhatsApp করুন</a>।</p></div>'
+ b=f'<div class="wrap"><h2>{esc(bn(d))} কিসের জন্য বিখ্যাত</h2><div class="grid">{"".join(card("/products/"+slug(x["product"])+"/",lane_b_img("products",slug(x["product"]),img_for(x["product"])),prodbn(x),note_bn(clean(x["note"])) or x["product"]) for x in v)}</div>'
+ if rel: b+=f'<h2>GI পণ্য</h2><div class="grid">{"".join(card("/gi/"+slug(g["name"])+"/",gi_img(g),gibn(g),place_bn(g["place"])+" · "+g["name"],"GI "+str(g["no"])) for g in rel)}</div>'
+ b+=district_credit(d)+f'<p>এই জেলার কোনো পণ্য নিয়ে জানতে চাইলে <a href="{WA}">WhatsApp করুন</a>।</p></div>'
  page(f'districts/{slug(d)}/index.html',bn(d)+' ('+d+')',b,hero=district_img(d,img_for(v[0]['product'])),herotitle=esc(bn(d)),herosub=esc(prodbn(v[0])+' · '+d))
-page('gi/index.html','GI পণ্য',f'<div class="wrap"><h2>বাংলাদেশের 67 GI পণ্য</h2><p>DPDT-র নিবন্ধিত তালিকার ক্রমে সাজানো। তালিকা হালনাগাদ: ৪ নভেম্বর ২০২৬। <a href="https://dpdt.gov.bd/pages/static-pages/6922dff0933eb65569e24bcf">অফিসিয়াল তালিকা দেখুন</a></p><div class="grid">{"".join(card("/gi/"+slug(g["name"])+"/",img_for(g["name"]),gibn(g),place_bn(g["place"])+" · "+TYPE_BN.get(g["type"],g["type"])+" · "+g["name"],"GI "+str(g["no"]),cat=TYPE_BN.get(g["type"],g["type"])+" "+gibn(g)) for g in gi)}</div></div>',hero=IMG['jamdani-saree'],herotitle='GI পণ্য',herosub='জায়গার নামে স্বীকৃত পণ্য।')
+page('gi/index.html','GI পণ্য',f'<div class="wrap"><h2>বাংলাদেশের 67 GI পণ্য</h2><p>DPDT-র নিবন্ধিত তালিকার ক্রমে সাজানো। তালিকা হালনাগাদ: ৪ নভেম্বর ২০২৬। <a href="https://dpdt.gov.bd/pages/static-pages/6922dff0933eb65569e24bcf">অফিসিয়াল তালিকা দেখুন</a></p><div class="grid">{"".join(card("/gi/"+slug(g["name"])+"/",gi_img(g),gibn(g),place_bn(g["place"])+" · "+TYPE_BN.get(g["type"],g["type"])+" · "+g["name"],"GI "+str(g["no"]),cat=TYPE_BN.get(g["type"],g["type"])+" "+gibn(g)) for g in gi)}</div></div>',hero=IMG['jamdani-saree'],herotitle='GI পণ্য',herosub='জায়গার নামে স্বীকৃত পণ্য।')
 for g in gi:
  b=f'''<div class="wrap split">{gi_carousel(g)}<div><h2>{esc(gibn(g))}</h2><p class="en">{esc(g['name'])}</p><span class="badge o">GI {g['no']}</span><p><b>জায়গা:</b> {esc(place_bn(g['place']))}</p><p><b>ধরন:</b> {esc(TYPE_BN.get(g['type'],g['type']))}</p><p><b>স্বীকৃতি:</b> {esc(g['year'])}</p>{official_html(g)}<p>এই পণ্যের কারিগর ও সরবরাহ নিয়ে জানতে WhatsApp করুন।</p><a class="btn" href="{WA}">WhatsApp করুন</a></div></div>'''
- page(f"gi/{slug(g['name'])}/index.html",gibn(g),b+gi_detail_html(g),hero=img_for(g['name']),herotitle=esc(gibn(g)),herosub=esc(place_bn(g['place'])+' · '+g['name']))
+ page(f"gi/{slug(g['name'])}/index.html",gibn(g),b+gi_detail_html(g),hero=gi_img(g),herotitle=esc(gibn(g)),herosub=esc(place_bn(g['place'])+' · '+g['name']))
 # products: district products dedup, cap pages all
 prods={}
 for d,v in districts.items():
  for x in v:
   e=prods.setdefault(slug(x['product']),dict(x,district=d,districts=[]))
   if d not in e['districts']: e['districts'].append(d)
-page('products/index.html','পণ্য',f'<div class="wrap"><h2>জেলার পণ্য</h2><div class="grid">{"".join(card("/products/"+s+"/",img_for(x["product"]),prodbn(x),bn(x['district'])+" · "+x["product"]) for s,x in prods.items())}</div></div>',hero=IMG['shataranji-rug'],herotitle='পণ্য',herosub='হাতে তৈরি, জায়গার পরিচয়ে।')
+page('products/index.html','পণ্য',f'<div class="wrap"><h2>জেলার পণ্য</h2><div class="grid">{"".join(card("/products/"+s+"/",lane_b_img("products",s,img_for(x["product"])),prodbn(x),bn(x['district'])+" · "+x["product"]) for s,x in prods.items())}</div></div>',hero=IMG['shataranji-rug'],herotitle='পণ্য',herosub='হাতে তৈরি, জায়গার পরিচয়ে।')
 for s,x in prods.items():
- b=f'''<div class="wrap split"><img src="{img_for(x['product'])}" alt="{esc(prodbn(x))}"><div><h2>{esc(prodbn(x))}</h2><p class="en">{esc(x['product'])}</p><p><b>জেলা:</b> {' · '.join(f'<a href="/districts/{slug(dd)}/">{esc(bn(dd))} ({esc(dd)})</a>' for dd in x['districts'])}</p><p>{esc(note_bn(clean(x['note'])) or clean(x['note']))}</p><p class="en">{esc(clean(x['note']))}</p><a class="btn" href="{WA}">WhatsApp-এ জানুন</a></div></div>'''
- page(f'products/{s}/index.html',prodbn(x),b,hero=img_for(x['product']),herotitle=esc(prodbn(x)),herosub=esc(bn(x['district'])+' · '+x['product']))
+ b=f'''<div class="wrap split"><img src="{lane_b_img('products',s,img_for(x['product']))}" alt="{esc(prodbn(x))}"><div><h2>{esc(prodbn(x))}</h2><p class="en">{esc(x['product'])}</p><p><b>জেলা:</b> {' · '.join(f'<a href="/districts/{slug(dd)}/">{esc(bn(dd))} ({esc(dd)})</a>' for dd in x['districts'])}</p><p>{esc(note_bn(clean(x['note'])) or clean(x['note']))}</p><p class="en">{esc(clean(x['note']))}</p>{lane_b_credit('products',s)}<a class="btn" href="{WA}">WhatsApp-এ জানুন</a></div></div>'''
+ page(f'products/{s}/index.html',prodbn(x),b,hero=lane_b_img('products',s,img_for(x['product'])),herotitle=esc(prodbn(x)),herosub=esc(bn(x['district'])+' · '+x['product']))
 # craft villages
 CAT_BN={'Weaving':'বুনন ও বস্ত্র','Food and sweets':'খাবার ও মিষ্টি','Cane, bamboo and shital pati':'বেত, বাঁশ ও শীতল পাটি','Pottery':'মাটির কাজ','Brass and bronze':'কাঁসা ও পিতল','Jute':'পাট','Dye and colour':'রং ও ছাপ','Wood':'কাঠের কাজ','Painting':'ছবি আঁকা','Leather':'চামড়া'}
 CAT_IMG={'Weaving':'artisan-man-weaver','Food and sweets':'food-sweets','Cane, bamboo and shital pati':'cane-basket','Pottery':'clay-pottery','Brass and bronze':'artisan-man-brass-worker','Jute':'jute-bag','Dye and colour':'cumilla-khadi','Wood':'wooden-craft','Painting':'nakshi-kantha','Leather':'leather-bag'}
 def village_img(e):
-    return img_for(e['craft']+' '+e['name']) if e['category'] in ('Weaving','Food and sweets') else IMG[CAT_IMG[e['category']]]
+    return lane_b_img('craft-villages',e['slug'],
+        img_for(e['craft']+' '+e['name']) if e['category'] in ('Weaving','Food and sweets') else IMG[CAT_IMG[e['category']]])
 def village_card(e):
     c=card('/craft-villages/'+e['slug']+'/',village_img(e),e['name'],bn(e['district'])+' · '+e['district']+' · '+CAT_BN[e['category']],CAT_BN[e['category']])
     return c.replace('<a class="card"',f'<a class="card" data-cat="{esc(e["category"])}" data-div="{esc(e["division"])}"',1)
@@ -451,7 +522,7 @@ vjs="""<script>let vc='',vd='';document.querySelectorAll('.filters button').forE
 page('craft-villages/index.html','শিল্পের গ্রাম',f'<div class="wrap"><h2>বাংলাদেশের শিল্পের গ্রাম</h2><p>{len(VILLAGES)}টি যাচাই করা গ্রাম ও artisan cluster। কাজ বা বিভাগ ধরে filter করুন।</p><div class="filters">{fbtns}</div><div class="grid" id="villages" data-filtered="1">{"".join(village_card(e) for e in VILLAGES)}</div></div>'+vjs,hero=IMG['district-tangail-handloom-saree'],herotitle='শিল্পের গ্রাম',herosub='গ্রাম বাংলার হাতের কাজ, গ্রাম ধরে।')
 for e in VILLAGES:
     srcs=''.join(f'<li><a href="{esc(u)}">{esc(u)}</a></li>' for u in e['sources'])
-    b=f'<div class="wrap split"><img src="{village_img(e)}" alt="{esc(e["name"])}"><div><h2>{esc(e["name"])}</h2><span class="badge o">{esc(CAT_BN[e["category"]])}</span><p><b>জেলা:</b> <a href="/districts/{slug(e["district"])}/">{esc(bn(e["district"]))} ({esc(e["district"])})</a> · {esc(e["division"])} division</p><p><b>কাজ:</b> {esc(e["craft"])}</p><p><b>ইতিহাস:</b> {esc(e["history"])}</p>'
+    b=f'<div class="wrap split"><img src="{village_img(e)}" alt="{esc(e["name"])}"><div><h2>{esc(e["name"])}</h2><span class="badge o">{esc(CAT_BN[e["category"]])}</span>{lane_b_credit('craft-villages',e['slug'])}<p><b>জেলা:</b> <a href="/districts/{slug(e["district"])}/">{esc(bn(e["district"]))} ({esc(e["district"])})</a> · {esc(e["division"])} division</p><p><b>কাজ:</b> {esc(e["craft"])}</p><p><b>ইতিহাস:</b> {esc(e["history"])}</p>'
     if e['numbers']: b+=f'<p><b>কারিগরের সংখ্যা:</b> {esc(e["numbers"])}</p>'
     if e['reach']: b+=f'<p><b>যেভাবে যাবেন:</b> {esc(e["reach"])}</p>'
     if e['haat']: b+=f'<p><b>হাট:</b> {esc(e["haat"])}</p>'
@@ -466,7 +537,7 @@ simple=[
 ('custom-order/index.html','কাস্টম অর্ডার',IMG['custom-order-consultation'],'কাস্টম অর্ডার','নিজের মতো করে বানানো।','<p>রং, নকশা, মাপ। কী চান, WhatsApp-এ ছবি বা বর্ণনা পাঠান। কারিগরের সঙ্গে কথা বলে সময় জানানো হবে।</p><div class="grid">'+card('/products/manipuri-handloom-shawl-and-saree/',IMG['manipuri-saree'],'মণিপুরি শাড়ি','রং আর নকশা বেছে নিন')+card('/products/khadi-cloth/',IMG['cumilla-khadi'],'কুমিল্লার খাদি','কাপড় বেছে অর্ডার করুন')+card('/products/nakshi-kantha/',IMG['nakshi-kantha'],'নকশি কাঁথা','নিজের নকশায় সেলাই')+'</div>'),
 ('about/index.html','আমাদের কথা',IMG['showroom-interior'],'আমাদের কথা','Shilpo BD, Shafol Ventures-এর একটি product।','<p>বাংলাদেশের প্রতিটা জেলার বিখ্যাত পণ্য এক জায়গায় আনা, কারিগরের পরিচয়সহ। এটাই Shilpo BD।</p><p>তিন বন্ধু মিলে যাত্রা শুরু হয়েছিল। এখন Shilpo BD একটি Shafol Ventures product।</p><h2>যাঁরা শুরু করেছিলেন</h2><div class="creators"><div class="creator"><div class="avatar">N</div><h3>Nazmul</h3><p>Creator, Management</p></div><div class="creator"><div class="avatar">AA</div><h3>Asif Afroz</h3><p>Creator, Management</p></div><div class="creator"><div class="avatar">AO</div><h3>ABS Osman</h3><p>Creator, Management</p></div></div>'),
 ('faq/index.html','সাধারণ প্রশ্ন',IMG['packaging-paper-bag'],'সাধারণ প্রশ্ন','সাধারণ প্রশ্নের উত্তর।','<h3>কীভাবে যোগাযোগ করব?</h3><p>WhatsApp 01521-749687 নম্বরে মেসেজ করুন।</p><h3>GI পণ্য মানে কী?</h3><p>নির্দিষ্ট জায়গার নামে স্বীকৃত পণ্য। তালিকা DPDT-র, এখন 67টি নিবন্ধিত GI পণ্য।</p><h3>আমি কারিগর, যুক্ত হব কীভাবে?</h3><p>WhatsApp-এ জেলা, পণ্য আর কাজের ছবি পাঠান।</p>'),
-('credits/index.html','ছবির কৃতিত্ব',IMG['custom-order-consultation'],'ছবির কৃতিত্ব','স্বচ্ছতা আমাদের নিয়ম।','<p>পণ্য, জেলা, কারিগর ও শোরুমের ছবি Shilpo BD-র জন্য তৈরি করা ছবি। এগুলো নির্দিষ্ট বাস্তব কারিগর, দোকান বা পণ্যের ছবি নয়। বাস্তব কারিগর ও পণ্যের ছবি যাচাই ও অনুমতির পর ধাপে ধাপে যোগ হবে।</p>'),
+('credits/index.html','ছবির কৃতিত্ব',IMG['custom-order-consultation'],'ছবির কৃতিত্ব','স্বচ্ছতা আমাদের নিয়ম।','<p>GI পণ্য ও জেলার প্রধান ছবি Wikimedia Commons থেকে নেওয়া বাস্তব ছবি, প্রতিটার লেখক, লাইসেন্স ও সূত্র ছবির নিচে বা জেলার পাতায় দেওয়া আছে। যেখানে বাস্তব ছবি পাওয়া যায়নি, সেখানে ছবির নিচে illustrative generated image লেখা আছে। কারিগর ও শোরুমের ছবি Shilpo BD-র জন্য তৈরি করা, নির্দিষ্ট বাস্তব কারিগর বা দোকানের ছবি নয়।</p>'+LANE_B_CREDIT_LIST),
 ]
 for path,t,hero,ht,hs,inner in simple:
  page(path,t,f'<div class="wrap">{inner}<p><a class="btn" href="{WA}">WhatsApp করুন</a></p></div>',hero=hero,herotitle=ht,herosub=hs)

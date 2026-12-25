@@ -30,7 +30,11 @@ IMGKW = [('jamdani','jamdani-saree'),('muslin','dhakai-muslin'),('tangail','tang
  ('pottery','clay-pottery'),('jute','jute-bag'),('cane','cane-basket'),('bamboo','cane-basket'),
  ('leather','leather-bag'),('wood','wooden-craft'),('boat','district-barishal-shital-pati-river'),
  ('mat','shital-pati'),('tant','district-sirajganj-tant'),('handloom','district-tangail-handloom-saree')]
-def him(name):
+def him(name, section=None, no=None):
+    # Lane B: unique licensed image per heritage / lost-arts item
+    if section and no:
+        e = LANE_B.get((section, f"{no:02d}-{slug(name)}"))
+        if e: return e['file']
     n = name.lower()
     for kw, key in IMGKW:
         if kw in n and key in IMG: return IMG[key]
@@ -43,13 +47,14 @@ const hap=()=>{const q=document.getElementById('hq2').value.toLowerCase();hc.for
 hb.forEach(b=>b.onclick=()=>{hb.forEach(x=>x.classList.remove('on'));b.classList.add('on');hf=b.dataset.f;hap()});
 document.getElementById('hq2').addEventListener('input',hap);</script>'''
 
-def hcard(img, title_bn, title_en, cat, cat_label, meta, summary, detail, srcs):
+def hcard(img, title_bn, title_en, cat, cat_label, meta, summary, detail, srcs, credit=''):
     tiny = img.replace('/assets/', '/assets/tiny/')
     src_html = ' · '.join(f'<a href="{esc(s)}" rel="noopener">source</a>' for s in srcs[:3])
     return (f'<article class="card hcard" data-cat="{esc(cat)}"><img src="{tiny}" data-src="{img}" alt="{esc(title_bn)}" loading="lazy" decoding="async" width="800" height="600">'
             f'<div><h3>{esc(title_bn)}</h3><p class="en">{esc(title_en)}</p><span class="badge o">{esc(cat_label)}</span>'
             f'<p>{esc(meta)}</p><p>{esc(summary)}</p>'
             + (f'<details><summary>ইতিহাস ও বিস্তারিত</summary><p>{esc(detail)}</p></details>' if detail else '')
+            + credit
             + (f'<p class="en">{src_html}</p>' if src_html else '') + '</div></article>')
 
 # ---- Heritage: 21 continuing ----
@@ -62,7 +67,7 @@ for no, name, body in her:
     district = field(body,'District')
     summary = field(body,'বাংলা সার') or field(body,'Current state')[:220]
     detail = (field(body,'History') + ' ' + field(body,'Current state')).strip()
-    cards.append(hcard(him(en), bnname or en, en, cat, label, district, summary, detail, sources(body)))
+    cards.append(hcard(him(en, 'heritage', no), bnname or en, en, cat, label, district, summary, detail, sources(body), lane_b_credit('heritage', f"{no:02d}-{slug(en)}")))
 btns = ''.join(f'<button data-f="{f}" class="{"on" if f=="all" else ""}">{l}</button>' for f,l in
                [('all','সব'),('textile','বস্ত্র ও বুনন'),('metal','ধাতু শিল্প'),('craft','মাটি, আঁশ ও অন্যান্য')])
 body = (f'<div class="wrap"><h2>ঐতিহ্য</h2><p>বাংলাদেশের ঐতিহাসিক local product, আজও যেগুলো তৈরি হচ্ছে। '
@@ -85,7 +90,7 @@ for no, name, body in lost:
     district = field(body,'District/community')
     summary = field(body,'Evidence')[:260] or field(body,'History')[:260]
     detail = (field(body,'History') + ' ' + field(body,'Evidence') + ' ' + field(body,'Evidence of revival')).strip()
-    cards.append(hcard(him(en), bnname, en, cat, label, district, summary, detail, sources(body)))
+    cards.append(hcard(him(en, 'lost-arts', no), bnname, en, cat, label, district, summary, detail, sources(body), lane_b_credit('lost-arts', f"{no:02d}-{slug(en)}")))
 btns = ''.join(f'<button data-f="{f}" class="{"on" if f=="all" else ""}">{l} ({counts.get(f,len(cards))})</button>' for f,l in
                [('all','সব')] + STATUS)
 body = (f'<div class="wrap"><h2>বিলুপ্ত শিল্প</h2><p>হারিয়ে যাওয়া, বিপন্ন, ফিরে আসা আর চলমান শিল্পের তালিকা। '
