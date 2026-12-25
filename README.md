@@ -1,4 +1,10 @@
-# সফল Shafol: ওয়েবসাইট
+# Shafol website
+
+The current local build uses Node.js 22.23.5. Run `npm run dev` in the checkout and open <http://127.0.0.1:4173>. Use sample enquiries only. See [the local development guide](flagship/README.md) for verification and backend boundaries. No dependency installation is required for this build.
+
+## Previous Vite site
+
+The material below describes the earlier site and its setup. Use the guide above for the current implementation.
 ![Stars](https://img.shields.io/github/stars/MdNazmulHV/shafol) ![Last commit](https://img.shields.io/github/last-commit/MdNazmulHV/shafol)
 
 ![Shafol preview](docs/preview.png)

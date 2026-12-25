@@ -1,13 +1,17 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "shafol-website",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node flagship/build.mjs && node flagship/server.mjs",
+    "build": "node flagship/build.mjs",
+    "test": "node flagship/build.mjs && node --test flagship/tests/*.test.mjs",
+    "test:browser": "node flagship/build.mjs && node flagship/tests/browser.mjs",
+    "legacy:dev": "vite",
+    "legacy:build": "vite build --outDir dist-legacy",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "node flagship/server.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {

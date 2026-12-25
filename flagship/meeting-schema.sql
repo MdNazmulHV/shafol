@@ -8,6 +8,7 @@ create table public.meeting_requests (
   name text not null check (length(trim(name)) between 1 and 80),
   contact text not null check (length(trim(contact)) between 5 and 200),
   business text not null check (length(business) <= 120),
+  intent text not null check (intent in ('meeting','question')),
   need text not null check (length(need) between 1 and 100),
   message text not null check (length(trim(message)) between 1 and 1500)
 );

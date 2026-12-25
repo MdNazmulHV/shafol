@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 480" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#e5f6fc"/>
+      <stop offset=".58" stop-color="#c7edf9"/>
+      <stop offset="1" stop-color="#fcf4db"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff3c7"/><stop offset=".48" stop-color="#fff8e6" stop-opacity=".9"/><stop offset="1" stop-color="#fff9ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#8adce2"/>
+      <stop offset=".27" stop-color="#58bacc"/>
+      <stop offset=".68" stop-color="#2887a8"/>
+      <stop offset="1" stop-color="#146182"/>
+    </linearGradient>
+    <linearGradient id="light">
+      <stop stop-color="#dafff7" stop-opacity="0"/><stop offset=".5" stop-color="#fff4d1"/><stop offset="1" stop-color="#c5f4fa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frame" x2=".25" y2=".95">
+      <stop stop-color="#13c6de"/><stop offset=".7" stop-color="#0092b9"/><stop offset="1" stop-color="#006087"/>
+    </linearGradient>
+    <linearGradient id="door" x2=".95" y2=".6">
+      <stop stop-color="#02416b"/><stop offset=".62" stop-color="#007ba4"/><stop offset="1" stop-color="#00bbd3"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop stop-color="#033e5a" stop-opacity=".88"/><stop offset="1" stop-color="#005074" stop-opacity=".14"/>
+    </linearGradient>
+    <pattern id="ripples" width="243" height="37" patternUnits="userSpaceOnUse">
+      <path fill="#efffff" opacity=".43" d="M1 5h54l-38 1zm79 8h63l-42 1.5zm27-12h95l-67 1zM30 27l41-1 37 1zm130-7h64l-30 2zm25 12h56l-37 1zM2 17h33l-20 1z"/>
+      <path fill="#064769" opacity=".32" d="M34 9h75l-61 2zm81 12h54l-24 1zm65-13h55l-31 1zm-94 25h97l-61 2zm-77-2h41l-21 1z"/>
+    </pattern>
+    <path id="gull" d="M0 0q10-2 15 5 5-9 18-9Q21-1 16 9 8 2 0 0" fill="#15415b"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1800v280H0z"/>
+  <ellipse cx="900" cy="242" rx="550" ry="240" fill="url(#glow)"/>
+  <g fill="#fff" opacity=".54">
+    <path d="M145 151q58-14 131-11 76-43 150-4 59-4 112 8l106 7zM1130 166l85-9q63-26 121-8 79-6 128 14z"/>
+    <path d="M525 198l63-8q42-15 87-6l87 14zm855-104 96-13q77-42 191 1l101 12z" opacity=".65"/>
+  </g>
+  <circle cx="913" cy="221" r="48" fill="#ffce83"/>
+  <path fill="#a5d5df" d="M0 180 175 71l155 81 78 9 30 27 123 17 36-12 58 10 71 32 87 18 74 24H0zm1027 96 123-41 102-25 35-26 62 3 94-59 67-22 74-52 95 68 42 10 79 58v88z"/>
+  <path fill="#75b8ce" d="M0 88l122 55 67 12 48 31 64-9 119 30 64 20 122 13 162 37H0zm1100 189 214-57 59-31 108-13 79-33 72-9L1800 55v222z"/>
+  <path fill="#3a88a9" d="M0 118l174 45 50 25 66 10 104 39 86 11 46 17 113 12H0zm1230 159 175-40 92-36 65-10 75-40 163-17v143z"/>
+  <path fill="#175776" d="M0 168l112 14 94 51 68 15 142 29H0zm1394 109 128-32 92-52 56-9 130-63v156z"/>
+  <path fill="#0f405f" d="M0 200l80 31 70 8 84 38H0zm1543 77 122-46 50-6 85-43v95z"/>
+  <use href="#gull" transform="translate(510,65) rotate(-9) scale(1.32)"/>
+  <use href="#gull" transform="translate(579,103) rotate(11) scale(.86)"/>
+  <use href="#gull" transform="translate(625,58) rotate(5) scale(.59)"/>
+  <use href="#gull" transform="translate(1018,119) rotate(9) scale(.8)"/>
+  <use href="#gull" transform="translate(1057,96) rotate(-14) scale(.57)"/>
+  <use href="#gull" transform="translate(732,165) rotate(6) scale(.82)"/>
+  <path fill="url(#sea)" d="M0 276h1800v204H0z"/>
+  <path fill="url(#light)" opacity=".92" d="M642 276h520l171 204H451z"/>
+  <path fill="url(#shadow)" d="M0 276h590l-321 20 108 8-186 10 44 6-235 16zm1800 0h-527l189 14-54 9 184 12-85 10 293 25z"/>
+  <path fill="#e2ffff" opacity=".72" d="M120 281h560l-292 3zm187 27h309l-204 3zm923-24h423l-284 3zm-40 24h176l-82 2z"/>
+  <path fill="#fffeea" d="M872 277h92l-78 3zm-3 9h77l-51 3zm-88 17h200l-174 2zm48 90h193l-96 3zm-29 18h199l-132 3zm-23 35h205l-89 2z"/>
+  <path fill="url(#shadow)" d="M716 358h368l-43 11 26 5-92 9-6 97H820l4-98-104-6 35-7z"/>
+  <path fill="#f5f6dd" opacity=".85" d="M868 368h83l-6 19 13 6-22 11 20 12-11 29 14 8-9 27H837l14-17-8-9 19-19-10-9 6-23-7-4z"/>
+  <path fill="url(#ripples)" d="M0 276h1800v204H0z"/>
+  <path fill="#074565" opacity=".64" d="M302 361l467-18 322 11 75 10-501 4z"/>
+  <path fill="#fffdf2" d="M717 347l65-38h236l65 38z"/>
+  <path fill="#87b7c7" d="M717 347h366v11H717z"/>
+  <path fill="#fefdf3" d="M748 329l50-30h204l50 30z"/>
+  <path fill="#a7c8d0" d="M748 329h304v12H748z"/>
+  <path fill="#fffef7" d="M781 310l44-24h150l44 24z"/>
+  <path fill="#bad2d5" d="M781 310h238v12H781z"/>
+  <path fill="#41718a" opacity=".73" d="M833 296h132l-63 14H781l15-8zM781 310h121v12H781zm0 12h121l-24 7H769zM769 329h109v12H769zm0 12h109l-25 6H734zM734 347h119v11H734z"/>
+  <path fill="#07547b" d="M827 63h146v234h-12V77H841v220h-14z"/>
+  <path fill="url(#frame)" d="M821 57h158v240h-15V72H836v225h-15z"/>
+  <path fill="#b1f6f9" d="M821 57h158v3H821zm141 16h3v224h-3z"/>
+  <path fill="url(#door)" d="M836 72l52-27v269l-52-17z"/>
+  <path fill="#003d60" d="M888 45h5v268l-5 1z"/>
+  <path fill="#aae6ef" d="M836 72l52-27v2l-52 27z"/>
+  <path fill="#fff0c4" d="M873 191l12-3v4l-12 2z"/>
+</svg>

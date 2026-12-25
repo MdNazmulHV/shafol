@@ -1,0 +1,202 @@
+// Run after the build. Uses an isolated local Edge/Chromium and an in-memory test database.
+import {spawn} from 'node:child_process'
+import {mkdir,writeFile,mkdtemp} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import assert from 'node:assert/strict'
+import {setTimeout as delay} from 'node:timers/promises'
+import {application,localStore} from '../server.mjs'
+import {pages} from '../pages.mjs'
+
+const out=process.argv[2] || '.preview'
+await mkdir(out,{recursive:true})
+const database=localStore(':memory:')
+let simulateFailure=false
+const server=application({save(record){
+  if(simulateFailure) throw Error('Simulated outage')
+  database.save(record)
+}})
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+const base='http://127.0.0.1:'+server.address().port
+const profile=await mkdtemp(join(tmpdir(),'shafol-qa-'))
+const browser=spawn(process.env.CHROMIUM || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',[
+  '--headless=new','--hide-scrollbars','--no-first-run','--disable-background-networking','--disable-sync','--no-default-browser-check',
+  '--disable-extensions','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,
+  '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','about:blank'
+],{windowsHide:true,stdio:['ignore','ignore','pipe']})
+
+let ws,call
+try {
+  const port=await new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(Error('Browser startup timed out')),18000)
+    browser.on('error',reject)
+    browser.stderr.on('data',data=>{
+      const m=data.toString().match(/DevTools listening on ws:\/\/127.0.0.1:(\d+)/)
+      if(m){clearTimeout(timeout);resolve(m[1])}
+    })
+  })
+  const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json()
+  ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl)
+  await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject})
+  let serial=0
+  const pending=new Map(),errors=[]
+  ws.onmessage=({data})=>{
+    const {id,result,error,method,params}=JSON.parse(data)
+    if (method==='Runtime.exceptionThrown') errors.push(params.exceptionDetails.text)
+    if (method==='Log.entryAdded' && params.entry.level==='error' && params.entry.source!=='network') errors.push(params.entry.text)
+    if (method==='Network.requestWillBeSent' && !params.request.url.startsWith(base+'/') && params.request.url.startsWith('http')) errors.push('Nonlocal request: '+params.request.url)
+    const job=pending.get(id)
+    if (job) {
+      pending.delete(id)
+      clearTimeout(job.timeout)
+      if (error) job.reject(Error(error.message))
+      else job.resolve(result)
+    }
+  }
+  call=(method,params={})=>new Promise((resolve,reject)=>{
+    const id=++serial
+    const timeout=setTimeout(()=>reject(Error('Timeout: '+method)),15000)
+    pending.set(id,{resolve,reject,timeout})
+    ws.send(JSON.stringify({id,method,params}))
+  })
+  for (const group of ['Page','Log','Network','Runtime']) await call(group+'.enable')
+  const evaluate=async expression=>{
+    const data=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})
+    if(data.exceptionDetails)throw Error(expression+' '+data.exceptionDetails.exception?.description)
+    return data.result.value
+  }
+  const until=async expression=>{
+    for (let i=0;i<100;i++){
+      if (await evaluate(expression)) return
+      await delay(35)
+    }
+    throw Error('Timeout waiting for '+expression+' on '+await evaluate('location.href'))
+  }
+  const view=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700})
+  const ready=path=>until('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector("h1")')
+  const visit=async path=>{
+    await call('Page.navigate',{url:base+path})
+    await ready(path.split('?')[0])
+  }
+  const shot=async (name,full=false)=>{
+    await evaluate('document.fonts.ready.then(()=>true)')
+    await delay(100)
+    const params={format:'png',captureBeyondViewport:full}
+    if(full)params.clip={x:0,y:0,width:await evaluate('innerWidth'),height:await evaluate('document.documentElement.scrollHeight'),scale:1}
+    const {data}=await call('Page.captureScreenshot',params)
+    await writeFile(join(out,name+'.png'),Buffer.from(data,'base64'))
+  }
+  const click=async selector=>{
+    const point=await evaluate('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.scrollIntoView({block:"center"});const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()')
+    for(const type of ['mousePressed','mouseReleased']) await call('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
+  }
+  const key=async (key,code)=>{
+    for (const type of ['keyDown','keyUp']) await call('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code,text: key==='Enter'&&type==='keyDown'?'\r':''})
+  }
+  const screens=[[1440,900],[1024,768],[768,1024],[390,844],[320,640]]
+  for(const [w,h] of screens){
+    await view(w,h)
+    const name=w===1440?'desktop':w===390?'mobile':'width-'+w
+    for(const slug of ['index',...Object.keys(pages).filter(key=>key!=='index')]){
+      const path=slug==='index'?'/':slug==='404'?'/missing':('/'+slug)
+      await visit(path)
+      const metrics=await evaluate('({width:document.documentElement.scrollWidth,viewport:innerWidth,links:document.links.length,broken:[...document.images].filter(im=>im.complete&&!im.naturalWidth).map(im=>im.src),title:document.title})')
+      assert.equal(metrics.width,w,JSON.stringify(metrics))
+      assert.ok(metrics.links>8,path+' '+JSON.stringify(metrics))
+      assert.deepEqual(metrics.broken,[])
+      if (path==='/') {
+        await shot(name)
+        if (w===1440 || w===390) {
+          await evaluate('document.querySelector(".projects").scrollIntoView()')
+          await until('[...document.images].every(im=>im.complete&&im.naturalWidth>0)')
+          await evaluate('window.scrollTo(0,0)')
+          await shot(name+'-full',true)
+        }
+      } else if ((w===1440 || w===390) && ['work','contact','services','demos','pricing'].includes(slug)) {
+        await shot(name+'-'+slug,slug==='contact')
+      }
+    }
+    console.log(w+' x '+h+' passed '+Object.keys(pages).length+' direct routes including 404')
+  }
+  for(const [w,h] of [screens[0],screens[3]]){
+    await view(w,h)
+    await visit('/')
+    await key('Tab',9)
+    assert.equal(await evaluate('document.activeElement.className'),'skip')
+    await key('Enter',13)
+    await until('document.activeElement.id==="main"')
+    if(w<700){
+      await evaluate('document.querySelector(".menu summary").focus()')
+      assert.equal(await evaluate('document.activeElement.tagName'),'SUMMARY')
+      await key('Enter',13)
+      await until('document.querySelector(".menu").open')
+      await shot('mobile-menu')
+      await key('Escape',27)
+      assert.ok(await evaluate('!document.querySelector(".menu").open && document.activeElement.tagName==="SUMMARY"'))
+      await click('.menu summary')
+      await click('.menu a[href="/services"]')
+    } else {
+      await click('.desktop a[href="/services"]')
+    }
+    await ready('/services')
+    await evaluate('document.body.dataset.beforeReload="yes"')
+    await call('Page.reload')
+    await until('document.body && !document.body.dataset.beforeReload')
+    await ready('/services')
+    await click('main a[href="/tools"]')
+    await ready('/tools')
+    await click('[name=goal][value="1"]')
+    await click('[name=goal][value="3"]')
+    await click('#planner button')
+    await ready('/contact')
+    assert.match(await evaluate('document.querySelector("textarea").value'),/catalogue[\s\S]+appointment/)
+    if (w===390) {
+      await click('input[value="question"]')
+      assert.equal(await evaluate('document.querySelector("#meeting button").textContent'),'Send question')
+    }
+    await evaluate('document.querySelector("#name").value="Local '+w+'";document.querySelector("#contact").value="invalid"')
+    await click('#meeting button')
+    await until('document.querySelector("#contact").getAttribute("aria-invalid")==="true"')
+    assert.equal(await evaluate('document.activeElement.id'),'contact')
+    await evaluate('document.querySelector("#contact").value="test@example.invalid";document.querySelector("#contact").dispatchEvent(new Event("input",{bubbles:true}))')
+    simulateFailure=true
+    await click('#meeting button')
+    await until('document.querySelector("[role=alert]").textContent.includes("could not confirm")')
+    assert.equal(await evaluate('document.querySelector("#contact").value'),'test@example.invalid')
+    simulateFailure=false
+    await click('#meeting button')
+    await until('!document.querySelector("#confirmation").hidden')
+    assert.match(await evaluate('document.querySelector("#confirmation").innerText'),/saved locally/)
+    await shot((w<700?'mobile':'desktop')+'-confirmed')
+    await visit('/')
+    await click('.hero a')
+    await ready('/contact')
+    assert.ok(await evaluate('document.querySelector("#meeting").checkValidity()===false'))
+    await visit('/ventures')
+    await click('.closing a')
+    await ready('/contact')
+    assert.equal(await evaluate('document.querySelector("select").value'),'A venture conversation')
+    console.log(w+' keyboard, navigation, planner, validation, request, direct CTA and venture topic passed')
+  }
+  assert.deepEqual(database.db.prepare('select intent from meeting_requests order by intent').all().map(r=>r.intent),['meeting','question'])
+  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
+  await visit('/')
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".hero .button")).transitionDuration'),'0s')
+  await call('Emulation.setScriptExecutionDisabled',{value:true})
+  await visit('/contact')
+  assert.equal(await evaluate('document.querySelector("#meeting").method'),'post')
+  assert.ok(await evaluate('!document.querySelector(".local").hidden'))
+  await evaluate('document.querySelector("#name").value="Script free test";document.querySelector("#contact").value="test@example.invalid";document.querySelector("select").selectedIndex=2;document.querySelector("textarea").value="Test"')
+  await click('#meeting button')
+  await ready('/api/meeting')
+  assert.match(await evaluate('document.querySelector("h1").textContent'),/saved locally/)
+  assert.equal(database.db.prepare('select count(*) n from meeting_requests').get().n,3)
+  assert.deepEqual(errors,[])
+  console.log('Reduced motion, script-free form markup and local-only network checks passed.')
+} finally {
+  if (call && ws?.readyState===1) await call('Browser.close').catch(()=>{})
+  ws?.close()
+  if (browser.exitCode===null && !call) browser.kill()
+  server.close()
+  database.db.close()
+}

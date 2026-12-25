@@ -1,0 +1,76 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {application} from '../server.mjs'
+import {demos,collections} from '../portfolio.mjs'
+
+const routes=['/','/about','/community','/contact','/demos','/faq','/partners','/pricing','/privacy','/services','/terms','/tools','/ventures','/work']
+const config=JSON.parse(await readFile('vercel.json','utf8'))
+const server=application({})
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+test.after(()=>server.close())
+const root='http://127.0.0.1:'+server.address().port
+
+test('all pages have real HTML, unique titles and headings, reachable assets and anchors',async()=>{
+  assert.equal(config.cleanUrls,true)
+  assert.equal(config.outputDirectory,'dist')
+  const hrefs=new Set(),titles=new Set(),pages=new Map()
+  for (const path of routes){
+    const res=await fetch(root+path,{redirect:'error'})
+    assert.equal(res.status,200,path)
+    assert.match(res.headers.get('content-security-policy'),/form-action 'self'/)
+    const body=await res.text()
+    pages.set(path,body)
+    assert.equal((body.match(/<h1>/g)||[]).length,1,path)
+    assert.doesNotMatch(body,/undefined|NaN|1,316|৳|\u2014|\bMNC\b/)
+    titles.add(body.match(/<title>(.+?)<\/title>/)[1])
+    for(const [,link] of body.matchAll(/(?:href|src)="(.*?)"/g)){
+      const url=new URL(link,root+path)
+      if (url.origin===root) hrefs.add(url.pathname+url.hash)
+      else assert.equal(url.protocol,'https:')
+    }
+  }
+  assert.equal(titles.size,routes.length)
+  for (const path of routes) assert.ok(hrefs.has(path),path)
+  for (const href of hrefs){
+    const [path,hash]=href.split('#')
+    if (hash) assert.ok(pages.get(path).includes('id="'+hash+'"'),href)
+    if (!pages.has(path)) assert.equal((await fetch(root+path,{method:'HEAD'})).status,200,href)
+  }
+  assert.equal((await fetch(root+'/shore.svg')).status,200)
+  assert.equal((await fetch(root+'/robots.txt')).status,200)
+  const map=await (await fetch(root+'/sitemap.xml')).text()
+  assert.deepEqual([...map.matchAll(/<loc>https:\/\/shafol\.dpdns\.org(.*?)<\/loc>/g)].map(m=>m[1]).sort(),routes)
+})
+
+test('normalises direct, old and trailing slash URLs, preserving enquiry topics',async()=>{
+  for(const path of ['/enquiry','/book','/free-demo']){
+    assert.ok(config.redirects.some(entry=>entry.source===path && entry.destination==='/contact'))
+    const res=await fetch(root+path+'?topic=venture',{redirect:'manual'})
+    assert.equal(res.status,308)
+    assert.equal(res.headers.get('location'),'/contact?topic=venture')
+  }
+  for(const path of routes.slice(1)){
+    for(const suffix of ['/','.html']) {
+      const res=await fetch(root+path+suffix)
+      assert.equal(res.url,root+path)
+      assert.equal(res.status,200)
+    }
+  }
+  const res=await fetch(root+'/not-a-page')
+  assert.equal(res.status,404)
+  assert.match(await res.text(),/Page not found/)
+  for(const path of ['/.env','/.local-data/preview.sqlite','/package.json','/flagship/intake.mjs','/api/admin'])
+    assert.equal((await fetch(root+path)).status,404)
+})
+
+test('all demos displayed once with their selected URL and all preview files',async()=>{
+  const body=await readFile('dist/demos.html','utf8')
+  assert.equal(demos.length,27)
+  assert.equal(new Set(demos.map(d=>d[2])).size,demos.length)
+  assert.deepEqual(Object.values(collections).flat().sort(),demos.map(d=>d[3]).sort())
+  for (const [, ,url,id] of demos) {
+    assert.equal(body.split('href="'+url+'"').length,2)
+    assert.ok(body.includes('src="/demo-'+id+'.jpg"'))
+  }
+})

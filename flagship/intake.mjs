@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto'
 
-const fields = ['name', 'contact', 'business', 'need', 'message', 'website']
+const fields = ['name', 'contact', 'business', 'need', 'message', 'website', 'intent']
 export const needs = ['A new website', 'Improve an existing site', 'Business profiles and content', 'A venture conversation', 'A B2B partnership', 'A community website', 'Something else']
 const text = (value) => typeof value === 'string' ? value.trim().normalize('NFC') : ''
 
@@ -9,7 +9,8 @@ export function validate(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).some(key => !fields.includes(key) || typeof data[key] !== 'string')) {
     return {errors:{form:'Please check the form and try again.'}}
   }
-  const [name, contact, business, need, message, trap] = fields.map(key => text(data[key]))
+  const [name, contact, business, need, message, trap, intent] = fields.map(key => text(data[key]))
+  if (!['meeting','question'].includes(intent)) return {errors:{form:'Please choose a meeting or a question.'}}
   if (trap) return {errors:{form:'Please leave the website field empty.'}}
   const simple = (s,max) => s.length <= max && !/[\u0000-\u001f\u007f]/u.test(s)
   if (!name || !simple(name,80)) errors.name = 'Enter your name in 80 characters or fewer.'
@@ -19,7 +20,7 @@ export function validate(data) {
   if (!simple(contact,200) || (!phone && !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/u.test(contact))) errors.contact = 'Enter an email address or phone number.'
   if (!needs.includes(need)) errors.need = 'Choose what you want to discuss.'
   if (!message || message.length > 1500 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(message)) errors.message = 'Describe your goal in up to 1,500 characters.'
-  return {errors,record:{name, contact:phone ? digits : contact, business, need, message}}
+  return {errors,record:{name, contact:phone ? digits : contact, business, need, message, intent}}
 }
 
 // The local server injects a SQLite writer. The hosted handler never falls
@@ -28,7 +29,7 @@ export function hostedWriter(env=process.env, send=fetch) {
   return async (record) => {
     const ref=env.SHAFOL_CONFIRMED_PROJECT
     const key=env.SHAFOL_INSERT_KEY
-    if (!/^[a-z0-9]{19,20}$/.test(ref || '') || ref === 'qlejbzlrzipqjeccucxk' || !key ||
+    if (env.VERCEL_ENV !== 'production' || !/^[a-z0-9]{19,20}$/.test(ref || '') || ref === 'qlejbzlrzipqjeccucxk' || !key ||
         env.SHAFOL_SUPABASE_URL !== 'https://'+ref+'.supabase.co') throw Error('Missing confirmed backend')
     const response=await send(env.SHAFOL_SUPABASE_URL+'/rest/v1/meeting_requests?on_conflict=request_key',{
       method:'POST', redirect:'error', signal:AbortSignal.timeout(6000),
@@ -92,6 +93,7 @@ export function intake({save, local=false, now=Date.now}) {
     } catch {
       return result(503,'We could not confirm your request. Please try again.')
     }
-    return result(201,local ? 'Test request saved locally. No meeting has been arranged.' : 'Request received. We’ll contact you to agree on a time.')
+    const reply=record.intent==='question' ? 'We’ll use the contact details you provided to answer your question.' : 'We’ll contact you to agree on a time.'
+    return result(201,local ? 'Test request saved locally. No meeting has been arranged.' : reply)
   }
 }

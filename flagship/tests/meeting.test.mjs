@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {application,localStore} from '../server.mjs'
 import {validate,hostedWriter} from '../intake.mjs'
 
-const example = {name:'Test Visitor',contact:'test@example.invalid',need:'A new website',business:'',message:'Local test only.'}
+const example = {name:'Test Visitor',contact:'test@example.invalid',need:'A new website',business:'',message:'Local test only.',intent:'meeting'}
 
 async function setup(t, save) {
   const store = localStore(':memory:')
@@ -36,6 +36,9 @@ test('JSON and plain HTML share a deduplicating writer and honest local result',
   assert.match(await second.text(),/saved locally/)
   assert.equal(rows().length,1)
   assert.equal(rows()[0].need,example.need)
+  assert.equal(rows()[0].intent,'meeting')
+  assert.equal((await post({...example,intent:'question'})).status,201)
+  assert.equal(rows()[1].intent,'question')
 })
 
 test('method, origin, type, size and field guards all run before storage',async t=>{
@@ -70,6 +73,10 @@ test('hosted writer requires matching server settings and explicit write confirm
   await assert.rejects(save(example))
   assert.equal(requests.length,0)
   env.SHAFOL_SUPABASE_URL='https://'+env.SHAFOL_CONFIRMED_PROJECT+'.supabase.co'
+  env.VERCEL_ENV='preview'
+  await assert.rejects(save(example))
+  assert.equal(requests.length,0)
+  env.VERCEL_ENV='production'
   await save(example)
   assert.equal(requests.length,1)
   assert.equal(requests[0].init.method,'POST')
