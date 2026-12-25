@@ -209,7 +209,87 @@ footer h3{color:#fff;font-size:1.12rem;margin:0 0 16px}
 .shop h3{margin-top:0}.shop a{color:#b44a1b;font-weight:700}
 details.deep{background:#fff;border:1px dashed #d9a05b;border-radius:20px;padding:20px 24px;margin:18px 0}
 details.deep summary{cursor:pointer;font-weight:800;font-size:1.1rem}
-@media(max-width:760px){.nav img{height:50px}.dots{right:20px;left:20px;bottom:16px;justify-content:center}.hero{padding-bottom:72px}.wa{width:54px;height:54px}}'''
+@media(max-width:760px){.nav img{height:50px}.dots{right:20px;left:20px;bottom:16px;justify-content:center}.hero{padding-bottom:72px}.wa{width:54px;height:54px}}/* mobile optimize 390px */
+@media(max-width:760px){
+html{-webkit-text-size-adjust:100%}
+body{font-size:16px;line-height:1.6}
+h1{font-size:2.15rem;line-height:1.14}
+h2{font-size:1.65rem;line-height:1.2}
+h3{font-size:1.18rem}
+.nav{top:10px;left:10px;right:10px;padding:6px 8px 6px 14px;gap:8px}
+.nav img{height:44px}
+.nav.scrolled{padding:6px 12px 6px 14px}
+.nav .burger{width:48px;height:48px;font-size:1.6rem;display:flex;align-items:center;justify-content:center}
+.nav .links{gap:2px;padding:10px 14px;max-height:calc(100svh - 96px);overflow-y:auto}
+.nav .links a{padding:13px 10px;font-size:1.05rem;width:100%;border-bottom:1px solid #efe0c8}
+.nav .links .langbtn{min-height:48px;margin:10px 0 4px;font-size:1rem}
+.nav .links .navwa-icon{width:48px;height:48px;margin:6px 0}
+.hero{min-height:0;padding:104px 18px 44px}
+.hero.hero-pic{min-height:78svh;padding-bottom:58px}
+.hero p{font-size:1.02rem;margin:.4em 0}
+.glass{padding:14px;margin-top:18px;border-radius:18px}
+.glass label{font-weight:700}
+.glass input{min-height:52px;font-size:16px;padding:12px 14px}
+.chips{gap:8px}
+.chips a{padding:11px 16px;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem}
+.dots{bottom:14px;gap:4px}
+.dots button{width:22px;height:22px;background:transparent;position:relative}
+.dots button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.55)}
+.dots button.on{width:34px}
+.dots button.on::after{width:24px;background:#F4763F}
+.stats{grid-template-columns:1fr 1fr;padding:26px 18px 30px;gap:20px 12px}
+.stats b{font-size:1.9rem}
+.wrap{padding:40px 18px}
+.grid{grid-template-columns:1fr 1fr;gap:14px}
+.card{border-radius:16px}
+.card img{height:128px}
+.card.tall img{height:190px}
+.card div{padding:12px}
+.card h3{font-size:1rem;margin:.1em 0 .3em}
+.card p{font-size:.88rem;line-height:1.5;margin:.3em 0}
+.badge{font-size:.72rem;padding:2px 9px}
+.filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:14px -18px;padding:2px 18px 8px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;min-height:46px;padding:11px 18px}
+input,select,textarea{min-height:52px;font-size:16px;padding:12px 14px}
+.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:13px 24px}
+.shop-grid{grid-template-columns:1fr;gap:14px}
+.shop{padding:18px}
+.shop a{display:inline-block;padding:6px 2px}
+details.deep{padding:16px 18px}
+details.deep summary{min-height:44px;display:flex;align-items:center}
+.gi-car{aspect-ratio:4/3;border-radius:18px}
+.gi-dots button{width:22px;height:22px;background:transparent;position:relative}
+.gi-dots button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:99px;background:#d8c6a8}
+.gi-dots button.on{width:34px}
+.gi-dots button.on::after{width:24px;background:#F4763F}
+.split{gap:22px}
+.passport,.quiz{padding:22px 18px;border-radius:20px}
+.quiz button{min-height:48px;padding:12px 18px}
+.creators{grid-template-columns:1fr;gap:14px}
+.finish img{aspect-ratio:16/7;object-fit:cover}
+footer{padding:44px 18px 104px}
+.foot-grid{grid-template-columns:1fr 1fr;gap:30px 18px}
+.foot-grid>div:first-child{grid-column:1/-1}
+footer .flogo{height:72px}
+.foot-tag{font-size:1.22rem}
+.foot-links{gap:2px}
+.foot-links a{display:block;padding:9px 0}
+.socials a{min-height:46px;display:inline-flex;align-items:center;padding:11px 18px}
+.foot-bottom{flex-direction:column;gap:8px;margin-top:36px}
+.wa{width:54px;height:54px;right:14px;bottom:14px}
+.wa svg{width:28px;height:28px}
+}
+@media(max-width:380px){
+.grid{grid-template-columns:1fr}
+.card img{height:180px}
+h1{font-size:1.95rem}
+}@media(max-width:760px){
+.hero:not(.hero-pic){min-height:330px;padding-top:126px}
+.dots{left:0;right:0;justify-content:center}
+.reveal{opacity:1;transform:none;transition:none}
+}
+'''
 
 GLASS='''<div class="glass"><label for="hq">জেলা বা পণ্য খুঁজুন</label><input id="hq" type="search" placeholder="টাঙ্গাইল, জামদানি, Tangail, jamdani"><div class="chips"><a href="/districts/tangail/">টাঙ্গাইল শাড়ি</a><a href="/gi/jamdani-saree/">জামদানি</a><a href="/districts/jamalpur/">নকশি কাঁথা</a><a href="/districts/sylhet/">শীতল পাটি</a><a href="/districts/rajshahi/">রাজশাহী সিল্ক</a><a href="/map/">সব জেলা</a></div></div><script>document.getElementById("hq").addEventListener("keydown",e=>{if(e.key==="Enter")location.href="/map/?q="+encodeURIComponent(e.target.value)})</script>'''
 CARJS='const car=document.getElementById("car");if(car){const ims=[...car.querySelectorAll("img")],dts=[...document.querySelectorAll("#dots button")];let ci=0,timer;const show=n=>{ci=(n+ims.length)%ims.length;ims.forEach((im,i)=>{if(i===ci&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}im.classList.toggle("on",i===ci)});dts.forEach((d,i)=>d.classList.toggle("on",i===ci))};const play=()=>timer=setInterval(()=>show(ci+1),4500);play();car.parentElement.addEventListener("pointerenter",()=>clearInterval(timer));car.parentElement.addEventListener("pointerleave",play);car.parentElement.addEventListener("touchstart",()=>clearInterval(timer),{passive:true});dts.forEach((d,i)=>d.onclick=()=>show(i))}'
