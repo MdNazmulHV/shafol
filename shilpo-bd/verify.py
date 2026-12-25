@@ -25,7 +25,7 @@ for p in sorted(pages):
         if w in s.lower():
             errors.append(f"{rel}: selling hype found: {w}")
     for token in ('class="nav"', "<footer", 'class="wa"', WA, "01521-749687",
-                  'lang="bn"', 'name="viewport"'):
+                  'lang="en"', 'name="viewport"'):
         if token not in s:
             errors.append(f"{rel}: missing {token}")
     for m in re.finditer(r'<img(?![^>]*\balt=)[^>]*>', s):
@@ -35,7 +35,7 @@ for p in sorted(pages):
         urls += [part.strip().split()[0] for part in m.group(1).split(",") if part.strip()]
     urls += [m.group(1).strip("'\"") for m in re.finditer(r'url\(([^)]+)\)', s)]
     for u in urls:
-        if u.startswith(("http://", "https://", "mailto:", "#", "data:")):
+        if u.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:")):
             continue
         path = urllib.parse.urlparse(u).path
         if path.endswith(".webp"):
