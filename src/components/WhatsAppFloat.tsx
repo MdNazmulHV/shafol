@@ -94,7 +94,7 @@ export default function WhatsAppFloat() {
 
   return (
     <div
-      className={`fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 transition-all duration-500 ${
+      className={`fixed bottom-[calc(88px+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col items-end gap-3 transition-all duration-500 lg:bottom-5 lg:right-5 ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >
