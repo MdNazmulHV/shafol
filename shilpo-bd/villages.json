@@ -1,0 +1,962 @@
+[
+  {
+    "name": "Noapara, Tarabo - BSCIC Jamdani Palli",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Jamdani saree and garments",
+    "category": "weaving",
+    "haat": "Friday temporary market",
+    "map": "https://www.google.com/maps/search/?api=1&query=Noapara+Tarabo+Rupganj+Narayanganj+Bangladesh",
+    "source": "https://en.wikipedia.org/wiki/BSCIC_Jamdani_Village"
+  },
+  {
+    "name": "Rupshi (Kazipara and Dakshin Rupshi sections)",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Jamdani",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Rupshi+Rupganj+Narayanganj+Bangladesh",
+    "source": "https://en.banglapedia.org/index.php?title=Jamdani"
+  },
+  {
+    "name": "Sonargaon jamdani cluster (Baradi, Borgaon, Kazipara in Bhargaon)",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Jamdani",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sonargaon+Narayanganj+Bangladesh",
+    "source": "http://cpd.org.bd/wp-content/uploads/2017/01/Protecting-Bangladesh%E2%80%99s-GI-Interests_The-Case-of-Jamdani-2014.pdf"
+  },
+  {
+    "name": "Demra Bazaar Jamdani Haat and Demra weaving area",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Jamdani trade and weaving",
+    "category": "weaving",
+    "haat": "Friday, dawn to about 9 am",
+    "map": "https://www.google.com/maps/search/?api=1&query=Demra+Bazar+Dhaka+Bangladesh",
+    "source": "https://thefinancialexpress.com.bd/views/analysis/major-markets-of-woven-fabric-in-bangladesh-1574432553"
+  },
+  {
+    "name": "Pathrail",
+    "district": "Tangail",
+    "division": "Dhaka",
+    "craft": "Tangail tant saree",
+    "category": "weaving",
+    "haat": "Shops; haat day not verified for Pathrail itself",
+    "map": "https://www.google.com/maps/search/?api=1&query=Pathrail+Delduar+Tangail+Bangladesh",
+    "source": "https://www.dhakatribune.com/bangladesh/nation/309355/tangail-tantpalli-serving-local-foreign-buyers"
+  },
+  {
+    "name": "Bajitpur and Krishnapur (Tangail Sadar Basak cluster)",
+    "district": "Tangail",
+    "division": "Dhaka",
+    "craft": "Tangail saree",
+    "category": "weaving",
+    "haat": "Bajitpur haat reported Mon and Fri in a 2019 guide, verify; Karatia haat nearby Tue to Thu pattern reported 2025",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bajitpur+Tangail+Sadar+Bangladesh",
+    "source": "https://www.tbsnews.net/features/panorama/tangail-shari-after-winning-gi-battle-250-year-old-heritage-fights-extinction"
+  },
+  {
+    "name": "Balla and Rampur",
+    "district": "Tangail",
+    "division": "Dhaka",
+    "craft": "Tangail saree",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Balla+Kalihati+Tangail+Bangladesh",
+    "source": "https://www.tbsnews.net/features/panorama/tangail-shari-after-winning-gi-battle-250-year-old-heritage-fights-extinction"
+  },
+  {
+    "name": "Mirpur Benarasi Palli (Sections 10-11)",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Benarasi and Mirpur katan saree, karchupi",
+    "category": "weaving",
+    "haat": "Daily shops, no haat verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mirpur+Benarasi+Palli+Dhaka+Bangladesh",
+    "source": "https://www.researchgate.net/publication/299357245_Mirpur_Benarasi_Palli_of_Bangladesh_Living_and_Livelihood_of_Weavers"
+  },
+  {
+    "name": "Belkuchi cluster (including Sohagpur haat and Tamai village)",
+    "district": "Sirajganj",
+    "division": "Rajshahi",
+    "craft": "Tant saree, lungi, three-piece, gamcha",
+    "category": "weaving",
+    "haat": "Tuesday and Wednesday reported 2025",
+    "map": "https://www.google.com/maps/search/?api=1&query=Belkuchi+Sirajganj+Bangladesh",
+    "source": "https://www.thedailystar.net/star-weekend/heritage/sirajganjs-special-weaves-1312654"
+  },
+  {
+    "name": "Shahjadpur (Shahzadpur spelling also used)",
+    "district": "Sirajganj",
+    "division": "Rajshahi",
+    "craft": "Tant saree, lungi, gamcha, three-piece",
+    "category": "weaving",
+    "haat": "Sunday and Wednesday",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shahjadpur+Sirajganj+Bangladesh",
+    "source": "https://www.thedailystar.net/star-weekend/heritage/sirajganjs-special-weaves-1312654"
+  },
+  {
+    "name": "Enayetpur",
+    "district": "Sirajganj",
+    "division": "Rajshahi",
+    "craft": "Tant saree and lungi",
+    "category": "weaving",
+    "haat": "Friday reported 2025",
+    "map": "https://www.google.com/maps/search/?api=1&query=Enayetpur+Sirajganj+Bangladesh",
+    "source": "https://www.thedailystar.net/star-weekend/heritage/sirajganjs-special-weaves-1312654"
+  },
+  {
+    "name": "Kumarkhali cluster (Panti, Koya, Kalua, Shilaidah, Gopagram and nearby)",
+    "district": "Kushtia",
+    "division": "Khulna",
+    "craft": "Lungi, bed sheet and bedcover, towel, gamcha",
+    "category": "weaving",
+    "haat": "Kumarkhali haat Thu noon to Sat midnight reported in Financial Express market survey",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kumarkhali+Kushtia+Bangladesh",
+    "source": "https://today.thefinancialexpress.com.bd/print/kumarkhali-in-kushtia-a-potential-textiles-hub"
+  },
+  {
+    "name": "Kamalganj Manipuri villages (Adampur, Madhabpur, Bandargaon, Majhergaon, Ghoramara, Alinagar, Kandigaon and others)",
+    "district": "Moulvibazar",
+    "division": "Sylhet",
+    "craft": "Manipuri saree, shawl and cloth",
+    "category": "weaving",
+    "haat": "Not verified; Adampur Bazar academy shop",
+    "map": "https://www.google.com/maps/search/?api=1&query=Adampur+Kamalganj+Moulvibazar+Bangladesh",
+    "source": "https://www.thedailystar.net/business/economy/news/weaving-eid-manipuri-artisans-strive-despite-odds-3859191"
+  },
+  {
+    "name": "Sreemangal Manipuri paras (Ramnagar Manipuripara, Tikriya Manipuripara)",
+    "district": "Moulvibazar",
+    "division": "Sylhet",
+    "craft": "Manipuri saree and cloth",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Ramnagar+Manipuripara+Sreemangal+Bangladesh",
+    "source": "https://www.thedailystar.net/business/economy/news/manipuri-weavers-get-busy-eid-3011021"
+  },
+  {
+    "name": "Chandina khadi cluster",
+    "district": "Cumilla",
+    "division": "Chattogram",
+    "craft": "Khadi (hand spun and hand woven cotton)",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Chandina+Cumilla+Bangladesh",
+    "source": "https://www.tbsnews.net/feature/khadis-heritage-fabrics-lost-glory-42027?amp"
+  },
+  {
+    "name": "Debidwar and Muradnagar khadi cluster",
+    "district": "Cumilla",
+    "division": "Chattogram",
+    "craft": "Khadi",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Debidwar+Cumilla+Bangladesh",
+    "source": "https://www.tbsnews.net/feature/khadis-heritage-fabrics-lost-glory-42027?amp"
+  },
+  {
+    "name": "Nisbetganj (formerly Pirpur), Shataranji village",
+    "district": "Rangpur",
+    "division": "Rangpur",
+    "craft": "Shataranji flat woven rug and mats",
+    "category": "weaving",
+    "haat": "Daily factory showrooms reported; haat not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Nisbetganj+Rangpur+Bangladesh",
+    "source": "https://en.banglapedia.org/index.php/Shataranji"
+  },
+  {
+    "name": "Kaliganj towel cluster, Baranagar and nearby areas",
+    "district": "Gazipur",
+    "division": "Dhaka",
+    "craft": "Kaliganj towel and gamcha type cotton towel",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Baranagar+Kaliganj+Gazipur+Bangladesh",
+    "source": "https://dailynewnation.com/news/851428"
+  },
+  {
+    "name": "Mahishamuri and Kakina",
+    "district": "Lalmonirhat",
+    "division": "Rangpur",
+    "craft": "Tant cloth: bedsheets, towels, lungi, saree, shirt and pant fabric, blankets historically",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mahishamuri+Kaliganj+Lalmonirhat+Bangladesh",
+    "source": "https://www.thedailystar.net/news/bangladesh/news/lalmonirhats-kaliganj-upazila-weaving-heritage-hangs-thread-3808481"
+  },
+  {
+    "name": "Shekherchar Baburhat (বাবুরহাট)",
+    "district": "Narsingdi",
+    "division": "Dhaka",
+    "craft": "Wholesale handloom cloth market; saree, lungi, dress material, home textile",
+    "category": "weaving",
+    "haat": "Thursday to Saturday reported in Financial Express market survey; older Banglapedia says three days a week",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shekherchar+Baburhat+Narsingdi+Bangladesh",
+    "source": "https://en.banglapedia.org/index.php/Baburhat"
+  },
+  {
+    "name": "Madhabdi weaving and market area",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Handloom and power loom cloth, yarn and raw material market",
+    "category": "weaving",
+    "haat": "Not verified in sources used",
+    "map": "https://www.google.com/maps/search/?api=1&query=Madhabdi+Araihazar+Narayanganj+Bangladesh",
+    "source": "https://en.banglapedia.org/index.php/Baburhat"
+  },
+  {
+    "name": "Jamalpur nakshi kantha cluster including Islampur upazila",
+    "district": "Jamalpur",
+    "division": "Mymensingh",
+    "craft": "Nakshi kantha embroidery (needlework, not loom weaving)",
+    "category": "weaving",
+    "haat": "Showrooms in Jamalpur town; haat not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Islampur+Jamalpur+Bangladesh",
+    "source": "https://en.prothomalo.com/amp/story/lifestyle/health/9wtfdsb2nf"
+  },
+  {
+    "name": "Islampur area, Chapainawabganj town nakshi kantha cluster",
+    "district": "Chapainawabganj",
+    "division": "Rajshahi",
+    "craft": "Nakshi kantha embroidery",
+    "category": "weaving",
+    "haat": "Showroom reported; haat not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Islampur+Chapainawabganj+Bangladesh",
+    "source": "https://www.tbsnews.net/economy/when-quilt-making-means-business-219802"
+  },
+  {
+    "name": "Rajshahi silk cluster: Sapura industrial area, Rajshahi city, with Bagha and Charghat sericulture villages",
+    "district": "Rajshahi",
+    "division": "Rajshahi",
+    "craft": "Mulberry silk reeling and weaving, silk saree and garments",
+    "category": "weaving",
+    "haat": "Daily showrooms; haat not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sapura+Rajshahi+Bangladesh",
+    "source": "https://www.tbsnews.net/features/panorama/worm-wonder-can-rajshahi-silk-reclaim-its-lost-glory-1208501"
+  },
+  {
+    "name": "Bholahat silk and sericulture area",
+    "district": "Chapainawabganj",
+    "division": "Rajshahi",
+    "craft": "Silkworm rearing, raw silk yarn",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bholahat+Chapainawabganj+Bangladesh",
+    "source": "https://today.thefinancialexpress.com.bd/public/print/prospects-for-reviving-the-glory-of-rajshahi-silk-appear-bright-1757862174"
+  },
+  {
+    "name": "Pabna tant belt: Bera, Santhia, Sujanagar and Pabna Sadar weaving villages",
+    "district": "Pabna",
+    "division": "Rajshahi",
+    "craft": "Tant saree, lungi, gamcha, bed sheet",
+    "category": "weaving",
+    "haat": "Ataikula wholesale lungi market reported; day not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bera+Pabna+Bangladesh",
+    "source": "https://bhars.net/wp-content/uploads/2026/07/16.-JBHA-2.pdf"
+  },
+  {
+    "name": "Chachkiya village, Ekdanta union",
+    "district": "Pabna",
+    "division": "Rajshahi",
+    "craft": "Chachkiya lungi on handloom",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Chachkiya+Atgharia+Pabna+Bangladesh",
+    "source": "https://thefinancialexpress.com.bd/national/country/pabna-weavers-awfully-busy-with-eid-around-the-corner"
+  },
+  {
+    "name": "Madhurapur and Jangalbari, Bajitpur (বাজিতপুর) historic jamdani villages",
+    "district": "Kishoreganj",
+    "division": "Dhaka",
+    "craft": "Historic jamdani and muslin, now much declined",
+    "category": "weaving",
+    "haat": "Not verified; treat as heritage, not a live buying hub without field check",
+    "map": "https://www.google.com/maps/search/?api=1&query=Madhurapur+Bajitpur+Kishoreganj+Bangladesh",
+    "source": "https://en.banglapedia.org/index.php?title=Jamdani"
+  },
+  {
+    "name": "Keranipara and Misripara Rakhine villages near Kuakata",
+    "district": "Patuakhali",
+    "division": "Barishal",
+    "craft": "Rakhine handloom: thami or longyi type cloth, shawl, lungi, bag",
+    "category": "weaving",
+    "haat": "Village market and shops; haat day not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Keranipara+Kuakata+Kalapara+Patuakhali+Bangladesh",
+    "source": "https://textilefashionstudy.com/handloom-products-in-bangladesh/"
+  },
+  {
+    "name": "Ramu Rakhine weaving area",
+    "district": "Cox's Bazar",
+    "division": "Chattogram",
+    "craft": "Rakhine longyi and woven cloth",
+    "category": "weaving",
+    "haat": "Burmese Market in Cox's Bazar town sells cloth; village haat not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Ramu+Cox%27s+Bazar+Bangladesh",
+    "source": "https://www.chittagongtrail.com/journal/rakhine-community-of-coxs-bazar-and-ramu"
+  },
+  {
+    "name": "Rangamati Chakma pinon-hadi weaving villages and Banarupa market",
+    "district": "Rangamati",
+    "division": "Chattogram",
+    "craft": "Pinon-hadi on bain backstrap loom, shawls and cloth",
+    "category": "weaving",
+    "haat": "Banarupa market Saturday and Wednesday reported",
+    "map": "https://www.google.com/maps/search/?api=1&query=Banarupa+Rangamati+Bangladesh",
+    "source": "https://jamini.art/the-magic-of-the-backstrap-loom/"
+  },
+  {
+    "name": "Baraid union, Saturia tant cluster",
+    "district": "Manikganj",
+    "division": "Dhaka",
+    "craft": "Tant saree, katan, cotton and silk saree, lungi, gamcha, three-piece",
+    "category": "weaving",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Baraid+Saturia+Manikganj+Bangladesh",
+    "source": "https://bangladeshpost.net/posts/dwindling-demand-cast-shadows-on-handloom-industry-123028"
+  },
+  {
+    "name": "Kakran Kumar Para",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Pottery and terracotta, curd bowls called doi sora, cookware, money banks, fancy items such as pen pots and flower vases.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kakran+Dhamrai+Dhaka+Bangladesh",
+    "source": "https://www.tbsnews.net/economy/industry/pottery-industry-gasps-air-180190"
+  },
+  {
+    "name": "Rayerbazar Kumar Para, also Paul Para",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Red clay pottery, cooking pots, flower tubs, jars, sara plates, jugs, cauldrons, decorative clay figures and animals.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Rayerbazar+Kumar+Para+Dhaka+Bangladesh",
+    "source": "https://www.tbsnews.net/features/panorama/godighar-last-legacy-rayerbazars-pal-potters-1498691"
+  },
+  {
+    "name": "Kagojipara, Shimulia Pal Para and Khamarpara, Dhamrai pottery villages",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Pottery, clay statues, animal imagery, terracotta landscape plaques.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kagojipara+Dhamrai+Dhaka+Bangladesh",
+    "source": "https://en.wikipedia.org/wiki/Pottery_of_Bangladesh"
+  },
+  {
+    "name": "Bauphal pottery cluster: Kankadia, Boga, Madanpur or Madanpura, Bilbilas",
+    "district": "Patuakhali",
+    "division": "Barishal",
+    "craft": "Household and decorative earthenware, clay dinner sets, glazed and export tableware in later reports.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Madanpura+Bauphal+Patuakhali+Bangladesh",
+    "source": "https://www.thedailystar.net/business/economy/news/patuakhali-potters-make-tk-1cr-pahela-baishakh-sale-3296806"
+  },
+  {
+    "name": "Basail Paulpara cluster, Tangail",
+    "district": "Tangail",
+    "division": "Dhaka",
+    "craft": "Painted earthen toys and figures for Pahela Baishakh, dolls, birds, tigers, lions, elephants, deer, horses, ducks, fruit shapes, pots, banks and tubs.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Basail+Paulpara+Tangail+Bangladesh",
+    "source": "https://www.thedailystar.net/country/country-prepares-celebrate-pahela-baishakh-1561036"
+  },
+  {
+    "name": "Uttar Betdoba and Kalihati pottery villages, Tangail",
+    "district": "Tangail",
+    "division": "Dhaka",
+    "craft": "Clay toys, pots, pitchers, dolls, flower pots, clay banks and yogurt pots.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Uttar+Betdoba+Kalihati+Tangail+Bangladesh",
+    "source": "https://www.voice7news.tv/special/news/18157"
+  },
+  {
+    "name": "Palora Paulpara and Manikganj paulparas",
+    "district": "Manikganj",
+    "division": "Dhaka",
+    "craft": "Clay toys for Baishakhi Mela, dolls, horses, elephants, cats, rabbits, crane and lions.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Palora+Paulpara+Manikganj+Bangladesh",
+    "source": "https://www.thedailystar.net/country/country-prepares-celebrate-pahela-baishakh-1561036"
+  },
+  {
+    "name": "Dhamrai brass and bell metal, Rathkhola and Shimulia",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Brass pitol and bell metal kasha, lost wax casting, clay casting, sand casting and hammering. Plates, bowls, bells, temple cymbals, statues and utensils.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Dhamrai+Metal+Crafts+Rathkhola+Dhaka+Bangladesh",
+    "source": "https://ichcourier.unesco-ichcap.org/board.es?mid=a10501000000&bid=A102&act=view&list_no=273"
+  },
+  {
+    "name": "Jalirpar bronze jewellery village",
+    "district": "Gopalganj",
+    "division": "Dhaka",
+    "craft": "Bronze jewellery, bangles, earrings, necklaces, rings and amulets in later summary. Core source says bronze jewellery.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Jalirpar+Muksudpur+Gopalganj+Bangladesh",
+    "source": "https://www.dhakatribune.com/bangladesh/351849/gopalganj-bronze-jewellery-recognized-as-gi"
+  },
+  {
+    "name": "Dharampur Gohona Gram and Baropur, Bogura brass and copper jewellery",
+    "district": "Bogura",
+    "division": "Rajshahi",
+    "craft": "Handcrafted copper and brass jewellery, necklaces, bangles, earrings, nose rings, about 100 types in TBS report.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Dharampur+Gohona+Gram+Bogura+Bangladesh",
+    "source": "https://www.tbsnews.net/economy/trade/handcrafted-jewellery-trade-making-women-bogura-self-reliant-217114"
+  },
+  {
+    "name": "Kagmari kansa, Tangail",
+    "district": "Tangail",
+    "division": "Dhaka",
+    "craft": "Brass and bell metal, kansa. Not pottery in sources found. The brief asked Kagmari with a question mark. Verification result: metal centre, not a verified pottery village.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kagmari+Tangail+Bangladesh",
+    "source": "https://en.banglapedia.org/index.php/Art_and_Crafts"
+  },
+  {
+    "name": "Kansaripara, Islampur, Jamalpur kansa",
+    "district": "Jamalpur",
+    "division": "Mymensingh",
+    "craft": "Bell metal kansa utensils, plates, cups, bowls, glasses, jugs, devotional pots and musical cymbals.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kansaripara+Islampur+Jamalpur+Bangladesh",
+    "source": "https://www.thedailystar.net/the-banyan-tree-kansaris-and-raja-parasuram-28090"
+  },
+  {
+    "name": "Azaipur and Chapainawabganj bell metal areas",
+    "district": "Chapainawabganj",
+    "division": "Rajshahi",
+    "craft": "Bell metal, bronze and brass utensils, plates, cups, pitchers, mugs, jugs, bowls and decorative pieces. Later report also says pewter and brass.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Azaipur+Chapainawabganj+Bangladesh",
+    "source": "https://www.thedailystar.net/backpage/bell-metal-artisans-hardship-1285633"
+  },
+  {
+    "name": "Balaganj shital pati, Sylhet",
+    "district": "Sylhet",
+    "division": "Sylhet",
+    "craft": "Shital pati cool mats from murta cane, including nakshi pati patterned mats.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Balaganj+Sylhet+Bangladesh",
+    "source": "https://www.tbsnews.net/economy/industry/shitalpati-sylhets-craft-hundreds-years-old-crisis-344803?amp"
+  },
+  {
+    "name": "Jamalganj shital pati villages, Sunamganj",
+    "district": "Sunamganj",
+    "division": "Sylhet",
+    "craft": "Shital pati normal, jamdani and nakshi embroidered mats from cane and murta.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Chanpur+Jamalganj+Sunamganj+Bangladesh",
+    "source": "https://www.dhakatribune.com/bangladesh/bangladesh-others/32238/shital-pati-creating-alternative-livelihood-in"
+  },
+  {
+    "name": "Kathalia and Helencha shital pati, Bakerganj, Barishal",
+    "district": "Barishal",
+    "division": "Barishal",
+    "craft": "Shital pati mats. Local cane name in Barishal reports is paitra in one source.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kathalia+Bakerganj+Barishal+Bangladesh",
+    "source": "https://www.thedailystar.net/city/news/barishal-shital-pati-weavers-bind-2118277"
+  },
+  {
+    "name": "Hylakathi or Hailakathi shital pati, Rajapur, Jhalakathi",
+    "district": "Jhalakathi",
+    "division": "Barishal",
+    "craft": "Shital pati from paitra bark in Daily Star wording.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Hylakathi+Rajapur+Jhalakathi+Bangladesh",
+    "source": "https://www.thedailystar.net/news/bangladesh/news/mat-weaving-dying-2996831"
+  },
+  {
+    "name": "Ghasitula Betpalli cane furniture, Sylhet city, with Haripur basket families",
+    "district": "Sylhet",
+    "division": "Sylhet",
+    "craft": "Cane furniture, sofa sets, chairs, tables, beds, baskets and more than 50 cane product types in New Age Business Magazine snippet.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Ghasitula+Betpalli+Sylhet+Bangladesh",
+    "source": "https://bizmagazine.newagebd.net/post/investment/2308/articlelist/45/articlelist/45/articlelist/45/index.php"
+  },
+  {
+    "name": "Baraiyadhala bamboo villages, Sitakunda, Chattogram",
+    "district": "Chattogram",
+    "division": "Chattogram",
+    "craft": "Bamboo baskets, fish creels, poultry cages and household articles.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Baraiyadhala+Sitakunda+Chattogram+Bangladesh",
+    "source": "https://agronewstoday.com/article/sitakunda-bamboo-craft-families-dadan-traders"
+  },
+  {
+    "name": "Islampur bamboo and cane villages, Jamalpur",
+    "district": "Jamalpur",
+    "division": "Mymensingh",
+    "craft": "Bamboo fish traps, tapa containers and other bamboo and cane household goods.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Patnipara+Islampur+Jamalpur+Bangladesh",
+    "source": "https://www.thedailystar.net/news/bangladesh/news/bamboo-cane-craft-fading-fast-islampur-4001946"
+  },
+  {
+    "name": "Rangamati, Bandarban and Khagrachhari hill weaving and bamboo loom cluster",
+    "district": "Rangamati, Bandarban and Khagrachhari",
+    "division": "Chattogram",
+    "craft": "Indigenous waist loom and backstrap weaving, pinon, thami, khadi, shawls, bedcovers, plus bamboo and cane household goods and looms made of bamboo and wood.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Rangapani+Rangamati+Bangladesh",
+    "source": "https://www.thedailystar.net/news-detail-155918"
+  },
+  {
+    "name": "Khagrachhari cane chairs and cane furniture",
+    "district": "Khagrachhari",
+    "division": "Chattogram",
+    "craft": "Cane chairs and cane furniture, sofa sets, box beds, bookshelves, dressing tables, rocking chairs, easy chairs, swings and trays.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Khagrachhari+cane+furniture+Bangladesh",
+    "source": "https://www.tbsnews.net/bangladesh/boishakhi-fair-kicks-ctg-glut-traditional-products-622066"
+  },
+  {
+    "name": "Moheshkhali and Sonadia shell livelihood, Cox's Bazar, with Chan Khola shell craft note",
+    "district": "Cox's Bazar",
+    "division": "Chattogram",
+    "craft": "Seashell collecting and trading, ornaments, pearl collection, lime and poultry feed in older livelihood, shell necklaces, key rings and decorative items sold at beach.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Ghatibhanga+Moheshkhali+Coxs+Bazar+Bangladesh",
+    "source": "https://www.tbsnews.net/environment/gone-shifting-tides-how-climate-change-wiping-out-coastal-professions-lifestyle"
+  },
+  {
+    "name": "Shankharibazar conch lane, Old Dhaka",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Conch shell shankha bangles and rings, cut, polished and etched by hand.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shankharibazar+Old+Dhaka+Bangladesh",
+    "source": "https://www.tbsnews.net/features/sankha-and-shankharibazar-where-history-clinks-wrist-1240251"
+  },
+  {
+    "name": "Baidya Bazar and Shahpur wooden dolls, Sonargaon",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Wooden dolls and toys by Sutradhar artisans, elephants, tigers, horses, toy carts, Radha Krishna images, angled mummy dolls, cots and palanquins in sources.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shahpur+Sonargaon+Narayanganj+Bangladesh",
+    "source": "https://www.asiainch.org/craft/dolls-toys-of-bangladesh/"
+  },
+  {
+    "name": "Altapol wood turning, Keshabpur, Jashore",
+    "district": "Jashore",
+    "division": "Khulna",
+    "craft": "Turned mahogany wood goods, flower vases, candle stands, bangle stands, pitchers, bowls, ashtrays, sindoor boxes, rolling pins and boards in video summaries.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Altapol+Keshabpur+Jashore+Bangladesh",
+    "source": "https://ayrojgar.com/en/local/bhai-bhai-kutir-shilpa-jashore-4b2a1a"
+  },
+  {
+    "name": "Indranarayanpur wooden toys, Rajbari",
+    "district": "Rajbari",
+    "division": "Dhaka",
+    "craft": "Painted wooden toys, trucks, buses, rickshaws and cars, about 40 types.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Indranarayanpur+Rajbari+Bangladesh",
+    "source": "https://www.thedailystar.net/news/bangladesh/news/traditional-wooden-toys-gaining-popularity-3820226"
+  },
+  {
+    "name": "Hazaribagh leather neighbourhood, Dhaka, with Savar tannery shift",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Leather tanning historically, now finished leather goods, shoes, sandals, belts, wallets and bags in small workshops.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Hazaribagh+leather+Dhaka+Bangladesh",
+    "source": "https://www.thedailystar.net/supplements/footwear-craft/news/the-making-bangladeshs-leather-industry-4262481"
+  },
+  {
+    "name": "Bhairab Paduka Palli footwear cluster, Kishoreganj",
+    "district": "Kishoreganj",
+    "division": "Dhaka",
+    "craft": "Footwear, shoes, trainers, sandals, belts, wallets and key rings. Materials include leather and rexine. One association president said around 80 percent rexine and 20 percent leather in 2025 report, so do not label the whole cluster pure leather.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Paduka+Palli+Bhairab+Kishoreganj+Bangladesh",
+    "source": "http://www.daily-sun.com/5/785417"
+  },
+  {
+    "name": "Khalishpur, Daulatpur and Rupsha jute mill belt, Khulna",
+    "district": "Khulna",
+    "division": "Khulna",
+    "craft": "Jute mills, jute sacks and fabrics, looms, sewing and printing of jute bags in Crescent Jute Mills account.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Crescent+Jute+Mills+Khalishpur+Khulna+Bangladesh",
+    "source": "https://www.thedailystar.net/business/news/the-fall-industrial-city-4242376"
+  },
+  {
+    "name": "Baishrashi jute handloom family, Sadarpur, Faridpur",
+    "district": "Faridpur",
+    "division": "Dhaka",
+    "craft": "Jute fabric on handloom, wallets and handbags sold through Aarong.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Baishrashi+Sadarpur+Faridpur+Bangladesh",
+    "source": "https://www.thedailystar.net/news/news/tea-stall-jute-products-faridpur-familys-journey-self-reliance-4265266"
+  },
+  {
+    "name": "Basdi eco handicraft cluster, Madhukhali, Faridpur",
+    "district": "Faridpur",
+    "division": "Dhaka",
+    "craft": "Eco friendly goods from jute, hogla leaves, water hyacinth and thatch. Bags, mats, pet houses, file boxes, baskets, plant pots, bowls and boxes.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Basdi+Madhukhali+Faridpur+Bangladesh",
+    "source": "https://www.thedailystar.net/business/news/eco-friendly-handicraft-venture-creates-400-rural-jobs-4156256"
+  },
+  {
+    "name": "Dashuria and Munshidpur jute handicraft exporter cluster, Ishwardi, Pabna",
+    "district": "Pabna",
+    "division": "Rajshahi",
+    "craft": "Jute and natural fibre handicrafts, baskets and woven goods through BD Creation and related exporters. Exact village artisan structure not verified in sources fetched.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Dashuria+Ishwardi+Pabna+Bangladesh",
+    "source": "https://www.thedailystar.net/business/news/eco-friendly-handicraft-venture-creates-400-rural-jobs-4156256"
+  },
+  {
+    "name": "Purinda or Furinda dyeing village, Araihazar, Narayanganj",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Yarn dyeing and re-dyeing rejected yarn for gamchha, lungi and three piece sets. Threads hung to dry across the village in Arab News report.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Purinda+Araihazar+Narayanganj+Bangladesh",
+    "source": "https://backup.arabnews.com/node/2142041/world"
+  },
+  {
+    "name": "Banti batik village, Araihazar, Narayanganj",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Batik soft cotton fabrics, three pieces for women, pillow covers and bed sheets. Dyeing, hand printing, washing, drying, folding and packaging.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Banti+Araihazar+Narayanganj+Bangladesh",
+    "source": "https://online92.thedailystar.net/backpage/batik-village-goes-eid-overdrive-1238776"
+  },
+  {
+    "name": "Kamalpur or Komolpur batik village, Cumilla",
+    "district": "Cumilla",
+    "division": "Chattogram",
+    "craft": "Batik sarees, three piece suits, bedsheets, punjabi cloth, shirts and lungis. Wax block, dyeing, washing and hand painting.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kamalpur+Cumilla+Sadar+Bangladesh",
+    "source": "https://www.bssnews.net/others/367496"
+  },
+  {
+    "name": "Manikganj block print and Ayesha Abed Foundation, with Rajshahi Sopura silk dye note",
+    "district": "Manikganj",
+    "division": "Dhaka",
+    "craft": "Block printing, screen printing, dyeing, tie dyeing, embroidery and sericulture linked products for Aarong.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Ayesha+Abed+Foundation+Manikganj+Bangladesh",
+    "source": "https://www.brac.net/stay-informed/news/aarong-bracs-social-enterprises-and-life-an-interview-with-tamara-hasan-abed-senior-director-brac/"
+  },
+  {
+    "name": "Old Dhaka rickshaw painting workshops",
+    "district": "Dhaka",
+    "division": "Dhaka",
+    "craft": "Rickshaw painting in enamel on tin plates, hood, backboard and side panels. Floral patterns, birds, animals, village scenes, film stars, national heroes, fables and lettering.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Old+Dhaka+rickshaw+painting+Bangladesh",
+    "source": "https://ich.unesco.org/en/decisions/18.COM/8.B.23"
+  },
+  {
+    "name": "Kalindipara patachitra, Bikrampur, Munshiganj",
+    "district": "Munshiganj",
+    "division": "Dhaka",
+    "craft": "Patachitra scroll painting and sung narration, Gazir Pata, Krishna, Muharram, Ramayana, Mahabharata, Manasha Mangal and Ras Leela subjects in Bengal Foundation summary.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kalindipara+Bikrampur+Munshiganj+Bangladesh",
+    "source": "https://jamini.art/keeping-the-patua-tradition-alive/"
+  },
+  {
+    "name": "Sonargaon folk art and Shilpacharya Zainul museum craft village",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Folk art collection and artisan sales, wood carving, pottery, jamdani, nakshi kantha, bamboo, cane, jute, conch, clay and shell crafts in Craft Village summary.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shilpacharya+Zainul+Folk+and+Craft+Museum+Sonargaon+Bangladesh",
+    "source": "https://www.asiainch.org/museum/bangladesh-folk-art-and-crafts-foundation/"
+  },
+  {
+    "name": "Basantapur shokher hari, Paba, Rajshahi",
+    "district": "Rajshahi",
+    "division": "Rajshahi",
+    "craft": "Shokher hari painted clay pots, tepa putul pressed dolls, masks, elephants, horses, owls and fish.",
+    "category": "hardcraft",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Basantapur+Palpara+Paba+Rajshahi+Bangladesh",
+    "source": "https://www.thedailystar.net/news/bangladesh/news/last-the-shokher-hari-potters-3004766"
+  },
+  {
+    "name": "Porabari, Tangail",
+    "district": "Tangail",
+    "division": "Dhaka",
+    "craft": "Porabari chomchom, a reddish brown chhena sweet cooked in syrup and dusted with mawa.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Porabari+Tangail+Bangladesh",
+    "source": "https://www.newagebd.net/print/post/278989"
+  },
+  {
+    "name": "Muktagachha, Mymensingh",
+    "district": "Mymensingh",
+    "division": "Mymensingh",
+    "craft": "Monda, a soft round sweet of milk solids and sugar.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Muktagacha+Monda+Mymensingh+Bangladesh",
+    "source": "https://www.thedailystar.net/news/bangladesh/news/muktagachhas-monda-200-year-old-sweet-legacy-4304711"
+  },
+  {
+    "name": "Sherpur and Bogura Town",
+    "district": "Bogura",
+    "division": "Rajshahi",
+    "craft": "Sweet curd set in unglazed clay pots, called sora.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sherpur+Bogura+Doi+Bangladesh",
+    "source": "https://www.nexorabd.org/article/bogura-doi-bangladesh"
+  },
+  {
+    "name": "Manoharpur, Cumilla",
+    "district": "Cumilla",
+    "division": "Chattogram",
+    "craft": "Rasmalai, small chhena balls soaked in thickened milk, or kheer.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Matri+Bhandar+Manoharpur+Cumilla+Bangladesh",
+    "source": "https://www.bssnews.net/district/311066"
+  },
+  {
+    "name": "Natore Town, Lalbazar",
+    "district": "Natore",
+    "division": "Rajshahi",
+    "craft": "Kachagolla, soft crumbly fresh chhena cooked briefly with sugar syrup, served as lumps, not balls.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Natore+Kachagolla+Lalbazar+Bangladesh",
+    "source": "https://www.tbsnews.net/features/kachagolla-sweet-legacy-defines-natore-1237661"
+  },
+  {
+    "name": "Sujanagar, Barlekha, Moulvibazar",
+    "district": "Moulvibazar",
+    "division": "Sylhet",
+    "craft": "Agarwood chips and distilled agar attar oil from Aquilaria trees.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sujanagar+Barlekha+Moulvibazar+Agar+Bangladesh",
+    "source": "https://www.tbsnews.net/features/panorama/bangladeshs-agar-attar-hub-timeless-scent-sujanagar-1335986"
+  },
+  {
+    "name": "Sreemangal, Moulvibazar",
+    "district": "Moulvibazar",
+    "division": "Sylhet",
+    "craft": "Tea gardens, tea factories, Bangladesh Tea Research Institute, tea auction centre, and seven layer tea.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sreemangal+Tea+Garden+Moulvibazar+Bangladesh",
+    "source": "https://www.nexorabd.org/article/srimangal-tea-capital-bangladesh"
+  },
+  {
+    "name": "Sundarbans Fringe Villages",
+    "district": "Satkhira, Khulna and Bagerhat",
+    "division": "Khulna",
+    "craft": "Wild honey and beeswax collected by mouals, also spelled mawalis, from giant honeybee Apis dorsata hives.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Shyamnagar+Sundarbans+Honey+Bangladesh",
+    "source": "https://www.nexorabd.org/article/sundarbans-honey-hunters-mawali"
+  },
+  {
+    "name": "Madhupur, Tangail",
+    "district": "Tangail",
+    "division": "Dhaka",
+    "craft": "Pineapple grown on red laterite soil, mainly Honey Queen or Jaldugi and Giant Kew or Calendar.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Jalchhatra+Madhupur+Pineapple+Tangail+Bangladesh",
+    "source": "https://www.dhakatribune.com/bangladesh/nation/361603/why-madhupur-pineapples-stand-out"
+  },
+  {
+    "name": "Kansat, Shibganj, Chapainawabganj",
+    "district": "Chapainawabganj",
+    "division": "Rajshahi",
+    "craft": "Mango orchards and mango trade, especially Khirsapat, with Langra, Ashwina and Fazli also GI linked to the district.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kansat+Mango+Market+Shibganj+Chapainawabganj+Bangladesh",
+    "source": "https://en.wikipedia.org/wiki/Khirsapat_mango"
+  },
+  {
+    "name": "Mashimpur and Dinajpur",
+    "district": "Dinajpur",
+    "division": "Rangpur",
+    "craft": "Litchi orchards, especially Bedana, with Bombai as the main trade variety.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mashimpur+Dinajpur+Bedana+Litchi+Bangladesh",
+    "source": "https://www.nexorabd.org/article/dinajpur-lychee-bangladesh"
+  },
+  {
+    "name": "Barishal Region",
+    "district": "Barishal, Patuakhali, Pirojpur, Bhola, Barguna and Jhalakathi",
+    "division": "Barishal",
+    "craft": "Amra, hog plum, eaten fresh and used in pickles and chutneys.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Barishal+Amra+Hog+Plum+Orchard+Bangladesh",
+    "source": "https://www.thedailystar.net/business/news/hog-plum-fuels-profits-southern-farmers-4010241"
+  },
+  {
+    "name": "Sherpur",
+    "district": "Sherpur",
+    "division": "Mymensingh",
+    "craft": "Tulshimala, a small grained aromatic Aman rice, nicknamed jamai aduri chal in local use.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sherpur+Tulshimala+Rice+Bangladesh",
+    "source": "https://midmart.com.bd/famous-products/sherpur-tulshimala-rice"
+  },
+  {
+    "name": "Austagram, Kishoreganj",
+    "district": "Kishoreganj",
+    "division": "Dhaka",
+    "craft": "Handmade soft white lightly salted cheese from raw cow or buffalo milk.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Austagram+Cheese+Kishoreganj+Bangladesh",
+    "source": "https://www.tbsnews.net/bangladesh/astagrams-cheese-taste-tradition-now-national-treasure-1243576"
+  },
+  {
+    "name": "Bhola Chars and Bhola Town",
+    "district": "Bhola",
+    "division": "Barishal",
+    "craft": "Moisha doi or moisha dahi, raw sour curd from buffalo milk, set in clay pots with nothing added in the Daily Star account.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bhola+Buffalo+Curd+Moisha+Doi+Bangladesh",
+    "source": "https://www.thedailystar.net/news/bangladesh/news/delectable-bhola-delicacy-3775651"
+  },
+  {
+    "name": "Kushtia Town, Cheuriya and Deshwali Para",
+    "district": "Kushtia",
+    "division": "Khulna",
+    "craft": "Tiler khaja, hand pulled sugar and milk sweet cut into bars and coated with sesame seeds.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kushtia+Tiler+Khaja+Cheuriya+Bangladesh",
+    "source": "https://www.bssnews.net/others/314335"
+  },
+  {
+    "name": "Chaugachha and Jashore",
+    "district": "Jashore",
+    "division": "Khulna",
+    "craft": "Khejurer gur, date palm jaggery and patali, made by gachhi sap collectors in winter.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Chaugachha+Jashore+Khejur+Gur+Bangladesh",
+    "source": "https://en.wikipedia.org/wiki/Khejurer_Gur"
+  },
+  {
+    "name": "Jhitka, Harirampur, Manikganj",
+    "district": "Manikganj",
+    "division": "Dhaka",
+    "craft": "Hajari gur, also spelled Hazari gur, a pale crumbly date palm jaggery.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Jhitka+Hajari+Gur+Harirampur+Manikganj+Bangladesh",
+    "source": "https://www.tbsnews.net/bangladesh/hajari-gur-manikganjs-200-year-legacy-180547"
+  },
+  {
+    "name": "Fulbaria, Mymensingh",
+    "district": "Mymensingh",
+    "division": "Mymensingh",
+    "craft": "Laal chini, handmade reddish brown unrefined sugar from sugarcane juice.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Fulbaria+Laal+Chini+Red+Sugar+Mymensingh+Bangladesh",
+    "source": "https://www.thedailystar.net/news/bangladesh/news/mymensinghs-handmade-laal-chini-gets-gi-recognition-3971491"
+  },
+  {
+    "name": "Sonargaon and Panam Nagar, Narayanganj",
+    "district": "Narayanganj",
+    "division": "Dhaka",
+    "craft": "Heritage tourism linked to muslin and cotton cloth trade, merchant houses, chini tikri mosaic work, and Folk Art and Crafts Museum.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Panam+Nagar+Sonargaon+Narayanganj+Bangladesh",
+    "source": "https://bangladeshbranding.com/panam-nagar-sonargaon/"
+  },
+  {
+    "name": "Bagerhat",
+    "district": "Bagerhat",
+    "division": "Khulna",
+    "craft": "Brick and terracotta Sultanate architecture, Khan Jahan style mosques, ponds and bridges. Nearby Chaulia bird nest craft is claimed by a tour operator and needs independent verification before Shilpo BD publishes it as fact.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Sixty+Dome+Mosque+Bagerhat+Bangladesh",
+    "source": "https://culturalheritageonline.com/places/mosque-city-of-bagerhat/"
+  },
+  {
+    "name": "Puthia, Rajshahi",
+    "district": "Rajshahi",
+    "division": "Rajshahi",
+    "craft": "Terracotta temple art, brick temples and zamindar palace architecture.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Puthia+Temple+Complex+Rajshahi+Bangladesh",
+    "source": "https://wikibangla.org/puthia-temple-complex"
+  },
+  {
+    "name": "Mahasthangarh, Shibganj, Bogura",
+    "district": "Bogura",
+    "division": "Rajshahi",
+    "craft": "Archaeological heritage, terracotta plaques, coins, sculpture and site museum. This is heritage tourism, not a living artisan village in sources retrieved.",
+    "category": "food",
+    "haat": "Not verified",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mahasthangarh+Shibganj+Bogura+Bangladesh",
+    "source": "https://bangladeshbranding.com/mahasthangarh-bogura/"
+  }
+]
