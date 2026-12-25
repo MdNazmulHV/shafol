@@ -1,6 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { readStore, updateStore, type Trip } from "@/src/lib/store";
+import {
+  applyUserCookie,
+  getOrCreateUserKey,
+  readStore,
+  updateStore,
+  type Trip,
+} from "@/src/lib/store";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -13,9 +19,11 @@ function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
 
-export async function GET() {
-  const store = await readStore();
-  return NextResponse.json({ trips: store.trips });
+/** Per-device (anonymous uj_user_key cookie): only this device's trips. */
+export async function GET(request: Request) {
+  const ctx = getOrCreateUserKey(request);
+  const store = await readStore(ctx.userKey);
+  return applyUserCookie(NextResponse.json({ trips: store.trips }), ctx);
 }
 
 export async function POST(request: Request) {
@@ -81,9 +89,13 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
   };
 
+  const ctx = getOrCreateUserKey(request);
   await updateStore((data) => {
     data.trips.push(trip);
-  });
+  }, ctx.userKey);
 
-  return NextResponse.json({ ok: true, trip }, { status: 201 });
+  return applyUserCookie(
+    NextResponse.json({ ok: true, trip }, { status: 201 }),
+    ctx,
+  );
 }

@@ -5,6 +5,7 @@ import {
 } from '@/src/data/knowledge';
 import { slugify, stationHubs } from '@/src/lib/hub';
 import { ITINERARIES } from '@/src/lib/itineraries';
+import { ARTICLES } from '@/src/data/diary';
 
 /**
  * Sitemap for the whole site, Knowledge Hub included.
@@ -48,15 +49,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/', 1, 'weekly'),
     entry('/hub', 0.95, 'weekly'),
     entry('/knowledge-map', 0.9, 'weekly'),
-    entry('/search', 0.8, 'weekly'),
     entry('/stations', 0.8, 'weekly'),
     entry('/itineraries', 0.85, 'weekly'),
-    entry('/saved', 0.5, 'monthly'),
     entry('/food', 0.85, 'weekly'),
     entry('/festivals', 0.85, 'weekly'),
     entry('/anime', 0.85, 'weekly'),
     entry('/samurai', 0.85, 'weekly'),
     entry('/practical', 0.85, 'weekly'),
+    entry('/credits', 0.4, 'monthly'),
+    entry('/map', 0.9, 'weekly'),
+    entry('/plan', 0.9, 'weekly'),
+    entry('/train', 0.85, 'weekly'),
+    entry('/quiz', 0.85, 'weekly'),
+    entry('/famous', 0.85, 'weekly'),
+    entry('/map-bundles', 0.8, 'weekly'),
+    entry('/blog', 0.8, 'weekly'),
+    entry('/about', 0.6, 'monthly'),
 
     // 919 place pages.
     ...KNOWLEDGE_PLACES.map((place) => entry(`/places/${place.id}`, 0.7, 'monthly')),
@@ -70,7 +78,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hubs.map((hub) => entry(`/stations/${hub.slug}`, 0.65, 'monthly')),
     // 5 seasons.
     ...KNOWLEDGE_SEASONS.map((season) => entry(`/seasons/${slugify(season)}`, 0.75, 'weekly')),
-    // Curated itineraries (thematic, region 3-day and seasonal routes).
+    // Curated itineraries (thematic, regional and seasonal routes).
     ...ITINERARIES.map((itinerary) => entry(`/itineraries/${itinerary.slug}`, 0.8, 'weekly')),
+    ...ARTICLES.map((article) => entry(`/blog/${article.slug}`, 0.7, 'monthly')),
   ];
 }

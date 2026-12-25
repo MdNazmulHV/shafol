@@ -17,16 +17,34 @@ export const num = (n: number): string => Math.round(n).toLocaleString('en-US');
 /** Base path when hosted under a subpath (e.g. /ventures/unseen-japan); '' standalone. */
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
-/** Fetch JSON, never throw — local state must keep working offline. */
+/** Fetch JSON, never throw — local state must keep working offline.
+ *  Failures still return null (existing callers rely on that), but are
+ *  surfaced to the console instead of vanishing silently. */
 export async function api<T>(path: string, init?: RequestInit): Promise<T | null> {
   try {
     const res = await fetch(`${BASE}${path}`, { headers: { 'Content-Type': 'application/json' }, ...init });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      let detail = '';
+      try {
+        const body = (await res.json()) as { error?: unknown };
+        if (typeof body?.error === 'string') detail = `: ${body.error}`;
+      } catch { /* non-JSON error body */ }
+      console.error(`[api] ${init?.method ?? 'GET'} ${path} failed (${res.status})${detail}`);
+      return null;
+    }
     return (await res.json()) as T;
-  } catch { return null; }
+  } catch (err) {
+    console.error(`[api] ${init?.method ?? 'GET'} ${path} failed`, err);
+    return null;
+  }
 }
 export const postJson = <T,>(path: string, body: unknown): Promise<T | null> =>
   api<T>(path, { method: 'POST', body: JSON.stringify(body) });
+
+/** True only when an api()/postJson() result is a success payload ({ ok: true }).
+ *  Use before showing success UI or clearing local state (cart, form, …). */
+export const isApiOk = (res: unknown): boolean =>
+  Boolean(res) && typeof res === 'object' && (res as { ok?: unknown }).ok === true;
 
 /** Project lat/lng into a 0–100 box framing Japan (incl. Okinawa). */
 export function project(lat: number, lng: number): { x: number; y: number } {
@@ -114,7 +132,10 @@ export function Modal({ title, onClose, children, wide = false }: { title: strin
 }
 
 export function useCountUp(target: number, run: boolean, ms = 1400): number {
-  const [v, setV] = useState(0);
+  // Initialise at the final value so counters read correctly before the
+  // animation runs (SSR / no-JS / not yet scrolled into view); when `run`
+  // flips true the count-up animation replays from 0.
+  const [v, setV] = useState(target);
   useEffect(() => {
     if (!run) return;
     let raf = 0; const t0 = performance.now();

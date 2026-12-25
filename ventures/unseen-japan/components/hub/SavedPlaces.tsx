@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import type { KnowledgeSummary } from '@/src/data/knowledge-shared';
 import { PLAN_KEY, SAVED_KEY, readPlan, type SavedPlace } from './PlaceActions';
+import SiteImage from '@/components/SiteImage';
+import { useImagesByKeys } from '@/components/images-client';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -32,7 +34,11 @@ export default function SavedPlaces() {
       .then(async (res) => {
         if (!res.ok) throw new Error('visited load failed');
         const data = (await res.json()) as { prefectures?: string[] };
-        setVisited(Array.isArray(data.prefectures) ? data.prefectures : []);
+        // Ids ("kyoto") are canonical; normalize any legacy names too.
+        const ids = (Array.isArray(data.prefectures) ? data.prefectures : [])
+          .map((v) => v.trim().toLowerCase().replace(/[^a-z]+/g, '-').replace(/-(prefecture|ken|fu|to|do)$/, ''))
+          .filter(Boolean);
+        setVisited(Array.from(new Set(ids)));
       })
       .catch(() => setVisited([]));
   }, []);
@@ -48,6 +54,22 @@ export default function SavedPlaces() {
     try { localStorage.setItem(PLAN_KEY, JSON.stringify(next)); } catch { /* ignore */ }
   };
   const planHours = plan.reduce((n, p) => n + (p.timeHours ?? 0), 0);
+  const images = useImagesByKeys(
+    [...saved.map((p) => p.id), ...plan.map((p) => p.id)]
+      .filter((id, i, all) => all.indexOf(id) === i)
+      .map((id) => `place:${id}`),
+  );
+  const thumb = (id: string, name: string) => {
+    const image = images[`place:${id}`];
+    return image ? (
+      <SiteImage
+        image={image}
+        alt={name}
+        ratio="4-3"
+        className="thumb-img saved-thumb"
+      />
+    ) : null;
+  };
 
   if (!ready) return <p className="muted">Loading your saved Japan…</p>;
 
@@ -65,7 +87,8 @@ export default function SavedPlaces() {
           <ul className="hub-saved-list">
             {saved.map((place) => (
               <li key={place.id}>
-                <span>
+                {thumb(place.id, place.name)}
+                <span style={{ flex: 1, minWidth: 0 }}>
                   <a className="hub-inline-link" href={`${BASE}/places/${place.id}`}>
                     {place.name}
                   </a>
@@ -101,7 +124,8 @@ export default function SavedPlaces() {
             <ol className="hub-saved-list hub-saved-plan">
               {plan.map((place, i) => (
                 <li key={place.id}>
-                  <span>
+                  {thumb(place.id, place.name)}
+                  <span style={{ flex: 1, minWidth: 0 }}>
                     <b>{i + 1}.</b>{' '}
                     <a className="hub-inline-link" href={`${BASE}/places/${place.id}`}>
                       {place.name}
@@ -152,13 +176,13 @@ export default function SavedPlaces() {
               />
             </div>
             <div className="chip-row" style={{ marginTop: 16 }}>
-              {visited.map((prefecture) => (
+              {visited.map((prefectureId) => (
                 <a
-                  key={prefecture}
+                  key={prefectureId}
                   className="chip on"
-                  href={`${BASE}/prefectures/${prefecture.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                  href={`${BASE}/prefectures/${prefectureId}`}
                 >
-                  ✓ {prefecture}
+                  ✓ {prefectureId.charAt(0).toUpperCase() + prefectureId.slice(1)}
                 </a>
               ))}
             </div>

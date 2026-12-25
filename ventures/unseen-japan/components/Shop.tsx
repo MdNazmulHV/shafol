@@ -2,12 +2,16 @@
 import React, { useMemo, useState } from 'react';
 import { REGIONS } from '@/src/data/prefectures';
 import { PHOTOS } from '@/src/data/photos';
-import { postJson, SectionHead, Reveal, Modal, yen, type Lang, type Photo } from './shared';
+import { postJson, isApiOk, SectionHead, Reveal, Modal, yen, type Lang, type Photo } from './shared';
+import SiteImage from './SiteImage';
+import {
+  clientImageSlug, firstKeyImage, useHubImages, type ImageMap,
+} from './images-client';
 
 const REGION_LIST = REGIONS as unknown as string[];
 const PHOTO_LIST = PHOTOS as unknown as Photo[];
 
-interface Product { id: string; name: string; desc: string; priceYen: number; image: string; badge: string; }
+interface Product { id: string; name: string; desc: string; priceYen: number; image: string; badge: string; region?: string; }
 interface CartLine { product: Product; qty: number; }
 
 function buildProducts(): Product[] {
@@ -19,6 +23,7 @@ function buildProducts(): Product[] {
     priceYen: 2400 + i * 150,
     image: img(i),
     badge: r,
+    region: r,
   }));
   return [
     {
@@ -38,12 +43,19 @@ function buildProducts(): Product[] {
 export default function Shop({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   const products = useMemo(buildProducts, []);
+  const images: ImageMap = useHubImages();
+  const productImage = (p: Product) => firstKeyImage(images, [
+    `hub:shop-${clientImageSlug(p.id)}`,
+    ...(p.region ? [`hub:region-${clientImageSlug(p.region)}-hero`] : []),
+    'hub:hub-index-hero',
+  ]);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [drawer, setDrawer] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [form, setForm] = useState({ name: '', email: '' });
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [orderError, setOrderError] = useState('');
 
   const count = cart.reduce((s, l) => s + l.qty, 0);
   const total = cart.reduce((s, l) => s + l.qty * l.product.priceYen, 0);
@@ -56,12 +68,21 @@ export default function Shop({ lang }: { lang: Lang }) {
     setCart((c) => (qty <= 0 ? c.filter((l) => l.product.id !== id) : c.map((l) => (l.product.id === id ? { ...l, qty } : l))));
 
   const placeOrder = async (e: React.FormEvent) => {
-    e.preventDefault(); setBusy(true);
-    await postJson('/api/orders', {
-      items: cart.map((l) => ({ id: l.product.id, name: l.product.name, qty: l.qty, priceYen: l.product.priceYen })),
+    e.preventDefault(); setBusy(true); setOrderError('');
+    // API contract: items are { id, title, qty, priceYen }.
+    const res = await postJson<{ ok?: boolean }>('/api/orders', {
+      items: cart.map((l) => ({ id: l.product.id, title: l.product.name, qty: l.qty, priceYen: l.product.priceYen })),
       name: form.name, email: form.email, totalYen: total,
     });
-    setBusy(false); setDone(true); setCart([]);
+    setBusy(false);
+    if (isApiOk(res)) {
+      setDone(true); setCart([]);
+    } else {
+      // Keep the cart intact so the enquiry can be retried.
+      setOrderError(bn
+        ? 'জিজ্ঞাসা পাঠানো যায়নি — কার্ট অপরিবর্তিত আছে, আবার চেষ্টা করুন।'
+        : 'Could not send the enquiry — your cart is unchanged, please try again.');
+    }
   };
 
   return (
@@ -82,8 +103,14 @@ export default function Shop({ lang }: { lang: Lang }) {
           {products.map((p, i) => (
             <Reveal key={p.id} delay={(i % 4) * 50}>
               <article className="card">
-                {p.image && (/* eslint-disable-next-line @next/next/no-img-element */
-                  <img className="card-img" style={{ height: 160 }} src={p.image} alt={p.name} loading="lazy" />)}
+                <SiteImage
+                  image={productImage(p)}
+                  alt={p.name}
+                  lang={lang}
+                  ratio="4-3"
+                  fallbackLabel={p.name}
+                  fallbackMark="🗾"
+                />
                 <div className="card-body">
                   <span className="tag">🗾 {p.badge}</span>
                   <h3 style={{ margin: '9px 0 4px', fontSize: '1.12rem' }}>{p.name}</h3>
@@ -131,7 +158,7 @@ export default function Shop({ lang }: { lang: Lang }) {
                   <span>{bn ? 'মোট' : 'Total'}</span><b className="price">{yen(total)}</b>
                 </div>
                 <button type="button" className="btn" style={{ width: '100%', justifyContent: 'center' }}
-                  onClick={() => { setDrawer(false); setDone(false); setCheckout(true); }}>
+                  onClick={() => { setDrawer(false); setDone(false); setOrderError(''); setCheckout(true); }}>
                   {bn ? 'অর্ডারের জিজ্ঞাসা পাঠান' : 'Send order enquiry'}
                 </button>
                 <p className="small muted" style={{ marginTop: 12 }}>
@@ -170,6 +197,7 @@ export default function Shop({ lang }: { lang: Lang }) {
                 <input id="ord-email" className="field" type="email" required value={form.email} autoComplete="email"
                   onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </div>
+              {orderError && <p className="notice" role="alert">{orderError}</p>}
               <button className="btn" type="submit" disabled={busy || count === 0}>
                 {busy ? '…' : (bn ? 'জিজ্ঞাসা পাঠান' : 'Send enquiry')}
               </button>

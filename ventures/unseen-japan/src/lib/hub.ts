@@ -459,6 +459,7 @@ export const itinerariesUrl = (): string => `${BASE}/itineraries`;
 export const itineraryUrl = (slug: string): string =>
   `${BASE}/itineraries/${slug}`;
 export const savedUrl = (): string => `${BASE}/saved`;
+export const creditsUrl = (): string => `${BASE}/credits`;
 
 export interface StationHub {
   name: string;
@@ -511,5 +512,3 @@ export const ALL_REGIONS = KNOWLEDGE_REGIONS;
 export const ALL_CATEGORIES = KNOWLEDGE_CATEGORIES;
 export const ALL_PREFECTURES = PREFECTURES_47;
 export const TOTAL_PLACES = KNOWLEDGE_PLACES.length;
-
-export const creditsUrl = (): string => `${BASE}/credits`;

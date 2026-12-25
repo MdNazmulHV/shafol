@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import SearchBox from '@/components/SearchBox';
 import Footer from '@/components/Footer';
 import { CATEGORY_COLORS, knowledgeFacets, queryPlaces } from '@/src/data/knowledge';
+import { firstImage, placeImage } from '@/src/lib/images';
+import SiteImage, { imageAltText, imageCreditText } from '@/components/SiteImage';
 
 /**
  * /search — server-rendered search over the 919-place knowledge base.
@@ -37,6 +39,10 @@ export function generateMetadata({ searchParams }: { searchParams: SearchParams 
       : 'Search the Knowledge Hub | Unseen Japan',
     description:
       'Search 919 places across all 47 prefectures of Japan by name, Japanese name, prefecture, station or food — stories, hidden tips, nearest stations and what to eat nearby.',
+    // Query/filter variants consolidate to the bare search page, and
+    // search-results pages stay out of the index.
+    alternates: { canonical: `${BASE}/search` },
+    robots: { index: false, follow: true },
   };
 }
 
@@ -53,6 +59,8 @@ function searchHref(current: Record<string, string>, patch: Record<string, strin
 
 export default function SearchPage({ searchParams }: { searchParams: SearchParams }) {
   const facets = knowledgeFacets();
+  const headerImage = firstImage(['hub:search-hero', 'hub:hub-index-hero']);
+  const headerCredit = headerImage ? imageCreditText(headerImage) : '';
 
   const q = one(searchParams, 'q').slice(0, 120);
   // Only accept filter values that exist in the dataset.
@@ -130,7 +138,19 @@ export default function SearchPage({ searchParams }: { searchParams: SearchParam
         </div>
       </nav>
 
-      <header className="km-page-head">
+      <header className={`km-page-head${headerImage ? ' has-img' : ''}`}>
+        {headerImage ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            className="hub-hero-img"
+            src={headerImage.url}
+            alt={imageAltText(headerImage, 'en', 'Search Japan')}
+            width={headerImage.width}
+            height={headerImage.height}
+            loading="eager"
+            decoding="async"
+          />
+        ) : null}
         <div className="wrap">
           <p className="eyebrow" style={{ color: '#ffd9a0' }}>
             Knowledge Hub · {facets.total.toLocaleString('en-US')} places
@@ -142,6 +162,14 @@ export default function SearchPage({ searchParams }: { searchParams: SearchParam
           </p>
           <SearchBox initialQuery={q} autoFocus={!q} />
         </div>
+        {headerImage && headerCredit ? (
+          <p className="img-credit">
+            Photo:{' '}
+            {headerImage.sourceUrl ? (
+              <a href={headerImage.sourceUrl} target="_blank" rel="noreferrer">{headerCredit}</a>
+            ) : headerCredit}
+          </p>
+        ) : null}
       </header>
 
       <section className="section section-alt" style={{ paddingTop: 44 }}>
@@ -209,6 +237,11 @@ export default function SearchPage({ searchParams }: { searchParams: SearchParam
               <div className="grid grid-4">
                 {results.map((p) => (
                   <a key={p.id} className="card km-card" href={`${BASE}/places/${p.id}`}>
+                    <SiteImage
+                      image={placeImage(p.id)}
+                      alt={p.name}
+                      fallbackLabel={p.japanese || p.name}
+                    />
                     <span className="km-card-main" style={{ cursor: 'pointer' }}>
                       <span className="km-card-top">
                         <span

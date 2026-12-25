@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { PHOTOS } from '@/src/data/photos';
-import { postJson, Reveal, type Lang, type Photo } from './shared';
+import { BASE, postJson, isApiOk, Reveal, type Lang, type Photo } from './shared';
 
 const PHOTO_LIST = PHOTOS as unknown as Photo[];
 
@@ -18,8 +18,8 @@ export function Sources({ lang }: { lang: Lang }) {
           </h2>
           <p className="muted" style={{ maxWidth: 780 }}>
             {bn
-              ? 'প্রিফেকচারের তথ্য Wikipedia ও জাপান জাতীয় পর্যটন সংস্থা (JNTO)-এর প্রকাশিত তথ্যের ভিত্তিতে সাজানো। ছবিগুলো Wikimedia Commons থেকে, প্রতিটির লাইসেন্স অনুযায়ী কৃতিত্বসহ — পূর্ণ তালিকা PHOTO-CREDITS ফাইলে রয়েছে। ভাড়া, দাম ও সময় আনুমানিক; যাত্রার আগে যাচাই করুন।'
-              : 'Prefecture facts are drawn from Wikipedia and published material from the Japan National Tourism Organization (JNTO). Photographs come from Wikimedia Commons and are credited under their individual licences — the full list is kept in the PHOTO-CREDITS file. Fares, prices and times are estimates; check before you travel.'}
+              ? 'প্রিফেকচারের তথ্য Wikipedia ও জাপান জাতীয় পর্যটন সংস্থা (JNTO)-এর প্রকাশিত তথ্যের ভিত্তিতে সাজানো। ছবিগুলো Wikimedia Commons থেকে, প্রতিটির লাইসেন্স অনুযায়ী কৃতিত্বসহ — পূর্ণ তালিকা ছবির কৃতিত্ব পেজে রয়েছে। ভাড়া, দাম ও সময় আনুমানিক; যাত্রার আগে যাচাই করুন।'
+              : 'Prefecture facts are drawn from Wikipedia and published material from the Japan National Tourism Organization (JNTO). Photographs come from Wikimedia Commons and are credited under their individual licences — the full list is on the photo credits page. Fares, prices and times are estimates; check before you travel.'}
           </p>
           <button type="button" className="btn btn-sm btn-ghost" style={{ marginTop: 18 }} onClick={() => setShowCredits((s) => !s)} aria-expanded={showCredits}>
             {showCredits ? (bn ? 'ছবির কৃতিত্ব লুকান' : 'Hide photo credits') : `📷 ${bn ? 'ছবির কৃতিত্ব দেখুন' : 'Show photo credits'} (${PHOTO_LIST.length})`}
@@ -44,13 +44,19 @@ export default function Footer({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState('');
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault(); setBusy(true);
-    await postJson('/api/messages', form);
-    setBusy(false); setSent(true);
-    setForm({ name: '', email: '', message: '' });
+    e.preventDefault(); setBusy(true); setSendError(''); setSent(false);
+    const res = await postJson<{ ok?: boolean }>('/api/messages', form);
+    setBusy(false);
+    if (isApiOk(res)) {
+      setSent(true);
+      setForm({ name: '', email: '', message: '' });
+    } else {
+      setSendError(bn ? 'বার্তা পাঠানো যায়নি — আবার চেষ্টা করুন।' : 'Could not send the message — please try again.');
+    }
   };
 
   return (
@@ -58,7 +64,7 @@ export default function Footer({ lang }: { lang: Lang }) {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <a className="logo" href="#top" style={{ marginBottom: 16 }}>
+            <a className="logo" href={`${BASE}/#top`} style={{ marginBottom: 16 }}>
               <span className="logo-mark" aria-hidden="true" />
               <span>
                 <span className="logo-name" style={{ color: '#fff' }}>Unseen Japan</span><br />
@@ -74,12 +80,13 @@ export default function Footer({ lang }: { lang: Lang }) {
               ✉ {bn ? 'যোগাযোগের ঠিকানা' : 'Contact'}: <b style={{ color: '#fff' }}>{bn ? 'শীঘ্রই জানানো হবে' : 'to be announced'}</b>
             </p>
             <div className="footer-links" style={{ marginTop: 22 }}>
-              <a href="#travel-map">{bn ? 'ভ্রমণ মানচিত্র' : 'Travel Map'}</a>
-              <a href="#guide">{bn ? 'প্রিফেকচার গাইড' : 'Prefecture Guide'}</a>
-              <a href="#planner">{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
-              <a href="#quiz">{bn ? 'কুইজ' : 'Quiz'}</a>
-              <a href="#diary">{bn ? 'ভ্রমণ ডায়েরি' : 'Travel Diary'}</a>
-              <a href="#sources">{bn ? 'তথ্যসূত্র ও কৃতিত্ব' : 'Sources & credits'}</a>
+              <a href={`${BASE}/#travel-map`}>{bn ? 'ভ্রমণ মানচিত্র' : 'Travel Map'}</a>
+              <a href={`${BASE}/#guide`}>{bn ? 'প্রিফেকচার গাইড' : 'Prefecture Guide'}</a>
+              <a href={`${BASE}/#planner`}>{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
+              <a href={`${BASE}/#quiz`}>{bn ? 'কুইজ' : 'Quiz'}</a>
+              <a href={`${BASE}/#diary`}>{bn ? 'ভ্রমণ ডায়েরি' : 'Travel Diary'}</a>
+              <a href={`${BASE}/credits`}>{bn ? 'তথ্যসূত্র ও কৃতিত্ব' : 'Sources & credits'}</a>
+              <a href={`${BASE}/credits`}>{bn ? 'ছবির কৃতিত্ব ও লাইসেন্স' : 'Photo credits & licences'}</a>
             </div>
           </div>
           <div>
@@ -88,6 +95,7 @@ export default function Footer({ lang }: { lang: Lang }) {
               {bn ? 'প্রশ্ন, সংশোধন, বা আপনার নিজের অদেখা জাপানের গল্প।' : 'Questions, corrections, or your own unseen-Japan story.'}
             </p>
             {sent && <p className="notice" style={{ marginBottom: 16 }}>{bn ? 'বার্তা পাঠানো হয়েছে ✓ ধন্যবাদ!' : 'Message sent ✓ Thank you!'}</p>}
+            {sendError && <p className="notice" role="alert" style={{ marginBottom: 16 }}>{sendError}</p>}
             <form className="form-grid" onSubmit={submit}>
               <div>
                 <label className="lbl" htmlFor="ct-name">{bn ? 'নাম' : 'Name'}</label>

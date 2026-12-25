@@ -55,18 +55,82 @@ export interface PlaceQuery {
 }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD')
-  .replace(/[̀-ͯ]/g, '');
+  .replace(/[\u0300-\u036f]/g, '');
 
-function searchScore(p: KnowledgePlace, q: string): number {
-  const name = norm(p.name);
-  if (name === q) return 100;
-  if (name.startsWith(q)) return 80;
-  if (name.includes(q)) return 60;
-  if (norm(p.japanese).includes(q)) return 55;
-  if (norm(p.prefecture).includes(q) || norm(p.region).includes(q)) return 40;
-  if (norm(p.stationHub).includes(q)) return 35;
-  const hay = norm(`${p.type} ${p.whyFamous} ${p.foodNearby} ${p.nearestStation} ${p.categories.join(' ')}`);
-  return hay.includes(q) ? 20 : -1;
+// Words that carry no search signal; dropping them keeps natural
+// queries ("temples in kyoto", "food near osaka station") working
+// under AND matching instead of failing on the filler word.
+const STOPWORDS = new Set([
+  'a', 'an', 'the', 'in', 'of', 'to', 'near', 'and', 'or', 'for',
+  'with', 'at', 'on', 'by', 'from',
+]);
+
+/**
+ * Split a query into search tokens: multi-word queries match with AND
+ * semantics — every token must appear somewhere in the place — so
+ * "kyoto temple" and "temple kyoto" both work and word order does not
+ * matter. Punctuation is a separator ("Mt. Fuji" -> ["mt", "fuji"]);
+ * Japanese text tokenises on whitespace/punctuation as before.
+ */
+export function tokenizeQuery(q: string): string[] {
+  const tokens = norm(q)
+    .split(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]+/)
+    .filter(Boolean);
+  const meaningful = tokens.filter((t) => !STOPWORDS.has(t));
+  return meaningful.length ? meaningful : tokens;
+}
+
+interface SearchFields {
+  name: string;
+  japanese: string;
+  prefecture: string;
+  region: string;
+  stationHub: string;
+  hay: string;
+}
+
+const searchFieldsCache = new WeakMap<KnowledgePlace, SearchFields>();
+function searchFields(p: KnowledgePlace): SearchFields {
+  let fields = searchFieldsCache.get(p);
+  if (!fields) {
+    fields = {
+      name: norm(p.name),
+      japanese: norm(p.japanese),
+      prefecture: norm(p.prefecture),
+      region: norm(p.region),
+      stationHub: norm(p.stationHub),
+      hay: norm(`${p.type} ${p.whyFamous} ${p.foodNearby} ${p.nearestStation} ${p.categories.join(' ')}`),
+    };
+    searchFieldsCache.set(p, fields);
+  }
+  return fields;
+}
+
+function tokenScore(fields: SearchFields, token: string): number {
+  if (fields.name === token) return 100;
+  if (fields.name.startsWith(token)) return 80;
+  if (fields.name.includes(token)) return 60;
+  if (fields.japanese.includes(token)) return 55;
+  if (fields.prefecture.includes(token) || fields.region.includes(token)) return 40;
+  if (fields.stationHub.includes(token)) return 35;
+  return fields.hay.includes(token) ? 20 : -1;
+}
+
+/**
+ * Score a place against tokenised query terms. Returns -1 unless EVERY
+ * token matches somewhere (AND). A whole-phrase name match still ranks
+ * first via the phrase bonus.
+ */
+function searchScore(p: KnowledgePlace, tokens: string[], phrase: string): number {
+  const fields = searchFields(p);
+  let score = 0;
+  for (const token of tokens) {
+    const s = tokenScore(fields, token);
+    if (s < 0) return -1;
+    score += s;
+  }
+  if (tokens.length > 1 && phrase && fields.name.includes(phrase)) score += 50;
+  return score;
 }
 
 export function queryPlaces(query: PlaceQuery): {
@@ -80,17 +144,21 @@ export function queryPlaces(query: PlaceQuery): {
   const limit = Math.min(2000, Math.max(1, Math.floor(query.limit ?? 60) || 60));
   const offset = Math.max(0, Math.floor(query.offset ?? 0) || 0);
 
+  const sameFacet = (value: string, wanted: string) =>
+    norm(value) === norm(wanted)
+    || norm(value).replace(/[^a-z0-9]+/g, '-') === norm(wanted).replace(/[^a-z0-9]+/g, '-');
   let rows = KNOWLEDGE_PLACES.filter((p) =>
-    (!region || p.region === region)
-    && (!prefecture || p.prefecture === prefecture)
-    && (!category || (p.categories as string[]).includes(category))
+    (!region || sameFacet(p.region, region))
+    && (!prefecture || sameFacet(p.prefecture, prefecture))
+    && (!category || (p.categories as string[]).some((c) => sameFacet(c, category)))
     // A year-round place is visitable in any season, so it matches season filters.
     && (!season || (p.seasons as string[]).includes(season)
       || (season !== 'year-round' && p.seasons.includes('year-round'))));
 
-  if (q) {
+  const tokens = q ? tokenizeQuery(q) : [];
+  if (tokens.length) {
     rows = rows
-      .map((p) => ({ p, score: searchScore(p, q) }))
+      .map((p) => ({ p, score: searchScore(p, tokens, q) }))
       .filter((r) => r.score >= 0)
       .sort((a, b) => b.score - a.score || a.p.name.localeCompare(b.p.name))
       .map((r) => r.p);

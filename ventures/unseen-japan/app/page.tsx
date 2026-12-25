@@ -1,5 +1,6 @@
 'use client';
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import Stats from '@/components/Stats';
@@ -7,7 +8,16 @@ import TravelMap from '@/components/TravelMap';
 import Guide from '@/components/Guide';
 import Planner from '@/components/Planner';
 import Trains from '@/components/Trains';
-import KnowledgeMap from '@/components/KnowledgeMap';
+// Lazy: the Knowledge Map is the heaviest home section (map + filters +
+// place fetch), so split it out of the initial bundle and load it on demand.
+const KnowledgeMap = dynamic(() => import('@/components/KnowledgeMap'), {
+  ssr: false,
+  loading: () => (
+    <section className="section" id="knowledge-map" aria-busy="true">
+      <div className="wrap"><div className="empty">Loading the Knowledge Map…</div></div>
+    </section>
+  ),
+});
 import HubSection from '@/components/HubSection';
 import Foods from '@/components/Foods';
 import Quiz from '@/components/Quiz';

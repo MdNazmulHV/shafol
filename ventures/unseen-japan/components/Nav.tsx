@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { api, postJson, strings, Modal, BASE, type Lang } from './shared';
+import { api, postJson, isApiOk, strings, Modal, BASE, type Lang } from './shared';
 
 export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const t = strings(lang);
@@ -11,22 +11,30 @@ export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) 
 
   useEffect(() => {
     if (!open) return;
-    api<{ name?: string; homeCity?: string }>('/api/profile').then((p) => {
-      if (p) { setName(p.name ?? ''); setHomeCity(p.homeCity ?? ''); }
+    // API contract: GET /api/profile returns { profile: { name, homeCity } }.
+    api<{ profile?: { name?: string; homeCity?: string } | null }>('/api/profile').then((d) => {
+      if (d?.profile) { setName(d.profile.name ?? ''); setHomeCity(d.profile.homeCity ?? ''); }
     });
   }, [open]);
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
-    await postJson('/api/profile', { name, homeCity });
-    setMsg(lang === 'bn' ? 'প্রোফাইল সেভ হয়েছে ✓' : 'Profile saved ✓');
-    setTimeout(() => { setOpen(false); setMsg(''); }, 900);
+    const res = await postJson<{ ok?: boolean }>('/api/profile', { name, homeCity });
+    if (isApiOk(res)) {
+      setMsg(lang === 'bn' ? 'প্রোফাইল সেভ হয়েছে ✓' : 'Profile saved ✓');
+      setTimeout(() => { setOpen(false); setMsg(''); }, 900);
+    } else {
+      setMsg(lang === 'bn' ? 'সেভ করা যায়নি — নাম ও নিজ শহর দুটোই দিন।' : 'Could not save — please fill in both name and home city.');
+    }
   };
 
   const links: Array<[string, string]> = [
     ['#travel-map', t.map], ['#guide', t.guide], ['#planner', t.planner], ['#trains', t.trains],
     ['#knowledge-map', t.tourist], [`${BASE}/hub`, lang === 'bn' ? 'জ্ঞান হাব' : 'Knowledge Hub'],
     ['#food', t.food], ['#quiz', t.quiz], ['#shop', t.shop], ['#diary', t.diary],
+    [`${BASE}/blog`, lang === 'bn' ? 'ব্লগ' : 'Blog'],
+    [`${BASE}/famous`, lang === 'bn' ? 'বিখ্যাত স্থান' : 'Famous'],
+    [`${BASE}/about`, lang === 'bn' ? 'আমাদের কথা' : 'About'],
   ];
   return (
     <>

@@ -5,6 +5,8 @@ import {
   knowledgeMapUrl, plannerUrl, type Crumb,
 } from '@/src/lib/hub';
 import { ITINERARIES, type Itinerary } from '@/src/lib/itineraries';
+import { firstImage, itineraryCoverImage, ogImages } from '@/src/lib/images';
+import SiteImage from '@/components/SiteImage';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
   description:
     'Ready-made Japan itineraries built from our place dataset: the Golden '
     + 'Route, Hidden Japan, anime pilgrimage, samurai and food trails, '
-    + 'island hopping, every region in 3 days and a route for each season.',
+    + 'island hopping, a route for every region and a route for each season.',
   alternates: { canonical: itinerariesUrl() },
   openGraph: {
     title: 'Ready itineraries for Japan | Unseen Japan',
@@ -23,12 +25,21 @@ export const metadata: Metadata = {
     url: itinerariesUrl(),
     type: 'website',
     siteName: 'Unseen Japan',
+    images: ogImages(firstImage(['hub:itineraries-index-hero', 'hub:itinerary-index-hero', 'hub:itinerary-golden-route-cover'])),
   },
 };
 
 function ItineraryCard({ itinerary }: { itinerary: Itinerary }) {
   return (
     <article className="card km-card hub-place-card">
+      <a href={itineraryUrl(itinerary.slug)} aria-label={itinerary.title} tabIndex={-1}>
+        <SiteImage
+          image={itineraryCoverImage(itinerary.slug)}
+          alt={itinerary.title}
+          fallbackLabel={itinerary.title}
+          fallbackMark="🧭"
+        />
+      </a>
       <div className="km-card-main hub-card-main">
         <div className="km-card-top">
           <span className="tag">{itinerary.eyebrow}</span>
@@ -92,6 +103,8 @@ export default function ItinerariesPage() {
         title="Itineraries"
         sub="Complete routes built from real places in our dataset — ordered stops, honest time estimates from each place\u2019s own notes, and one tap to add a whole route to your plan. No invented prices, ever."
         crumbs={crumbs}
+        image={firstImage(['hub:itineraries-index-hero', 'hub:itinerary-index-hero', 'hub:itinerary-golden-route-cover'])}
+        imageAlt="Ready itineraries for Japan"
       >
         <div className="hub-hero-actions">
           <a className="btn btn-sm" href={knowledgeMapUrl()}>
@@ -138,8 +151,8 @@ export default function ItinerariesPage() {
       <HubSection
         no="02"
         eyebrow="Regional routes"
-        title="Every region in 3 days"
-        sub="Four essential stops and two hidden picks per region — a long weekend that actually fits."
+        title="Every region route"
+        sub="Four essential stops and two hidden picks per region, with honest time estimates for each stop."
       >
         <div className="grid grid-3">
           {regional.map((itinerary) => (

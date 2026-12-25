@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Chugoku — Illustrated Regional Map</title>
+<desc id="desc">Original abstract illustrated map artwork by Shafol Ventures, showing a simplified Japan archipelago with place labels.</desc>
+<defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8effb"/><stop offset="1" stop-color="#cfe0f2"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#sea)"/>
+<g stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"><path d="M0,90 C300,55 700,125 1200,70" fill="none"/><path d="M0,200 C300,165 700,235 1200,180" fill="none"/><path d="M0,310 C300,275 700,345 1200,290" fill="none"/><path d="M0,420 C300,385 700,455 1200,400" fill="none"/><path d="M0,530 C300,495 700,565 1200,510" fill="none"/><path d="M0,640 C300,605 700,675 1200,620" fill="none"/><path d="M0,750 C300,715 700,785 1200,730" fill="none"/><path d="M0,860 C300,825 700,895 1200,840" fill="none"/></g>
+
+<path d="M820,120 L900,80 L985,105 L1010,175 L955,245 L865,255 L800,205 Z" fill="#f3e3bd" stroke="#b89b5e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M790,265 L845,300 L820,385 L760,455 L690,500 L600,530 L510,565 L430,590 L360,575 L385,520 L470,495 L560,460 L650,405 L720,330 Z" fill="#f3e3bd" stroke="#b89b5e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M405,610 L490,600 L515,635 L455,665 L395,650 Z" fill="#f3e3bd" stroke="#b89b5e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M300,600 L365,590 L385,660 L340,735 L285,720 L270,645 Z" fill="#f3e3bd" stroke="#b89b5e" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="150" cy="760" r="13" fill="#f3e3bd" stroke="#b89b5e" stroke-width="3"/><circle cx="188" cy="738" r="12" fill="#f3e3bd" stroke="#b89b5e" stroke-width="3"/><circle cx="226" cy="716" r="11" fill="#f3e3bd" stroke="#b89b5e" stroke-width="3"/><circle cx="264" cy="694" r="10" fill="#f3e3bd" stroke="#b89b5e" stroke-width="3"/><circle cx="302" cy="672" r="9" fill="#f3e3bd" stroke="#b89b5e" stroke-width="3"/>
+<path d="M905,215 C820,330 735,455 610,515 C520,558 430,600 335,665" fill="none" stroke="#e8703f" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+<circle cx="390" cy="565" r="118" fill="#e8703f" fill-opacity="0.18" stroke="#e8703f" stroke-width="4" stroke-dasharray="10 8"/>
+<g><circle cx="300" cy="510" r="9" fill="#e8703f" stroke="#fffdf8" stroke-width="3"/><text x="300" y="494" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" fill="#1b2a52">Hiroshima</text></g>
+<g><circle cx="460" cy="530" r="9" fill="#e8703f" stroke="#fffdf8" stroke-width="3"/><text x="460" y="514" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" fill="#1b2a52">Okayama</text></g>
+<g><circle cx="335" cy="625" r="9" fill="#e8703f" stroke="#fffdf8" stroke-width="3"/><text x="335" y="609" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" fill="#1b2a52">Matsue</text></g>
+<g><circle cx="485" cy="620" r="9" fill="#e8703f" stroke="#fffdf8" stroke-width="3"/><text x="485" y="604" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" fill="#1b2a52">Yamaguchi</text></g>
+
+<g font-family="Georgia,serif"><text x="64" y="92" font-size="58" font-weight="700" fill="#16264d">Chugoku</text>
+<text x="66" y="132" font-size="28" fill="#40527c">Illustrated Regional Map</text></g>
+<g transform="translate(1085,105)"><circle r="42" fill="#fffdf8" fill-opacity="0.85" stroke="#b89b5e" stroke-width="3"/><path d="M0,-34 L11,10 L0,2 L-11,10 Z" fill="#e8703f"/><text y="-50" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#16264d">N</text></g>
+<text x="64" y="852" font-family="Verdana,sans-serif" font-size="21" letter-spacing="2" fill="#40527c">UNSEEN JAPAN · ORIGINAL ARTWORK BY SHAFOL VENTURES</text>
+</svg>

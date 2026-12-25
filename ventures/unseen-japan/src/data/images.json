@@ -12650,6 +12650,94 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morito_Beach_-_Hayama.jpg",
       "width": 1600,
       "height": 1066
+    },
+    "hub:shop-map-japan-complete": {
+      "src": "/images/hubs/shop-map-japan-complete/hero.svg",
+      "alt": "Original illustrated map artwork: Unseen Japan — Complete 47 Prefecture Map",
+      "altBn": "Unseen Japan, জাপান — মূল মানচিত্র শিল্পকর্ম",
+      "author": "Shafol Ventures",
+      "licence": "",
+      "attribution": "Original artwork by Shafol Ventures",
+      "sourceUrl": "",
+      "width": 1200,
+      "height": 900
+    },
+    "hub:shop-map-hokkaido": {
+      "src": "/images/hubs/shop-map-hokkaido/hero.svg",
+      "alt": "Original illustrated map artwork: Hokkaido — Illustrated Regional Map",
+      "altBn": "Hokkaido, জাপান — মূল মানচিত্র শিল্পকর্ম",
+      "author": "Shafol Ventures",
+      "licence": "",
+      "attribution": "Original artwork by Shafol Ventures",
+      "sourceUrl": "",
+      "width": 1200,
+      "height": 900
+    },
+    "hub:shop-map-tohoku": {
+      "src": "/images/hubs/shop-map-tohoku/hero.svg",
+      "alt": "Original illustrated map artwork: Tohoku — Illustrated Regional Map",
+      "altBn": "Tohoku, জাপান — মূল মানচিত্র শিল্পকর্ম",
+      "author": "Shafol Ventures",
+      "licence": "",
+      "attribution": "Original artwork by Shafol Ventures",
+      "sourceUrl": "",
+      "width": 1200,
+      "height": 900
+    },
+    "hub:shop-map-kanto": {
+      "src": "/images/hubs/shop-map-kanto/hero.svg",
+      "alt": "Original illustrated map artwork: Kanto — Illustrated Regional Map",
+      "altBn": "Kanto, জাপান — মূল মানচিত্র শিল্পকর্ম",
+      "author": "Shafol Ventures",
+      "licence": "",
+      "attribution": "Original artwork by Shafol Ventures",
+      "sourceUrl": "",
+      "width": 1200,
+      "height": 900
+    },
+    "hub:shop-map-chubu": {
+      "src": "/images/hubs/shop-map-chubu/hero.svg",
+      "alt": "Original illustrated map artwork: Chubu — Illustrated Regional Map",
+      "altBn": "Chubu, জাপান — মূল মানচিত্র শিল্পকর্ম",
+      "author": "Shafol Ventures",
+      "licence": "",
+      "attribution": "Original artwork by Shafol Ventures",
+      "sourceUrl": "",
+      "width": 1200,
+      "height": 900
+    },
+    "hub:shop-map-kansai": {
+      "src": "/images/hubs/shop-map-kansai/hero.svg",
+      "alt": "Original illustrated map artwork: Kansai — Illustrated Regional Map",
+      "altBn": "Kansai, জাপান — মূল মানচিত্র শিল্পকর্ম",
+      "author": "Shafol Ventures",
+      "licence": "",
+      "attribution": "Original artwork by Shafol Ventures",
+      "sourceUrl": "",
+      "width": 1200,
+      "height": 900
+    },
+    "hub:shop-map-chugoku": {
+      "src": "/images/hubs/shop-map-chugoku/hero.svg",
+      "alt": "Original illustrated map artwork: Chugoku — Illustrated Regional Map",
+      "altBn": "Chugoku, জাপান — মূল মানচিত্র শিল্পকর্ম",
+      "author": "Shafol Ventures",
+      "licence": "",
+      "attribution": "Original artwork by Shafol Ventures",
+      "sourceUrl": "",
+      "width": 1200,
+      "height": 900
+    },
+    "hub:shop-map-bundle-all": {
+      "src": "/images/hubs/shop-map-bundle-all/hero.svg",
+      "alt": "Original illustrated map artwork: The Full Map Bundle — Complete Map + Regional Sheets",
+      "altBn": "The Full Map Bundle, জাপান — মূল মানচিত্র শিল্পকর্ম",
+      "author": "Shafol Ventures",
+      "licence": "",
+      "attribution": "Original artwork by Shafol Ventures",
+      "sourceUrl": "",
+      "width": 1200,
+      "height": 900
     }
   }
 }

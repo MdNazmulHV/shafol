@@ -8,6 +8,7 @@ import {
   prefectureSlug, prefectureUrl, regionOfPrefecture, regionUrl, topPlaces,
   truncate, type Crumb,
 } from '@/src/lib/hub';
+import { ogImages, prefectureHeroImage } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -42,6 +43,7 @@ export function generateMetadata(
     openGraph: {
       title, description, url: prefectureUrl(prefecture),
       type: 'website', siteName: 'Unseen Japan',
+      images: ogImages(prefectureHeroImage(prefecture)),
     },
   };
 }
@@ -88,6 +90,8 @@ export default function PrefecturePage(
         title={`${prefecture}${info ? ` ${info.nameJa}` : ''}`}
         sub={info?.blurb}
         crumbs={crumbs}
+        image={prefectureHeroImage(prefecture)}
+        imageAlt={prefecture}
       />
       <CollectionBody
         places={places}

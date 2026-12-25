@@ -2,6 +2,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FOODS } from '@/src/data/foods';
 import { api, postJson, SectionHead, Reveal, yen, strings, type Lang, type Food } from './shared';
+import SiteImage from './SiteImage';
+import { clientImageSlug, firstKeyImage, useHubImages } from './images-client';
 
 const ALL = FOODS as unknown as Food[];
 
@@ -12,6 +14,7 @@ export default function Foods({ lang }: { lang: Lang }) {
   const [cat, setCat] = useState('All');
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [showSaved, setShowSaved] = useState(false);
+  const images = useHubImages();
 
   useEffect(() => {
     api<{ foodIds?: string[] }>('/api/saved-foods').then((d) => { if (d?.foodIds) setSavedIds(d.foodIds); });
@@ -64,8 +67,17 @@ export default function Foods({ lang }: { lang: Lang }) {
               return (
                 <Reveal key={f.id} delay={(i % 4) * 50}>
                   <article className="card">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="card-img" style={{ height: 155 }} src={f.image} alt={f.name} loading="lazy" />
+                    <SiteImage
+                      image={firstKeyImage(images, [
+                        `hub:food-${clientImageSlug(f.id)}`,
+                        `hub:food-${clientImageSlug(f.name)}`,
+                      ])}
+                      alt={f.name}
+                      lang={lang}
+                      ratio="4-3"
+                      fallbackLabel={f.name}
+                      fallbackMark="🍜"
+                    />
                     <div className="card-body">
                       <span className="tag">{f.category}</span>{' '}
                       <span className="tag tag-indigo">{f.prefecture}</span>

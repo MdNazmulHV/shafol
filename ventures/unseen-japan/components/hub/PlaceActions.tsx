@@ -142,15 +142,18 @@ export function SaveVisitedButton({
       return;
     }
     try {
+      // Visited prefectures are stored as ids ("kyoto"), matching the
+      // travel map; the API also normalizes names, but send ids.
+      const prefectureId = prefecture.trim().toLowerCase().replace(/[^a-z]+/g, '-');
       const getRes = await fetch(`${BASE}/api/visited`);
       const current = getRes.ok
         ? ((await getRes.json()) as { prefectures?: string[] }).prefectures ?? []
         : [];
-      if (!current.includes(prefecture)) {
+      if (!current.includes(prefectureId)) {
         const postRes = await fetch(`${BASE}/api/visited`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prefectures: [...current, prefecture] }),
+          body: JSON.stringify({ prefectures: [...current, prefectureId] }),
         });
         if (!postRes.ok) throw new Error('visited save failed');
       }

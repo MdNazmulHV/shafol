@@ -13,6 +13,11 @@ import {
 } from '@/src/lib/hub';
 import { ITINERARIES } from '@/src/lib/itineraries';
 import { CATEGORY_COPY, REGION_COPY, SEASON_COPY } from '@/components/hub/copy';
+import {
+  categoryHeroImage, firstImage, hubIndexImage, itineraryCoverImage,
+  ogImages, regionHeroImage, seasonHeroImage, type SiteImage as SiteImageData,
+} from '@/src/lib/images';
+import SiteImage from '@/components/SiteImage';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -32,6 +37,7 @@ export const metadata: Metadata = {
     url: hubUrl(),
     type: 'website',
     siteName: 'Unseen Japan',
+    images: ogImages(hubIndexImage()),
   },
 };
 
@@ -73,13 +79,19 @@ export default function HubPage() {
     ],
   };
 
-  const doors: Array<[string, string, string]> = [
-    ['🗺️ Knowledge Map', 'Every pin on one map — filter, tap, build your itinerary.', knowledgeMapUrl()],
-    ['🚉 Station Hubs', `${hubs.length} hubs with 3+ places: sightseeing from the platform.`, stationsUrl()],
-    ['🧭 Itineraries', `${ITINERARIES.length} ready routes, one tap to your plan.`, itinerariesUrl()],
-    ['🔎 Search', 'Find any place, prefecture, station or dish by name.', searchUrl()],
-    ['★ Saved & Visited', 'Your starred places, itinerary and prefecture stamps.', savedUrl()],
-    ['✿ Unseen Guide', 'Ask the Unseen Guide on the home page to shape a route around you.', homeUrl()],
+  const doors: Array<[string, string, string, SiteImageData | null]> = [
+    ['🗺️ Knowledge Map', 'Every pin on one map — filter, tap, build your itinerary.', knowledgeMapUrl(),
+      firstImage(['hub:knowledge-map-hero', 'hub:hub-index-hero'])],
+    ['🚉 Station Hubs', `${hubs.length} hubs with 3+ places: sightseeing from the platform.`, stationsUrl(),
+      firstImage(['hub:stations-index-hero', 'hub:category-station-hero'])],
+    ['🧭 Itineraries', `${ITINERARIES.length} ready routes, one tap to your plan.`, itinerariesUrl(),
+      firstImage(['hub:itineraries-index-hero', 'hub:itinerary-golden-route-cover'])],
+    ['🔎 Search', 'Find any place, prefecture, station or dish by name.', searchUrl(),
+      firstImage(['hub:search-hero'])],
+    ['★ Saved & Visited', 'Your starred places, itinerary and prefecture stamps.', savedUrl(),
+      firstImage(['hub:saved-hero'])],
+    ['✿ Unseen Guide', 'Ask the Unseen Guide on the home page to shape a route around you.', homeUrl(),
+      firstImage(['hub:home-hero', 'hub:hub-index-hero'])],
   ];
 
   return (
@@ -93,6 +105,8 @@ export default function HubPage() {
         title="Knowledge Hub"
         sub={`All of Unseen Japan in one place: ${TOTAL_PLACES} places with stories, hidden tips, nearest stations and food nearby — organised by region, prefecture, category, station and season, with ready itineraries to tie them together.`}
         crumbs={crumbs}
+        image={hubIndexImage()}
+        imageAlt="Knowledge Hub — places across Japan"
       >
         <div className="hub-hero-actions">
           <a className="btn btn-sm" href={searchUrl()}>🔎 Search places</a>
@@ -123,8 +137,13 @@ export default function HubPage() {
         sub="Map, stations, routes, search, your saved places — and the Unseen Guide when you want a route shaped around you."
       >
         <div className="grid grid-3">
-          {doors.map(([title, text, href]) => (
+          {doors.map(([title, text, href, image]) => (
             <article className="card km-card hub-place-card" key={title}>
+              {image ? (
+                <a href={href} aria-label={title} tabIndex={-1}>
+                  <SiteImage image={image} alt={title} />
+                </a>
+              ) : null}
               <div className="km-card-main hub-card-main">
                 <h3 className="km-card-name"><a href={href}>{title}</a></h3>
                 <p className="small">{text}</p>
@@ -158,6 +177,13 @@ export default function HubPage() {
         <div className="grid grid-3">
           {ALL_REGIONS.map((region) => (
             <article className="card km-card hub-place-card" key={region}>
+              <a href={regionUrl(region)} aria-label={region} tabIndex={-1}>
+                <SiteImage
+                  image={regionHeroImage(region)}
+                  alt={region}
+                  fallbackLabel={region}
+                />
+              </a>
               <div className="km-card-main hub-card-main">
                 <div className="km-card-top">
                   <span className="tag">
@@ -229,6 +255,13 @@ export default function HubPage() {
         <div className="grid grid-4">
           {ALL_CATEGORIES.map((category) => (
             <article className="card km-card hub-place-card" key={category}>
+              <a href={categoryUrl(category)} aria-label={category} tabIndex={-1}>
+                <SiteImage
+                  image={categoryHeroImage(category)}
+                  alt={`${category} Japan`}
+                  fallbackLabel={category}
+                />
+              </a>
               <div className="km-card-main hub-card-main">
                 <div className="km-card-top">
                   <span className="tag">
@@ -265,6 +298,13 @@ export default function HubPage() {
         <div className="grid grid-3">
           {ALL_SEASONS.map((season) => (
             <article className="card km-card hub-place-card" key={season}>
+              <a href={seasonUrl(season)} aria-label={`Japan in ${seasonLabel(season)}`} tabIndex={-1}>
+                <SiteImage
+                  image={seasonHeroImage(season)}
+                  alt={`Japan in ${seasonLabel(season)}`}
+                  fallbackLabel={seasonLabel(season)}
+                />
+              </a>
               <div className="km-card-main hub-card-main">
                 <div className="km-card-top">
                   <span className="tag tag-indigo">
@@ -319,6 +359,14 @@ export default function HubPage() {
         <div className="grid grid-3">
           {ITINERARIES.slice(0, 6).map((itinerary) => (
             <article className="card km-card hub-place-card" key={itinerary.slug}>
+              <a href={itineraryUrl(itinerary.slug)} aria-label={itinerary.title} tabIndex={-1}>
+                <SiteImage
+                  image={itineraryCoverImage(itinerary.slug)}
+                  alt={itinerary.title}
+                  fallbackLabel={itinerary.title}
+                  fallbackMark="🧭"
+                />
+              </a>
               <div className="km-card-main hub-card-main">
                 <div className="km-card-top">
                   <span className="tag">{itinerary.eyebrow}</span>

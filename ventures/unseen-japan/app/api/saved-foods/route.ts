@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { readStore, updateStore } from "@/src/lib/store";
+import {
+  applyUserCookie,
+  getOrCreateUserKey,
+  readStore,
+  updateStore,
+} from "@/src/lib/store";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -8,9 +13,14 @@ function badRequest(message: string) {
   return NextResponse.json({ ok: false, error: message }, { status: 400 });
 }
 
-export async function GET() {
-  const store = await readStore();
-  return NextResponse.json({ foodIds: store.savedFoodIds });
+/** Per-device (anonymous uj_user_key cookie): only this device's foods. */
+export async function GET(request: Request) {
+  const ctx = getOrCreateUserKey(request);
+  const store = await readStore(ctx.userKey);
+  return applyUserCookie(
+    NextResponse.json({ foodIds: store.savedFoodIds }),
+    ctx,
+  );
 }
 
 export async function POST(request: Request) {
@@ -36,11 +46,15 @@ export async function POST(request: Request) {
     if (!parsed.includes(trimmed)) parsed.push(trimmed);
   }
 
+  const ctx = getOrCreateUserKey(request);
   const store = await updateStore((data) => {
     data.savedFoodIds = parsed;
-  });
+  }, ctx.userKey);
 
-  return NextResponse.json({ foodIds: store.savedFoodIds });
+  return applyUserCookie(
+    NextResponse.json({ foodIds: store.savedFoodIds }),
+    ctx,
+  );
 }
 
 /** Alias so clients using PUT for save-state work too. */

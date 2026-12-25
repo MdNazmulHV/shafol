@@ -2,6 +2,8 @@
 import React, { useMemo, useState } from 'react';
 import { PREFECTURES, REGIONS } from '@/src/data/prefectures';
 import { SectionHead, Reveal, Modal, yen, num, strings, type Lang, type Prefecture } from './shared';
+import SiteImage from './SiteImage';
+import { clientImageSlug, hubKeyImage, useHubImages } from './images-client';
 
 const PREFS = PREFECTURES as unknown as Prefecture[];
 const REGION_LIST = REGIONS as unknown as string[];
@@ -12,6 +14,9 @@ export default function Guide({ lang }: { lang: Lang }) {
   const [q, setQ] = useState('');
   const [region, setRegion] = useState('All');
   const [selected, setSelected] = useState<Prefecture | null>(null);
+  const images = useHubImages();
+  const prefImage = (p: Prefecture) =>
+    hubKeyImage(images, `prefecture-${clientImageSlug(p.name)}-hero`);
 
   const list = useMemo(() => PREFS.filter((p) => {
     const hit = `${p.name} ${p.nameJa} ${p.capital} ${p.region} ${p.blurb}`.toLowerCase().includes(q.trim().toLowerCase());
@@ -45,8 +50,12 @@ export default function Guide({ lang }: { lang: Lang }) {
             {list.map((p, i) => (
               <Reveal key={p.id} delay={(i % 3) * 70}>
                 <button type="button" className="card pref-card" onClick={() => setSelected(p)}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="card-img" src={p.image} alt={p.name} loading="lazy" />
+                  <SiteImage
+                    image={prefImage(p)}
+                    alt={p.name}
+                    lang={lang}
+                    fallbackLabel={`${p.name} ${p.nameJa}`}
+                  />
                   <div className="card-body">
                     <span className="tag">{p.region}</span>{' '}
                     <span className="tag tag-indigo">{p.bestSeason}</span>
@@ -67,8 +76,14 @@ export default function Guide({ lang }: { lang: Lang }) {
 
       {selected && (
         <Modal wide title={`${selected.name} ${selected.nameJa}`} onClose={() => setSelected(null)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="modal-hero" src={selected.image} alt={selected.name} />
+          <SiteImage
+            image={prefImage(selected)}
+            alt={selected.name}
+            lang={lang}
+            ratio="21-9"
+            credit
+            fallbackLabel={`${selected.name} ${selected.nameJa}`}
+          />
           <span className="tag">{selected.region}</span>
           <p style={{ marginTop: 12 }}>{selected.blurb}</p>
           <div className="detail-grid">

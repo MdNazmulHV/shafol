@@ -17,7 +17,16 @@ export default function TravelMap({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     api<{ prefectures?: string[]; countries?: string[] }>('/api/visited').then((d) => {
-      if (d) { setVisited(d.prefectures ?? []); setCountries(d.countries ?? []); }
+      if (!d) return;
+      // Visited prefectures are ids ("kyoto") everywhere; tolerate
+      // display names from older data by mapping them back to ids.
+      const byRef = new Map<string, string>();
+      for (const p of PREFS) { byRef.set(p.id, p.id); byRef.set(p.name.toLowerCase(), p.id); }
+      const ids = (d.prefectures ?? [])
+        .map((v) => byRef.get(v.trim().toLowerCase()))
+        .filter((v): v is string => Boolean(v));
+      setVisited(Array.from(new Set(ids)));
+      setCountries(d.countries ?? []);
     });
   }, []);
 

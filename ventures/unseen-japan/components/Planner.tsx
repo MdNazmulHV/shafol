@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { PREFECTURES } from '@/src/data/prefectures';
 import { PLACES } from '@/src/data/places';
-import { api, postJson, haversineKm, yen, SectionHead, Reveal, BASE, type Lang, type Prefecture, type Place } from './shared';
+import { api, postJson, isApiOk, haversineKm, yen, SectionHead, Reveal, BASE, type Lang, type Prefecture, type Place } from './shared';
 
 const PREFS = PREFECTURES as unknown as Prefecture[];
 const ALL_PLACES = PLACES as unknown as Place[];
@@ -22,7 +22,16 @@ interface KnowledgeSuggestion {
   whyFamous: string; stationHub: string; timeNeeded: string;
 }
 
-interface SavedTrip { id?: string; name?: string; prefectures?: string[]; days?: number; travellers?: number; style?: string; totalYen?: number; createdAt?: string; [k: string]: unknown; }
+interface SavedTrip {
+  id?: string;
+  // API shape (POST/GET /api/trips): title, stops, budgetYen.
+  title?: string; stops?: string[]; budgetYen?: number;
+  // Legacy/local fields kept optional so older payloads still render.
+  name?: string; prefectures?: string[]; style?: string; totalYen?: number;
+  days?: number; travellers?: number; createdAt?: string;
+  plan?: unknown;
+  [k: string]: unknown;
+}
 
 export default function Planner({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
@@ -129,17 +138,27 @@ export default function Planner({ lang }: { lang: Lang }) {
   };
 
   const saveTrip = async () => {
-    const trip: SavedTrip = {
-      name: `${selected.join(' · ')} (${days}d)`,
-      prefectures: selected, days, travellers, style,
-      totalYen: budget ? Math.round(budget.total) : 0,
-      plan,
-      knowledgeStops: addedStops.map((stop) => ({ id: stop.id, name: stop.name, prefecture: stop.prefecture })),
+    // API contract: { trip: { title, days, travellers, stops, budgetYen, plan? } }
+    const stops = [...new Set([...selected, ...addedStops.map((stop) => stop.name)])]
+      .map((stop) => stop.slice(0, 100))
+      .slice(0, 50);
+    const trip = {
+      title: `${selected.join(' · ')} (${days}d)`.slice(0, 200),
+      days, travellers, stops,
+      budgetYen: budget ? Math.round(budget.total) : 0,
+      plan: {
+        prefectures: selected, style, days: plan,
+        knowledgeStops: addedStops.map((stop) => ({ id: stop.id, name: stop.name, prefecture: stop.prefecture })),
+      },
     };
     const res = await postJson<{ ok?: boolean; trip?: SavedTrip }>('/api/trips', { trip });
-    const stored = res?.trip ?? { ...trip, id: `local-${Date.now()}` };
-    setSaved((s) => [stored, ...s]);
-    setMsg(bn ? 'ট্রিপ সেভ হয়েছে ✓' : 'Trip saved ✓');
+    if (isApiOk(res) && res?.trip) {
+      const stored = res.trip;
+      setSaved((s) => [stored, ...s]);
+      setMsg(bn ? 'ট্রিপ সেভ হয়েছে ✓' : 'Trip saved ✓');
+    } else {
+      setMsg(bn ? 'ট্রিপ সেভ করা যায়নি — আবার চেষ্টা করুন।' : 'Could not save the trip — please try again.');
+    }
     setTimeout(() => setMsg(''), 3000);
   };
 
@@ -284,15 +303,27 @@ export default function Planner({ lang }: { lang: Lang }) {
           <div style={{ marginTop: 34 }}>
             <h3 style={{ color: '#fff', marginBottom: 14 }}>{bn ? 'সেভ করা ট্রিপ' : 'Saved trips'}</h3>
             <div className="grid grid-3">
-              {saved.map((s, i) => (
-                <div key={String(s.id ?? i)} className="day-card">
-                  <h4>{s.name ?? (s.prefectures ?? []).join(' · ')}</h4>
-                  <p className="small" style={{ color: '#c3cdea' }}>
-                    {s.days ?? '—'} {bn ? 'দিন' : 'days'} · {s.travellers ?? 1} {bn ? 'জন' : 'traveller(s)'} · {s.style ?? ''}
-                    {s.totalYen ? ` · ${yen(s.totalYen)}` : ''}
-                  </p>
-                </div>
-              ))}
+              {saved.map((s, i) => {
+                const stops = s.stops ?? s.prefectures ?? [];
+                const budgetYen = s.budgetYen ?? s.totalYen;
+                const planStyle = s.style
+                  ?? (s.plan && typeof s.plan === 'object'
+                    ? (s.plan as { style?: string }).style
+                    : undefined);
+                return (
+                  <div key={String(s.id ?? i)} className="day-card">
+                    <h4>{s.title ?? s.name ?? stops.join(' · ')}</h4>
+                    {stops.length > 0 && (
+                      <p className="small" style={{ color: '#c3cdea' }}>{stops.join(' → ')}</p>
+                    )}
+                    <p className="small" style={{ color: '#c3cdea' }}>
+                      {s.days ?? '—'} {bn ? 'দিন' : 'days'} · {s.travellers ?? 1} {bn ? 'জন' : 'traveller(s)'}
+                      {planStyle ? ` · ${planStyle}` : ''}
+                      {budgetYen ? ` · ${yen(budgetYen)}` : ''}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
