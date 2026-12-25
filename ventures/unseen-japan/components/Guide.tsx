@@ -1,7 +1,7 @@
 'use client';
 import React, { useMemo, useState } from 'react';
 import { PREFECTURES, REGIONS } from '@/src/data/prefectures';
-import { SectionHead, Reveal, Modal, yen, num, strings, BASE, type Lang, type Prefecture } from './shared';
+import { SectionHead, Reveal, yen, strings, BASE, type Lang, type Prefecture } from './shared';
 import SiteImage from './SiteImage';
 import { clientImageSlug, hubKeyImage, useHubImages } from './images-client';
 
@@ -13,7 +13,6 @@ export default function Guide({ lang }: { lang: Lang }) {
   const t = strings(lang);
   const [q, setQ] = useState('');
   const [region, setRegion] = useState('All');
-  const [selected, setSelected] = useState<Prefecture | null>(null);
   const images = useHubImages(true, ['hub:prefecture-']);
   const prefImage = (p: Prefecture) =>
     hubKeyImage(images, `prefecture-${clientImageSlug(p.name)}-hero`);
@@ -49,7 +48,7 @@ export default function Guide({ lang }: { lang: Lang }) {
           <div className="grid grid-3">
             {list.map((p, i) => (
               <Reveal key={p.id} delay={(i % 3) * 70}>
-                <button type="button" className="card pref-card" onClick={() => setSelected(p)}>
+                <a className="card pref-card" href={`${BASE}/prefectures/${clientImageSlug(p.name)}`} style={{ display: 'block', height: '100%' }}>
                   <SiteImage
                     image={prefImage(p)}
                     alt={p.name}
@@ -66,48 +65,17 @@ export default function Guide({ lang }: { lang: Lang }) {
                       <span>💴 {yen(p.costPerDayYen)}/{bn ? 'দিন' : 'day'}</span>
                       <span>✿ {p.hiddenGem}</span>
                     </div>
+                    <p className="small" style={{ marginTop: 12, fontWeight: 700, color: 'var(--vermilion-dark)' }}>
+                      {bn ? 'প্রিফেকচার গাইড খুলুন →' : 'Open prefecture guide →'}
+                    </p>
                   </div>
-                </button>
+                </a>
               </Reveal>
             ))}
           </div>
         )}
       </div>
 
-      {selected && (
-        <Modal wide title={`${selected.name} ${selected.nameJa}`} onClose={() => setSelected(null)}>
-          <SiteImage
-            image={prefImage(selected)}
-            alt={selected.name}
-            lang={lang}
-            ratio="21-9"
-            credit
-            fallbackLabel={`${selected.name} ${selected.nameJa}`}
-          />
-          <span className="tag">{selected.region}</span>
-          <p style={{ marginTop: 12 }}>{selected.blurb}</p>
-          <div className="detail-grid">
-            <div className="detail-cell"><b>{bn ? 'রাজধানী' : 'Capital'}</b>{selected.capital}</div>
-            <div className="detail-cell"><b>{bn ? 'জনসংখ্যা' : 'Population'}</b>{num(selected.population)}</div>
-            <div className="detail-cell"><b>{bn ? 'আয়তন' : 'Area'}</b>{num(selected.areaKm2)} km²</div>
-            <div className="detail-cell"><b>{bn ? 'সেরা মৌসুম' : 'Best season'}</b>{selected.bestSeason}</div>
-            <div className="detail-cell"><b>✿ {bn ? 'লুকানো রত্ন' : 'Hidden gem'}</b>{selected.hiddenGem}</div>
-            <div className="detail-cell"><b>🚆 {bn ? 'কীভাবে যাবেন' : 'Getting there'}</b>{selected.access}</div>
-            <div className="detail-cell"><b>💴 {bn ? 'দৈনিক খরচ (আনুমানিক)' : 'Cost per day (estimate)'}</b>{yen(selected.costPerDayYen)} {t.perPerson}</div>
-            <div className="detail-cell"><b>🏨 {bn ? 'কোথায় থাকবেন' : 'Where to stay'}</b>{selected.stay}</div>
-            <div className="detail-cell"><b>🍜 {bn ? 'যা খাবেন' : 'Eat this'}</b>{selected.food}</div>
-            <div className="detail-cell"><b>🆘 {bn ? 'জরুরি' : 'Emergency'}</b>{selected.emergency}</div>
-          </div>
-          <h3 style={{ margin: '22px 0 10px' }}>{bn ? 'দর্শনীয় স্থান' : 'Places to see'}</h3>
-          <div className="chip-row">
-            {selected.places.map((pl) => <span key={pl} className="chip">📍 {pl}</span>)}
-          </div>
-          <div style={{ marginTop: 24, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a className="btn btn-sm" href={`${BASE}/plan?add=${encodeURIComponent(selected.name)}`}>{bn ? 'প্ল্যানারে যোগ করুন' : 'Add to trip planner'}</a>
-            <button type="button" className="btn btn-sm btn-ghost" onClick={() => setSelected(null)}>{t.close}</button>
-          </div>
-        </Modal>
-      )}
     </section>
   );
 }

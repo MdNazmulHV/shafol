@@ -4,7 +4,7 @@ import {
   breadcrumbJsonLd, hubUrl, itinerariesUrl, jsonLdScript, knowledgeMapUrl,
   savedUrl, type Crumb,
 } from '@/src/lib/hub';
-import { hubImage } from '@/src/lib/images';
+import { firstImage, ogImages } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import SavedPlaces from '@/components/hub/SavedPlaces';
@@ -16,6 +16,21 @@ export const metadata: Metadata = {
     + 'on the Knowledge Map, and the prefectures you have marked visited.',
   alternates: { canonical: savedUrl() },
   robots: { index: false, follow: true },
+  openGraph: {
+    title: 'Saved places, itinerary & visited prefectures | Unseen Japan',
+    description: 'Your saved Japan: starred places, your itinerary and visited prefectures.',
+    url: savedUrl(),
+    type: 'website',
+    siteName: 'Unseen Japan',
+    images: ogImages(firstImage(['hub:saved-hero', 'hub:hub-index-hero', 'hub:home-hero'])),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Saved places, itinerary & visited prefectures | Unseen Japan',
+    description: 'Your saved Japan: starred places, your itinerary and visited prefectures.',
+    images: ogImages(firstImage(['hub:saved-hero', 'hub:hub-index-hero', 'hub:home-hero']))
+      ?.map((image) => image.url),
+  },
 };
 
 export default function SavedPage() {
@@ -34,9 +49,9 @@ export default function SavedPage() {
       <HubHero
         eyebrow="Your Japan"
         title="Saved & Visited"
-        sub="Places you saved, the itinerary you are building, and your visited-prefecture stamps — kept on this device and synced with your travel map."
+        sub="Places you saved and the itinerary you are building stay on this device. Visited-prefecture stamps are kept for this browser and shown here from your travel map."
         crumbs={crumbs}
-        image={hubImage('saved-hero')}
+        image={firstImage(['hub:saved-hero', 'hub:hub-index-hero', 'hub:home-hero'])}
         imageAlt="Saved places in Japan"
       >
         <div className="hub-hero-actions">

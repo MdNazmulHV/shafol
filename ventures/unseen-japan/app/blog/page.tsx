@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { BASE } from '@/src/lib/hub';
 import { ARTICLES } from '@/src/data/diary';
-import { hubImage } from '@/src/lib/images';
+import { firstImage, hubImage, ogImages } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   title: 'Japan Travel Blog & Diary | Unseen Japan',
   description: 'Slow-travel notes from Japan in English and Bangla: first weeks, onsen manners, shinkansen basics, budgets and winter.',
   alternates: { canonical: `${BASE}/blog` },
-  openGraph: { title: 'Japan Travel Blog | Unseen Japan', description: 'Stories from slow trains, small towns and the edges of the map.', url: `${BASE}/blog`, type: 'website', siteName: 'Unseen Japan' },
+  openGraph: { title: 'Japan Travel Blog | Unseen Japan', description: 'Stories from slow trains, small towns and the edges of the map.', url: `${BASE}/blog`, type: 'website', siteName: 'Unseen Japan', images: ogImages(firstImage(['hub:diary-first-week-japan', 'hub:home-hero'])) },
+  twitter: { card: 'summary_large_image', title: 'Japan Travel Blog | Unseen Japan', description: 'Stories from slow trains, small towns and the edges of the map.', images: ogImages(firstImage(['hub:diary-first-week-japan', 'hub:home-hero']))?.map((image) => image.url) },
 };
 
 export default function BlogPage() {

@@ -8,7 +8,7 @@ import HubSection from '@/components/hub/HubSection';
 import SiteImage from '@/components/SiteImage';
 
 /**
- * /credits — every photograph wired through src/data/images.json, with
+ * /credits — every photograph in the image collection, with
  * author, licence and source link, plus the legacy Wikimedia Commons
  * photos still used as fallbacks. Hero images also carry a small
  * credit caption in place; this page is the complete list.
@@ -93,9 +93,9 @@ export default function CreditsView({ page = 1 }: { page?: number }) {
       {images.length === 0 ? (
         <HubSection
           no="01"
-          eyebrow="Manifest"
-          title="No manifest images yet"
-          sub="The image manifest (src/data/images.json) is empty, so place and hub surfaces are showing their gradient fallbacks. Credits will list here automatically as images land."
+          eyebrow="Photo collection"
+          title="No photographs yet"
+          sub="The photo collection is still being prepared, so place and hub pages are showing their gradient artwork for now. Credits will list here automatically as photographs are added."
         >
           <div className="empty">
             Nothing to credit yet — check back as the photo collection lands.

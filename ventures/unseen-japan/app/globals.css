@@ -21,7 +21,7 @@ section{scroll-margin-top:96px}
 .section-alt{background:linear-gradient(180deg,var(--washi-2),var(--washi))}
 .section-dark{background:radial-gradient(1100px 500px at 85% -10%,#33498c 0%,transparent 55%),linear-gradient(160deg,var(--indigo-deep),var(--indigo));color:#eef1fa}
 .section-dark h2,.section-dark h3{color:#fff}
-.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:800;color:var(--vermilion)}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:800;color:var(--vermilion-dark)}
 .section-head{display:flex;gap:22px;align-items:flex-start;margin-bottom:38px}
 .section-no{font-family:var(--serif);font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--sakura);flex:none}
 .section-head h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:4px 0 8px}
@@ -29,13 +29,20 @@ section{scroll-margin-top:96px}
 .section-dark .section-sub{color:#c3cdea}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:12px 24px;font-weight:700;font-size:.95rem;background:var(--vermilion);color:#fff;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 8px 22px rgba(217,79,43,.32)}
-.btn:hover{transform:translateY(-2px);background:var(--vermilion-dark)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:12px 24px;font-weight:700;font-size:.95rem;background:var(--vermilion-dark);color:#fff;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 8px 22px rgba(217,79,43,.32)}
+.btn:hover{transform:translateY(-2px);background:#9e3016}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn-ghost{background:transparent;color:var(--indigo);border:1.5px solid var(--indigo-soft);box-shadow:none}
 .btn-ghost:hover{background:var(--indigo);color:#fff}
 .btn-light{background:#fff;color:var(--indigo-deep);box-shadow:var(--shadow-sm)}
 .btn-sm{padding:8px 16px;font-size:.85rem}
+/* Keyboard focus: one visible ring everywhere (dark sections get sakura). */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vermilion-dark);outline-offset:2px}
+.section-dark a:focus-visible,.section-dark button:focus-visible,.km-page-head a:focus-visible,.km-page-head button:focus-visible,.hero a:focus-visible,.hero button:focus-visible{outline-color:var(--sakura)}
+/* Skip link: hidden until keyboard focus, then pinned above the nav. */
+.skip-link{position:fixed;left:16px;top:16px;z-index:400;background:var(--indigo-deep);color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:var(--shadow);transform:translateY(-220%);transition:transform .18s}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--sakura);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.skip-link{transition:none}}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font-size:.87rem;font-weight:600;transition:all .18s}
 .chip:hover{border-color:var(--sakura);transform:translateY(-1px)}
 .chip.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
@@ -75,7 +82,7 @@ label.lbl{display:block;font-size:.82rem;font-weight:700;color:var(--muted);marg
 .nav-links a:hover{background:var(--indigo);color:#fff}
 .lang-toggle{display:flex;background:var(--washi-2);border-radius:999px;padding:3px;flex:none}
 .lang-toggle button{border:none;background:transparent;padding:6px 13px;border-radius:999px;font-weight:700;font-size:.82rem;color:var(--muted);transition:all .18s}
-.lang-toggle button.on{background:var(--vermilion);color:#fff}
+.lang-toggle button.on{background:var(--vermilion-dark);color:#fff}
 .profile-btn{flex:none;border:none;background:var(--indigo);color:#fff;border-radius:999px;padding:9px 17px;font-weight:700;font-size:.87rem;transition:background .18s}
 .profile-btn:hover{background:var(--indigo-soft)}
 
@@ -435,3 +442,27 @@ a.card>.site-img{display:block}
   .reveal{transition:none;opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ===== Lane A: mobile nav menu (details/summary) =====
+   Desktop keeps the inline .nav-links; at ≤960px those are hidden
+   (rule above) and this menu is the navigation instead. */
+.nav-menu{display:none}
+@media(max-width:960px){
+  .nav{flex-wrap:wrap;border-radius:28px;row-gap:8px}
+  .nav-menu{display:block;position:relative;margin-left:auto;flex:none}
+  .nav-menu summary{list-style:none;cursor:pointer;background:var(--indigo);color:#fff;
+    border-radius:999px;padding:9px 17px;font-weight:700;font-size:.87rem;white-space:nowrap}
+  .nav-menu summary::-webkit-details-marker{display:none}
+  .nav-menu summary:hover{background:var(--indigo-soft)}
+  .nav-menu[open] summary{background:var(--vermilion)}
+  .nav-menu:not([open]) .nav-menu-panel{display:none}
+  .nav-menu-panel{position:absolute;right:0;top:calc(100% + 12px);z-index:210;
+    width:min(320px,calc(100vw - 24px));max-height:calc(100svh - 130px);overflow:auto;
+    display:grid;gap:2px;padding:10px;border-radius:24px;
+    background:rgba(250,246,238,.98);border:1px solid rgba(227,220,201,.9);
+    box-shadow:0 24px 60px rgba(16,26,56,.28)}
+  .nav-menu-panel a{display:block;padding:10px 14px;border-radius:12px;
+    font-size:.95rem;font-weight:600;white-space:nowrap}
+  .nav-menu-panel a:hover,.nav-menu-panel a:focus-visible{background:var(--indigo);color:#fff}
+}
+/* ===== End lane A mobile nav menu ===== */

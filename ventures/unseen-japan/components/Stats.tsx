@@ -23,11 +23,12 @@ export default function Stats({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   // Counts only — importing the data arrays here shipped prefectures,
   // places, foods, trains and quiz questions in the home bundle just to
-  // read .length. Keep in sync with src/data (47/9/65/58/28/48).
+  // read .length. Keep in sync with src/data (47 prefectures /
+  // 9 regions / 917 knowledge places / 58 foods / 28 trains / 48 quiz).
   const stats: Array<[number, string, string]> = [
     [47, '', bn ? 'প্রিফেকচার' : 'Prefectures'],
     [9, '', bn ? 'অঞ্চল' : 'Regions'],
-    [65, '+', bn ? 'দর্শনীয় স্থান' : 'Places mapped'],
+    [917, '', bn ? 'গল্পসহ স্থান' : 'Places with stories'],
     [58, '+', bn ? 'বিখ্যাত খাবার' : 'Famous foods'],
     [28, '', bn ? 'ট্রেন রুট' : 'Train routes'],
     [48, '+', bn ? 'কুইজ প্রশ্ন' : 'Quiz questions'],

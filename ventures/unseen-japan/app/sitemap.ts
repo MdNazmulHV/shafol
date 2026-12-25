@@ -73,6 +73,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/about', 0.6, 'monthly'),
     entry('/guide', 0.9, 'weekly'),
     entry('/diary', 0.8, 'weekly'),
+    // Index routes for the dynamic collections below.
+    entry('/places', 0.85, 'weekly'),
+    entry('/explore', 0.85, 'weekly'),
+    entry('/prefectures', 0.85, 'weekly'),
+    entry('/regions', 0.85, 'weekly'),
+    entry('/seasons', 0.8, 'weekly'),
 
     // 917 place pages.
     ...KNOWLEDGE_PLACES.map((place) => entry(`/places/${place.id}`, 0.7, 'monthly')),

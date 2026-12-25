@@ -37,8 +37,8 @@ export default function CollectionBody({
   const top = topPlaces(places, 6);
   const topIds = new Set(top.map((p) => p.id));
   const hidden = hiddenPicks(places, 6, { excludeIds: topIds });
-  const food = hideFood ? [] : foodHighlights(places, 6);
-  const festivals = hideFestival ? [] : festivalHighlights(places, 6);
+  const food = hideFood ? [] : foodHighlights(places, 6, { excludeIds: topIds });
+  const festivals = hideFestival ? [] : festivalHighlights(places, 6, { excludeIds: topIds });
 
   return (
     <>

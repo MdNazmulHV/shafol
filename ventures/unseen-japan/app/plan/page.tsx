@@ -6,12 +6,14 @@ import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
 import Planner from '@/components/Planner';
+import { firstImage, ogImages } from '@/src/lib/images';
 
 export const metadata: Metadata = {
   title: 'Plan a Trip to Japan — days, budget, route | Unseen Japan',
   description: 'Shape a Japan trip around your days and budget, then borrow a ready-made itinerary built from real places.',
   alternates: { canonical: `${BASE}/plan` },
-  openGraph: { title: 'Plan a Trip to Japan | Unseen Japan', description: 'A calm planner for days, travellers and budget, plus ready itineraries.', url: `${BASE}/plan`, type: 'website', siteName: 'Unseen Japan' },
+  openGraph: { title: 'Plan a Trip to Japan | Unseen Japan', description: 'A calm planner for days, travellers and budget, plus ready itineraries.', url: `${BASE}/plan`, type: 'website', siteName: 'Unseen Japan', images: ogImages(firstImage(['hub:itinerary-golden-route-cover', 'hub:home-hero'])) },
+  twitter: { card: 'summary_large_image', title: 'Plan a Trip to Japan | Unseen Japan', description: 'A calm planner for days, travellers and budget, plus ready itineraries.', images: ogImages(firstImage(['hub:itinerary-golden-route-cover', 'hub:home-hero']))?.map((image) => image.url) },
 };
 
 export default function PlanPage() {

@@ -12,7 +12,25 @@ import { BASE } from './shared';
  */
 const WIDTHS = [384, 640, 828, 1080, 1600];
 
+/**
+ * SVG sources bypass the optimizer entirely: next.config does not allow
+ * SVG optimisation, so /_next/image answers 400 for them (the 8 shop
+ * artworks broke this way). Vector files need no responsive variants,
+ * so they are served direct, with no srcset.
+ */
+export function isSvgSrc(src: string): boolean {
+  return /\.svg(?:[?#].*)?$/i.test(src.trim());
+}
+
+/** Direct (unoptimised) src, with the base path applied to local paths. */
+export function directSrc(src: string): string {
+  if (!src.startsWith('/') || src.startsWith('//')) return src;
+  if (!BASE || src === BASE || src.startsWith(`${BASE}/`)) return src;
+  return `${BASE}${src}`;
+}
+
 export function optimizedSrc(src: string, width: number): string {
+  if (isSvgSrc(src)) return directSrc(src);
   // Local paths go to the optimizer without the base path in `url`
   // (the optimizer resolves them against public/); the optimizer
   // endpoint itself lives under the base path.
@@ -23,6 +41,7 @@ export function optimizedSrc(src: string, width: number): string {
 }
 
 export function optimizedSrcSet(src: string): string {
+  if (isSvgSrc(src)) return '';
   return WIDTHS.map((w) => `${optimizedSrc(src, w)} ${w}w`).join(', ');
 }
 
@@ -48,12 +67,13 @@ export default function OptimizedImage({
   height?: number;
   ariaHidden?: boolean;
 }) {
+  const svg = isSvgSrc(src);
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={optimizedSrc(src, 1080)}
-      srcSet={optimizedSrcSet(src)}
-      sizes={sizes}
+      src={svg ? directSrc(src) : optimizedSrc(src, 1080)}
+      srcSet={svg ? undefined : optimizedSrcSet(src)}
+      sizes={svg ? undefined : sizes}
       alt={alt}
       className={className}
       style={style}

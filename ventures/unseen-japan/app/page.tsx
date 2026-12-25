@@ -11,8 +11,9 @@ import type { ImageMap } from '@/components/images-client';
  * the legacy external Fuji photo first and the wired hero second.
  */
 const HUB_TILE_KEYS = [
-  'hub:hub-index-hero', 'hub:knowledge-map-hero', 'hub:category-hidden-hero',
-  'hub:category-food-hero', 'hub:search-hero',
+  'hub:hub-index-hero', 'hub:category-famous-hero', 'hub:category-hidden-hero',
+  'hub:category-food-hero', 'hub:search-hero', 'hub:category-city-hero',
+  'hub:diary-first-week-japan',
 ];
 
 export default function Page() {

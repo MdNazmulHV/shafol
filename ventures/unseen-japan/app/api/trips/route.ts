@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import {
   applyUserCookie,
   getOrCreateUserKey,
+  persistenceStatus,
   readStore,
   updateStore,
   type Trip,
@@ -94,8 +95,9 @@ export async function POST(request: Request) {
     data.trips.push(trip);
   }, ctx.userKey);
 
+  const { durable } = await persistenceStatus();
   return applyUserCookie(
-    NextResponse.json({ ok: true, trip }, { status: 201 }),
+    NextResponse.json({ ok: true, durable, trip }, { status: 201 }),
     ctx,
   );
 }

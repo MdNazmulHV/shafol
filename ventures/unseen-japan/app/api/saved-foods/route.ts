@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   applyUserCookie,
   getOrCreateUserKey,
+  persistenceStatus,
   readStore,
   updateStore,
 } from "@/src/lib/store";
@@ -51,8 +52,9 @@ export async function POST(request: Request) {
     data.savedFoodIds = parsed;
   }, ctx.userKey);
 
+  const { durable } = await persistenceStatus();
   return applyUserCookie(
-    NextResponse.json({ foodIds: store.savedFoodIds }),
+    NextResponse.json({ ok: true, durable, foodIds: store.savedFoodIds }),
     ctx,
   );
 }

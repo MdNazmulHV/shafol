@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import SearchBox from '@/components/SearchBox';
 import Footer from '@/components/Footer';
 import { CATEGORY_COLORS, knowledgeFacets, queryPlaces } from '@/src/data/knowledge';
-import { firstImage, placeImage } from '@/src/lib/images';
+import { firstImage, ogImages, placeImage } from '@/src/lib/images';
 import SiteImage, { imageAltText, imageCreditText } from '@/components/SiteImage';
 
 /**
@@ -19,6 +19,16 @@ import SiteImage, { imageAltText, imageCreditText } from '@/components/SiteImage
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const PAGE_SIZE = 24;
+
+/** Same link set as the hub shell nav, so search is not a dead end. */
+const NAV_LINKS: Array<[string, string]> = [
+  ['/', 'Home'], ['/map', 'Travel Map'], ['/guide', 'Prefectures'],
+  ['/plan', 'Trip Planner'], ['/train', 'Trains'],
+  ['/knowledge-map', 'Knowledge Map'], ['/hub', 'Knowledge Hub'],
+  ['/food', 'Food'], ['/quiz', 'Quiz'], ['/map-bundles', 'Map Shop'],
+  ['/diary', 'Diary'], ['/blog', 'Blog'], ['/famous', 'Famous'],
+  ['/search', 'Search'], ['/saved', 'Saved'], ['/about', 'About'],
+];
 
 const POPULAR = [
   'Kyoto', 'onsen', 'ramen', 'Mt. Fuji', 'hidden island', 'anime',
@@ -44,6 +54,21 @@ export function generateMetadata({ searchParams }: { searchParams: SearchParams 
     // search-results pages stay out of the index.
     alternates: { canonical: `${BASE}/search` },
     robots: { index: false, follow: true },
+    openGraph: {
+      title: 'Search the Knowledge Hub | Unseen Japan',
+      description: 'Search 917 places across all 47 prefectures of Japan by name, prefecture, station or food.',
+      url: `${BASE}/search`,
+      type: 'website',
+      siteName: 'Unseen Japan',
+      images: ogImages(firstImage(['hub:search-hero', 'hub:hub-index-hero', 'hub:home-hero'])),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Search the Knowledge Hub | Unseen Japan',
+      description: 'Search 917 places across all 47 prefectures of Japan by name, prefecture, station or food.',
+      images: ogImages(firstImage(['hub:search-hero', 'hub:hub-index-hero', 'hub:home-hero']))
+        ?.map((image) => image.url),
+    },
   };
 }
 
@@ -60,7 +85,7 @@ function searchHref(current: Record<string, string>, patch: Record<string, strin
 
 export default function SearchPage({ searchParams }: { searchParams: SearchParams }) {
   const facets = knowledgeFacets();
-  const headerImage = firstImage(['hub:search-hero', 'hub:hub-index-hero']);
+  const headerImage = firstImage(['hub:search-hero', 'hub:hub-index-hero', 'hub:home-hero']);
   const headerCredit = headerImage ? imageCreditText(headerImage) : '';
 
   const q = one(searchParams, 'q').slice(0, 120);
@@ -133,10 +158,21 @@ export default function SearchPage({ searchParams }: { searchParams: SearchParam
           </span>
         </a>
         <div className="nav-links" style={{ marginLeft: 'auto' }}>
-          <a href={`${BASE}/`}>← Home</a>
-          <a href={`${BASE}/hub`}>Knowledge Hub</a>
-          <a href={`${BASE}/knowledge-map`}>Knowledge Map</a>
+          {NAV_LINKS.map(([path, label]) => (
+            <a key={path} href={`${BASE}${path}`}>{label}</a>
+          ))}
         </div>
+        {/* Mobile menu (≤960px, where .nav-links is hidden). */}
+        <details className="nav-menu">
+          <summary aria-label="Open menu">
+            <span aria-hidden="true">☰</span> Menu
+          </summary>
+          <div className="nav-menu-panel">
+            {NAV_LINKS.map(([path, label]) => (
+              <a key={path} href={`${BASE}${path}`}>{label}</a>
+            ))}
+          </div>
+        </details>
       </nav>
 
       <header className={`km-page-head${headerImage ? ' has-img' : ''}`}>

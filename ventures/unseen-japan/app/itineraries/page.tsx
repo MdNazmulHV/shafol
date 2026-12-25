@@ -5,7 +5,7 @@ import {
   knowledgeMapUrl, plannerUrl, type Crumb,
 } from '@/src/lib/hub';
 import { ITINERARIES, type Itinerary } from '@/src/lib/itineraries';
-import { firstImage, itineraryCoverImage, ogImages } from '@/src/lib/images';
+import { firstImage, itineraryCoverImage, ogImages, placeImage } from '@/src/lib/images';
 import SiteImage from '@/components/SiteImage';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: itinerariesUrl(),
     type: 'website',
     siteName: 'Unseen Japan',
-    images: ogImages(firstImage(['hub:itineraries-index-hero', 'hub:itinerary-index-hero', 'hub:itinerary-golden-route-cover'])),
+    images: ogImages(firstImage(['hub:itineraries-index-hero', 'hub:itinerary-index-hero', 'hub:itinerary-golden-route-cover', 'hub:home-hero'])),
   },
 };
 
@@ -34,7 +34,8 @@ function ItineraryCard({ itinerary }: { itinerary: Itinerary }) {
     <article className="card km-card hub-place-card">
       <a href={itineraryUrl(itinerary.slug)} aria-label={itinerary.title} tabIndex={-1}>
         <SiteImage
-          image={itineraryCoverImage(itinerary.slug)}
+          image={itineraryCoverImage(itinerary.slug)
+            ?? (itinerary.stops[0] ? placeImage(itinerary.stops[0].id) : null)}
           alt={itinerary.title}
           fallbackLabel={itinerary.title}
           fallbackMark="🧭"
@@ -103,7 +104,7 @@ export default function ItinerariesPage() {
         title="Itineraries"
         sub="Complete routes built from real places in our dataset — ordered stops, honest time estimates from each place\u2019s own notes, and one tap to add a whole route to your plan. No invented prices, ever."
         crumbs={crumbs}
-        image={firstImage(['hub:itineraries-index-hero', 'hub:itinerary-index-hero', 'hub:itinerary-golden-route-cover'])}
+        image={firstImage(['hub:itineraries-index-hero', 'hub:itinerary-index-hero', 'hub:itinerary-golden-route-cover', 'hub:home-hero'])}
         imageAlt="Ready itineraries for Japan"
       >
         <div className="hub-hero-actions">

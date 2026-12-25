@@ -9,6 +9,26 @@ export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) 
   const [homeCity, setHomeCity] = useState('');
   const [msg, setMsg] = useState('');
 
+  // Language persistence: restore the saved choice on mount (this also
+  // covers the home page, whose lang state lives in HomeClient and is
+  // set through this Nav), and keep <html lang> in sync afterwards.
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('uj-lang');
+      if (saved === 'bn' || saved === 'en') setLang(saved);
+    } catch { /* storage unavailable: keep the page default */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+  }, [lang]);
+
+  const chooseLang = (next: Lang) => {
+    setLang(next);
+    try { window.localStorage.setItem('uj-lang', next); } catch { /* ignore */ }
+  };
+
   useEffect(() => {
     if (!open) return;
     // API contract: GET /api/profile returns { profile: { name, homeCity } }.
@@ -50,9 +70,19 @@ export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) 
         <div className="nav-links">
           {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </div>
+        {/* Mobile menu (≤960px, where .nav-links is hidden): native
+            details/summary, so it works without extra JS state. */}
+        <details className="nav-menu">
+          <summary aria-label={lang === 'bn' ? 'মেনু খুলুন' : 'Open menu'}>
+            <span aria-hidden="true">☰</span> {lang === 'bn' ? 'মেনু' : 'Menu'}
+          </summary>
+          <div className="nav-menu-panel">
+            {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+          </div>
+        </details>
         <div className="lang-toggle" role="group" aria-label="Language">
-          <button type="button" className={lang === 'bn' ? 'on' : ''} onClick={() => setLang('bn')}>বাংলা</button>
-          <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
+          <button type="button" className={lang === 'bn' ? 'on' : ''} onClick={() => chooseLang('bn')}>বাংলা</button>
+          <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => chooseLang('en')}>EN</button>
         </div>
         <button type="button" className="profile-btn" onClick={() => setOpen(true)}>
           {name ? `👤 ${name.split(' ')[0]}` : `👤 ${t.profile}`}

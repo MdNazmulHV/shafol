@@ -1,15 +1,45 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import OptimizedImage from '@/components/OptimizedImage';
 import KnowledgeMap from '@/components/KnowledgeMap';
 import Footer from '@/components/Footer';
-import { BASE, type Lang } from '@/components/shared';
+import { BASE, strings, type Lang } from '@/components/shared';
 import { firstKeyImage, useHubImages } from '@/components/images-client';
 import { imageAltText, imageCreditText } from '@/components/SiteImage';
 
 export default function KnowledgeMapPage() {
   const [lang, setLang] = useState<Lang>('en');
   const bn = lang === 'bn';
+  const t = strings(lang);
+
+  // Same language persistence as the main Nav ('uj-lang').
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('uj-lang');
+      if (saved === 'bn' || saved === 'en') setLang(saved);
+    } catch { /* storage unavailable: keep the page default */ }
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+  }, [lang]);
+  const chooseLang = (next: Lang) => {
+    setLang(next);
+    try { window.localStorage.setItem('uj-lang', next); } catch { /* ignore */ }
+  };
+
+  const links: Array<[string, string]> = [
+    [`${BASE}/`, bn ? 'হোম' : 'Home'],
+    [`${BASE}/map`, t.map], [`${BASE}/guide`, t.guide],
+    [`${BASE}/plan`, t.planner], [`${BASE}/train`, t.trains],
+    [`${BASE}/knowledge-map`, t.tourist],
+    [`${BASE}/hub`, bn ? 'জ্ঞান হাব' : 'Knowledge Hub'],
+    [`${BASE}/food`, t.food], [`${BASE}/quiz`, t.quiz],
+    [`${BASE}/map-bundles`, t.shop], [`${BASE}/diary`, t.diary],
+    [`${BASE}/blog`, bn ? 'ব্লগ' : 'Blog'],
+    [`${BASE}/famous`, bn ? 'বিখ্যাত স্থান' : 'Famous'],
+    [`${BASE}/search`, bn ? 'খুঁজুন' : 'Search'],
+    [`${BASE}/about`, bn ? 'আমাদের কথা' : 'About'],
+  ];
   const headerImage = firstKeyImage(useHubImages(true, ['hub:knowledge-map-hero', 'hub:hub-index-hero']), [
     'hub:knowledge-map-hero', 'hub:hub-index-hero',
   ]);
@@ -25,13 +55,20 @@ export default function KnowledgeMapPage() {
           </span>
         </a>
         <div className="nav-links" style={{ marginLeft: 'auto' }}>
-          <a href={`${BASE}/`}>{bn ? '← হোম' : '← Home'}</a>
-          <a href={`${BASE}/plan`}>{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
-          <a href={`${BASE}/guide`}>{bn ? 'প্রিফেকচার' : 'Prefectures'}</a>
+          {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </div>
+        {/* Mobile menu (≤960px, where .nav-links is hidden). */}
+        <details className="nav-menu">
+          <summary aria-label={bn ? 'মেনু খুলুন' : 'Open menu'}>
+            <span aria-hidden="true">☰</span> {bn ? 'মেনু' : 'Menu'}
+          </summary>
+          <div className="nav-menu-panel">
+            {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+          </div>
+        </details>
         <div className="lang-toggle" role="group" aria-label="Language">
-          <button type="button" className={lang === 'bn' ? 'on' : ''} onClick={() => setLang('bn')}>বাংলা</button>
-          <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
+          <button type="button" className={lang === 'bn' ? 'on' : ''} onClick={() => chooseLang('bn')}>বাংলা</button>
+          <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => chooseLang('en')}>EN</button>
         </div>
       </nav>
 

@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   title: 'Unseen Japan — by Shafol Ventures',
   description: 'Explore all 47 prefectures of Japan: interactive travel map, prefecture guide, trip planner, trains, famous food, quizzes and a travel diary.',
   alternates: { canonical: `${BASE}/` },
+  icons: { icon: `${BASE}/favicon.svg`, shortcut: `${BASE}/favicon.svg` },
+  manifest: `${BASE}/manifest.webmanifest`,
   openGraph: {
     title: 'Unseen Japan — by Shafol Ventures',
     description: '917 places across all 47 prefectures: knowledge map, stories, hidden tips, stations, food, festivals and ready itineraries.',
@@ -40,7 +42,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <div id="main">{children}</div>
+      </body>
     </html>
   );
 }

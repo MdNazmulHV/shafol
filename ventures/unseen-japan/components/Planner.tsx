@@ -153,15 +153,18 @@ export default function Planner({ lang }: { lang: Lang }) {
         knowledgeStops: addedStops.map((stop) => ({ id: stop.id, name: stop.name, prefecture: stop.prefecture })),
       },
     };
-    const res = await postJson<{ ok?: boolean; trip?: SavedTrip }>('/api/trips', { trip });
+    const res = await postJson<{ ok?: boolean; durable?: boolean; trip?: SavedTrip }>('/api/trips', { trip });
     if (isApiOk(res) && res?.trip) {
       const stored = res.trip;
       setSaved((s) => [stored, ...s]);
-      setMsg(bn ? 'ট্রিপ সেভ হয়েছে ✓' : 'Trip saved ✓');
+      setMsg(res?.durable === false
+        ? (bn ? 'এখনকার মতো পাওয়া গেছে — সার্ভারে স্থায়ী সংরক্ষণ এখনো চালু হয়নি, তাই ট্রিপটি পরে নাও থাকতে পারে। নিজের কাছে একটি কপি রাখুন।'
+              : 'Received for now — server storage is not configured yet, so this trip may not stay saved. Keep your own copy.')
+        : (bn ? 'ট্রিপ সেভ হয়েছে ✓' : 'Trip saved ✓'));
     } else {
       setMsg(bn ? 'ট্রিপ সেভ করা যায়নি — আবার চেষ্টা করুন।' : 'Could not save the trip — please try again.');
     }
-    setTimeout(() => setMsg(''), 3000);
+    setTimeout(() => setMsg(''), res?.durable === false ? 9000 : 3000);
   };
 
   return (

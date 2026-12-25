@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { PREFECTURES } from '@/src/data/prefectures';
-import { api, postJson, project, SectionHead, Reveal, type Lang, type Prefecture } from './shared';
+import { api, postJson, isApiOk, project, SectionHead, Reveal, type Lang, type Prefecture } from './shared';
 
 const PREFS = PREFECTURES as unknown as Prefecture[];
 const COUNTRIES = ['Japan', 'Bangladesh', 'India', 'Nepal', 'Thailand', 'Vietnam', 'Malaysia', 'Singapore', 'Indonesia', 'South Korea', 'China', 'Taiwan', 'Philippines', 'Sri Lanka', 'Bhutan', 'Maldives', 'UAE', 'Qatar', 'Saudi Arabia', 'Turkey', 'United Kingdom', 'France', 'Germany', 'Italy', 'Spain', 'United States', 'Canada', 'Australia'];
@@ -30,14 +30,27 @@ export default function TravelMap({ lang }: { lang: Lang }) {
     });
   }, []);
 
-  const persist = (p: string[], c: string[]) => { void postJson('/api/visited', { prefectures: p, countries: c }); };
+  const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((v, i) => v === b[i]);
+  // Optimistic save with honest failure: on API failure, roll back to the
+  // previous state (unless a newer toggle already replaced it) and say so.
+  const persist = (p: string[], c: string[], prevP: string[], prevC: string[]) => {
+    void postJson('/api/visited', { prefectures: p, countries: c }).then((res) => {
+      if (isApiOk(res)) return;
+      setVisited((cur) => (sameList(cur, p) ? prevP : cur));
+      setCountries((cur) => (sameList(cur, c) ? prevC : cur));
+      setToast(bn
+        ? 'সেভ করা যায়নি — পরিবর্তনটি ফিরিয়ে নেওয়া হয়েছে। আবার চেষ্টা করুন।'
+        : 'Could not save — your change was undone. Please try again.');
+      setTimeout(() => setToast(''), 4200);
+    });
+  };
   const togglePref = (id: string) => {
     const next = visited.includes(id) ? visited.filter((v) => v !== id) : [...visited, id];
-    setVisited(next); persist(next, countries);
+    setVisited(next); persist(next, countries, visited, countries);
   };
   const toggleCountry = (c: string) => {
     const next = countries.includes(c) ? countries.filter((v) => v !== c) : [...countries, c];
-    setCountries(next); persist(visited, next);
+    setCountries(next); persist(visited, next, visited, countries);
   };
 
   const pct = Math.round((visited.length / Math.max(1, PREFS.length)) * 100);
@@ -137,7 +150,7 @@ export default function TravelMap({ lang }: { lang: Lang }) {
                 <button type="button" className="btn btn-sm" onClick={downloadPng}>⬇ PNG</button>
                 <button type="button" className="btn btn-sm btn-ghost" onClick={() => void share()}>{bn ? 'শেয়ার করুন' : 'Share'}</button>
                 {visited.length > 0 && (
-                  <button type="button" className="btn btn-sm btn-ghost" onClick={() => { setVisited([]); persist([], countries); }}>
+                  <button type="button" className="btn btn-sm btn-ghost" onClick={() => { setVisited([]); persist([], countries, visited, countries); }}>
                     {bn ? 'রিসেট' : 'Reset'}
                   </button>
                 )}
@@ -194,7 +207,7 @@ export default function TravelMap({ lang }: { lang: Lang }) {
           </Reveal>
         </div>
       </div>
-      {toast && <div className="toast">{toast}</div>}
+      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
     </section>
   );
 }

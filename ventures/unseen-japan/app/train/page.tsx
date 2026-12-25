@@ -5,12 +5,14 @@ import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
 import Trains from '@/components/Trains';
+import { firstImage, ogImages } from '@/src/lib/images';
 
 export const metadata: Metadata = {
   title: 'Japan Trains — shinkansen and local lines | Unseen Japan',
   description: 'Compare shinkansen and scenic local trains across Japan: routes, durations, fares and how often they run.',
   alternates: { canonical: `${BASE}/train` },
-  openGraph: { title: 'Japan Trains | Unseen Japan', description: 'Bullet trains and mountain locals, with durations and fares.', url: `${BASE}/train`, type: 'website', siteName: 'Unseen Japan' },
+  openGraph: { title: 'Japan Trains | Unseen Japan', description: 'Bullet trains and mountain locals, with durations and fares.', url: `${BASE}/train`, type: 'website', siteName: 'Unseen Japan', images: ogImages(firstImage(['hub:train-nozomi', 'hub:category-station-hero', 'hub:home-hero'])) },
+  twitter: { card: 'summary_large_image', title: 'Japan Trains | Unseen Japan', description: 'Bullet trains and mountain locals, with durations and fares.', images: ogImages(firstImage(['hub:train-nozomi', 'hub:category-station-hero', 'hub:home-hero']))?.map((image) => image.url) },
 };
 
 export default function TrainPage() {

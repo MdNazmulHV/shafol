@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
   isAdminRequest,
+  persistenceStatus,
   readStore,
   updateStore,
   type Message,
@@ -72,5 +73,6 @@ export async function POST(request: Request) {
     data.messages.push(record);
   });
 
-  return NextResponse.json({ ok: true, id: record.id }, { status: 201 });
+  const { durable } = await persistenceStatus();
+  return NextResponse.json({ ok: true, durable, id: record.id }, { status: 201 });
 }

@@ -51,8 +51,8 @@ const FOOTER_ART = [
 
 function FooterArt({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
-  const start = Math.floor(new Date().getMonth() / 3) % FOOTER_ART.length;
-  const [index, setIndex] = useState(start);
+  const [index, setIndex] = useState(0);
+  useEffect(() => { setIndex(Math.floor(new Date().getMonth() / 3) % FOOTER_ART.length); }, []);
   const artRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -131,14 +131,33 @@ export default function Footer({ lang }: { lang: Lang }) {
             <p style={{ marginTop: 18, color: '#c3cdea' }}>
               ✉ {bn ? 'যোগাযোগের ঠিকানা' : 'Contact'}: <b style={{ color: '#fff' }}>{bn ? 'শীঘ্রই জানানো হবে' : 'to be announced'}</b>
             </p>
-            <div className="footer-links" style={{ marginTop: 22 }}>
+            <div
+              className="footer-links"
+              style={{
+                marginTop: 22, display: 'grid',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                columnGap: 28,
+              }}
+            >
+              <a href={`${BASE}/hub`}>{bn ? 'জ্ঞান হাব' : 'Knowledge Hub'}</a>
+              <a href={`${BASE}/places`}>{bn ? 'সব স্থান' : 'All Places'}</a>
+              <a href={`${BASE}/explore`}>{bn ? 'ক্যাটাগরি অনুযায়ী' : 'Explore Categories'}</a>
+              <a href={`${BASE}/prefectures`}>{bn ? 'সব প্রিফেকচার' : 'All Prefectures'}</a>
+              <a href={`${BASE}/regions`}>{bn ? 'অঞ্চল' : 'Regions'}</a>
+              <a href={`${BASE}/seasons`}>{bn ? 'মৌসুম' : 'Seasons'}</a>
               <a href={`${BASE}/map`}>{bn ? 'ভ্রমণ মানচিত্র' : 'Travel Map'}</a>
               <a href={`${BASE}/guide`}>{bn ? 'প্রিফেকচার গাইড' : 'Prefecture Guide'}</a>
               <a href={`${BASE}/plan`}>{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
+              <a href={`${BASE}/search`}>{bn ? 'খুঁজুন' : 'Search'}</a>
+              <a href={`${BASE}/anime`}>{bn ? 'অ্যানিমে ও মাঙ্গা' : 'Anime & Manga'}</a>
+              <a href={`${BASE}/festivals`}>{bn ? 'উৎসব' : 'Festivals'}</a>
+              <a href={`${BASE}/samurai`}>{bn ? 'সামুরাই ও ইতিহাস' : 'Samurai & History'}</a>
+              <a href={`${BASE}/practical`}>{bn ? 'ব্যবহারিক গাইড' : 'Practical Guides'}</a>
               <a href={`${BASE}/quiz`}>{bn ? 'কুইজ' : 'Quiz'}</a>
               <a href={`${BASE}/diary`}>{bn ? 'ভ্রমণ ডায়েরি' : 'Travel Diary'}</a>
-              <a href={`${BASE}/credits`}>{bn ? 'তথ্যসূত্র ও কৃতিত্ব' : 'Sources & credits'}</a>
-              <a href={`${BASE}/credits`}>{bn ? 'ছবির কৃতিত্ব ও লাইসেন্স' : 'Photo credits & licences'}</a>
+              <a href={`${BASE}/blog`}>{bn ? 'ব্লগ' : 'Blog'}</a>
+              <a href={`${BASE}/about`}>{bn ? 'আমাদের কথা' : 'About'}</a>
+              <a href={`${BASE}/credits`}>{bn ? 'তথ্যসূত্র, কৃতিত্ব ও লাইসেন্স' : 'Sources, credits & licences'}</a>
             </div>
           </div>
           <div>
@@ -171,7 +190,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Unseen Japan — {bn ? 'শাফল ভেঞ্চারসের একটি উদ্যোগ' : 'a Shafol Ventures project'}.</span>
+          <span>© 2026 Unseen Japan — {bn ? 'শাফল ভেঞ্চারসের একটি উদ্যোগ' : 'a Shafol Ventures project'}.</span>
           <span>{bn ? 'ভাড়া ও দাম আনুমানিক · ছবি: Wikimedia Commons (কৃতিত্বসহ)' : 'Fares & prices are estimates · Photos: Wikimedia Commons, credited'}</span>
         </div>
       </div>

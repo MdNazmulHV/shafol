@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { ARTICLES } from '@/src/data/diary';
-import { api, postJson, SectionHead, Reveal, Modal, strings, BASE, type Lang, type Article } from './shared';
+import { api, postJson, SectionHead, Reveal, BASE, type Lang, type Article } from './shared';
 import SiteImage from './SiteImage';
 import { clientImageSlug, hubKeyImage, useHubImages } from './images-client';
 import type { SiteImage as SiteImageData } from '@/src/lib/images';
@@ -33,8 +33,6 @@ const dayOfYear = (): number => {
 
 export default function Diary({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
-  const t = strings(lang);
-  const [open, setOpen] = useState<Article | null>(null);
   const [myEntries, setMyEntries] = useState<MyEntry[]>([]);
   const [entryTitle, setEntryTitle] = useState('');
   const [entryPlace, setEntryPlace] = useState('');
@@ -217,7 +215,7 @@ export default function Diary({ lang }: { lang: Lang }) {
         <div className="grid grid-3">
           {ALL.map((a, i) => (
             <Reveal key={a.id} delay={(i % 3) * 70}>
-              <button type="button" className="card diary-card" onClick={() => setOpen(a)}>
+              <a className="card diary-card" href={`${BASE}/blog/${a.slug}`} style={{ display: 'block', height: '100%' }}>
                 <SiteImage
                   image={articleImage(a)}
                   alt={a.title}
@@ -234,32 +232,12 @@ export default function Diary({ lang }: { lang: Lang }) {
                     {a.date} · {a.readMins} {bn ? 'মিনিট পড়া' : 'min read'} · <b style={{ color: 'var(--vermilion)' }}>{bn ? 'পড়ুন →' : 'Read →'}</b>
                   </p>
                 </div>
-              </button>
+              </a>
             </Reveal>
           ))}
         </div>
       </div>
 
-      {open && (
-        <Modal wide title={open.title} onClose={() => setOpen(null)}>
-          <SiteImage
-            image={articleImage(open)}
-            alt={open.title}
-            lang={lang}
-            ratio="21-9"
-            credit
-            fallbackLabel={open.category}
-            fallbackMark="✎"
-          />
-          <p className="small muted" style={{ marginBottom: 18 }}>
-            <span className="tag">{open.category}</span>{'  '}{open.date} · {open.readMins} {bn ? 'মিনিট পড়া' : 'min read'}
-          </p>
-          <div className="article-body">
-            {open.body.map((para, i) => <p key={i}>{para}</p>)}
-          </div>
-          <button type="button" className="btn btn-ghost" onClick={() => setOpen(null)}>{t.close}</button>
-        </Modal>
-      )}
     </section>
   );
 }

@@ -4,12 +4,14 @@ import { BASE, hubUrl } from '@/src/lib/hub';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import Quiz from '@/components/Quiz';
+import { firstImage, ogImages } from '@/src/lib/images';
 
 export const metadata: Metadata = {
   title: 'Japan Quiz — test what you know | Unseen Japan',
   description: 'A friendly quiz on Japan: prefectures, food, trains and customs, with an explanation after every answer.',
   alternates: { canonical: `${BASE}/quiz` },
-  openGraph: { title: 'Japan Quiz | Unseen Japan', description: 'How well do you know the archipelago? Play and learn.', url: `${BASE}/quiz`, type: 'website', siteName: 'Unseen Japan' },
+  openGraph: { title: 'Japan Quiz | Unseen Japan', description: 'How well do you know the archipelago? Play and learn.', url: `${BASE}/quiz`, type: 'website', siteName: 'Unseen Japan', images: ogImages(firstImage(['hub:category-famous-hero', 'hub:home-hero'])) },
+  twitter: { card: 'summary_large_image', title: 'Japan Quiz | Unseen Japan', description: 'How well do you know the archipelago? Play and learn.', images: ogImages(firstImage(['hub:category-famous-hero', 'hub:home-hero']))?.map((image) => image.url) },
 };
 
 export default function QuizPage() {

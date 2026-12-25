@@ -24,6 +24,7 @@ export default function SavedPlaces() {
   const [saved, setSaved] = useState<SavedPlace[]>([]);
   const [plan, setPlan] = useState<KnowledgeSummary[]>([]);
   const [visited, setVisited] = useState<string[] | null>(null);
+  const [visitedError, setVisitedError] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export default function SavedPlaces() {
           .filter(Boolean);
         setVisited(Array.from(new Set(ids)));
       })
-      .catch(() => setVisited([]));
+      .catch(() => setVisitedError(true));
   }, []);
 
   const removeSaved = (id: string) => {
@@ -160,7 +161,12 @@ export default function SavedPlaces() {
         <h2 id="saved-visited">
           Visited prefectures{visited ? ` (${visited.length} / 47)` : ''}
         </h2>
-        {visited === null ? (
+        {visitedError ? (
+          <div className="empty" role="alert">
+            Could not load your visited prefectures — that does not mean none
+            are marked. Reload the page to try again.
+          </div>
+        ) : visited === null ? (
           <p className="muted">Loading visited prefectures…</p>
         ) : visited.length === 0 ? (
           <div className="empty">

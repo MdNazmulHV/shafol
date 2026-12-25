@@ -5,12 +5,14 @@ import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
 import Shop from '@/components/Shop';
+import { firstImage, ogImages } from '@/src/lib/images';
 
 export const metadata: Metadata = {
   title: 'Illustrated Japan Map Bundles | Unseen Japan',
   description: 'Original illustrated maps of Japan and its regions, made by Shafol Ventures. Send an order enquiry — no payment is taken on site.',
   alternates: { canonical: `${BASE}/map-bundles` },
-  openGraph: { title: 'Illustrated Japan Map Bundles | Unseen Japan', description: 'The complete 47-prefecture map and regional sheets.', url: `${BASE}/map-bundles`, type: 'website', siteName: 'Unseen Japan' },
+  openGraph: { title: 'Illustrated Japan Map Bundles | Unseen Japan', description: 'The complete 47-prefecture map and regional sheets.', url: `${BASE}/map-bundles`, type: 'website', siteName: 'Unseen Japan', images: ogImages(firstImage(['hub:hub-index-hero', 'hub:home-hero'])) },
+  twitter: { card: 'summary_large_image', title: 'Illustrated Japan Map Bundles | Unseen Japan', description: 'The complete 47-prefecture map and regional sheets.', images: ogImages(firstImage(['hub:hub-index-hero', 'hub:home-hero']))?.map((image) => image.url) },
 };
 
 export default function MapBundlesPage() {

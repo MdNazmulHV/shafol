@@ -3,6 +3,7 @@ import {
   applyUserCookie,
   getOrCreateUserKey,
   normalizePrefectureIds,
+  persistenceStatus,
   readStore,
   updateStore,
 } from "@/src/lib/store";
@@ -78,8 +79,11 @@ export async function POST(request: Request) {
     if (nextCountries !== undefined) data.visitedCountries = nextCountries;
   }, ctx.userKey);
 
+  const { durable } = await persistenceStatus();
   return applyUserCookie(
     NextResponse.json({
+      ok: true,
+      durable,
       prefectures: store.visitedPrefectures,
       countries: store.visitedCountries,
     }),

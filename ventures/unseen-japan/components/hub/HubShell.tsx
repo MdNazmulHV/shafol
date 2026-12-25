@@ -42,6 +42,18 @@ export default function HubShell({ children }: { children: React.ReactNode }) {
             <a key={href + label} href={href}>{label}</a>
           ))}
         </div>
+        {/* Mobile menu (≤960px, where .nav-links is hidden): native
+            details/summary, so this server component needs no JS. */}
+        <details className="nav-menu">
+          <summary aria-label="Open menu">
+            <span aria-hidden="true">☰</span> Menu
+          </summary>
+          <div className="nav-menu-panel">
+            {links.map(([href, label]) => (
+              <a key={href + label} href={href}>{label}</a>
+            ))}
+          </div>
+        </details>
       </nav>
 
       {children}

@@ -5,12 +5,14 @@ import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
 import StatBand from '@/components/hub/StatBand';
+import { homeHeroImage, ogImages } from '@/src/lib/images';
 
 export const metadata: Metadata = {
   title: 'About Unseen Japan — a Shafol Ventures project',
   description: 'Why Unseen Japan exists: a knowledge hub for all 47 prefectures, built by Shafol Ventures for travellers who go beyond the famous route.',
   alternates: { canonical: `${BASE}/about` },
-  openGraph: { title: 'About Unseen Japan', description: 'A Shafol Ventures project mapping all 47 prefectures of Japan.', url: `${BASE}/about`, type: 'website', siteName: 'Unseen Japan' },
+  openGraph: { title: 'About Unseen Japan', description: 'A Shafol Ventures project mapping all 47 prefectures of Japan.', url: `${BASE}/about`, type: 'website', siteName: 'Unseen Japan', images: ogImages(homeHeroImage()) },
+  twitter: { card: 'summary_large_image', title: 'About Unseen Japan', description: 'A Shafol Ventures project mapping all 47 prefectures of Japan.', images: ogImages(homeHeroImage())?.map((image) => image.url) },
 };
 
 export default function AboutPage() {

@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import { CATEGORY_COLORS } from '@/src/data/knowledge-shared';
 import { KNOWLEDGE_PLACES, knowledgeFacets } from '@/src/data/knowledge';
 import {
-  ALL_CATEGORIES, ALL_PREFECTURES, ALL_REGIONS, ALL_SEASONS, TOTAL_PLACES,
-  categoryUrl, festivalHighlights, foodHighlights, hiddenPicks, homeUrl,
+  ALL_CATEGORIES, ALL_PREFECTURES, ALL_REGIONS, ALL_SEASONS, BASE, TOTAL_PLACES,
+  categoryUrl, festivalHighlights, foodHighlights, hiddenPicks,
   hubUrl, itinerariesUrl, itineraryUrl, jsonLdScript, knowledgeMapUrl,
   placesInCategory, placesInRegion, placesInSeason, plannerUrl, prefectureUrl,
   prefecturesInRegion, regionUrl, savedUrl, searchUrl, seasonHighlights,
@@ -87,10 +87,10 @@ export default function HubPage() {
     ['🧭 Itineraries', `${ITINERARIES.length} ready routes, one tap to your plan.`, itinerariesUrl(),
       firstImage(['hub:itineraries-index-hero', 'hub:itinerary-golden-route-cover'])],
     ['🔎 Search', 'Find any place, prefecture, station or dish by name.', searchUrl(),
-      firstImage(['hub:search-hero'])],
+      firstImage(['hub:search-hero', 'hub:hub-index-hero', 'hub:home-hero'])],
     ['★ Saved & Visited', 'Your starred places, itinerary and prefecture stamps.', savedUrl(),
-      firstImage(['hub:saved-hero'])],
-    ['✿ Unseen Guide', 'Ask the Unseen Guide on the home page to shape a route around you.', homeUrl(),
+      firstImage(['hub:saved-hero', 'hub:hub-index-hero', 'hub:home-hero'])],
+    ['✿ Unseen Guide', 'Ask the Unseen Guide on the prefecture guide page to shape a route around you.', `${BASE}/guide`,
       firstImage(['hub:home-hero', 'hub:hub-index-hero'])],
   ];
 
@@ -153,6 +153,22 @@ export default function HubPage() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="chip-row" style={{ marginTop: 22 }} aria-label="Thematic doors">
+          <a className="chip" href={`${BASE}/anime`}>
+            🎌 Anime &amp; Manga · {placesInCategory('Anime/Manga').length} places
+          </a>
+          <a className="chip" href={`${BASE}/festivals`}>
+            🏮 Festivals · {placesInCategory('Festival').length} places
+          </a>
+          <a className="chip" href={`${BASE}/samurai`}>
+            ⚔️ Samurai &amp; History · {placesInCategory('Samurai/History').length} places
+          </a>
+          <a className="chip" href={`${BASE}/practical`}>
+            🧭 Practical Guides · {placesInRegion('Nationwide').length} guides
+          </a>
+          <a className="chip" href={`${BASE}/explore`}>Explore all categories →</a>
+          <a className="chip" href={`${BASE}/places`}>All {TOTAL_PLACES} places →</a>
         </div>
         <div className="panel hub-search-card">
           <div>

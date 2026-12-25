@@ -1,5 +1,5 @@
 import React from 'react';
-import OptimizedImage from './OptimizedImage';
+import OptimizedImage, { isSvgSrc } from './OptimizedImage';
 import type { SiteImage as SiteImageData } from '@/src/lib/images';
 
 /**
@@ -78,7 +78,9 @@ export default function SiteImage({
   return (
     <figure className={`site-img ratio-${ratio} ${className}`}>
       <OptimizedImage
-        src={image.src.startsWith('/') ? image.src : image.url}
+        // SVG artwork bypasses the optimizer (direct src, no srcset);
+        // image.url already carries the base path for that direct load.
+        src={isSvgSrc(image.src) || !image.src.startsWith('/') ? image.url : image.src}
         alt={imageAltText(image, lang, alt)}
         sizes={sizes}
         eager={eager}

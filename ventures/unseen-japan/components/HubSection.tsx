@@ -33,11 +33,11 @@ const CARDS: HubCard[] = [
     cta: 'Open the hub', ctaBn: 'হাব খুলুন',
   },
   {
-    href: `${BASE}/knowledge-map`, imageKeys: ['hub:knowledge-map-hero', 'hub:hub-index-hero'], tag: 'Map', tagBn: 'মানচিত্র',
-    title: 'Knowledge Map', titleBn: 'জ্ঞান মানচিত্র',
-    body: 'Every place as a pin on one map. Filter by region, prefecture, category and season, then build your itinerary.',
-    bodyBn: 'প্রতিটি স্থান এক মানচিত্রে পিন হিসেবে। অঞ্চল, প্রিফেকচার, ক্যাটাগরি ও মৌসুম দিয়ে ফিল্টার করে ভ্রমণসূচি বানান।',
-    cta: 'Explore the map', ctaBn: 'মানচিত্র দেখুন',
+    href: `${BASE}/famous`, imageKeys: ['hub:category-famous-hero'], tag: 'Icons', tagBn: 'আইকন',
+    title: 'Famous Places', titleBn: 'বিখ্যাত স্থান',
+    body: 'The essential Japan first — 277 famous places, from the icons everyone names to the quieter ones worth the detour.',
+    bodyBn: 'আগে অপরিহার্য জাপান — ২৭৭টি বিখ্যাত স্থান, সবার জানা আইকন থেকে ঘুরপথের যোগ্য শান্ত স্থান পর্যন্ত।',
+    cta: 'See famous places', ctaBn: 'বিখ্যাত স্থান দেখুন',
   },
   {
     href: `${BASE}/explore/hidden`, imageKeys: ['hub:category-hidden-hero'], tag: 'Hidden', tagBn: 'গোপন',
@@ -54,11 +54,18 @@ const CARDS: HubCard[] = [
     cta: 'Taste the trail', ctaBn: 'স্বাদের পথে চলুন',
   },
   {
-    href: `${BASE}/search`, imageKeys: ['hub:search-hero'], tag: 'Search', tagBn: 'খুঁজুন',
+    href: `${BASE}/search`, imageKeys: ['hub:search-hero', 'hub:category-city-hero'], tag: 'Search', tagBn: 'খুঁজুন',
     title: 'Search 917 Places', titleBn: '৯১৭টি স্থান খুঁজুন',
     body: 'Search by name, Japanese name, prefecture, station or the food nearby — every result opens its full story.',
     bodyBn: 'নাম, জাপানি নাম, প্রিফেকচার, স্টেশন বা কাছের খাবার দিয়ে খুঁজুন — প্রতিটি ফলাফলে পুরো গল্প।',
     cta: 'Start searching', ctaBn: 'খোঁজা শুরু করুন',
+  },
+  {
+    href: `${BASE}/blog`, imageKeys: ['hub:diary-first-week-japan'], tag: 'Stories', tagBn: 'গল্প',
+    title: 'Blog & Stories', titleBn: 'ব্লগ ও গল্প',
+    body: 'Calm routes, onsen etiquette, shinkansen explained simply — longer reads in English and Bangla before you go.',
+    bodyBn: 'শান্ত রুট, অনসেনের আদব, সহজে শিনকানসেন — যাত্রার আগে ইংরেজি ও বাংলায় লম্বা পড়া।',
+    cta: 'Read the blog', ctaBn: 'ব্লগ পড়ুন',
   },
 ];
 
@@ -66,12 +73,6 @@ export default function HubSection({ lang, images: provided }: { lang: Lang; ima
   const bn = lang === 'bn';
   const fetched = useHubImages(!provided);
   const images: ImageMap = provided ?? fetched;
-  const stats: Array<[string, string]> = [
-    ['917', bn ? 'টি স্থান, গল্পসহ' : 'places with stories'],
-    ['47', bn ? 'টি প্রিফেকচার' : 'prefectures'],
-    ['13', bn ? 'টি ক্যাটাগরি' : 'categories'],
-    ['9', bn ? 'টি অঞ্চল' : 'regions'],
-  ];
   return (
     <section className="section" id="knowledge-hub">
       <div className="wrap">
@@ -83,16 +84,6 @@ export default function HubSection({ lang, images: provided }: { lang: Lang; ima
             ? 'একটি হাব, পুরো জাপান — প্রতিটি স্থানের গল্প, গোপন টিপস, নিকটতম স্টেশন আর কাছের খাবার। আনসিন গাইডও এই জ্ঞানভাণ্ডার থেকেই উত্তর দেয়।'
             : 'One hub, the whole of Japan — every place with its story, hidden tip, nearest station and food nearby. Unseen Guide answers from this same knowledge base.'}
         />
-        <Reveal>
-          <div className="km-stats" role="group" aria-label={bn ? 'জ্ঞান হাবের সংখ্যা' : 'Knowledge Hub in numbers'}>
-            {stats.map(([num, label]) => (
-              <div key={label} className="km-stat">
-                <b>{num}</b>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </Reveal>
         <div className="grid grid-3">
           {CARDS.map((card, i) => (
             <Reveal key={card.href} delay={i * 70}>
@@ -116,35 +107,6 @@ export default function HubSection({ lang, images: provided }: { lang: Lang; ima
               </a>
             </Reveal>
           ))}
-          <Reveal delay={CARDS.length * 70}>
-            <a
-              className="card"
-              href={`${BASE}/guide`}
-              style={{
-                display: 'block',
-                height: '100%',
-                background: 'linear-gradient(150deg, var(--indigo-deep), var(--indigo-soft))',
-                border: 'none',
-              }}
-            >
-              <div className="card-body">
-                <span className="tag" style={{ background: 'rgba(255,255,255,.16)', color: '#ffd9a0' }}>
-                  {bn ? 'আনসিন গাইড' : 'Unseen Guide'}
-                </span>
-                <h3 style={{ margin: '12px 0 8px', fontSize: '1.3rem', color: '#fff' }}>
-                  {bn ? 'গাইডকে জিজ্ঞেস করুন' : 'Ask Unseen Guide'}
-                </h3>
-                <p className="small" style={{ color: '#c3cdea' }}>
-                  {bn
-                    ? '“কিয়োটোতে কী খাব?” — গাইড জ্ঞানভাণ্ডারের স্থানগুলো লিংকসহ সাজিয়ে দেয়।'
-                    : '“What should I eat in Kyoto?” — the guide answers with linked places from the knowledge base.'}
-                </p>
-                <p className="small" style={{ marginTop: 14, fontWeight: 700, color: '#ffd9a0' }}>
-                  {bn ? 'গাইড পেজ খুলুন' : 'Open the guide page'} →
-                </p>
-              </div>
-            </a>
-          </Reveal>
         </div>
       </div>
     </section>
