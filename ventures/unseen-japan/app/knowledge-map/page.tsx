@@ -1,5 +1,6 @@
 'use client';
 import React, { useState } from 'react';
+import Image from 'next/image';
 import KnowledgeMap from '@/components/KnowledgeMap';
 import Footer from '@/components/Footer';
 import { BASE, type Lang } from '@/components/shared';
@@ -25,8 +26,8 @@ export default function KnowledgeMapPage() {
         </a>
         <div className="nav-links" style={{ marginLeft: 'auto' }}>
           <a href={`${BASE}/`}>{bn ? '← হোম' : '← Home'}</a>
-          <a href={`${BASE}/#planner`}>{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
-          <a href={`${BASE}/#guide`}>{bn ? 'প্রিফেকচার' : 'Prefectures'}</a>
+          <a href={`${BASE}/plan`}>{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
+          <a href={`${BASE}/guide`}>{bn ? 'প্রিফেকচার' : 'Prefectures'}</a>
         </div>
         <div className="lang-toggle" role="group" aria-label="Language">
           <button type="button" className={lang === 'bn' ? 'on' : ''} onClick={() => setLang('bn')}>বাংলা</button>

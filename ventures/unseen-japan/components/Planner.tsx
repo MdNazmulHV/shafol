@@ -52,6 +52,8 @@ export default function Planner({ lang }: { lang: Lang }) {
       const name = (e as CustomEvent<string>).detail;
       if (name && byName(name)) setSelected((s) => (s.includes(name) ? s : [...s, name]));
     };
+    const addParam = new URLSearchParams(window.location.search).get('add');
+    if (addParam && byName(addParam)) setSelected((s) => (s.includes(addParam) ? s : [...s, addParam]));
     window.addEventListener('add-to-planner', onAdd);
     return () => window.removeEventListener('add-to-planner', onAdd);
   }, []);

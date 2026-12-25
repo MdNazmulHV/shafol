@@ -29,17 +29,18 @@ export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) 
   };
 
   const links: Array<[string, string]> = [
-    ['#travel-map', t.map], ['#guide', t.guide], ['#planner', t.planner], ['#trains', t.trains],
-    ['#knowledge-map', t.tourist], [`${BASE}/hub`, lang === 'bn' ? 'জ্ঞান হাব' : 'Knowledge Hub'],
-    ['#food', t.food], ['#quiz', t.quiz], ['#shop', t.shop], ['#diary', t.diary],
+    [`${BASE}/map`, t.map], [`${BASE}/guide`, t.guide], [`${BASE}/plan`, t.planner], [`${BASE}/train`, t.trains],
+    [`${BASE}/knowledge-map`, t.tourist], [`${BASE}/hub`, lang === 'bn' ? 'জ্ঞান হাব' : 'Knowledge Hub'],
+    [`${BASE}/food`, t.food], [`${BASE}/quiz`, t.quiz], [`${BASE}/map-bundles`, t.shop], [`${BASE}/diary`, t.diary],
     [`${BASE}/blog`, lang === 'bn' ? 'ব্লগ' : 'Blog'],
     [`${BASE}/famous`, lang === 'bn' ? 'বিখ্যাত স্থান' : 'Famous'],
+    [`${BASE}/search`, lang === 'bn' ? 'খুঁজুন' : 'Search'],
     [`${BASE}/about`, lang === 'bn' ? 'আমাদের কথা' : 'About'],
   ];
   return (
     <>
       <nav className="nav" aria-label="Main">
-        <a className="logo" href="#top" aria-label="Unseen Japan home">
+        <a className="logo" href={`${BASE}/`} aria-label="Unseen Japan home">
           <span className="logo-mark" aria-hidden="true" />
           <span>
             <span className="logo-name">Unseen Japan</span><br />

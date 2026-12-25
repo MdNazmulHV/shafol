@@ -65,6 +65,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/map-bundles', 0.8, 'weekly'),
     entry('/blog', 0.8, 'weekly'),
     entry('/about', 0.6, 'monthly'),
+    entry('/guide', 0.9, 'weekly'),
+    entry('/diary', 0.8, 'weekly'),
 
     // 919 place pages.
     ...KNOWLEDGE_PLACES.map((place) => entry(`/places/${place.id}`, 0.7, 'monthly')),

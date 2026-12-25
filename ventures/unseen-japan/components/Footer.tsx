@@ -1,5 +1,6 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { PHOTOS } from '@/src/data/photos';
 import { BASE, postJson, isApiOk, Reveal, type Lang, type Photo } from './shared';
 
@@ -52,19 +53,28 @@ function FooterArt({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   const start = Math.floor(new Date().getMonth() / 3) % FOOTER_ART.length;
   const [index, setIndex] = useState(start);
+  const artRef = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = artRef.current; if (!el) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => setVisible(e.isIntersecting)), { threshold: 0.15 });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    // Rotate only while on screen: off-screen rotation kept downloading
+    // a fresh full-size hero every 6 seconds for nobody.
+    if (!visible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % FOOTER_ART.length), 6000);
     return () => clearInterval(t);
-  }, []);
+  }, [visible]);
   const current = FOOTER_ART[index];
   return (
-    <div className="footer-art" role="img" aria-label={bn ? current.labelBn : current.label}>
-      {FOOTER_ART.map((a, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={a.src} src={a.src} alt="" aria-hidden="true" loading="lazy" decoding="async"
-          className={i === index ? 'footer-art-img is-active' : 'footer-art-img'} />
-      ))}
+    <div className="footer-art" ref={artRef} role="img" aria-label={bn ? current.labelBn : current.label}>
+      {/* Only the active season is in the DOM: four stacked heroes meant
+          four full-size downloads for one visible banner. */}
+      <Image key={current.src} src={current.src} alt="" aria-hidden="true"
+        fill sizes="(max-width: 1240px) 100vw, 1220px" quality={88} loading="lazy"
+        className="footer-art-img is-active" />
       <div className="footer-art-shade" aria-hidden="true" />
       <div className="footer-art-caption">
         <span className="footer-art-season">{current.season}</span>
@@ -106,7 +116,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         <FooterArt lang={lang} />
         <div className="footer-grid">
           <div>
-            <a className="logo" href={`${BASE}/#top`} style={{ marginBottom: 16 }}>
+            <a className="logo" href={`${BASE}/`} style={{ marginBottom: 16 }}>
               <span className="logo-mark" aria-hidden="true" />
               <span>
                 <span className="logo-name" style={{ color: '#fff' }}>Unseen Japan</span><br />
@@ -122,11 +132,11 @@ export default function Footer({ lang }: { lang: Lang }) {
               ✉ {bn ? 'যোগাযোগের ঠিকানা' : 'Contact'}: <b style={{ color: '#fff' }}>{bn ? 'শীঘ্রই জানানো হবে' : 'to be announced'}</b>
             </p>
             <div className="footer-links" style={{ marginTop: 22 }}>
-              <a href={`${BASE}/#travel-map`}>{bn ? 'ভ্রমণ মানচিত্র' : 'Travel Map'}</a>
-              <a href={`${BASE}/#guide`}>{bn ? 'প্রিফেকচার গাইড' : 'Prefecture Guide'}</a>
-              <a href={`${BASE}/#planner`}>{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
-              <a href={`${BASE}/#quiz`}>{bn ? 'কুইজ' : 'Quiz'}</a>
-              <a href={`${BASE}/#diary`}>{bn ? 'ভ্রমণ ডায়েরি' : 'Travel Diary'}</a>
+              <a href={`${BASE}/map`}>{bn ? 'ভ্রমণ মানচিত্র' : 'Travel Map'}</a>
+              <a href={`${BASE}/guide`}>{bn ? 'প্রিফেকচার গাইড' : 'Prefecture Guide'}</a>
+              <a href={`${BASE}/plan`}>{bn ? 'ট্রিপ প্ল্যানার' : 'Trip Planner'}</a>
+              <a href={`${BASE}/quiz`}>{bn ? 'কুইজ' : 'Quiz'}</a>
+              <a href={`${BASE}/diary`}>{bn ? 'ভ্রমণ ডায়েরি' : 'Travel Diary'}</a>
               <a href={`${BASE}/credits`}>{bn ? 'তথ্যসূত্র ও কৃতিত্ব' : 'Sources & credits'}</a>
               <a href={`${BASE}/credits`}>{bn ? 'ছবির কৃতিত্ব ও লাইসেন্স' : 'Photo credits & licences'}</a>
             </div>

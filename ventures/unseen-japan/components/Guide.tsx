@@ -1,7 +1,7 @@
 'use client';
 import React, { useMemo, useState } from 'react';
 import { PREFECTURES, REGIONS } from '@/src/data/prefectures';
-import { SectionHead, Reveal, Modal, yen, num, strings, type Lang, type Prefecture } from './shared';
+import { SectionHead, Reveal, Modal, yen, num, strings, BASE, type Lang, type Prefecture } from './shared';
 import SiteImage from './SiteImage';
 import { clientImageSlug, hubKeyImage, useHubImages } from './images-client';
 
@@ -103,10 +103,7 @@ export default function Guide({ lang }: { lang: Lang }) {
             {selected.places.map((pl) => <span key={pl} className="chip">📍 {pl}</span>)}
           </div>
           <div style={{ marginTop: 24, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a className="btn btn-sm" href="#planner" onClick={() => {
-              window.dispatchEvent(new CustomEvent<string>('add-to-planner', { detail: selected.name }));
-              setSelected(null);
-            }}>{bn ? 'প্ল্যানারে যোগ করুন' : 'Add to trip planner'}</a>
+            <a className="btn btn-sm" href={`${BASE}/plan?add=${encodeURIComponent(selected.name)}`}>{bn ? 'প্ল্যানারে যোগ করুন' : 'Add to trip planner'}</a>
             <button type="button" className="btn btn-sm btn-ghost" onClick={() => setSelected(null)}>{t.close}</button>
           </div>
         </Modal>

@@ -62,9 +62,10 @@ const CARDS: HubCard[] = [
   },
 ];
 
-export default function HubSection({ lang }: { lang: Lang }) {
+export default function HubSection({ lang, images: provided }: { lang: Lang; images?: ImageMap }) {
   const bn = lang === 'bn';
-  const images: ImageMap = useHubImages();
+  const fetched = useHubImages(!provided);
+  const images: ImageMap = provided ?? fetched;
   const stats: Array<[string, string]> = [
     ['919', bn ? 'টি স্থান, গল্পসহ' : 'places with stories'],
     ['47', bn ? 'টি প্রিফেকচার' : 'prefectures'],
@@ -116,9 +117,11 @@ export default function HubSection({ lang }: { lang: Lang }) {
             </Reveal>
           ))}
           <Reveal delay={CARDS.length * 70}>
-            <div
+            <a
               className="card"
+              href={`${BASE}/guide`}
               style={{
+                display: 'block',
                 height: '100%',
                 background: 'linear-gradient(150deg, var(--indigo-deep), var(--indigo-soft))',
                 border: 'none',
@@ -137,10 +140,10 @@ export default function HubSection({ lang }: { lang: Lang }) {
                     : '“What should I eat in Kyoto?” — the guide answers with linked places from the knowledge base.'}
                 </p>
                 <p className="small" style={{ marginTop: 14, fontWeight: 700, color: '#ffd9a0' }}>
-                  {bn ? 'নিচের বোতামে ট্যাপ করুন' : 'Tap the guide button below'} ↓
+                  {bn ? 'গাইড পেজ খুলুন' : 'Open the guide page'} →
                 </p>
               </div>
-            </div>
+            </a>
           </Reveal>
         </div>
       </div>

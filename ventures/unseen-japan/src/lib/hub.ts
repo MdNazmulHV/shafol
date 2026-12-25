@@ -55,7 +55,7 @@ export const homeUrl = (hash = ''): string => `${BASE}/${hash}`;
 export const hubUrl = (hash = ''): string => `${BASE}/hub${hash}`;
 export const knowledgeMapUrl = (): string => `${BASE}/knowledge-map`;
 export const searchUrl = (): string => `${BASE}/search`;
-export const plannerUrl = (): string => `${BASE}/#planner`;
+export const plannerUrl = (): string => `${BASE}/plan`;
 export const placeUrl = (place: KnowledgePlace | string): string =>
   `${BASE}/places/${typeof place === 'string' ? place : place.id}`;
 export const regionUrl = (region: string): string =>
