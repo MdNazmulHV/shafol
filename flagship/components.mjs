@@ -1,8 +1,8 @@
 import {demos} from './portfolio.mjs'
 
 export const origin='https://shafol.dpdns.org'
-const nav={services:'Services',work:'Work',pricing:'Pricing',ventures:'Ventures',about:'About',contact:'Contact'}
-const connections={partners:'B2B partners',community:'Community',demos:'Website demos',tools:'Project planner',faq:'FAQs'}
+export const nav={services:'Services',work:'Work',pricing:'Pricing',ventures:'Ventures',about:'About',contact:'Contact'}
+export const connections={partners:'B2B partners',community:'Community',demos:'Website demos',tools:'Project planner',faq:'FAQs'}
 export const tagline='<p class="brand-line" lang="bn">তুমি সফল হলে, সফল হবে বাংলাদেশ</p>'
 export const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 
@@ -31,6 +31,7 @@ function header(slug){
     </details>
   </header>`
 }
+export const legal={privacy:'Privacy',terms:'Terms',accessibility:'Accessibility',sitemap:'Site map'}
 const footer=slug=>`<footer>
   <div class="wrap">
     <div class="footer-main">
@@ -38,7 +39,7 @@ const footer=slug=>`<footer>
       <nav aria-label="Company">${links(slug,nav)}</nav>
       <nav aria-label="More from Shafol">${links(slug,connections)}</nav>
     </div>
-    <div class="footer-base"><span>© Shafol</span>${links(slug,{privacy:'Privacy',terms:'Terms'})}<a href="#top">Back to top</a></div>
+    <div class="footer-base"><span>© Shafol</span>${links(slug,legal)}<a href="#top">Back to top</a></div>
   </div>
 </footer>`
 
@@ -106,14 +107,9 @@ export const questions=items=>`<div class="questions">${items.map(([heading,answ
 
 export function preview(id){
   const [name,subject,url]=demos.find(entry=>entry[3]===id)
-  return `<a class="project" href="${url}">
+  return `<a class="project" data-search="${escapeText(name+' '+subject)}" href="${url}">
     <img loading="lazy" decoding="async" src="/demo-${id}.jpg" alt="" width="1280" height="720">
     <div><strong>${name}</strong><span>${subject} demo</span></div>
+    <span class="visit">View demo</span>
   </a>`
 }
-export const communityFeature=`<section class="feature" id="community">
-  <div><h2>English Language Society of MBSTU</h2>
-  <p>Students can find events, meet their committee and practise English on the society’s website.</p>
-  ${link('https://elsmbstu.qzz.io/','Visit ELS MBSTU')}</div>
-  <img loading="lazy" src="/els-homepage.webp" alt="English Language Society homepage with a view of the university campus" width="1280" height="720">
-</section>`

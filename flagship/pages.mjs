@@ -1,128 +1,157 @@
-import {link,button,tagline,intro,rows,questions,closing,preview,communityFeature,scene} from './components.mjs'
+import {link,button,intro,rows,questions,closing,preview,escapeText,nav,connections,legal} from './components.mjs'
+import {home,display,devices,model,opener,go,servicePage,venturePage} from './features.mjs'
+import {projects,editable} from './directory.mjs'
 import {collections} from './portfolio.mjs'
 import {contact,planner} from './contact.mjs'
 
-const page = (title,description,content) => ({title,description,content})
-const standard = (title,heading,description,items,end=closing()) =>
-  page(title,description,intro(heading,description)+'<div class="wrap">'+rows(items)+'</div>'+end)
+const page=(title,description,content)=>({title,description,content})
+const article=(title,heading,description,items)=>page(title,description,
+  intro(heading,description)+'<div class="wrap">'+rows(items)+'</div>')
 
-const services = [
-  ['Business websites','Give people a clear view of what you do. We plan the pages, write the copy with you and build a site that works on phones and desktops.','/contact?topic=new','Discuss a new website'],
-  ['Online catalogues','Show what’s available with product photos, details and an easy way to ask about a specific item.','/demos#local','Explore business demos'],
-  ['Search and profiles','Connect your site to your social profiles, location and business listings so visitors can recognise you wherever they start.','/contact?topic=profiles','Discuss your profiles'],
-  ['Bookings and enquiries','Let a visitor request a time, send a brief or start a WhatsApp conversation. We work out where each message needs to go.','/tools','Plan a visitor journey'],
-  ['Website improvements','If you already have a site, we can review its content, navigation, speed and forms. Then we can agree on which problems to fix first.','/contact?topic=existing','Discuss your existing site']
-]
-
-const faq = [
-  ['What is a digital home?','It’s the place you send people when they ask what you do. Your website brings your work, contact options, location and other business profiles together under one address.'],
-  ['Can we start with just one page?','Yes. If the most important thing is to explain a service and let people call or enquire, a single page can do that. More pages make sense when visitors need to compare options.'],
-  ['What should I bring to a first meeting?','Bring a description of your business, a few questions customers often ask and any public links you already use. A rough idea is enough to start.'],
-  ['How are price and timing decided?','They depend on the content, features and outside services involved. We discuss scope and responsibilities with you before proposing a price and schedule.'],
-  ['Can I approach Shafol as a founder?','Yes. A venture starts with a discussion about the customer, the product and what each party would contribute. A proposal alone creates no partnership.'],
-  ['Does the form reserve a meeting?','It sends a request. We still need to agree on the time and how to meet. You can also send a question without asking for a meeting.']
-]
-
-const home = `<section class="hero">
-  <div class="wrap hero-copy">
-    <h1>Your Digital <span>Business Solution.</span></h1>
-    ${tagline}
-    <p class="lead">We build websites and connect your business profiles so customers can find you and get in touch.</p>
-    ${button()}
-  </div>
-  ${scene}
-</section>
-<section class="wrap section">
-  <div class="section-head"><h2>What your website can do</h2>${link('/services','All services')}</div>
-  <div class="columns">
-    <div><h3>Show what you offer</h3><p>Give people the details they ask for most, from a service description to a product catalogue.</p></div>
-    <div><h3>Help people find you</h3><p>Bring your location, opening hours and social profiles together so visitors know where to go.</p></div>
-    <div><h3>Start a conversation</h3><p>Make the next step easy with a booking request, a short enquiry or a direct link to WhatsApp.</p></div>
-  </div>
-</section>
-<section class="tint section">
-  <div class="wrap"><div class="section-head"><h2>Website demos</h2>${link('/work','Explore our work')}</div>
-    <div class="projects">${['kacchi-dine','mamun-motors','orbit'].map(preview).join('')}</div>
-  </div>
-</section>
-<section class="wrap section">
-  <div class="section-head"><h2>Other ways to work with us</h2></div>
-  <div class="columns">
-    <div><h3>For founders</h3><p>Have an idea you want to build with a long-term partner?</p>${link('/ventures','Shafol Ventures')}</div>
-    <div><h3>For businesses</h3><p>Looking for a team to contribute to a shared project?</p>${link('/partners','B2B partnerships')}</div>
-    <div><h3>For communities</h3><p>Need a home for a society, its members and its events?</p>${link('/community','Community work')}</div>
-  </div>
-</section>${closing()}`
-
-const work = intro('Our work','Explore a university society’s website, free projects and demos for businesses and digital products.',
-  `<nav class="jump" aria-label="Work categories">${link('#community','Community')}${link('#open','Free projects')}${link('/demos','Website demos')}${link('/ventures','Ventures')}</nav>`)+
-  `<div class="wrap">${communityFeature}${link('/community','More about community work')}</div>
-  <section id="open" class="wrap section">
-    <div class="section-head"><h2>Free projects</h2></div>
-    ${rows([
-      ['Unseen Japan','A travel project for people who enjoy exploring Japan, one place at a time.','https://unseen-japan.vercel.app/','Explore Japan'],
-      ['OmniMorph','A free file converter for everyday format changes.','https://omnimorph.vercel.app/','Visit OmniMorph']
-    ])}
-  </section>
-  <section class="tint section"><div class="wrap">
-    <div class="section-head"><h2>Website demos</h2>${link('/demos','Browse all demos')}</div>
-    <p class="explain">These are fictional businesses and products created to show how their websites could work.</p>
-    <div class="projects">${['fizzhouse','sugandha','kinetiq'].map(preview).join('')}</div>
-  </div></section>`+closing()
-
-const gallery = Object.entries(collections).map(([name,ids],i)=>({name,ids,id:['local','creative','technology','commerce'][i]}))
-const demos = intro('Website demos','Choose a concept to open its live demo. The businesses, products and example figures inside are fictional. Please use sample information only.',
-  `<nav class="jump" aria-label="Demo categories">${gallery.map(g=>link('#'+g.id,g.name)).join('')}</nav>`)+
-  gallery.map(g=>`<section class="wrap collection" id="${g.id}"><h2>${g.name}</h2><div class="projects">${g.ids.map(preview).join('')}</div></section>`).join('')+
-  closing('Which idea fits your business?','new')
-
-export const pages = {
-  index:page('Your Digital Business Solution','Shafol builds websites and connects search, social profiles and WhatsApp for businesses in Bangladesh and beyond.',home),
-  work:page('Our work','See Shafol’s community work, free projects and website demos.',work),
-  demos:page('Website demos','Explore fictional websites for local businesses, creative tools, technology, commerce and travel.',demos),
-  services:standard('Services','Websites and digital services','Start with what your customers need to do. We’ll shape the pages, content and tools around that task.',services,closing('Tell us about your business.')),
-  pricing:standard('Pricing','What shapes the price?','A service page with a contact form takes different work from a catalogue with hundreds of products. We’ll discuss your priorities before quoting.',[
-    ['Pages and content','Which services or products need their own pages? Tell us what photos, writing and brand materials you have and where you need help.'],
-    ['Features','A simple enquiry, a calendar and a checkout each involve different steps. List the ones a visitor needs on day one.','/tools','Make a project brief'],
-    ['Running costs','Domain names, hosting, outside tools and ongoing updates can have separate costs. We’ll identify what needs review before you commit.'],
-    ['A written scope','The proposal should set out the work, responsibilities, price, payment terms and timing for your review.']
-  ],closing('Let’s discuss the scope.')),
-  ventures:standard('Ventures','Shafol Ventures','For founders who want to build a business together, including those who cannot pay for a website upfront.',[
-    ['Building together','Tell us who the product serves, what you’ve learned and what you can contribute. We’ll explore whether Shafol can contribute digital work as a co-founder.'],
-    ['Roles and ownership','A venture requires a separate written agreement on responsibilities, ownership, costs and decisions. An introduction makes no commitment to fund or join a business.'],
-    ['Jazura','Jazura is a custom denim footwear venture. Shafol is a founding partner alongside Jazura’s individual founders.','https://jazura.vercel.app/','Visit Jazura']
-  ],closing('What are you working on?','venture')),
-  partners:standard('B2B partnerships','Working with your team','If you’re looking for a digital team for a shared business project, start by telling us where you need support.',[
-    ['Your role','Tell us what you already provide, who the project serves and who manages the customer relationship.'],
-    ['Our contribution','We can discuss website planning, design, development or a specific part of the enquiry process.'],
-    ['Before work begins','We’ll need agreement on responsibilities, access, handover, confidentiality and commercial terms.']
-  ],closing('Discuss a partnership.','partner')),
-  community:page('Community','Community websites for societies and organisations, including ELS MBSTU.',
-    intro('Community websites','Give members a place to find events, meet the people involved and follow the work of a society or organisation.')+
-    `<div class="wrap">${communityFeature}
-    ${rows([['Propose a project','Tell us about your group, who can approve the content and who will keep the website up to date. We review each proposal individually.']])}</div>`+
-    closing('Tell us about your community.','community')),
-  about:standard('About','About Shafol','Founded by Md. Nazmul Hasan Bhuiyan in Tangail, Bangladesh, Shafol builds digital homes for businesses.',[
-    ['Why a digital home?','A phone number in one post, product photos in another, opening hours in a message. A website gives customers one dependable address for all of it.','/services','Explore our services'],
-    ['How we work','We start with a customer’s question. We organise the answer into pages, build the journey around it and check that people can reach you from a phone or a computer.','/work','Explore our work'],
-    ['Beyond client work','We also explore ventures with founders, collaborate with other businesses and build projects for communities.','/ventures','Shafol Ventures']
-  ]),
-  faq:page('Frequently asked questions','Answers about starting a website, scope, costs, ventures and meetings.',
-    intro('Frequently asked questions','Planning a website or considering a partnership? Start here.')+
-    `<div class="wrap">${questions(faq)}</div>`+closing('Still have a question?','other')),
-  tools:page('Project planner','Choose the tasks your website needs to support and prepare an editable enquiry.',
-    intro('Plan your website','Start a short project brief by choosing the tasks that matter to your customers.')+planner),
-  contact:page('Book a meeting','Ask Shafol a question or request a meeting about a website, venture, partnership or community project.',contact),
-  privacy:standard('Privacy','How we use your details','This page covers the information you share through Shafol’s meeting and enquiry form.',[
-    ['What we collect','When you submit the form, we store your name, contact details, topic and message, along with any organisation name you provide and the time of your request.'],
-    ['Why we use it','We use your details to respond and arrange a conversation. We check for duplicate requests and limit repeated submissions. The form does not sign you up for marketing.'],
-    ['Other sites','Demos and projects may take you to other websites. Their own privacy practices apply when you visit them.'],
-    ['Questions and changes','Use the contact form to ask about your details or request a correction or removal. Please avoid including confidential information.','/contact?topic=other','Contact Shafol']
-  ],''),
-  terms:standard('Terms','Using this website','These notes explain how to interpret the work, demos and project information on this site.',[
-    ['Demos and examples','Demo sites illustrate design and functionality. Any sample figures, orders or testimonials within them are fictional. Do not enter real payment or sensitive information.'],
-    ['Project agreements','Requests and meetings are exploratory. Any price, delivery schedule, ownership arrangement or partnership needs separate agreement.'],
-    ['Projects and credit','Linked work can include contributions from other people and organisations. Contact the relevant owner before reusing their work.','/contact?topic=other','Ask about a project']
-  ],''),
-  404:page('Page unavailable','This page could not be found.',intro('Page not found','The address may have changed.',link('/','Back to the homepage')))
+function work(copy){
+  return intro('Our work','Visit a university society’s website, try our free projects or explore a design for a fictional business.',
+    `<nav class="jump" aria-label="Work categories">${link('#community','Community')+link('#open','Free projects')+link('/demos','Website demos')+link('/ventures','Ventures')}</nav>`)+
+    `<div class="wrap portfolio">
+      <div id="community">${display(projects[0],copy,{eager:true,short:true})}</div>
+      <div id="open">${display(projects[1],copy)}${display(projects[2],copy)}</div>
+    </div>
+    <section class="wrap section sample">
+      <div class="section-head"><div><h2>Website demos</h2><p>These examples show how a fictional business might present its work. Each demo opens as a working website.</p></div>
+        ${go('/demos','Explore all demos')}</div>
+      <div class="projects">${['fizzhouse','orbit'].map(preview).join('')}</div>
+    </section>`+closing()
 }
+
+const gallery=Object.entries(collections).map(([name,ids],i)=>({name,ids,id:['local','creative','technology','commerce'][i]}))
+const demos=intro('Website demos','Explore fictional businesses and products. The figures and reviews inside these demos are examples. Use sample details only.')+
+  `<div class="wrap catalogue">
+    <div class="filter" hidden>
+      <label class="search">Search demos<input type="search" id="demo-search" autocomplete="off" placeholder="Try restaurant, travel or design"></label>
+      <label>Category<select id="demo-category"><option value="">All categories</option>${gallery.map(g=>`<option value="${g.id}">${g.name}</option>`).join('')}</select></label>
+      <button class="button outline" type="button" id="reset-demos">Reset</button>
+      <p role="status" aria-live="polite" id="demo-count"></p>
+    </div>
+    <noscript><nav class="jump" aria-label="Demo categories">${gallery.map(g=>link('#'+g.id,g.name)).join('')}</nav></noscript>
+    ${gallery.map(g=>`<section class="collection" id="${g.id}"><h2>${g.name}</h2><div class="projects">${g.ids.map(preview).join('')}</div></section>`).join('')}
+  </div>`+closing('Which idea fits your business?','new')
+
+function pricing(copy){
+  return opener('Website pricing',copy('scope'),model('plan',true),button('new','Discuss a quote')+link('/tools','Make a brief'))+
+    `<section class="wrap scope">
+      <div class="section-head"><div><h2>What shapes a quote?</h2><p>Choose the closest starting point to see what we’ll need to discuss.</p></div></div>
+      <div class="scope-examples" data-switcher>
+        <div class="switches" role="group" aria-label="Project type" hidden>
+          <button type="button" aria-pressed="true" aria-controls="service-site">Service website</button>
+          <button type="button" aria-pressed="false" aria-controls="catalogue-site">Product catalogue</button>
+          <button type="button" aria-pressed="false" aria-controls="improve-site">Existing website</button>
+        </div>
+        <article id="service-site"><h3>A clear way to enquire</h3>
+          <p>A single service may need one page with examples and a short form. More services may need separate pages to help customers compare them.</p>
+          ${link('/tools?goal=0&amp;goal=2','Plan a service website')}</article>
+        <article id="catalogue-site"><h3>A catalogue people can browse</h3>
+          <p>The work depends on your products, colours, sizes and photos. We’ll also decide how visitors ask about an item and how you update it.</p>
+          ${link('/tools?goal=1&amp;goal=5','Plan a catalogue')}</article>
+        <article id="improve-site"><h3>A fix for an existing problem</h3>
+          <p>Share a public link and describe what a customer tried to do. We’ll check what needs to change and what can stay.</p>
+          ${link('/contact?topic=existing','Discuss an improvement')}</article>
+      </div>
+    </section>
+    <div class="wrap">${rows([
+      ['Your materials','Tell us which photos, descriptions and brand files are ready. We can include writing or organising content in the quote.'],
+      ['Domain and hosting','You register your domain and hosting in your own name and pay the providers directly. We’ll identify any recurring costs before you decide.'],
+      ['A written proposal','Before work starts, review the pages, features, responsibilities, timing, price and payment terms. Agree separately on any ongoing support.']
+    ])}</div>`+closing('Tell us about your plans.','new')
+}
+
+function partners(copy){
+  return opener('B2B partnerships',copy('team'),model('bridge',true),button('partner'))+
+    `<div class="wrap">${rows([
+      ['Where we can help','A design team might need a working website. A software team might need product pages and a route for enquiries. Tell us where your work ends and ours could begin.','/services','View digital services'],
+      ['Who talks to the client?','We agree on who leads the relationship, who approves the work and how we share updates.'],
+      ['What happens at handover?','We define the files, access and instructions each team will need. We agree on confidentiality, fees and future support before we start.']
+    ])}</div>`+closing('Where can we help your team?','partner')
+}
+
+function community(copy){
+  const society=projects[0]
+  return opener('Community websites',copy('community'),devices(society,true),button('community'))+
+    `<div class="wrap">${rows([
+      [society.title,copy(society.id),society.url,society.action],
+      ['Planning a site for your group','Tell us about your members, what they look for and who can approve the material. We’ll discuss what support is possible.'],
+      ['Keeping it useful','A committee can change every year. Decide who will update the calendar, look after the archive and pass access to the next team.']
+    ])}</div>`+closing('Tell us about your community.','community')
+}
+
+function about(copy){
+  return intro('About Shafol',copy('about'))+
+    `<figure class="wrap market"><img src="/media/tangail.webp" width="1920" height="820" alt="A neighbourhood business opening for the day in Tangail" fetchpriority="high">
+     <figcaption>An illustration of a morning in Tangail, Bangladesh.</figcaption></figure>
+    <section class="wrap founder section">
+      <img loading="lazy" src="/media/founder.webp" alt="Md. Nazmul Hasan Bhuiyan" width="660" height="660">
+      <div><h2>Md. Nazmul Hasan Bhuiyan</h2>
+        <p class="kind">Founder of Shafol</p>
+        <p>Nazmul started Shafol in Tangail. The idea was simple. A customer should be able to find a business online and know how to reach it.</p>
+        <p>Today, the work brings websites, business profiles, content and WhatsApp together. Shafol also works with founders and community organisations.</p>
+        ${link('/work','Explore our work')}</div>
+    </section>
+    <div class="wrap">${rows([
+      ['For clients','Hire us to plan or improve a website, organise content and connect your business profiles. We agree on a scope and price first.','/services','See our services'],
+      ['For founders','We consider ventures where founders bring complementary skills and want to build a business together.','/ventures','Meet the ventures'],
+      ['For other businesses','Work with us on a client project while keeping your own business and customer relationships.','/partners','Discuss a B2B partnership'],
+      ['For the community','A society can share events and learning resources in one place. We also make free projects for people to explore on their own.','/community','Explore community work']
+    ])}</div>`+closing()
+}
+
+const faq=intro('Frequently asked questions','What to bring, how quotes work and what happens when you ask for a meeting.')+
+  `<div class="wrap faq">${questions([
+    ['What does Shafol build?','We build websites, organise content and connect business profiles. Customers can look at your work, find directions, request an appointment or ask about a product.'],
+    ['Can we start with one page?','Yes. A single page can explain a service, answer common questions and collect enquiries. Separate pages help people compare several services or product ranges.'],
+    ['What should I bring to a first meeting?','Bring a description of your business, questions customers often ask and any public links you already use. A rough idea is enough to start.'],
+    ['How much will my website cost?','We quote after discussing the pages, features and materials involved. <a href="/pricing">See what shapes the quote</a>.'],
+    ['How long will it take?','The schedule depends on the work, the content you have ready and who approves it. We agree on timing with you before we start.'],
+    ['Who looks after my domain and hosting?','You register and pay for these services directly. Keep ownership of the accounts. We can help you choose the setup and discuss ongoing support.'],
+    ['Can I approach Shafol as a founder?','Yes. Start by explaining the product, who needs it and what you can contribute. <a href="/ventures#founders">Read how Shafol Ventures works</a>.'],
+    ['Does the form reserve a meeting?','It sends a request. We still need to agree on a time and a way to meet. You can also send a question on its own.']
+  ])}</div>`+closing('Still have a question?','other')
+
+const privacy=article('Privacy','How we use your details','This page covers the information you share through Shafol’s meeting and enquiry form.',[
+  ['What we collect','When you submit the form, we store your name, contact details, topic and message. We also record the time and any business name you provide.'],
+  ['Why we use it','We use this information to respond and arrange a conversation. We check for duplicate requests and limit repeated submissions. The form does not subscribe you to marketing.'],
+  ['Other websites','Choosing WhatsApp opens a draft for you to review. WhatsApp, demo sites and linked projects have their own privacy practices.'],
+  ['Questions and changes','Ask us about your details or request a correction or removal. Please leave confidential information out of your message.','/contact?topic=other','Contact Shafol']
+])
+const terms=article('Terms','Using this website','How to interpret the examples, project information and contact options on this site.',[
+  ['Demos and examples','Demo sites show design and functionality. Any sample businesses, figures, orders or reviews on those sites are fictional. Use sample details only.'],
+  ['Enquiries and agreements','A meeting request starts a conversation. Any price, delivery schedule, ownership arrangement or partnership needs separate agreement.'],
+  ['Projects and credit','Linked work can include contributions from other people and organisations. Check with the relevant owner before reusing their work.','/contact?topic=other','Ask about a project']
+])
+const accessibility=article('Accessibility','Using Shafol comfortably','Use your keyboard, adjust motion and let us know if something gets in your way.',[
+  ['Keyboard navigation','Press Tab to reach the skip link and move between controls. Use Enter to open a link and Escape to close the mobile menu.'],
+  ['Motion','The homepage has a pause button when the water is moving. If your device asks for reduced motion, the page shows a still image.'],
+  ['Report an issue','Tell us the page, what you tried to do and which browser or device you used. Please leave out private details.','/contact?topic=other','Report an issue']
+])
+const sitemap=intro('Site map','Find a service, visit a project or get in touch.')+
+  `<div class="wrap map-list">${[['Shafol',{index:'Home',...nav}],['More from Shafol',connections],['Site information',legal]].map(([name,items])=>
+    `<section><h2>${name}</h2><nav aria-label="${name}">${Object.entries(items).map(([slug,label])=>link(slug==='index'?'/':'/'+slug,label)).join('')}</nav></section>`).join('')}</div>`
+
+export function pagesFor({copy:changes={},featured='els'}={}){
+  const copy=key=>escapeText(changes[key]??editable[key].text)
+  return {
+    index:page('Your Digital Business Solution','Shafol builds websites and connects Google, Facebook, LinkedIn and WhatsApp for businesses in Bangladesh and beyond.',home(copy,featured)),
+    services:page('Business websites and digital services','Explore website design, product catalogues, business profiles, content and customer enquiry forms from Shafol.',servicePage(copy)),
+    work:page('Our work','Explore the ELS MBSTU community website, Unseen Japan travel project, OmniMorph image converter and website demos.',work(copy)),
+    demos:page('Website demos','Explore fictional websites for local businesses, creative tools, technology, commerce and travel.',demos),
+    pricing:page('Website pricing and quotes','Learn what affects website pricing, from content and catalogue size to booking forms, hosting and ongoing support.',pricing(copy)),
+    ventures:page('Ventures','Meet Jazura, Shilpo BD and TeaVerse. Learn how Shafol works with founders to build a business together.',venturePage(copy)),
+    partners:page('B2B partnerships','Work with Shafol on a client website, a product page or an enquiry process for a shared project.',partners(copy)),
+    community:page('Community websites','Explore the English Language Society of MBSTU website and discuss a site for your own community.',community(copy)),
+    about:page('About Shafol','Meet founder Md. Nazmul Hasan Bhuiyan and explore Shafol’s digital services, ventures and community work in Tangail, Bangladesh.',about(copy)),
+    faq:page('Frequently asked questions','Answers about starting a website, pricing, domain names, hosting, ventures and meetings.',faq),
+    tools:page('Project planner','Choose the tasks your website needs to support and prepare an editable enquiry.',
+      intro('Plan your website','Start a short project brief by choosing the tasks that matter to your customers.')+planner),
+    contact:page('Book a meeting','Ask Shafol a question or request a meeting about a website, venture, partnership or community project.',contact),
+    privacy,terms,accessibility,sitemap:page('Site map','Find all Shafol pages, including services, ventures, community projects, demos and ways to get in touch.',sitemap),
+    404:page('Page unavailable','This address could not be found.',opener('Page not found','The address may have changed. Visit the homepage or choose a page from the site map.',model('address',true),go('/','Back to Shafol','primary')+link('/sitemap','View site map')))
+  }
+}
+export const pages=pagesFor()

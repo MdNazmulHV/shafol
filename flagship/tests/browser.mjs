@@ -107,7 +107,7 @@ try {
       if (path==='/') {
         await shot(name)
         if (w===1440 || w===390) {
-          await evaluate('document.querySelector(".projects").scrollIntoView()')
+          await evaluate('(async()=>{for(const img of document.images)img.loading="eager"; for(let y=0;y<document.body.scrollHeight;y+=innerHeight*.77){scrollTo(0,y);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))} await Promise.all([...document.images].map(i=>i.decode()))})()')
           await until('[...document.images].every(im=>im.complete&&im.naturalWidth>0)')
           await evaluate('window.scrollTo(0,0)')
           await shot(name+'-full',true)

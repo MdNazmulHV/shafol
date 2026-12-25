@@ -1,0 +1,379 @@
+// Architectural models for Shafol. +Y is up. The facade faces +Z.
+// Surfaces use the same palette as the enamel door, brass handle and limestone stairs.
+import * as T from 'three'
+import {RoundedBoxGeometry} from '/round.js'
+const pi=Math.PI,point=(x,y,z)=>new T.Vector3(x,y,z)
+const snow=0xffffff,ivory=0xfff6df,stone=0xecf4ef,navy=0x103549
+const deep=0x006476,teal=0x00a4bd,aqua=0x05bed6,foam=0x9cdee0,wood=0xbb7046,brass=0xe6a34b
+const scene=new T.Scene()
+const cache=new Map()
+const material=color=>{
+  if(color.isMaterial)return color
+  if(!cache.has(color)){
+    const metal=color===brass
+    cache.set(color,new T.MeshStandardMaterial({color,metalness:metal?.32:.035,roughness:metal?.27:.55,side:T.DoubleSide}))
+  }
+  return cache.get(color)
+}
+function place(parent,obj,x,y,z){
+  parent.add(obj)
+  obj.position.set(x,y,z)
+  return obj
+}
+function group(parent,x=0,y=0,z=0,angle=0){
+  const node=place(parent,new T.Group(),x,y,z)
+  node.rotation.y=angle
+  return node
+}
+function mesh(parent,geometry,color,x,y,z){
+  const obj=new T.Mesh(geometry,material(color))
+  obj.castShadow=obj.receiveShadow=true
+  return place(parent,obj,x,y,z)
+}
+function box(p,color,x,y,z,w,h,d,r=0){
+  return mesh(p,r?new RoundedBoxGeometry(w,h,d,r>.08?5:2,r):new T.BoxGeometry(w,h,d),color,x,y,z)
+}
+function drum(p,color,x,y,z,r,h,rBottom=r){
+  return mesh(p,new T.CylinderGeometry(r,rBottom,h,48),color,x,y,z)
+}
+function globe(p,color,x,y,z,w,h=w,d=w){
+  const o=mesh(p,new T.SphereGeometry(1,24,16),color,x,y,z)
+  o.scale.set(w,h,d)
+  return o
+}
+function pipe(p,color,r,...points){
+  const path=new T.CatmullRomCurve3(points.map(pt=>point(...pt)))
+  return mesh(p,new T.TubeGeometry(path,points.length*10,r,10),color,0,0,0)
+}
+function shape(p,color,x,y,z,outline,depth,r=.02){
+  return mesh(p,new T.ExtrudeGeometry(outline,{depth,bevelEnabled:!!r,bevelThickness:r,bevelSize:r,bevelSegments:6,curveSegments:36}),color,x,y,z)
+}
+function ring(p,color,x,y,z,r,tube){
+  return mesh(p,new T.TorusGeometry(r,tube,16,64),color,x,y,z)
+}
+function pot(p,x,y,z,size){
+  const v=group(p,x,y,z)
+  v.scale.setScalar(size)
+  drum(v,ivory,0,.22,0,.29,.44,.21)
+  drum(v,brass,0,.412,0,.297,.043)
+  drum(v,navy,0,.44,0,.263,.03)
+  for(let i=0;i<21;i++){
+    const base=group(v,0,.45,0,i*2.4)
+    const lean=.2+i*.059
+    const h=.44-i*.009
+    const leaf=globe(base,[0x367968,0x78a960,0x237964,0x538e57][i%4],Math.sin(lean)*h,Math.cos(lean)*h,0,.039,h,.113)
+    leaf.rotation.z=-lean
+  }
+}
+function pin(p,x,y,z,scale=1){
+  const pin=group(p,x,y,z,.3)
+  pin.scale.setScalar(scale)
+  const s=new T.Shape()
+  s.moveTo(0,0)
+  s.bezierCurveTo(-.22,.35,-.89,.93,-.89,1.52)
+  s.absarc(0,1.52,.89,pi,0,true)
+  s.bezierCurveTo(.89,.93,.22,.35,0,0)
+  const hole=new T.Path()
+  hole.absarc(0,1.52,.44,0,2*pi,false)
+  s.holes.push(hole)
+  shape(pin,teal,0,0,-.16,s,.32,.044)
+  ring(pin,brass,0,1.52,.20,.447,.027)
+  ring(pin,foam,0,-.20,0,.36,.026).rotation.x=pi/2
+}
+function facade(root){
+  const s=group(root,-.74,.45,-.61)
+  box(s,stone,0,.06,0,4.35,.21,2.95,.045)
+  box(s,ivory,0,1.48,0,4.1,2.65,2.64,.045)
+  box(s,navy,0,2.81,0,4.25,.10,2.78,.026)
+  box(s,teal,0,2.94,0,4.36,.17,2.90,.035)
+  box(s,snow,0,3.05,0,4.28,.09,2.84,.03)
+  box(s,deep,0,3.10,0,3.98,.03,2.54,.015)
+  for(let j=0;j<21;j++)box(s,teal,-1.90+j*.19,3.13,0,.033,.036,2.49,.01)
+  // Glazed front with oak mullions and a pocket garden.
+  box(s,deep,-.7,1.31,1.35,2.31,1.89,.12,.024)
+  box(s,navy,-.7,1.29,1.428,2.13,1.71,.037)
+  box(s,wood,-.70,.375,1.56,2.46,.13,.49,.026)
+  box(s,wood,-.70,1.208,1.52,2.22,.072,.26,.012)
+  for(let k=0;k<2;k++){
+    for(let j=0;j<6;j++){
+      const x=-1.59+j*.323,y=k?1.245:.44
+      if([0,4].includes(j)){pot(s,x,y,1.55,.47);continue}
+      const h=.26+(k+1)*(j%3)*.044
+      drum(s,[brass,ivory,0xe37e59,teal,stone,foam][(j+k)%6],x,y+h/2,1.52,.105,h,.126)
+      drum(s,wood,x,y+h+.024,1.52,.115,.045)
+    }
+  }
+  for(const x of [-1.795,-.7,.395])box(s,wood,x,1.34,1.735,.064,1.82,.066,.01)
+  box(s,wood,-.7,1.24,1.732,2.22,.05,.072,.01)
+  // Fluted door and brass hardware.
+  box(s,navy,1.19,1.24,1.361,1.18,2.28,.11,.015)
+  box(s,aqua,1.19,1.24,1.454,1.05,2.16,.08,.018)
+  for(let i=0;i<17;i++)box(s,teal,.725+.058*i,1.24,1.498,.038,2.05,.029,.012)
+  box(s,brass,.87,1.18,1.565,.063,.47,.065,.022)
+  for(const y of [.97,1.39])box(s,brass,.87,y,1.53,.042,.041,.09)
+  for(let i=0;i<3;i++)box(s,stone,1.18,.092-i*.1,1.57+i*.274,1.51+i*.22,.145,.48,.026)
+  // Stitched canvas awning.
+  for(let i=0;i<15;i++){
+    const color=i%2?ivory:teal,x=(i-7)*.286
+    box(s,color,x,2.47,1.77,.289,.075,1.12,.013).rotation.x=.415
+    box(s,color,x,2.184,2.262,.288,.174,.065,.018)
+    drum(s,color,x,2.108,2.262,.143,.067).rotation.x=pi/2
+  }
+  for(let i=0;i<16;i++){
+    box(s,i%3?0xd8b88b:wood,2.063,1.456,-1.184+i*.157,.062,2.48,.075,.014)
+  }
+  for (const x of [-1.73,-1.18,-.63]){
+    pot(s,x,3.13,-.95,.57)
+  }
+  pot(s,-1.92,0,1.87,.89)
+}
+function address(root){
+  box(root,navy,0,.13,0,6.9,.22,5.3,.115)
+  box(root,teal,0,.246,0,6.98,.104,5.38,.049)
+  box(root,stone,0,.34,0,7.05,.18,5.45,.09)
+  for (const [x,z,w,d] of [[-2.06,1.702,2.33,1.21],[2.745,-1.49,1.08,1.96],[2.744,.356,1.08,1.22],[-1.45,-1.18,3.7,1],[2.734,1.82,1.16,.99]]){
+    box(root,0xbde1d9,x,.434,z,w,.025,d,.01)
+  }
+  for(const z of [-2.135,-1.76,-1.385,-1.01,-.635,-.26,.115,.49,.865,1.24,1.615,1.99,2.365]){
+    box(root,brass,1.943,.448,z,.05,.009,.21)
+  }
+  facade(root)
+  pin(root,2.38,.718,.99,.93)
+  pot(root,1.87,.443,-1.60,1.43)
+  pot(root,2.50,.443,-1.36,.96)
+  pot(root,2.83,.443,-1.88,.8)
+  return {target:1.76,span:9.57,azimuth:.47,tilt:.44}
+}
+function plinth(root){
+  box(root,navy,0,.118,0,6.46,.22,4.58,.09)
+  box(root,teal,0,.236,0,6.54,.092,4.69,.04)
+  box(root,stone,0,.34,0,6.63,.16,4.79,.07)
+}
+function vessel(root,x,y,z,scale,color){
+  const parent=group(root,x,y,z)
+  parent.scale.setScalar(scale)
+  const points=[[0,0],[.3,0],[.35,.02],[.48,.2],[.54,.4],[.53,.6],[.45,.76],[.32,.91],[.26,1],[.23,1.18],[.25,1.21],[.26,1.25],[.18,1.25],[.17,1.17],[.2,.98],[.16,.8],[0,.8]].map(v=>new T.Vector2(...v))
+  mesh(parent,new T.LatheGeometry(points,64),color,0,0,0)
+  ring(parent,brass,0,1.248,0,.225,.037).rotation.x=pi/2
+}
+function windowFrame(p,x,y,z,w,h){
+  const a=group(p,x,y,z)
+  box(a,deep,0,0,-.047,w+.124,h+.126,.28,.124)
+  box(a,snow,0,0,.072,w,h,.16,.08)
+  box(a,teal,0,h*.5-.29,.146,w-.08,.46,.051,.025)
+  for(let i=0;i<3;i++)drum(a,[ivory,foam,navy][i],-w*.5+.29+i*.235,h*.5-.286,.18,.064,.025).rotation.x=pi/2
+  box(a,deep,.13,h*.5-.282,.181,w*.53,.161,.025,.01)
+  return a
+}
+function catalogue(root){
+  plinth(root)
+  const screen=windowFrame(root,-.3,2.314,-.91,5.23,3.58)
+  box(screen,0xdbefeb,-1.223,-.236,.18,2.31,2.41,.077,.035)
+  // A ceramic vase steps out of its own catalogue photograph.
+  vessel(screen,-1.23,-1.38,.62,1.50,teal)
+  for(let j=0;j<3;j++){
+    const x=.5+j*.743
+    box(screen,[0xebefe6,0xffeced,0xe2f1ee][j],x,.686,.173,.646,.77,.092,.042)
+    vessel(screen,x,.34,.308,.485,[teal,0xe97653,brass][j])
+  }
+  for(let i=0;i<3;i++)box(screen,i?0x90b5be:navy,[1.03,1.225,.883][i],-.066-i*.243,.184,[1.79,2.12,1.42][i],.083,.077,.035)
+  box(screen,navy,.86,-1.054,.22,1.395,.482,.159,.074)
+  const parcel=group(root,1.61,.421,1.057,-.265)
+  box(parcel,0xd6a16b,0,.664,0,1.68,1.3,1.35,.036)
+  box(parcel,0xeec087,0,1.297,0,1.72,.26,1.394,.031)
+  box(parcel,deep,0,.727,0,.278,1.454,1.418,.033)
+  box(parcel,teal,0,.727,0,1.749,1.455,.193,.041)
+  for(const d of [1,-1]){
+    pipe(parcel,teal,.053,[0,1.5,0],[d*.29,1.79,-.09],[d*.46,1.64,.012],[d*.242,1.5,.07],[0,1.5,0])
+  }
+  pot(root,-2.31,.43,1.36,1.2)
+  box(root,brass,-.436,.49,1.23,1.78,.165,1.025,.066).rotation.y=.211
+  box(root,ivory,-.436,.601,1.23,1.66,.13,1.02,.044).rotation.y=.211
+  vessel(root,-.45,.661,1.265,.77,0xde7444)
+  return {target:2.05,span:9.13,azimuth:-.394,tilt:.367}
+}
+function calendar(root,x,y,z){
+  const p=group(root,x,y,z,-.10)
+  box(p,deep,0,.056,0,3.62,.118,1.156,.058)
+  const back=group(p,0,1.59,-.405)
+  back.rotation.x=.207
+  box(back,teal,0,0,0,3.56,3.164,.139,.069)
+  const face=group(p,0,1.596,.45)
+  face.rotation.x=-.207
+  box(face,ivory,0,-.017,-.073,3.49,3.157,.139,.069)
+  box(face,snow,0,0,.03,3.51,3.157,.112,.049)
+  box(face,aqua,0,1.192,.094,3.51,.75,.10,.048)
+  for(let i=0;i<6;i++)ring(face,brass,-1.285+.514*i,1.575,-.077,.282,.053).rotation.y=pi/2
+  for(let i=0;i<5;i++)for(let j=0;j<3;j++){
+    const active=i===1&&j===2
+    box(face,active?deep:0xd0e6e4,-1.266+i*.638,-1.01+j*.614,.109,.472,.452,.079,.039)
+  }
+  const tick=group(face,-.634,.218,.173)
+  pipe(tick,snow,.041,[-.145,0,0],[-.038,-.094,0],[.154,.128,0])
+}
+function connect(root){
+  plinth(root)
+  calendar(root,-1.06,.421,-.732)
+  const letter=group(root,1.27,.435,1.08,.03)
+  box(letter,teal,0,1.015,0,3.09,2.009,.44,.128)
+  const flap=new T.Shape()
+  flap.moveTo(-1.48,1.892)
+  flap.lineTo(-.13,.86)
+  flap.quadraticCurveTo(0,.77,.13,.86)
+  flap.lineTo(1.48,1.892)
+  flap.quadraticCurveTo(1.48,1.989,1.375,1.989)
+  flap.lineTo(-1.375,1.989)
+  flap.quadraticCurveTo(-1.48,1.989,-1.48,1.892)
+  shape(letter,aqua,0,0,.155,flap,.085,.039)
+  const seal=drum(letter,brass,0,.824,.323,.222,.12)
+  seal.rotation.x=pi/2
+  const chat=group(root,1.526,3.553,-.352,.12)
+  box(chat,navy,0,.123,0,2.263,1.251,.583,.273)
+  for(let i=-1;i<2;i++)globe(chat,ivory,i*.45,.153,.306,.105)
+  const wedge=new T.Shape()
+  wedge.moveTo(-.69,0);wedge.lineTo(-.69,-.86);wedge.lineTo(.318,0);wedge.lineTo(-.69,0)
+  shape(chat,navy,0,0,-.13,wedge,.26,.047)
+  pot(root,-2.089,.42,1.07,1.56)
+  pot(root,-1.295,.42,1.366,.84)
+  return {target:2.1,span:9.1,azimuth:.47,tilt:.38}
+}
+function plan(root){
+  plinth(root)
+  const binder=group(root,-.54,2.146,-.62,-.09)
+  binder.rotation.x=-.344
+  box(binder,deep,0,0,0,3.59,3.966,.232,.092)
+  for (let i=0;i<4;i++)box(binder,i===3?snow:stone,0,-.02,.113+i*.047,3.32,3.646,.04,.02)
+  for (let i=0;i<4;i++){
+    const y=1.061-i*.647
+    box(binder,i>1?foam:teal,-1.085,y,.311,.412,.412,.065,.025)
+    if(i<2)pipe(binder,snow,.042,[-1.208,y,.365],[-1.12,y-.074,.365],[-.96,y+.121,.365])
+    box(binder,navy,.244,y+.086,.319,1.83,.086,.039,.018)
+    box(binder,i===2?brass:foam,.022,y-.102,.319,1.386,.058,.038,.019)
+  }
+  box(binder,brass,0,1.862,.18,1.473,.467,.316,.094)
+  ring(binder,brass,0,2.121,.147,.223,.09)
+  box(binder,navy,0,1.726,.317,1.36,.116,.077,.02)
+  // Lacquered hexagonal pencil in a brass rest.
+  const pencil=group(root,1.94,2.175,-.291,.127)
+  pencil.rotation.z=-.318
+  mesh(pencil,new T.CylinderGeometry(.176,.176,2.81,6),teal,0,.156,0)
+  drum(pencil,wood,0,-1.438,0,.166,.429,.047)
+  drum(pencil,navy,0,-1.71,0,.06,.144,.003)
+  for (let i=0;i<4;i++)drum(pencil,brass,0,1.595+i*.074,0,.193,.069)
+  drum(pencil,0xd38367,0,1.943,0,.178,.237)
+  drum(root,brass,1.379,.479,-.211,.284,.103)
+  // A folded rule and a roll of plans.
+  const rule=group(root,.21,.465,1.54,.041)
+  box(rule,brass,0,0,0,4.11,.082,.583,.033)
+  for(let i=0;i<39;i++){
+    const big=i%5===0
+    box(rule,navy,-1.91+.1*i,.046,big?-.064:-.144,.024,.012,big?.395:.211)
+  }
+  const roll=group(root,-2.526,.777,.36,.23)
+  drum(roll,ivory,0,0,0,.364,2.93).rotation.x=pi/2
+  for(let i=0;i<6;i++)ring(roll,0xd4ccaf,0,0,1.473,.1+i*.046,.008)
+  drum(roll,0x918972,0,0,1.476,.095,.014).rotation.x=pi/2
+  drum(roll,teal,0,0,0,.38,.535).rotation.x=pi/2
+  return {target:2.133,span:9.5,azimuth:.438,tilt:.461}
+}
+function bridge(root){
+  plinth(root)
+  box(root,0x4eb7c7,0,.43,0,6.547,.058,4.698,.025)
+  for(let i=0;i<31;i++){
+    const x=Math.sin(i*8.632)*1.65
+    box(root,foam,x,.465,Math.cos(i*4.63)*2.15,.205+.275*(1+Math.cos(i*15)),.015,.023,.007)
+  }
+  for(const side of [-1,1]){
+    box(root,stone,side*2.656,.62,0,1.328,.41,4.7,.081)
+    for(let i=0;i<6;i++){
+      const x=side*(2.536-.197*i)
+      box(root,ivory,x,.891+i*.064,0,.31,.13+i*.128,1.432,.023)
+    }
+    for(const z of [-.77,.77]){
+      const post=group(root,side*1.543,0,z)
+      box(post,navy,0,.918,0,.307,.933,.307,.04)
+      box(post,teal,0,2.409,0,.251,2.411,.251,.03)
+      box(post,brass,0,3.599,0,.302,.101,.3,.031)
+      globe(post,brass,0,3.756,0,.128)
+      pipe(root,brass,.032,[side*1.527,3.58,z],[side*2.273,2.09,z],[side*3.06,.856,z])
+      for(let i=0;i<4;i++){
+        const x=.353*i+.149,y=2.286+.547*x*x
+        drum(root,deep,x*side,(y+1.41)*.5,z,.019,y-1.41)
+      }
+    }
+    box(root,teal,side*1.542,3.32,0,.208,.218,1.567,.037)
+    pot(root,side*2.65,.853,side*1.465,1.35)
+    pot(root,side*2.587,.853,-side*1.656,.852)
+  }
+  box(root,navy,0,1.418,0,3.261,.255,1.648,.037)
+  for(let i=0;i<21;i++){
+    box(root,i%3?ivory:0xd7be9c,-1.38+.138*i,1.55,0,.12,.086,1.347,.014)
+  }
+  for(const z of [-.77,.77]){
+    pipe(root,brass,.046,...Array.from({length:17},(_,i)=>(i-8)*.193).map(x=>[x,2.286+.547*x*x,z]))
+    box(root,teal,0,1.882,z,3.075,.09,.09,.018)
+  }
+  return {target:1.69,span:9.516,azimuth:-.531,tilt:.45}
+}
+const makers={address,catalogue,connect,plan,bridge}
+
+export async function render(name,width,count){
+  const root=group(scene)
+  const {target,span,azimuth,tilt}=makers[name](root)
+  const height=Math.round(width*.84)
+  const camera=new T.OrthographicCamera(-span/2,span/2,.42*span,-.42*span,.1,100)
+  const centre=point(0,target,0)
+  camera.position.set(30*Math.sin(azimuth)*Math.cos(tilt),30*Math.sin(tilt)+target,30*Math.cos(azimuth)*Math.cos(tilt))
+  camera.lookAt(centre)
+  scene.background=new T.Color(0xffffff)
+  const shadow=new T.ShadowMaterial({opacity:.24,color:0x083449})
+  shadow.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec2 planeXZ;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nplaneXZ=position.xy;')
+    const shade=`
+    vec2 uv=gl_FragCoord.xy/vec2(${width}.,${height}.);
+    vec2 edges=min(uv,1.-uv);
+    float outside=length(max(vec2(0.),abs(planeXZ)-vec2(3.32,2.47)));
+    float occlusion=.34*exp(-2.8*outside);
+    gl_FragColor.a=(occlusion+gl_FragColor.a*.8*exp(-.92*outside))*smoothstep(.006,.109,min(edges.x,edges.y));
+    #include <tonemapping_fragment>
+    `
+    shader.fragmentShader='varying vec2 planeXZ;\n'+shader.fragmentShader.replace('#include <tonemapping_fragment>',shade)
+  }
+  const plane=mesh(scene,new T.PlaneGeometry(200,200),shadow,0,0,0)
+  plane.rotation.x=-pi/2
+  plane.castShadow=false
+  const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+  renderer.setSize(width,height)
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.type=T.PCFSoftShadowMap
+  const light=(color,power)=>{
+    const l=new T.DirectionalLight(color,power)
+    l.target.position.y=1
+    scene.add(l.target,l)
+    l.castShadow=true
+    l.shadow.mapSize.setScalar(count>8?2048:1024)
+    Object.assign(l.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.2,far:36})
+    l.shadow.normalBias=.011
+    l.shadow.bias=-.0001
+    return l
+  }
+  scene.add(new T.HemisphereLight(0xe8f6ff,0xb7e0f6,.94))
+  const key=light(0xfff1d1,2.42),fill=light(0xd7f1ff,2.45)
+  const rim=new T.DirectionalLight(0xfff3dc,1.5)
+  rim.position.set(1,4,-6)
+  scene.add(rim)
+  const out=document.createElement('canvas')
+  out.width=width
+  out.height=height
+  const ctx=out.getContext('2d')
+  for(let i=0;i<count;i++){
+    const a=i*2.39996,t=(i+.5)/count,r=Math.sqrt(t),phi=Math.acos(1-t)
+    key.position.set(-5+Math.cos(a)*r*4.6,9,5+Math.sin(a)*r*4.6)
+    fill.position.set(11*Math.sin(phi)*Math.sin(a+1.2),11*Math.cos(phi)+1,11*Math.sin(phi)*Math.cos(a+1.2))
+    renderer.render(scene,camera)
+    ctx.globalAlpha=1/(i+1)
+    ctx.drawImage(renderer.domElement,0,0)
+  }
+  renderer.dispose()
+  return out.toDataURL()
+}

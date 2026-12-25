@@ -85,3 +85,61 @@ if (form) {
     }
   })
 }
+// All work is readable as a stack when scripting is unavailable.
+for (const group of document.querySelectorAll('[data-switcher]')) {
+  const bar=group.querySelector('.switches')
+  const toggles=[...bar.querySelectorAll('button')]
+  const select=selected=>{
+    for (const toggle of toggles) {
+      const active=toggle===selected
+      toggle.setAttribute('aria-pressed',String(active))
+      document.getElementById(toggle.getAttribute('aria-controls')).hidden=!active
+    }
+  }
+  for (const toggle of toggles) toggle.addEventListener('click',()=>select(toggle))
+  select(toggles[0])
+  bar.hidden=false
+}
+const filter=document.querySelector('.filter')
+if (filter) {
+  const search=document.getElementById('demo-search')
+  const category=document.getElementById('demo-category')
+  const collections=[...document.querySelectorAll('.collection')]
+  const count=document.getElementById('demo-count')
+  function refine(){
+    const words=search.value.toLowerCase().trim().split(/\s+/)
+    let n=0
+    for (const section of collections) {
+      const group=section.querySelector('h2').textContent.toLowerCase()
+      let visible=0
+      for (const item of section.querySelectorAll('.project')) {
+        const haystack=item.dataset.search.toLowerCase()+' '+group
+        const matches=words.every(word=>haystack.includes(word))&&(!category.value||section.id===category.value)
+        item.hidden=!matches
+        if(matches)visible++
+      }
+      section.hidden=!visible
+      n+=visible
+    }
+    count.textContent=n===0?'No demos match. Try another term or reset the filters.':n===1?'1 demo':n+' demos'
+  }
+  search.addEventListener('input',refine)
+  category.addEventListener('change',refine)
+  document.getElementById('reset-demos').addEventListener('click',()=>{
+    search.value=''
+    category.value=''
+    refine()
+    search.focus()
+  })
+  filter.hidden=false
+  refine()
+  window.addEventListener('pageshow',refine)
+}
+
+const planner=document.querySelector('#planner')
+if(planner){
+  const prefill=new URLSearchParams(location.search).getAll('goal')
+  for(const goal of planner.querySelectorAll('[name="goal"]')){
+    if(prefill.includes(goal.value))goal.checked=true
+  }
+}

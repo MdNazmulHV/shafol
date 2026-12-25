@@ -158,7 +158,6 @@ main,footer,main>section:not(.hero,.tint,.closing){background:white}
 .closing{padding-block:clamp(56px,6vw,96px)}
 .closing .button{flex:none}
 .closing h2{max-width:22ch}
-.tint+.closing{background:white}
 footer{padding-top:62px}
 .footer-main{grid-template-columns:2fr 1fr 1fr;padding:48px 0 64px;border-top:1px solid var(--line)}
 .footer-main p{margin-top:12px}
