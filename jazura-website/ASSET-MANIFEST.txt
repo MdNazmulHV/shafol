@@ -1,0 +1,35 @@
+Jazura website asset manifest
+Snapshot date: 2026-12-25
+Exact local source path: /home/hatch/workspace/jazura-website
+GitHub target: MdNazmulHV/shafol branch jazura-website, path jazura-website/
+Deploy status: NO Vercel deploy from this push. GitHub snapshot only.
+
+Local source total: 877 files, 155349369 bytes (about 150M)
+
+Pushed in this snapshot (UTF-8 text only, 14 runtime files):
+- 8 HTML: index.html, shop.html, product.html, cart.html, customize.html, order.html, help.html, story.html
+- 2 CSS: style.css, style.min.css
+- 2 JS: app.js, app.min.js
+- products.json, vercel.json
+Plus this manifest and README.md.
+
+Binaries NOT pushed (connector snapshot is UTF-8 text only): 760 files
+- Runtime binaries pending, essential for a complete site: 182 files
+  - img/: 181 WebP files, 9945918 bytes. 144 are directly referenced by name in the HTML, JS and products.json; all 144 exist locally. 37 additional img/ WebP files are present but not directly referenced by name.
+  - favicon.ico: 1 file at the local source root.
+- Source image binaries pending, not runtime: 463 files
+  - img-new/: 184 WebP and 14 JPG
+  - img-src/: 265 WebP
+- Screenshots, contact sheets and audit images excluded: 115 files
+  - Local source root: 45 PNG and 8 JPG
+  - mobile-audit/: 49 PNG and 13 JPG
+
+Binary totals by extension: 630 WebP, 94 PNG, 35 JPG, 1 ICO.
+
+Excluded temp text, not pushed: 103 files
+- 11 deploy-payload*.json at the local source root
+- 92 media-generation*.json under img-new/ and img-src/
+
+Reconciliation: 14 pushed runtime text + 760 binaries + 103 excluded temp text = 877 local files.
+
+To complete the site later, the 182 runtime binaries must be added from the exact local source path above by a binary-capable route, preserving the img/ paths and favicon.ico. Do not deploy this text-only snapshot as a complete site.

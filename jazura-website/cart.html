@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cart and Checkout | JAZURA - Wear Your Aura</title><meta name="description" content="Jazura cart and checkout. Confirm on Messenger before making."><link rel="icon" href="favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.min.css?v=mobile1"></head><body>
+<section><h2>Cart and Checkout</h2>
+<div class="checkout">
+<form id="f">
+<h3 style="margin-bottom:16px">Your details</h3>
+<label>Your name<input required name="name" autocomplete="name"></label>
+<label>Phone<input required name="phone" autocomplete="tel"></label>
+<label>Address<textarea required name="address" autocomplete="street-address"></textarea></label>
+<label>Old jeans to give?<select name="jeans"><option>No</option><option>Yes, clean old jeans for Tk 100 off</option></select></label>
+<label>Note<textarea name="note" placeholder="Name or initials, colour change, anything else"></textarea></label>
+<div class="howorder"><b>How ordering works</b><br>1. Fill name, phone, address and old jeans yes or no.<br>2. Choose Messenger or WhatsApp below and tap Place Order.<br>3. Your order message opens there, ready to send. We confirm size, final price and making time before making. 50% advance only after confirmation.</div>
+<div class="checkout-choice"><label><input type="radio" name="channel" value="Messenger" checked><b>Messenger</b><br>Opens Jazura Messenger with your order copied. Paste and send.</label><label><input type="radio" name="channel" value="WhatsApp"><b>WhatsApp</b><br>Opens WhatsApp share with your order text ready.</label></div>
+<button class="btn" type="submit" style="width:100%">Place Order</button>
+<p style="margin-top:16px;color:#666;line-height:1.6">You are ordering here on the Jazura site. The final send happens in Messenger or WhatsApp so we can confirm with you directly.</p>
+</form>
+<aside class="ordersum"><h3 style="margin-bottom:14px">Order summary</h3><div id="items"></div><p id="total" style="line-height:1.6;margin-top:16px"></p>
+<br><a class="btn light" href="shop.html" style="display:block;text-align:center;border:1px solid #111">Continue Shopping</a></aside>
+</div></section>
+<script src="app.js?v=mobile1"></script><script>
+let summary='';
+async function renderSummary(){
+  let c=cart(),d=await products(),total=0,lines=[];
+  if(!c.length){items.innerHTML='<p style="color:#666">Your cart is empty.</p>';totalEl('');summary='';return}
+  items.innerHTML=c.map((i,x)=>{let p=d[i.id];total+=p.priceNum*i.qty;lines.push(p.name+' size '+i.size+' x'+i.qty+' - Tk '+(p.priceNum*i.qty).toLocaleString('en-IN')+' planned');
+    return `<div class="cditem" style="padding:12px 0"><img loading="lazy" decoding="async" src="${p.img}" alt=""><div><b>${p.name}</b><p>Size ${i.size}</p>
+    <div class="qtyrow" style="margin:6px 0"><button type="button" onclick="setQty(${x},-1)">-</button><b>${i.qty}</b><button type="button" onclick="setQty(${x},1)">+</button></div>
+    <p class="price">Tk ${(p.priceNum*i.qty).toLocaleString('en-IN')} planned</p></div><button onclick="delItem(${x})" aria-label="Remove">&times;</button></div>`}).join('');
+  summary=lines.join('\n')+'\nPlanned total: Tk '+total.toLocaleString('en-IN');
+  totalEl('<b>Planned total: Tk '+total.toLocaleString('en-IN')+'</b><br><span style="color:#666">Final price confirmed before making. Tk 100 off when you give clean old jeans.</span>');
+}
+function totalEl(h){document.getElementById('total').innerHTML=h}
+function setQty(x,d){let c=cart();c[x].qty+=d;if(c[x].qty<1)c.splice(x,1);saveCart(c);renderSummary()}
+function delItem(x){let c=cart();c.splice(x,1);saveCart(c);renderSummary()}
+renderSummary();
+f.onsubmit=e=>{e.preventDefault();if(!cart().length){alert('Your cart is empty. Add a design first.');return}
+  let d=new FormData(f);let t='Jazura order\n'+summary+'\n'+[...d.entries()].map(([k,v])=>k+': '+v).join('\n');
+  if(navigator.clipboard)navigator.clipboard.writeText(t);
+  let ch=d.get('channel'); if(ch=='WhatsApp'){location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(t)}else{location.href='https://m.me/jazurabd'}};
+</script></body></html>

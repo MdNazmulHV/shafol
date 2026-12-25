@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shop | JAZURA - Wear Your Aura</title><meta name="description" content="Shop Jazura Men, Women, Kids and Sale. Custom denim flip-flops handmade from reused jeans."><link rel="icon" href="favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.min.css?v=mobile1"></head><body>
+<section><h2 id="title" style="margin-bottom:4px">Shop</h2><p class="countline" id="count"></p>
+<div class="shopwrap">
+<aside class="sidefilters">
+<h3>Search</h3><input id="q" type="search" placeholder="Search designs" style="margin:0">
+<h3>Shop for</h3><div id="faud"></div>
+<h3>Category</h3><div id="fcat"></div>
+<h3>Denim colour</h3><div id="fcol"></div>
+<h3>Price</h3><div id="fprice"></div>
+<h3>Offer</h3><label><input type="checkbox" id="fsale"> Sale: Tk 100 off with old jeans</label>
+<label><input type="checkbox" id="fwish"> My wish list</label>
+<br><button class="btn light" style="border:1px solid #111;width:100%" onclick="clearFilters()">Clear filters</button>
+</aside>
+<div><div class="tools"><select id="sort" style="flex:1"><option value="">Sort: Featured</option><option value="new">Just landed</option><option value="low">Price low to high</option><option value="high">Price high to low</option><option value="name">Name A to Z</option></select></div>
+<div class="grid" id="grid"></div>
+<p style="margin-top:24px;color:#666">Design concepts, handmade to order. Planned prices confirmed before order.</p></div>
+</div></section>
+<script src="app.js?v=mobile1"></script><script>
+const qs=new URLSearchParams(location.search);
+let all=[];
+const auds=['Men','Women','Kids'],cats=['Flip-Flops','Sandals and Slides','Covered Shoes','Kids and Baby','Painted and Custom'],cols=['Blue','Black','White','Grey','Olive','Maroon','Patchwork'],prices=[['Under Tk 1,500',0,1499],['Tk 1,500 to 1,999',1500,1999],['Tk 2,000 and up',2000,9999]];
+function boxes(el,items,pre){el.innerHTML=items.map(i=>`<label><input type="checkbox" value="${i}" ${pre==i?'checked':''} onchange="render()"> ${i}</label>`).join('')}
+boxes(faud,auds,qs.get('a'));boxes(fcat,cats,qs.get('c'));boxes(fcol,cols,'');
+fprice.innerHTML=prices.map((p,i)=>`<label><input type="checkbox" value="${i}" onchange="render()"> ${p[0]}</label>`).join('');
+fsale.checked=qs.get('sale')=='1';fwish.checked=qs.get('wish')=='1';
+fsale.onchange=render;fwish.onchange=render;q.oninput=render;sort.onchange=render;
+function picked(el){return [...el.querySelectorAll('input:checked')].map(i=>i.value)}
+function clearFilters(){document.querySelectorAll('.sidefilters input[type=checkbox]').forEach(i=>i.checked=false);q.value='';render()}
+function render(){
+  let a=picked(faud),c=picked(fcat),col=picked(fcol),pr=picked(fprice).map(i=>prices[i]);
+  let list=all.filter(p=>
+    (!a.length||a.some(x=>p.audience.includes(x)))&&
+    (!c.length||c.includes(p.c))&&
+    (!col.length||col.includes(p.colour))&&
+    (!pr.length||pr.some(([_,lo,hi])=>p.priceNum>=lo&&p.priceNum<=hi))&&
+    (!fsale.checked||p.sale)&&(!fwish.checked||wish().includes(p.id))&&
+    p.name.toLowerCase().includes(q.value.toLowerCase()));
+  if(sort.value=='low')list.sort((x,y)=>x.priceNum-y.priceNum);
+  if(sort.value=='high')list.sort((x,y)=>y.priceNum-x.priceNum);
+  if(sort.value=='name')list.sort((x,y)=>x.name.localeCompare(y.name));
+  if(sort.value=='new')list.sort((x,y)=>y.id-x.id);
+  title.textContent=fsale.checked?'Sale':fwish.checked?'Wish List':a.length==1?a[0].toUpperCase():c.length==1?c[0]:'Shop All';
+  count.textContent=list.length+' styles';
+  grid.innerHTML=list.map(card).join('')||'<p>No design found. Clear filters and try again.</p>';
+}
+products().then(d=>{all=d;render()});
+</script></body></html>

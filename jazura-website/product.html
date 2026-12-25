@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product | JAZURA - Wear Your Aura</title><meta name="description" content="Custom denim flip-flops handmade from reused jeans in Bangladesh."><link rel="icon" href="favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.min.css?v=mobile1"></head><body>
+<p style="padding:18px 4vw 0;color:#666;font-weight:700"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="crumb"></span></p>
+<main class="pdp"><img loading="lazy" decoding="async" id="img"><div>
+<p class="brandline" style="letter-spacing:.14em;font-weight:800;color:#888">JAZURA</p>
+<h2 id="name" style="margin:8px 0"></h2>
+<p id="cat" style="color:#666;font-weight:700"></p>
+<p class="price" id="price" style="font-size:24px;margin:14px 0"></p>
+<p id="offer" style="color:#c8102e;font-weight:800"></p>
+<p style="margin:16px 0;line-height:1.6">Handmade to order from proper reused jeans on a bought ready-made sole. Customize denim colour, design detail and your name or initials.</p>
+<b>Select size</b><div class="sizes" id="sizes"></div>
+<b>Quantity</b><div class="qtyrow"><button onclick="chgQty(-1)" aria-label="Less">-</button><b id="qty">1</b><button onclick="chgQty(1)" aria-label="More">+</button></div>
+<button class="btn" id="addcart" style="display:block;width:100%;text-align:center;margin-bottom:12px">Add to Cart</button>
+<a class="btn light" href="customize.html" style="display:block;text-align:center;border:1px solid #111;margin-bottom:12px">Customize This Pair</a>
+<button class="btn light" id="wishbtn2" style="display:block;width:100%;text-align:center;border:1px solid #111">Add to Wish List</button>
+<details class="faq" style="margin-top:22px"><summary>Details</summary><p>Design concept, handmade to order. Denim upper or strap hand-stitched on a bought ready-made sole.</p></details>
+<details class="faq"><summary>Delivery and making</summary><p>Making time and final price confirmed on Messenger before making begins. 50% advance after confirmation.</p></details>
+<details class="faq"><summary>Care</summary><p>Wipe with a damp cloth. Do not machine wash.</p></details>
+</div></main>
+<section><div class="sechead"><h2>You might also like</h2><a href="shop.html">Shop all</a></div><div class="grid" id="rel"></div></section>
+<script src="app.js?v=mobile1"></script><script>
+let id=+new URLSearchParams(location.search).get('id')||0,size='',qty=1,prod=null;
+['36','37','38','39','40','41','42','43','44'].forEach(s=>{let b=document.createElement('button');b.className='size';b.textContent=s;b.onclick=()=>{document.querySelectorAll('.size').forEach(x=>x.classList.remove('on'));b.classList.add('on');size=s};sizes.append(b)});
+function chgQty(d){qty=Math.max(1,qty+d);document.getElementById('qty').textContent=qty}
+addcart.onclick=()=>{if(!size){alert('Please select a size first.');return}let c=cart(),f=c.find(i=>i.id==id&&i.size==size);if(f)f.qty+=qty;else c.push({id,size,qty});saveCart(c);openCart()};
+wishbtn2.onclick=e=>{toggleWish(id,null);e.target.textContent=wish().includes(id)?'Saved to Wish List':'Add to Wish List'};
+products().then(d=>{prod=d[id]||d[0];img.src=prod.img;img.alt=prod.name;
+document.getElementById('name').textContent=prod.name;crumb.textContent=prod.name;
+cat.textContent=prod.c+' - '+prod.audience.join(' / ')+' - '+prod.colour+' denim';
+price.textContent=prod.price;offer.textContent=prod.sale?'Sale: Tk 100 off when you give clean old jeans.':'';
+document.title=prod.name+' | JAZURA';
+if(wish().includes(id))wishbtn2.textContent='Saved to Wish List';
+rel.innerHTML=d.filter(x=>x.c==prod.c&&x.id!=prod.id).slice(0,4).map(card).join('')});
+</script></body></html>

@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order | JAZURA - Wear Your Aura</title><meta name="description" content="Custom denim flip-flops and shoes handmade from reused jeans in Bangladesh."><link rel="icon" href="favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.min.css?v=mobile1"></head><body>
+<section style="max-width:760px"><h2>Order</h2><form id="f">
+<label>Your name<input required name="name"></label><label>Phone<input required name="phone"></label>
+<label>Address<textarea required name="address"></textarea></label>
+<label>Design or custom summary<textarea name="design" placeholder="Example: Pocket Flip, blue denim, size 41, name initials A"></textarea></label>
+<button class="btn" type="submit">Send Order on Facebook</button>
+<p style="margin-top:16px;color:#666">Submitting opens Jazura Facebook. Paste your order summary in Messenger. We confirm before making.</p></form></section>
+<script src="app.js?v=mobile1"></script><script>f.onsubmit=e=>{e.preventDefault();let d=new FormData(f);let t=[...d.entries()].map(([k,v])=>k+': '+v).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t);location.href='https://www.facebook.com/jazurabd'}</script></body></html>
