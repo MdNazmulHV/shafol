@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery | TeaVerse</title>
+<meta name="description" content="TeaVerse gallery: tandoori cha, malai cha, pasta, chaap and luchi, spices and stall evenings in Cantonment, Cumilla.">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Hind+Siliguri:wght@400;600;700&family=Manrope:wght@400;600;800&family=Galada&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.gfilters{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0}
+.gfilter{font:inherit;font-weight:800;cursor:pointer;border:1.5px solid #b45a1b66;background:#fffdf6;color:var(--ink);border-radius:999px;padding:.55rem 1.1rem}
+.gfilter span{opacity:.6;font-weight:600}.gfilter.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.masonry{columns:2;column-gap:1.6rem}.gitem{break-inside:avoid;margin:0 0 1.6rem;border:6px solid #fffdf6;border-radius:.3rem;box-shadow:.6rem .7rem 0 #b45a1b26;background:#fffdf6;cursor:zoom-in}
+.gitem img{display:block;width:100%;height:auto}
+.gitem.hide{display:none}
+.lightbox{position:fixed;inset:0;z-index:100;background:#120603f2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3.5rem 1rem 2rem}
+.lightbox.open{display:flex}.lightbox img{display:block;max-width:min(72rem,94vw);max-height:78vh;width:auto;height:auto;border:7px solid #fffdf6}
+.lb-cap{position:static;max-width:min(62rem,94vw);margin:0;text-align:center;color:var(--cream);font-family:var(--bn)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:50%;border:1.5px solid #f2b15c88;background:#190a04cc;color:var(--gold);font-size:1.4rem;cursor:pointer}
+.lb-prev{left:1rem}.lb-next{right:1rem}.lb-close{top:1rem;right:1rem;transform:none}
+@media(max-width:640px){.masonry{columns:1}.gitem{margin-bottom:1.2rem;border-width:4px}}
+</style></head>
+<body>
+<header class="nav">
+ <a class="brand" href="index.html" aria-label="TeaVerse home"><img src="assets/teaverse-logo-light.svg" alt="TeaVerse"></a>
+ <button class="menu-btn" aria-expanded="false" aria-label="Open menu" data-en="Menu" data-bn="মেনু">Menu</button>
+ <nav><a href="index.html" data-en="Home" data-bn="হোম">Home</a><a href="menu.html" data-en="Menu" data-bn="মেনু">Menu</a><a href="teas.html" data-en="Teas" data-bn="চা">Teas</a><a href="story.html" data-en="Story" data-bn="গল্প">Story</a><a href="gallery.html" class=active data-en="Gallery" data-bn="গ্যালারি">Gallery</a><a href="visit.html" data-en="Visit" data-bn="আসুন">Visit</a></nav>
+ <a class="nav-cta" href="https://www.facebook.com/TeaVerseBD" target="_blank" rel="noopener">Facebook</a>
+</header>
+
+<main>
+<section class="page-hero" style="padding-top:8.5rem;padding-bottom:1rem"><div class="wrap">
+ <h1 data-en="The memory album." data-bn="স্মৃতির অ্যালবাম।">The memory album.</h1>
+ <p class="lede" data-en="82 real photos chosen from 150 Facebook posts and 45 Instagram posts. Cha, food, the stall and people, 2022 to 2023. Quote graphics and AI images left out." data-bn="Facebook-এর 150টা আর Instagram-এর 45টা post থেকে বেছে নেওয়া 82টা আসল ছবি। চা, খাবার, দোকান আর মানুষ, 2022 থেকে 2023। Quote graphic আর AI ছবি বাদ।">82 real photos chosen from 150 Facebook posts and 45 Instagram posts. Cha, food, the stall and people, 2022 to 2023. Quote graphics and AI images left out.</p>
+</div></section>
+<section class="gallery"><div class="wrap">
+ <div class="gfilters"><button class="gfilter on" data-f="all"><span data-en="All" data-bn="সব">All</span> <span>82</span></button><button class="gfilter" data-f="cha"><span data-en="Cha" data-bn="চা">Cha</span> <span>27</span></button><button class="gfilter" data-f="food"><span data-en="Food" data-bn="খাবার">Food</span> <span>12</span></button><button class="gfilter" data-f="stall"><span data-en="The stall" data-bn="দোকান">The stall</span> <span>10</span></button><button class="gfilter" data-f="people"><span data-en="People" data-bn="মানুষ">People</span> <span>25</span></button><button class="gfilter" data-f="menu"><span data-en="Menu" data-bn="মেনু">Menu</span> <span>4</span></button><button class="gfilter" data-f="moments"><span data-en="Moments" data-bn="মুহূর্ত">Moments</span> <span>4</span></button></div>
+ <div class="masonry">
+<figure class="gitem" data-cat="moments" data-n="0" data-caption="ধোঁয়ার খেলা · 28 Jan 2022"><img src="assets/gallery/g018.webp" alt="ধোঁয়ার খেলা" width="1000" height="1000" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="1" data-caption="উদ্বোধনের দোকান · 28 Jan 2022"><img src="assets/gallery/g037.webp" alt="উদ্বোধনের দোকান" width="480" height="583" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="2" data-caption="আপনারাও আল-আমিন ভাইয়ার এই ধুয়ার খেলা দেখেতে আর ওনার মজার চা খেতে চলে আ · 28 Jan 2022"><img src="assets/gallery/g072.webp" alt="আপনারাও আল-আমিন ভাইয়ার এই ধুয়ার খেলা দেখেতে আর ওনার মজার চা খেতে চলে আ" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="3" data-caption="আপনারাও আল-আমিন ভাইয়ার এই ধুয়ার খেলা দেখেতে আর ওনার মজার চা খেতে চলে আ · 28 Jan 2022"><img src="assets/gallery/g073.webp" alt="আপনারাও আল-আমিন ভাইয়ার এই ধুয়ার খেলা দেখেতে আর ওনার মজার চা খেতে চলে আ" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="4" data-caption="উঁচু থেকে ঢালা · 30 Jan 2022"><img src="assets/gallery/g022.webp" alt="উঁচু থেকে ঢালা" width="720" height="1120" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="5" data-caption="তান্দুরে ধোঁয়া · 30 Jan 2022"><img src="assets/gallery/g027.webp" alt="তান্দুরে ধোঁয়া" width="480" height="853" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="6" data-caption="Boni Amin vai at TeaVerse · 01 Feb 2022"><img src="assets/gallery/g000.webp" alt="Boni Amin vai at TeaVerse" width="1000" height="1250" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="7" data-caption="Tandoori cha · 01 Feb 2022"><img src="assets/gallery/g005.webp" alt="Tandoori cha" width="1000" height="1250" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="8" data-caption="Chocolate cha · 01 Feb 2022"><img src="assets/gallery/g006.webp" alt="Chocolate cha" width="1000" height="1034" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="9" data-caption="Horlicks cha · 01 Feb 2022"><img src="assets/gallery/g007.webp" alt="Horlicks cha" width="1000" height="1000" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="10" data-caption="দোকানটা, Cantonment · 01 Feb 2022"><img src="assets/gallery/g008.webp" alt="দোকানটা, Cantonment" width="1000" height="1000" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="11" data-caption="Tandoori coffee · 01 Feb 2022"><img src="assets/gallery/g011.webp" alt="Tandoori coffee" width="1000" height="1000" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="12" data-caption="Tandoori malai cha · 01 Feb 2022"><img src="assets/gallery/g012.webp" alt="Tandoori malai cha" width="1000" height="1000" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="13" data-caption="Tandoori stadium · 01 Feb 2022"><img src="assets/gallery/g013.webp" alt="Tandoori stadium" width="1000" height="1000" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="14" data-caption="দোকানের একটা মুহূর্ত · 01 Feb 2022"><img src="assets/gallery/g016.webp" alt="দোকানের একটা মুহূর্ত" width="1000" height="750" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="15" data-caption="Me at TeaVerse 🥰🥰😋 . . . . . . . . . . · 01 Feb 2022"><img src="assets/gallery/g063.webp" alt="Me at TeaVerse 🥰🥰😋 . . . . . . . . . ." width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="16" data-caption="A Random Moment of our Tandori Stall🥰🥰😋 . . . . . . . . . . · 01 Feb 2022"><img src="assets/gallery/g064.webp" alt="A Random Moment of our Tandori Stall🥰🥰😋 . . . . . . . . . ." width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="17" data-caption="Boni Amin Vai at TeaVerse🥰🥰 . . . . . . . . . . · 01 Feb 2022"><img src="assets/gallery/g066.webp" alt="Boni Amin Vai at TeaVerse🥰🥰 . . . . . . . . . ." width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="18" data-caption="Customers 🥰🥰🥰 . . . . . . . . . . · 01 Feb 2022"><img src="assets/gallery/g077.webp" alt="Customers 🥰🥰🥰 . . . . . . . . . ." width="411" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="moments" data-n="19" data-caption="নতুন হাড়ি🥰🥰 · 01 Feb 2022"><img src="assets/gallery/g132.webp" alt="নতুন হাড়ি🥰🥰" width="360" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="menu" data-n="20" data-caption="আসল মেনু কার্ড · 02 Feb 2022"><img src="assets/gallery/g002.webp" alt="আসল মেনু কার্ড" width="1000" height="1250" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="21" data-caption="2 February-র কাস্টমার · 02 Feb 2022"><img src="assets/gallery/g029.webp" alt="2 February-র কাস্টমার" width="779" height="519" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="22" data-caption="When every camera starts own its own🥰💝💝 . . . . . . . . . . · 02 Feb 2022"><img src="assets/gallery/g074.webp" alt="When every camera starts own its own🥰💝💝 . . . . . . . . . ." width="627" height="627" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="23" data-caption="মাটির কাপে চা · 06 Feb 2022"><img src="assets/gallery/g017.webp" alt="মাটির কাপে চা" width="1000" height="1144" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="24" data-caption="মালিকগণ · 06 Feb 2022"><img src="assets/gallery/g020.webp" alt="মালিকগণ" width="973" height="973" loading="lazy"></figure>
+<figure class="gitem" data-cat="moments" data-n="25" data-caption="Al-Amin vai · 07 Feb 2022"><img src="assets/gallery/g004.webp" alt="Al-Amin vai" width="1000" height="1250" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="26" data-caption="চা হাতে সন্ধ্যা · 14 Feb 2022"><img src="assets/gallery/g003.webp" alt="চা হাতে সন্ধ্যা" width="1000" height="1250" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="27" data-caption="Tandori Cha - Time lapse at TeaVerse . . . . TeaVerse 01770025579 http · 15 Feb 2022"><img src="assets/gallery/g131.webp" alt="Tandori Cha - Time lapse at TeaVerse . . . . TeaVerse 01770025579 http" width="360" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="28" data-caption="Tandoori chocolate cha · 16 Feb 2022"><img src="assets/gallery/g001.webp" alt="Tandoori chocolate cha" width="1000" height="1250" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="29" data-caption="Al-Amin vai ও Sharif vai · 16 Feb 2022"><img src="assets/gallery/g014.webp" alt="Al-Amin vai ও Sharif vai" width="1000" height="750" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="30" data-caption="Al-Amin vai ও Sharif vai . . · 16 Feb 2022"><img src="assets/gallery/g055.webp" alt="Al-Amin vai ও Sharif vai . ." width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="31" data-caption="TeaVerse-এর একটা মুহূর্ত · 18 Feb 2022"><img src="assets/gallery/g052.webp" alt=". . . . . . . . . ." width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="32" data-caption="Cantonment-এর রাস্তা · 19 Feb 2022"><img src="assets/gallery/g026.webp" alt="Cantonment-এর রাস্তা" width="853" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="33" data-caption="Numerous studies have shown that a variety of teas may boost your immu · 01 Mar 2022"><img src="assets/gallery/g101.webp" alt="Numerous studies have shown that a variety of teas may boost your immu" width="512" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="34" data-caption="What is the correct way to drink tea? If sat at a table, the proper ma · 02 Mar 2022"><img src="assets/gallery/g049.webp" alt="What is the correct way to drink tea? If sat at a table, the proper ma" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="35" data-caption="What is the correct way to drink tea? If sat at a table, the proper ma · 03 Mar 2022"><img src="assets/gallery/g096.webp" alt="What is the correct way to drink tea? If sat at a table, the proper ma" width="560" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="36" data-caption="The best time to drink tea is usually 1-2 hours after having a meal. Y · 04 Mar 2022"><img src="assets/gallery/g047.webp" alt="The best time to drink tea is usually 1-2 hours after having a meal. Y" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="37" data-caption="ইন শা আল্লাহ্ আগামি ০৯/৫/২২ তারিখে আমাদের দোকান খোলা হচ্ছে। · 08 May 2022"><img src="assets/gallery/g105.webp" alt="ইন শা আল্লাহ্ আগামি ০৯/৫/২২ তারিখে আমাদের দোকান খোলা হচ্ছে।" width="480" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="38" data-caption="এই মেঘলা দিনে, এক কাপ চা তো লাগবেই।💗 · 10 May 2022"><img src="assets/gallery/g117.webp" alt="এই মেঘলা দিনে, এক কাপ চা তো লাগবেই।💗" width="476" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="39" data-caption="চা খাওয়ার সময়টা হলো আরামের সময় যখন আপনি আশেপাশের লোক এবং পরিবেশ এর প্র · 20 May 2022"><img src="assets/gallery/g125.webp" alt="চা খাওয়ার সময়টা হলো আরামের সময় যখন আপনি আশেপাশের লোক এবং পরিবেশ এর প্র" width="435" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="40" data-caption="তান্দুরি কফি · 25 May 2022"><img src="assets/gallery/g046.webp" alt="তান্দুরি কফি" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="41" data-caption="তান্দুরি কফি · 25 May 2022"><img src="assets/gallery/g087.webp" alt="তান্দুরি কফি" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="42" data-caption="# tandori Chai · 28 May 2022"><img src="assets/gallery/g045.webp" alt="# tandori Chai" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="43" data-caption="এই যে জনাব, আপনার চা! 😁 · 28 May 2022"><img src="assets/gallery/g108.webp" alt="এই যে জনাব, আপনার চা! 😁" width="640" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="44" data-caption="সবাই মিলে এক সন্ধ্যা · 31 May 2022"><img src="assets/gallery/g015.webp" alt="সবাই মিলে এক সন্ধ্যা" width="1000" height="750" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="45" data-caption="কাশ্মীরী ❤️❤️ · 31 May 2022"><img src="assets/gallery/g044.webp" alt="কাশ্মীরী ❤️❤️" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="46" data-caption="কুমিল্লার চা লাভারদের অত্যন্ত আনন্দের সাথে জানানো যাচ্ছে যে, আপনাদের জ · 02 Jun 2022"><img src="assets/gallery/g043.webp" alt="কুমিল্লার চা লাভারদের অত্যন্ত আনন্দের সাথে জানানো যাচ্ছে যে, আপনাদের জ" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="47" data-caption="বৃষ্টির দিনগুলোতে যেমন অবসরে থাকা উচিত তেমনি সাথে থাকা উচিত এক কাপ চা · 04 Jun 2022"><img src="assets/gallery/g107.webp" alt="বৃষ্টির দিনগুলোতে যেমন অবসরে থাকা উচিত তেমনি সাথে থাকা উচিত এক কাপ চা " width="480" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="48" data-caption="মেঘ ছাড়া আকাশ অসম্পূর্ণ। একইভাবে চা ছাড়া আমি। · 16 Jun 2022"><img src="assets/gallery/g106.webp" alt="মেঘ ছাড়া আকাশ অসম্পূর্ণ। একইভাবে চা ছাড়া আমি।" width="640" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="49" data-caption="আলহামদুলিল্লাহ! গত কালকে মাওলানা আনিসুর রহমান আশরাফী সাহেব দা:বা: আমাদ · 16 Jun 2022"><img src="assets/gallery/g118.webp" alt="আলহামদুলিল্লাহ! গত কালকে মাওলানা আনিসুর রহমান আশরাফী সাহেব দা:বা: আমাদ" width="476" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="50" data-caption="Food Corner শুরুর দিন · 24 Jun 2022"><img src="assets/gallery/g024.webp" alt="Food Corner শুরুর দিন" width="480" height="853" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="51" data-caption="পাস্তা (ইতালীয় উচ্চারণ: [ˈpasta]) ইটালির একটি প্রধান খাদ্য, যা সিসিলি · 28 Jun 2022"><img src="assets/gallery/g042.webp" alt="পাস্তা (ইতালীয় উচ্চারণ: [ˈpasta]) ইটালির একটি প্রধান খাদ্য, যা সিসিলি" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="moments" data-n="52" data-caption="প্রমোট &amp; রিভিউ পোস্ট- আলিয়ান উদ্যোক্তাদের আয়েশী তন্দুরী &quot;চা&#x27; ৩/৪জন উঠত · 29 Jun 2022"><img src="assets/gallery/g092.webp" alt="প্রমোট &amp; রিভিউ পোস্ট- আলিয়ান উদ্যোক্তাদের আয়েশী তন্দুরী &quot;চা&#x27; ৩/৪জন উঠত" width="631" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="53" data-caption="TeaVerse-এর একটা মুহূর্ত · 01 Jul 2022"><img src="assets/gallery/g109.webp" alt="TeaVerse-এর একটা মুহূর্ত" width="480" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="54" data-caption="TeaVerse-এর একটা মুহূর্ত · 02 Jul 2022"><img src="assets/gallery/g041.webp" alt="TeaVerse-এর একটা মুহূর্ত" width="640" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="55" data-caption="TeaVerse-এর একটা মুহূর্ত · 02 Jul 2022"><img src="assets/gallery/g080.webp" alt="TeaVerse-এর একটা মুহূর্ত" width="480" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="56" data-caption="Chicken pasta · 12 Aug 2022"><img src="assets/gallery/g021.webp" alt="Chicken pasta" width="1000" height="750" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="57" data-caption="Name : Tandoori Horlicks Tea Price : 30 Taka · 13 Aug 2022"><img src="assets/gallery/g102.webp" alt="Name : Tandoori Horlicks Tea Price : 30 Taka" width="498" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="58" data-caption="Name: Chicken Pasta Price: 90 Taka · 14 Aug 2022"><img src="assets/gallery/g111.webp" alt="Name: Chicken Pasta Price: 90 Taka" width="640" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="stall" data-n="59" data-caption="নতুন জায়গা · 16 Aug 2022"><img src="assets/gallery/g025.webp" alt="নতুন জায়গা" width="853" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="60" data-caption="চাপ মাসালা আর মেনু · 09 Sep 2022"><img src="assets/gallery/g035.webp" alt="চাপ মাসালা আর মেনু" width="640" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="61" data-caption="Name: Chicken Pasta Price: 90 Taka · 14 Sep 2022"><img src="assets/gallery/g112.webp" alt="Name: Chicken Pasta Price: 90 Taka" width="480" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="62" data-caption="চাপ আর লুচি · 11 Oct 2022"><img src="assets/gallery/g023.webp" alt="চাপ আর লুচি" width="720" height="743" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="63" data-caption="TeaVerse সদস্যের বিয়ে উপলক্ষে আজকে এবং আগামীকাল আমদের Shop বন্ধ থাকবে। · 17 Nov 2022"><img src="assets/gallery/g103.webp" alt="TeaVerse সদস্যের বিয়ে উপলক্ষে আজকে এবং আগামীকাল আমদের Shop বন্ধ থাকবে।" width="640" height="481" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="64" data-caption="শীতের লুচি মাসালা · 01 Dec 2022"><img src="assets/gallery/g038.webp" alt="শীতের লুচি মাসালা" width="480" height="518" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="65" data-caption="তান্দুরি চকলেট চা ❤️ · 03 Feb 2023"><img src="assets/gallery/g114.webp" alt="তান্দুরি চকলেট চা ❤️" width="480" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="66" data-caption="চাওমিন✌️ · 13 Feb 2023"><img src="assets/gallery/g093.webp" alt="চাওমিন✌️" width="629" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="67" data-caption="স্পেশাল পাস্তা ❣️❣️ ৳১৩০ · 17 Feb 2023"><img src="assets/gallery/g113.webp" alt="স্পেশাল পাস্তা ❣️❣️ ৳১৩০" width="480" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="68" data-caption="চিকেন চাওমিন ৳১০০ · 21 Mar 2023"><img src="assets/gallery/g115.webp" alt="চিকেন চাওমিন ৳১০০" width="480" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="69" data-caption="ঈদের সন্ধ্যা😍😍 · 22 Apr 2023"><img src="assets/gallery/g136.webp" alt="ঈদের সন্ধ্যা😍😍" width="360" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="70" data-caption="TeaVerse-এর একটা মুহূর্ত · 12 May 2023"><img src="assets/gallery/g133.webp" alt="TeaVerse-এর একটা মুহূর্ত" width="360" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="71" data-caption="TeaVerse-এর একটা মুহূর্ত · 12 May 2023"><img src="assets/gallery/g134.webp" alt="TeaVerse-এর একটা মুহূর্ত" width="360" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="72" data-caption="Lemon Mint · 16 May 2023"><img src="assets/gallery/g036.webp" alt="Lemon Mint" width="480" height="590" loading="lazy"></figure>
+<figure class="gitem" data-cat="menu" data-n="73" data-caption="এই পোস্ট দেখে যারা আসবেন শুধুমাত্র তাদের জন্য চিকেন পাস্তায় ৩০% ডিসকাউ · 06 Jun 2023"><img src="assets/gallery/g138.webp" alt="এই পোস্ট দেখে যারা আসবেন শুধুমাত্র তাদের জন্য চিকেন পাস্তায় ৩০% ডিসকাউ" width="322" height="640" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="74" data-caption="Honey nuts from Noakhali · 22 Sep 2023"><img src="assets/gallery/g034.webp" alt="Honey nuts from Noakhali" width="659" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="75" data-caption="বন্ধুরা একসাথে"><img src="assets/gallery/g009.webp" alt="বন্ধুরা একসাথে" width="1000" height="1000" loading="lazy"></figure>
+<figure class="gitem" data-cat="people" data-n="76" data-caption="বন্ধুরা, দোকানের সামনে"><img src="assets/gallery/g010.webp" alt="বন্ধুরা, দোকানের সামনে" width="1000" height="1000" loading="lazy"></figure>
+<figure class="gitem" data-cat="menu" data-n="77" data-caption="Place Gallery Fb 159030750016519"><img src="assets/gallery/g028.webp" alt="Place Gallery Fb 159030750016519" width="851" height="479" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="78" data-caption="Place Gallery Fb 244804151439178"><img src="assets/gallery/g030.webp" alt="Place Gallery Fb 244804151439178" width="480" height="720" loading="lazy"></figure>
+<figure class="gitem" data-cat="food" data-n="79" data-caption="Place Gallery Fb 246120337974226"><img src="assets/gallery/g031.webp" alt="Place Gallery Fb 246120337974226" width="681" height="480" loading="lazy"></figure>
+<figure class="gitem" data-cat="menu" data-n="80" data-caption="Place Gallery Fb 158116573412948"><img src="assets/gallery/g032.webp" alt="Place Gallery Fb 158116573412948" width="480" height="679" loading="lazy"></figure>
+<figure class="gitem" data-cat="cha" data-n="81" data-caption="Place Gallery Fb 260849593167967"><img src="assets/gallery/g033.webp" alt="Place Gallery Fb 260849593167967" width="480" height="679" loading="lazy"></figure>
+ </div>
+ <p class="archive-note" style="margin-top:2.4rem" data-en="Every photo is from TeaVerse's own Facebook and Instagram archive, with its date. Visit them for the full record." data-bn="প্রতিটা ছবি TeaVerse-এর নিজের Facebook আর Instagram archive থেকে, তারিখসহ। পুরো record দেখতে ওখানে যান।">Every photo is from TeaVerse's own Facebook and Instagram archive, with its date. Visit them for the full record.</p>
+ <p style="margin-top:1.4rem;display:flex;gap:1rem;flex-wrap:wrap">
+  <a class="btn btn-solid" href="https://www.facebook.com/TeaVerseBD" target="_blank" rel="noopener" data-en="Facebook archive" data-bn="Facebook আর্কাইভ">Facebook archive</a>
+  <a class="btn btn-ghost" style="border-color:var(--clay);color:var(--clay)" href="https://www.instagram.com/teaversebd" target="_blank" rel="noopener" data-en="Instagram archive" data-bn="Instagram আর্কাইভ">Instagram archive</a>
+ </p>
+</div></section>
+</main>
+<div class="lightbox" role="dialog" aria-label="Photo viewer"><img alt=""><p class="lb-cap"></p>
+<button class="lb-btn lb-close" aria-label="Close">×</button><button class="lb-btn lb-prev" aria-label="Previous">‹</button><button class="lb-btn lb-next" aria-label="Next">›</button></div>
+<footer>
+ <figure class="footer-finish"><img src="assets/night-exterior-16x9.webp" alt="TeaVerse at night, Cantonment Cumilla" loading="lazy"><figcaption>TeaVerse, Cantonment, Cumilla</figcaption></figure>
+  <div class="footer-grid">
+  <div><img src="assets/teaverse-logo-dark.svg" alt="TeaVerse">
+   <p data-en="Let your senses be enlightened by the taste of our delicacy at TeaVerse." data-bn="TeaVerse-এর স্বাদে আপনার অনুভূতি জেগে উঠুক।">Let your senses be enlightened by the taste of our delicacy at TeaVerse.</p>
+   <p data-en="Cantonment, Cumilla. A record from 2022 to 2023." data-bn="Cantonment, Cumilla। 2022 থেকে 2023-এর record।">Cantonment, Cumilla. A record from 2022 to 2023.</p>
+   <p class="footer-ventures"><span data-en="TeaVerse is a " data-bn="টিভার্স একটি ">TeaVerse is a </span><a href="https://shafol.dpdns.org" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Shafol Ventures</a><span data-en=" business, by " data-bn=" ব্যবসা, "> business, by </span><a href="https://shafol.dpdns.org" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px" data-en="Shafol, Your Digital Business Solution" data-bn="Shafol, Your Digital Business Solution">Shafol, Your Digital Business Solution</a><span>.</span></p></div>
+  <div><h3 data-en="Pages" data-bn="পেজসমূহ">Pages</h3><ul>
+   <li><a href="index.html" data-en="Home" data-bn="হোম">Home</a></li><li><a href="menu.html" data-en="Menu" data-bn="মেনু">Menu</a></li><li><a href="teas.html">Teas</a></li>
+   <li><a href="story.html" data-en="Story" data-bn="গল্প">Story</a></li><li><a href="gallery.html" data-en="Gallery" data-bn="গ্যালারি">Gallery</a></li>
+   <li><a href="visit.html" data-en="Visit" data-bn="আসুন">Visit</a></li></ul></div>
+  <div><h3 data-en="Archive" data-bn="আর্কাইভ">Archive</h3><ul>
+   <li><a href="https://www.facebook.com/TeaVerseBD" target="_blank" rel="noopener">Facebook, TeaVerseBD</a></li>
+   <li><a href="https://www.instagram.com/teaversebd" target="_blank" rel="noopener">Instagram, @teaversebd</a></li>
+   <li><a href="mailto:teaversebd@gmail.com">teaversebd@gmail.com</a></li></ul></div>
+  <div><h3>TeaVerse</h3><ul>
+   <li data-en="Cantonment, Cumilla" data-bn="ক্যান্টনমেন্ট, কুমিল্লা">Cantonment, Cumilla</li><li data-en="Est. 28 January 2022" data-bn="প্রতিষ্ঠা 28 জানুয়ারি 2022">Est. 28 January 2022</li>
+   <li data-en="Started with eight kinds of cha" data-bn="আট রকম চা দিয়ে শুরু">Started with eight kinds of cha</li></ul></div>
+ </div>
+ <p class="footer-small" data-en="Archive and revival design built from the TeaVerse Facebook and Instagram record, 2022 to 2023. Historical menu only. No current prices, hours, phone or ratings are claimed here." data-bn="TeaVerse-এর Facebook ও Instagram record, 2022 থেকে 2023, থেকে তৈরি আর্কাইভ ও পুনরুজ্জীবনের নকশা। শুধু ঐতিহাসিক মেনু। এখানে বর্তমান দাম, সময়, ফোন বা রেটিং দাবি করা হয়নি।">Archive and revival design built from the TeaVerse Facebook and Instagram record, 2022 to 2023. Historical menu only. No current prices, hours, phone or ratings are claimed here.</p>
+</footer>
+<script src="js/main.js"></script><script>
+const items=[...document.querySelectorAll('.gitem')];let vis=items,cur=0;
+document.querySelectorAll('.gfilter').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.gfilter').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const f=b.dataset.f;items.forEach(i=>i.classList.toggle('hide',f!=='all'&&i.dataset.cat!==f));
+ vis=items.filter(i=>!i.classList.contains('hide'));});
+const lb=document.querySelector('.lightbox'),limg=lb.querySelector('img'),lcap=lb.querySelector('.lb-cap');
+function show(n){cur=(n+vis.length)%vis.length;const im=vis[cur].querySelector('img');
+ limg.src=im.src;limg.alt=im.alt;lcap.textContent=(vis[cur].dataset.caption||im.alt)+'  ('+(cur+1)+'/'+vis.length+')';lb.classList.add('open');document.body.style.overflow='hidden';}
+function close(){lb.classList.remove('open');document.body.style.overflow='';}
+items.forEach(i=>i.onclick=()=>show(vis.indexOf(i)));
+lb.querySelector('.lb-close').onclick=close;lb.querySelector('.lb-prev').onclick=e=>{e.stopPropagation();show(cur-1)};
+lb.querySelector('.lb-next').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+ if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+</script></body>
+</html>
