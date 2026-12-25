@@ -217,7 +217,7 @@ export function pagesFor({copy:changes={},featured='els'}={}){
     work:page('Our work','Explore the ELS MBSTU community website, Unseen Japan travel project, OmniMorph image converter and website demos.',work(copy)),
     demos:page('Website demos','Explore fictional websites for local businesses, creative tools, technology, commerce and travel.',demos),
     pricing:page('Website pricing and quotes','Learn what affects website pricing, from content and catalogue size to booking forms, hosting and ongoing support.',pricing(copy)),
-    ventures:page('Ventures','Meet Jazura, Shilpo BD and TeaVerse. Learn how Shafol works with founders to build a business together.',venturePage(copy)),
+    ventures:page('Businesses and ventures','Meet Jazura, TeaVerse and Shilpo BD. Learn how Shafol works with founders to build a business together.',venturePage(copy)),
     partners:page('B2B partnerships','Work with Shafol on a client website, a product page or an enquiry process for a shared project.',partners(copy)),
     community:page('Community websites','Explore the English Language Society of MBSTU website and discuss a site for your own community.',community(copy)),
     about:page('About Shafol','Meet founder Md. Nazmul Hasan Bhuiyan and explore Shafol’s digital services, ventures and community work in Tangail, Bangladesh.',about(copy)),

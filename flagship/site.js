@@ -59,6 +59,7 @@ if (form) {
   const defaultLabel = messageLabel.textContent
   const prompts = {
     start: 'What’s your idea, who might buy it and what are you unsure about?',
+    venture: 'Who needs your product, what can each founder contribute and where could Shafol help? Leave out private records.',
     consulting: 'What did you expect, what happened and what have you tried? Leave out customer details and private business records.'
   }
   const setLabel = () => {

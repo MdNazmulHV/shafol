@@ -260,9 +260,22 @@ try {
     assert.equal(await evaluate('document.querySelector("#meeting button").textContent'),'Send question')
     console.log(w+' homepage choices, meeting topics, illustrations, work switcher, FAQ and question mode passed')
     await visit('/ventures')
+    for(const id of ['jazura','teaverse','shilpo','founders']){
+      await click('main a[href="#'+id+'"]')
+      await until('location.hash==="#'+id+'" && document.activeElement.id==="'+id+'"')
+    }
+    assert.equal(await evaluate('document.querySelector("#jazura a").href'),'https://jazura.vercel.app/')
+    assert.equal(await evaluate('document.querySelectorAll("#teaverse a,#shilpo a").length'),0)
+    assert.deepEqual(await evaluate('[...document.querySelectorAll("#founders .jump a")].map(a=>a.pathname)'),['/start-a-business','/business-consulting','/services'])
+    await click('#founders a[href="/start-a-business"]')
+    await ready('/start-a-business')
+    await click('a[href="/ventures#founders"]')
+    await ready('/ventures')
+    assert.equal(await evaluate('location.hash'),'#founders')
     await click('.closing a')
     await ready('/contact')
     assert.equal(await evaluate('document.querySelector("select").value'),'A venture conversation')
+    assert.match(await evaluate('document.querySelector("label[for=message]").textContent'),/each founder/)
     console.log(w+' keyboard, navigation, planner, validation, request, direct CTA and venture topic passed')
   }
   assert.deepEqual(database.db.prepare('select intent from meeting_requests order by intent').all().map(r=>r.intent),['meeting','question'])

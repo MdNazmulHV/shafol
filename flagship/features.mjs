@@ -115,12 +115,12 @@ export function home(copy,featured){
   ${closing()}`
 }
 export function display(project,copy,{eager=false,short=false}={}){
-  return `<section class="show case" id="${project.id}">
+  return `<section class="show case" id="${project.id}" tabindex="-1">
     ${devices(project,eager)}
     <div class="show-text"><h2>${project.title||project.name}</h2>
-      <p class="kind">${project.kind||project.state}</p>
-      <p>${copy(project.id)}</p>
+      <p class="kind">${project.kind||project.status}</p>
       ${project.fact?`<p>${project.fact}</p>`:''}
+      <p>${copy(project.id)}</p>
       ${go(project.url,project.action)}
       ${project.id==='japan'?credit:''}
       ${short&&project.id==='els'?link('/community','Community projects'):''}
@@ -139,28 +139,34 @@ export function opener(heading,lead,media,actions='',tag='h1'){
 }
 
 export function venturePage(copy){
-  const [jazura,...past]=ventures
-  return `<div class="wrap intro">
-    <h1>Businesses and ventures</h1><p class="lead">${copy('venture')}</p>
-    <nav class="jump" aria-label="Venture profiles">
-      ${ventures.map(v=>link('#'+v.id,v.name)).join('')}
-      ${link('#founders','For founders')}
-    </nav>
-  </div>
+  const [jazura,shilpo,teaverse]=ventures
+  const past=[teaverse,shilpo]
+  const index=`<nav class="venture-index" aria-label="Venture profiles">
+    ${[jazura,...past].map(v=>`<a href="#${v.id}">
+      <span aria-hidden="true">${brandImage(v)}</span>
+      <span><strong>${v.name}</strong>${v.sector}<span>${v.status}</span></span>
+    </a>`).join('')}
+  </nav>`
+  return opener('Businesses and ventures',copy('venture'),index,go('#founders','Build a venture together',''))+`
   <div class="wrap portfolio">
     ${display(jazura,copy,{eager:true})}
-    ${past.map(v=>`<section id="${v.id}" class="past">
-      <div>${brandImage(v)}</div>
-      <div><h2>${v.name}</h2><p>${copy(v.id)}</p><p>${v.fact}</p></div>
+    ${past.map(v=>`<section id="${v.id}" class="past" tabindex="-1">
+      <div aria-hidden="true">${brandImage(v)}</div>
+      <div class="show-text"><h2>${v.name}</h2><p class="kind">${v.status}</p><p>${v.fact}</p><p>${copy(v.id)}</p></div>
     </section>`).join('')}
   </div>
-  <section class="wrap section founders" id="founders">
-    <h2>For founders</h2>
-    <div><p>Tell us who needs your product, what you’ve tried and what you can contribute. We’ll discuss where Shafol’s digital work could help.</p>
-    <p>Each founding team agrees in writing on roles, decisions, ownership and costs before making a commitment.</p>
-    <div class="jump">${link('/contact?topic=venture','Tell us about your venture')}${link('/start-a-business','I need help starting')}</div></div>
+  <section class="wrap section founders" id="founders" tabindex="-1">
+    <div><h2>Build a venture together</h2>
+      <p>What would each co-founder bring to the business? You might make the product while Shafol builds the website customers use to order it.</p>
+      <p>We’d agree in writing on roles, decision-making, costs and ownership before anyone commits.</p>
+      ${link('/contact?topic=venture','Tell us about your venture')}
+    </div>
+    <div><h3>Running the business yourself?</h3>
+      <p>Practise taking your first order with training or work through a problem with a consultant. For paid services like a website, choose Solutions.</p>
+      <div class="jump">${link('/start-a-business','I need help starting')}${link('/business-consulting','Business consulting')}${link('/services','Explore solutions')}</div>
+    </div>
   </section>
-  ${closing('What are you building?','venture')}`
+  ${closing('Tell us about your venture','venture',button('venture','Discuss co-founding'))}`
 }
 
 export function servicePage(copy){

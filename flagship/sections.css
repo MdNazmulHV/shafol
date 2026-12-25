@@ -264,11 +264,31 @@ footer{padding-top:0;background:#fff}
 #open .case:first-child .devices{order:2}
 #open .case:first-child{grid-template-columns:1fr 1.52fr}
 .portfolio .case{min-height:0}
+.venture-index a{
+  display:grid;grid-template-columns:30% 1fr;gap:5%;align-items:center;
+  padding-block:14px;text-decoration:none;color:var(--text);text-wrap:pretty
+}
+.venture-index a+a{border-top:1px solid var(--line)}
+.venture-index .identity{width:100%;height:clamp(64px,6.8vw,108px)}
+.venture-index .shilpo{width:74%;margin:auto}
+.venture-index strong{
+  display:block;width:fit-content;margin-bottom:4px;font-size:clamp(20px,1.65vw,26px);
+  color:var(--blue);text-decoration:underline 1px #7ab7c3;text-underline-offset:5px
+}
+.venture-index a:is(:hover,:focus-visible) strong{text-decoration-color:currentColor}
+.venture-index span span{display:block}
+@media(min-width:1040px){
+  .venture-index span span{display:inline}
+  .venture-index span span:before{content:" · "}
+}
+#founders :is(h2,h3)+p{margin-top:20px}
+#founders .jump{margin-top:12px;gap:8px 24px}
+#founders .jump .link{margin-top:0}
 .past{grid-template-columns:1.52fr 1fr}
 .past>div:first-child{display:grid;place-items:center}
 .past .identity{max-height:175px;max-width:min(82%,340px)}
 .past .shilpo{width:176px}
-.past h2,.founder h2{margin-bottom:18px;font-size:clamp(36px,3.5vw,54px)}
+.founder h2{margin-bottom:18px;font-size:clamp(36px,3.5vw,54px)}
 .sample{padding-top:72px;border-top:1px solid var(--line)}
 .sample .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
 .project{display:flex;flex-direction:column;align-items:start;position:relative}
@@ -372,6 +392,7 @@ footer{padding-top:0;background:#fff}
   .footer-base a:last-child{margin-left:0}
 }
 @media(max-width:560px){
+  #founders .jump{flex-direction:column;align-items:start}
   .sample .projects{grid-template-columns:1fr}
   .project div{margin-top:20px}
   .project .visit{margin-top:14px}

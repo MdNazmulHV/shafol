@@ -2,14 +2,14 @@
 export const ventures=[
   {id:'jazura',name:'Jazura',sector:'Custom footwear',state:'Shafol is a founding partner',
     url:'https://jazura.vercel.app/',action:'Visit Jazura',logo:[1536,1024],
-    fact:'Shafol is a founding partner alongside Jazura’s individual founders.',
+    status:'Catalogue online',fact:'Shafol is a founding partner alongside Jazura’s seven individual founders.',
     text:'Jazura turns denim from old jeans into custom flip-flop straps. Explore the different colours and finishes in its design catalogue.'},
   {id:'shilpo',name:'Shilpo BD',sector:'Handmade crafts',state:'Nazmul and two friends · Paused',logo:[1544,976],
-    fact:'Shilpo BD is paused. There is no live shop.',
-    text:'Three friends started Shilpo BD in Tangail to connect local craftspeople with customers and share the stories behind their work.'},
+    status:'Paused',fact:'Nazmul started Shilpo BD with two friends. A transfer to Shafol remains unconfirmed.',
+    text:'Their aim was to connect craftspeople in Tangail with customers and share the stories behind their work.'},
   {id:'teaverse',name:'TeaVerse',sector:'Tea and food',state:'Nazmul and partners · Inactive',logo:[960,560],
-    fact:'TeaVerse has been inactive since 2023. There is no confirmed reopening date.',
-    text:'TeaVerse began in Cumilla as a place to meet over tea and food. Nazmul ran it with partners.'}
+    status:'Inactive since 2023',fact:'Shafol’s founder, Nazmul, ran TeaVerse with partners.',
+    text:'TeaVerse opened in Cumilla in 2022 as a place to meet over tea and food. There is no confirmed reopening date.'}
 ]
 export const projects=[
   {id:'els',name:'ELS MBSTU',title:'English Language Society of MBSTU',kind:'Community website',
@@ -43,7 +43,7 @@ export const fields={
     edit('scope','Pricing introduction','We quote for the work your business needs. Start with what visitors should be able to do and what you already have.','/pricing'),
     edit('team','B2B introduction','Bring Shafol into a client project when your team needs help planning a website, building it or connecting its enquiry forms.','/partners'),
     edit('community','Community introduction','Give people a place to find your next event, meet the organisers and see what your group has done.','/community'),
-    edit('venture','Ventures introduction','Some founders have a business to build and little room for an upfront fee. We can explore co-founding a venture together.','/ventures')
+    edit('venture','Businesses introduction','Shafol helped start Jazura, a custom footwear brand. Our founder, Nazmul, also worked with partners in food and handmade crafts.','/ventures')
   ],
   services:journeys.map(j=>edit(j.id,j.title,j.text,'/services#'+j.id)),
   ventures:ventures.map(v=>edit(v.id,v.name,v.text,'/ventures#'+v.id)),
