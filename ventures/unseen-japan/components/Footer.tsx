@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PHOTOS } from '@/src/data/photos';
 import { BASE, postJson, isApiOk, Reveal, type Lang, type Photo } from './shared';
 
@@ -40,6 +40,47 @@ export function Sources({ lang }: { lang: Lang }) {
   );
 }
 
+
+const FOOTER_ART = [
+  { src: '/images/places/fujiyoshida-chureito-pagoda/hero.webp', label: 'Chureito Pagoda with Mt. Fuji', labelBn: 'চুরেইতো প্যাগোডা ও মাউন্ট ফুজি', season: 'Spring', credit: 'Dang Son / CC0' },
+  { src: '/images/places/arashiyama-bamboo-grove/hero.webp', label: 'Arashiyama Bamboo Grove, Kyoto', labelBn: 'আরাশিয়ামা বাঁশবন, কিয়োটো', season: 'Summer', credit: 'Bjørn Christian Tørrissen / CC BY-SA 4.0' },
+  { src: '/images/places/itsukushima-shrine-miyajima/hero.webp', label: 'Itsukushima Shrine, Miyajima', labelBn: 'ইতসুকুশিমা মন্দির, মিয়াজিমা', season: 'Autumn', credit: 'phosphor / CC BY 3.0' },
+  { src: '/images/places/shirakawa-go-winter-village/hero.webp', label: 'Shirakawa-go in snow', labelBn: 'তুষারে শিরাকাওয়া-গো', season: 'Winter', credit: 'Raita Futo / CC BY 2.0' },
+];
+
+function FooterArt({ lang }: { lang: Lang }) {
+  const bn = lang === 'bn';
+  const start = Math.floor(new Date().getMonth() / 3) % FOOTER_ART.length;
+  const [index, setIndex] = useState(start);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setIndex((i) => (i + 1) % FOOTER_ART.length), 6000);
+    return () => clearInterval(t);
+  }, []);
+  const current = FOOTER_ART[index];
+  return (
+    <div className="footer-art" role="img" aria-label={bn ? current.labelBn : current.label}>
+      {FOOTER_ART.map((a, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={a.src} src={a.src} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className={i === index ? 'footer-art-img is-active' : 'footer-art-img'} />
+      ))}
+      <div className="footer-art-shade" aria-hidden="true" />
+      <div className="footer-art-caption">
+        <span className="footer-art-season">{current.season}</span>
+        <b>{bn ? current.labelBn : current.label}</b>
+        <span>{current.credit} · Wikimedia Commons · <a href={`${BASE}/credits`}>{bn ? 'কৃতিত্ব' : 'Credits'}</a></span>
+      </div>
+      <div className="footer-art-dots">
+        {FOOTER_ART.map((a, i) => (
+          <button key={a.src} type="button" aria-label={a.label} aria-pressed={i === index}
+            className={i === index ? 'is-active' : ''} onClick={() => setIndex(i)} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Footer({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -62,6 +103,7 @@ export default function Footer({ lang }: { lang: Lang }) {
   return (
     <footer id="contact">
       <div className="wrap">
+        <FooterArt lang={lang} />
         <div className="footer-grid">
           <div>
             <a className="logo" href={`${BASE}/#top`} style={{ marginBottom: 16 }}>
