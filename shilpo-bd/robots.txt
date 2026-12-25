@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shilpo-bd.vercel.app/sitemap.xml
