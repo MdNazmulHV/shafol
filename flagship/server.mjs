@@ -4,6 +4,7 @@ import {mkdirSync} from 'node:fs'
 import {resolve,extname} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {intake} from './intake.mjs'
+import {contact,localContact} from './contact.mjs'
 import {localRateLimit} from './rate-limit.mjs'
 import {DatabaseSync} from 'node:sqlite'
 
@@ -43,7 +44,8 @@ export function application({save,limit,now,root='dist'}) {
     try {
       const body=await readFile(resolve(root,file))
       res.writeHead(file==='404.html'?404:200,{'Content-Type':type})
-      res.end(file==='contact.html'?body.toString().replace('class="local" hidden','class="local"'):body)
+      const preview=file==='contact.html' && typeof save==='function' && typeof limit==='function'
+      res.end(preview?body.toString().replace(contact,localContact):body)
     } catch {
       const missing=await readFile(resolve(root,'404.html')).catch(()=>Buffer.from('Missing page'))
       res.writeHead(404,{'Content-Type':mime['.html']}).end(missing)

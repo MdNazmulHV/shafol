@@ -104,7 +104,9 @@ export function intake({save, limit, local=false, now=Date.now}) {
     } catch {
       return unavailable()
     }
-    const reply=record.intent==='question' ? 'We’ll use the contact details you provided to answer your question.' : 'We’ll contact you to agree on a time.'
-    return result(201,local ? 'Test request saved locally. No meeting has been arranged.' : reply)
+    const question=record.intent==='question'
+    const reply=question ? 'We’ll reply using the contact details you provided.' : 'We’ll contact you to agree on a time.'
+    const preview=question ? 'Test question saved locally. No message was sent.' : 'Test request saved locally. No meeting has been arranged.'
+    return result(201,local ? preview : reply)
   }
 }

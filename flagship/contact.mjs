@@ -1,5 +1,6 @@
 import {topics} from './intake.mjs'
-import {link,tagline} from './components.mjs'
+import {link,tagline,whatsapp} from './components.mjs'
+import {model} from './features.mjs'
 
 const goals = ['Understand our services','Browse a catalogue','Ask for a quote','Request an appointment','Find our location','Get in touch on WhatsApp']
 function field(name,label,input) {
@@ -8,30 +9,53 @@ function field(name,label,input) {
     <p class="error" id="${name}-error"></p></div>`
 }
 
-export const contact = `<div class="wrap enquiry">
+const groups = {
+  'Business help':['start','consulting','digital'],
+  'Website work':['new','existing','profiles'],
+  'Working with Shafol':['venture','partner','community','other']
+}
+const options = Object.entries(groups).map(([label,ids])=>
+  `<optgroup label="${label}">${ids.map(id=>`<option data-topic="${id}">${topics[id]}</option>`).join('')}</optgroup>`).join('')
+
+// Static hosting stays on the direct contact route until hosted intake is ready.
+export const contact = `<div class="wrap opener">
+  <div><h1>Contact Shafol</h1>${tagline}
+    <p class="lead">The form is temporarily unavailable. Ask a question or request a meeting on WhatsApp.</p>
+    <div class="jump">${whatsapp('Chat on WhatsApp')}</div>
+  </div>${model('connect',true)}
+</div>`
+
+export const localContact = `<div class="wrap enquiry">
   <div>
-    <h1>Book a meeting</h1>
-    ${tagline}
-    <p class="lead">Tell us about your idea, where your business is stuck or what you need online. For a meeting, suggest a time and include your time zone.</p>
-    <p>We’ll use your contact details to reply. A meeting is booked once we agree on a time.</p>
-    ${link('/tools','Plan a website first')}
+    <h1>Book a meeting</h1>${tagline}
+    <p class="lead">Your meeting is booked once we agree on a time.</p>
+    ${model('connect',true)}
   </div>
   <div>
-    <p class="local" hidden>Local preview. Use sample details only. Requests stay on this device.</p>
+    <p class="local">Local preview. Use sample details only.</p>
     <form id="meeting" action="/api/meeting" method="post" data-goals="${goals.join('|')}">
-      <fieldset class="intent"><legend>How can we help?</legend>
-        <label><input type="radio" name="intent" value="meeting" checked> Request a meeting</label>
-        <label><input type="radio" name="intent" value="question"> Ask a question</label>
-      </fieldset>
-      ${field('name','Your name','<input FIELD autocomplete="name" required maxlength="80">')}
-      ${field('contact','Email or phone number','<input FIELD required maxlength="200" autocapitalize="none" spellcheck="false">')}
-      ${field('business','Business or organisation (optional)','<input FIELD autocomplete="organization" maxlength="120">')}
-      ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${Object.entries(topics).map(([id,need])=>`<option data-topic="${id}">${need}</option>`).join('')}</select>`)}
-      ${field('message','Your message','<textarea FIELD rows="4" maxlength="1500" required></textarea>')}
-      <div hidden><label>Leave empty<input name="website" autocomplete="off" tabindex="-1"></label></div>
-      <p class="small">Please leave out passwords, payment details and private documents. <a href="/privacy">How we use your details</a></p>
+      <div id="enquiry-fields">
+        <fieldset class="intent"><legend>How can we help?</legend>
+          <label><input type="radio" name="intent" value="meeting" checked> Request a meeting</label>
+          <label><input type="radio" name="intent" value="question"> Ask a question</label>
+        </fieldset>
+        <div class="reply-details">
+          ${field('name','Your name','<input FIELD autocomplete="name" required maxlength="80">')}
+          ${field('contact','Email or phone number','<input FIELD required maxlength="200" autocapitalize="none" spellcheck="false">')}
+        </div>
+        ${field('business','Business or organisation (optional)','<input FIELD autocomplete="organization" maxlength="120">')}
+        ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${options}</select><span class="topic-text" aria-hidden="true"></span>`)}
+        <a class="link" href="/tools" hidden>Plan a website first</a>
+        ${field('message','Where do you need help?','<textarea FIELD rows="3" maxlength="1500" required></textarea>')}
+        <p id="time-hint">You can suggest a time and time zone.</p>
+        <div hidden><label>Leave empty<input name="website" autocomplete="off" tabindex="-1"></label></div>
+        <p class="small">Leave out passwords, payment details and private documents. ${link('/privacy','Privacy')}</p>
+      </div>
       <p class="error" role="alert" tabindex="-1"></p>
-      <button class="button" type="submit">Send request</button>
+      <div class="send">
+        <button class="button" type="submit">Send request</button>
+        <span hidden>${whatsapp('Use WhatsApp')}</span>
+      </div>
     </form>
     <div id="confirmation" role="status" tabindex="-1" hidden>
       <h2></h2><p></p>${link('/','Back to Shafol')}

@@ -257,17 +257,17 @@ const privacy=article('Privacy','How we use your details','This page covers the 
   ['What we collect','When you submit the form, we store your name, contact details, topic and message. We also record the time and any business name you provide.'],
   ['Why we use it','We use this information to respond and arrange a conversation. We check for duplicate requests and limit repeated submissions. The form does not subscribe you to marketing.'],
   ['Other websites','Choosing WhatsApp opens a draft for you to review. WhatsApp, demo sites and linked projects have their own privacy practices.'],
-  ['Questions and changes','Ask us about your details or request a correction or removal. Please leave confidential information out of your message.','/contact?topic=other','Contact Shafol']
+  ['Questions and changes','Ask us about your details or request a correction or removal. Please leave confidential information out of your message.','/contact?topic=other&amp;intent=question','Contact Shafol']
 ])
 const terms=article('Terms','Using this website','How to interpret the examples, project information and contact options on this site.',[
   ['Demos and examples','Demo sites show design and functionality. Any sample businesses, figures, orders or reviews on those sites are fictional. Use sample details only.'],
   ['Enquiries and agreements','A meeting request starts a conversation. Any price, delivery schedule, ownership arrangement or partnership needs separate agreement.'],
-  ['Projects and credit','Linked work can include contributions from other people and organisations. Check with the relevant owner before reusing their work.','/contact?topic=other','Ask about a project']
+  ['Projects and credit','Linked work can include contributions from other people and organisations. Check with the relevant owner before reusing their work.','/contact?topic=other&amp;intent=question','Ask about a project']
 ])
 const accessibility=article('Accessibility','Using Shafol comfortably','Use your keyboard, adjust motion and let us know if something gets in your way.',[
   ['Keyboard navigation','Press Tab to reach the skip link and move between controls. Use Enter to open a link and Escape to close the mobile menu.'],
   ['Motion','The homepage has a pause button when the water is moving. If your device asks for reduced motion, the page shows a still image.'],
-  ['Report an issue','Tell us the page, what you tried to do and which browser or device you used. Please leave out private details.','/contact?topic=other','Report an issue']
+  ['Report an issue','Tell us the page, what you tried to do and which browser or device you used. Please leave out private details.','/contact?topic=other&amp;intent=question','Report an issue']
 ])
 const sitemap=intro('Site map','Find a service, visit a project or get in touch.')+
   `<div class="wrap map-list">${link('/','Home')}${Object.entries(siteGroups).map(([name,items])=>
@@ -290,7 +290,7 @@ export function pagesFor({copy:changes={},featured='els'}={}){
     faq:page('Frequently asked questions','Answers about starting a website, pricing, domain names, hosting, ventures and meetings.',faq),
     tools:page('Project planner','Choose the tasks your website needs to support and prepare an editable enquiry.',
       intro('Plan your website','Start a short project brief by choosing the tasks that matter to your customers.')+planner),
-    contact:page('Book a meeting','Ask Shafol a question or request a meeting about a website, venture, partnership or community project.',contact),
+    contact:page('Contact Shafol','Ask a question or request a meeting about your business, website, partnership or community project.',contact),
     privacy,terms,accessibility,sitemap:page('Site map','Find all Shafol pages, including services, ventures, community projects, demos and ways to get in touch.',sitemap),
     404:page('Page unavailable','This address could not be found.',opener('Page not found','The address may have changed. Visit the homepage or choose a page from the site map.',model('address',true),go('/','Back to Shafol','primary')+link('/sitemap','View site map')))
   }

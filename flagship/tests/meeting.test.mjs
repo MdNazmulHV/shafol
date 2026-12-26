@@ -51,7 +51,9 @@ test('JSON and plain HTML share a deduplicating writer and honest local result',
   assert.equal(rows().length,1)
   assert.equal(rows()[0].need,example.need)
   assert.equal(rows()[0].intent,'meeting')
-  assert.equal((await post({...example,intent:'question'})).status,201)
+  const question=await post({...example,intent:'question'})
+  assert.equal(question.status,201)
+  assert.match((await question.json()).message,/question saved locally/)
   assert.equal(rows()[1].intent,'question')
 })
 

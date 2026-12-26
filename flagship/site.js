@@ -77,42 +77,83 @@ if (form) {
   if (topic) topic.selected = true
   const choices = query.getAll('goal')
   const tasks = form.dataset.goals.split('|').filter((_,i) => choices.includes(String(i)))
-  if (tasks.length && !form.elements.message.value) {
+  if (tasks.length && !topic && !form.elements.message.value) {
     form.elements.message.value = 'I want visitors to be able to:\n' + tasks.map(task => '• '+task).join('\n')
     form.querySelector('[data-topic="new"]').selected = true
   }
 
   const alert = form.querySelector('[role="alert"]')
   const submit = form.querySelector('button')
+  const fields = form.querySelector('#enquiry-fields')
+  const fallback = form.querySelector('.send span')
+  const heading = document.querySelector('.enquiry h1')
+  const lead = document.querySelector('.enquiry .lead')
+  const meetingLead = lead.textContent
+  const plannerLink = form.querySelector('[href="/tools"]')
   const messageLabel = form.querySelector('label[for="message"]')
   const defaultLabel = messageLabel.textContent
   const prompts = {
-    community: 'What is your organisation, who does it serve and what do you need help with?',
+    community: 'Who uses your organisation’s site and who approves updates?',
     new: 'What should customers be able to do on your website?',
     start: 'What’s your idea, who might buy it and what are you unsure about?',
-    venture: 'Who needs your product, what can each founder contribute and where could Shafol help? Leave out private records.',
-    consulting: 'What did you expect, what happened and what have you tried? Leave out customer details and private business records.'
+    venture: 'What are you building and what can each founder contribute?',
+    consulting: 'What happened and what have you tried? Leave out private business records.',
+    digital: 'Which channels do you use and where should enquiries go?',
+    existing: 'Which page is causing trouble and what did you try to do?',
+    profiles: 'Where do customers find you now?',
+    partner: 'Which part of the project needs another team?',
+    other: 'What would you like us to help with?'
   }
   const setLabel = () => {
-    submit.textContent = form.elements.intent.value === 'question' ? 'Send question' : 'Send request'
-    messageLabel.textContent = prompts[form.elements.need.selectedOptions[0]?.dataset.topic] || defaultLabel
+    const question = form.elements.intent.value === 'question'
+    const id = form.elements.need.selectedOptions[0]?.dataset.topic
+    heading.textContent = question ? 'Ask a question' : 'Book a meeting'
+    lead.textContent = question ? 'We’ll reply using the contact details you provide.' : meetingLead
+    submit.textContent = question ? 'Send question' : 'Send request'
+    messageLabel.textContent = prompts[id] || defaultLabel
+    form.elements.message.setAttribute('aria-describedby',question ? 'message-error' : 'message-error time-hint')
+    form.querySelector('.topic-text').textContent = form.elements.need.value
+    plannerLink.hidden = !['new','existing'].includes(id) || tasks.length>0
   }
   if (query.get('intent') === 'question') form.elements.intent.value = 'question'
   setLabel()
-  form.addEventListener('change', () => {if (!submit.disabled) setLabel()})
+  form.addEventListener('change', ({target}) => {
+    if (target.name==='need' || target.name==='intent') setLabel()
+  })
+  window.addEventListener('pageshow', () => {if (!form.hidden && !submit.disabled) setLabel()})
   const result = document.querySelector('#confirmation')
+  const showErrors = errors => {
+    let first
+    for (const input of fields.querySelectorAll('[id][name]')) {
+      const message = errors[input.id]
+      if (!message) continue
+      document.getElementById(input.id+'-error').textContent = message
+      input.setAttribute('aria-invalid','true')
+      first ||= input
+    }
+    first?.focus()
+    return !!first
+  }
+  form.noValidate = true
   form.addEventListener('input', ({target}) => {
     target.removeAttribute('aria-invalid')
     const error = document.getElementById(target.id+'-error')
     if (error) error.textContent = ''
-    alert.textContent = ''
   })
   form.addEventListener('submit', async event => {
     event.preventDefault()
     if (submit.disabled) return
-    submit.disabled = true
-    submit.textContent = 'Submitting…'
     alert.textContent = ''
+    fallback.hidden = true
+    if (showErrors({
+      name: !form.elements.name.value.trim() && 'Enter your name.',
+      contact: !form.elements.contact.value.trim() && 'Enter an email address or phone number.',
+      need: !form.elements.need.value && 'Choose a topic.',
+      message: !form.elements.message.value.trim() && 'Write a short message.'
+    })) return
+    submit.disabled = true
+    submit.textContent = 'Sending…'
+    fields.inert = true
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(),12000)
     try {
@@ -120,35 +161,41 @@ if (form) {
         method:'POST', body:new URLSearchParams(new FormData(form)),
         signal:controller.signal, headers:{Accept:'application/json'},redirect:'error'
       })
+      if (response.status >= 500) throw Error('Service unavailable')
       const data = await response.json()
-      if (response.status === 201 && data.message) {
-        form.reset()
-        form.hidden = true
-        result.hidden = false
-        result.querySelector('h2').textContent = data.local ? 'Local test complete' : 'Request received'
+      if (response.status === 201 && typeof data.message==='string' && data.message.trim()) {
+        const question = form.elements.intent.value === 'question'
+        result.querySelector('h2').textContent = data.local ? 'Local test complete' : question ? 'Question received' : 'Request received'
         result.querySelector('p').textContent = data.message
+        form.hidden = true
+        form.reset()
+        result.hidden = false
         result.focus()
         return
       }
-      let first
-      for (const [id,message] of Object.entries(data.errors || {})) {
-        const error = document.getElementById(id+'-error')
-        if (!error) continue
-        error.textContent = message
-        const input = form.elements.namedItem(id)
-        input.setAttribute('aria-invalid','true')
-        first ||= input
+      fields.inert = false
+      if (response.status===422 && showErrors(data.errors || {})) return
+      const wait = Number(response.headers.get('Retry-After'))
+      if (response.status===429 && Number.isSafeInteger(wait) && wait>0) {
+        alert.textContent = 'Please wait '+wait+' second'+(wait===1?'':'s')+' before trying again.'
+      } else if (response.status>=400 && data.message) {
+        alert.textContent = data.errors?.form || data.message
+      } else {
+        throw Error('Missing confirmation')
       }
-      alert.textContent = data.errors?.form || data.message || 'Please check your request.'
-      const target = first || alert
-      target.focus()
+      alert.focus()
     } catch {
-      alert.textContent = 'We could not confirm your request. Your details are still here. Please try again.'
+      alert.textContent = 'We couldn’t confirm your request. Your message is still here.'
+      fallback.hidden = false
       alert.focus()
     } finally {
       clearTimeout(timer)
+      fields.inert = false
       submit.disabled = false
-      setLabel()
+      if (!form.hidden) {
+        setLabel()
+        if (!fallback.hidden) submit.textContent = 'Try again'
+      }
     }
   })
 }

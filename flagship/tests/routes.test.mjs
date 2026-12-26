@@ -49,6 +49,14 @@ test('all pages have real HTML, unique titles and headings, reachable assets and
   assert.deepEqual([...map.matchAll(/<loc>https:\/\/shafol\.dpdns\.org(.*?)<\/loc>/g)].map(m=>m[1]).sort(),routes)
 })
 
+test('Contact offers direct WhatsApp without a form when intake is unavailable',async()=>{
+  const published=await readFile('dist/contact.html','utf8')
+  assert.equal(await (await fetch(root+'/contact')).text(),published)
+  assert.match(published,/temporarily unavailable/)
+  assert.match(published,/<main[^>]*>[\s\S]*?href="https:\/\/wa\.me\/[^"]+"[\s\S]*?<\/main>/)
+  assert.doesNotMatch(published,/<form|type="submit"|Local preview/)
+})
+
 test('normalises direct, old and trailing slash URLs, preserving enquiry topics',async()=>{
   for(const path of ['/enquiry','/book','/free-demo']){
     assert.ok(config.redirects.some(entry=>entry.source===path && entry.destination==='/contact'))

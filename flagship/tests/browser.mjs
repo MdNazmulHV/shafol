@@ -11,8 +11,8 @@ import {pages} from '../pages.mjs'
 const out=process.argv[2] || '.preview'
 await mkdir(out,{recursive:true})
 const database=localStore(':memory:')
-let simulateFailure=false
-const server=application({...database,save(record){
+let simulateFailure=false,retryAfter=0
+const server=application({...database,limit:(...args)=>retryAfter || database.limit(...args),save(record){
   if(simulateFailure) throw Error('Simulated outage')
   database.save(record)
 }})
@@ -179,7 +179,7 @@ try {
     assert.equal(await evaluate('document.querySelector("#message").value'),'')
     assert.match(await evaluate('document.querySelector("#message").labels[0].textContent'),/who might buy it/)
     await evaluate('const needSelect=document.querySelector("#need");needSelect.selectedIndex=0;needSelect.dispatchEvent(new Event("change",{bubbles:true}))')
-    assert.equal(await evaluate('document.querySelector("#message").labels[0].textContent'),'Your message')
+    assert.equal(await evaluate('document.querySelector("#message").labels[0].textContent'),'Where do you need help?')
     console.log(w+' first offer, launch checklist and founder contact prompt passed')
     await visit('/business-consulting')
     assert.equal(await evaluate('document.querySelectorAll("main section").length'),7)
@@ -191,9 +191,9 @@ try {
     await ready('/contact')
     assert.equal(await evaluate('location.search'),'?topic=consulting')
     const prompt='document.querySelector("#message").labels[0].textContent'
-    assert.match(await evaluate(prompt),/what happened.*private business records/)
+    assert.match(await evaluate(prompt),/What happened.*private business records/)
     await evaluate('document.querySelector("#message").value="Sample enquiry"')
-    for(const [topic,label] of [['start',/who might buy it/],['digital',/^Your message$/],['consulting',/what happened/]]){
+    for(const [topic,label] of [['start',/who might buy it/],['digital',/channels.*enquiries/],['consulting',/What happened/]]){
       await evaluate(`document.querySelector('[data-topic="${topic}"]').selected=true;document.querySelector('#need').dispatchEvent(new Event('change',{bubbles:true}))`)
       assert.match(await evaluate(prompt),label)
       assert.equal(await evaluate('document.querySelector("#message").value'),'Sample enquiry')
@@ -217,9 +217,16 @@ try {
     await until('document.querySelector("#contact").getAttribute("aria-invalid")==="true"')
     assert.equal(await evaluate('document.activeElement.id'),'contact')
     await evaluate('document.querySelector("#contact").value="test@example.invalid";document.querySelector("#contact").dispatchEvent(new Event("input",{bubbles:true}))')
+    retryAfter=17
+    await click('#meeting button')
+    await until('document.querySelector("[role=alert]").textContent.includes("17 seconds")')
+    assert.match(await evaluate('document.querySelector("#message").value'),/catalogue/)
+    retryAfter=0
     simulateFailure=true
     await click('#meeting button')
-    await until('document.querySelector("[role=alert]").textContent.includes("could not confirm")')
+    await until('document.querySelector("[role=alert]").textContent.includes("couldn’t confirm")')
+    assert.equal(await evaluate('document.querySelector("#meeting button").textContent'),'Try again')
+    assert.ok(await evaluate('document.querySelector(".send .whatsapp").offsetHeight>0'))
     assert.equal(await evaluate('document.querySelector("#contact").value'),'test@example.invalid')
     simulateFailure=false
     await click('#meeting button')
@@ -327,7 +334,7 @@ try {
     await ready('/contact')
     assert.equal(await evaluate('location.search'),'?topic=community')
     assert.equal(await evaluate('document.querySelector("#need").value'),'A community website')
-    assert.match(await evaluate('document.querySelector("#message").labels[0].textContent'),/organisation.*serve.*help/)
+    assert.match(await evaluate('document.querySelector("#message").labels[0].textContent'),/organisation.*approves updates/)
     console.log(w+' Community portfolio links, checklist, disclosure and meeting prompt passed')
     await visit('/pricing')
     assert.equal(await evaluate('document.querySelectorAll("main section").length'),7)
@@ -354,6 +361,31 @@ try {
     await ready('/contact')
     assert.equal(await evaluate('document.querySelector("#need").value'),'')
     console.log(w+' Pricing support, website choices, planner goals and general quote passed')
+    await click('#meeting button')
+    assert.equal(await evaluate('document.activeElement.id'),'name')
+    assert.equal(await evaluate('document.querySelectorAll("#meeting [aria-invalid]").length'),4)
+    assert.equal(await evaluate('document.querySelectorAll("#meeting optgroup").length'),3)
+    const topics=await evaluate('[...document.querySelectorAll("#need [data-topic]")].map(o=>o.dataset.topic)')
+    assert.equal(new Set(topics).size,10)
+    const labels=new Set()
+    await evaluate('document.querySelector("#message").value="Sample draft"')
+    for(const id of topics){
+      await evaluate(`document.querySelector('[data-topic="${id}"]').selected=true;document.querySelector('#need').dispatchEvent(new Event('change',{bubbles:true}))`)
+      labels.add(await evaluate(prompt))
+      assert.equal(await evaluate(`document.querySelector('#meeting a[href="/tools"]').offsetHeight>0`),['new','existing'].includes(id))
+      assert.equal(await evaluate('document.querySelector("#message").value'),'Sample draft')
+    }
+    assert.equal(labels.size,10)
+    for(const source of ['/privacy','/accessibility','/terms']){
+      await visit(source)
+      await click('main a[href*="topic=other"]')
+      await ready('/contact')
+      assert.equal(await evaluate('document.querySelector("h1").textContent'),'Ask a question')
+      assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),'other')
+      await click('input[value="meeting"]')
+      assert.equal(await evaluate('document.querySelector("h1").textContent'),'Book a meeting')
+    }
+    console.log(w+' Contact topics, draft, errors and question shortcuts passed')
   }
   assert.deepEqual(database.db.prepare('select intent from meeting_requests order by intent').all().map(r=>r.intent),['meeting','question'])
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
