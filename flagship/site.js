@@ -56,7 +56,9 @@ if (checklist) {
   window.addEventListener('pageshow', updateCount)
 }
 
-for (const item of document.querySelectorAll('.community details, .pricing details')) {
+
+
+for (const item of document.querySelectorAll('.community details, .pricing details, .partnership details')) {
   item.addEventListener('toggle', async () => {
     if (!item.open) return
     // The browser may fire toggle before the newly visible answer starts animating.
@@ -75,15 +77,72 @@ const offlineDraft = document.querySelector('#draft')
 const query = new URLSearchParams(location.search)
 const choices = query.getAll('goal')
 const tasks = (form || offlineDraft)?.dataset.goals.split('|').filter((_,i) => choices.includes(String(i))) || []
-const draft = 'I want visitors to be able to:\n' + tasks.map(task => '• '+task).join('\n')
-if (offlineDraft && tasks.length) {
+const split = document.querySelector('.split')
+if (split) {
+  split.hidden = false
+  const rows = [...split.querySelectorAll('.assignment')]
+  const svg = split.querySelector('svg')
+  // Keep the same strands for each task so changes can animate in place.
+  const strands = rows.map(() => Array.from({length:15}, () => {
+    const path = document.createElementNS(svg.namespaceURI,'path')
+    svg.append(path)
+    return path
+  }))
+  const draw = () => {
+    const owners = rows.map((_,i) => Number(split.elements['role'+i].value))
+    const [totals,summary] = split.querySelectorAll('.split-foot p span')
+    const shafol = owners.filter(Boolean).length
+    totals.textContent = 'Your team: '+(4-shafol)+'. Shafol: '+shafol+'. '
+    if (owners.join('') === '0110') {
+      summary.textContent = 'Imagine a tour website. You design it, Shafol builds it and visitors can ask your guides directly.'
+    } else {
+      const names = ['Your team','Shafol']
+      const handoffs = owners.slice(1).filter((n,i) => owners[i] !== n).length
+      summary.textContent = handoffs
+        ? names[owners[0]]+' leads design. '+names[owners[3]]+' answers customers. '+handoffs+' handoff'+(handoffs === 1 ? '' : 's')+' between teams.'
+        : names[owners[0]]+' leads all four tasks. Choose a role for '+names[1-owners[0]].replace('Your','your')+' or discuss another contribution.'
+    }
+    split.querySelectorAll('.sources b').forEach((label,owner) => {
+      const count = owners.filter(n => n === owner).length
+      label.textContent = count
+      let lane = 0
+      owners.forEach((n,i) => {
+        if (owner !== n) return
+        const y = 100+owner*200+(lane++-(count-1)/2)*16
+        const end = 50+i*100
+        for (let line=-7;line<=7;line++) {
+          const path = strands[i][line+7]
+          const bend = line*7
+          path.setAttribute('d',`M0 ${y+line} C${200+bend} ${y+bend} ${200+bend} ${end-bend} 400 ${end+line}`)
+          path.setAttribute('class',(owner ? 'shafol' : 'team')+(line ? '' : ' pulse'))
+        }
+      })
+    })
+  }
+  split.addEventListener('change',draw)
+  split.addEventListener('reset',() => requestAnimationFrame(draw))
+  window.addEventListener('pageshow',draw)
+  draw()
+}
+const roles = ['Visual design','Website build','Enquiry form','Customer replies'].map((task,i) => {
+  const owner = query.get('role'+i)
+  return owner === '0' || owner === '1' ? task+' by '+(owner === '0' ? 'our team' : 'Shafol') : ''
+})
+const partnership = query.get('topic') === 'partner' && roles.every(Boolean)
+const draft = partnership ? 'Proposed partnership\n'+roles.join('\n')+'\n\nOur expertise and a public example: '
+  : 'I want visitors to be able to:\n' + tasks.map(task => '• '+task).join('\n')
+if (offlineDraft && (tasks.length || partnership)) {
   offlineDraft.parentElement.hidden = false
   offlineDraft.value ||= draft
-  offlineDraft.rows = tasks.length + 2
+  offlineDraft.rows = partnership ? 8 : tasks.length + 2
 }
 if (form) {
   const topic = [...form.elements.need.options].find(option => option.dataset.topic === query.get('topic'))
   if (topic) topic.selected = true
+  if (partnership) {
+    form.elements.message.value ||= draft
+    form.elements.message.rows = 8
+  }
   const fromPlanner = tasks.length > 0 && !topic
   if (fromPlanner) {
     form.elements.message.value ||= draft
@@ -112,7 +171,7 @@ if (form) {
     digital: 'Which channels do you use and where should enquiries go?',
     existing: 'Which page is causing trouble and what did you try to do?',
     profiles: 'Where do customers find you now?',
-    partner: 'Which part of the project needs another team?',
+    partner: partnership ? 'Review your partnership draft' : 'Which part of the project needs another team?',
     other: 'What would you like us to help with?'
   }
   const setLabel = () => {

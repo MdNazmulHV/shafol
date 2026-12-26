@@ -201,12 +201,37 @@ function pricing(copy){
 }
 
 function partners(copy){
-  return opener('B2B partnerships',copy('team'),model('bridge',true),button('partner'))+
-    `<div class="wrap">${rows([
-      ['Where we can help','A design team might need a working website. A software team might need product pages and a route for enquiries. Tell us where your work ends and ours could begin.','/services','View digital services'],
-      ['Who talks to the client?','We agree on who leads the relationship, who approves the work and how we share updates.'],
-      ['What happens at handover?','We define the files, access and instructions each team will need. We agree on confidentiality, fees and future support before we start.']
-    ])}</div>`+closing('Where can we help your team?','partner')
+  return `<div class="wrap partnership">
+    <section class="duet"><h1>Partner with Shafol</h1>
+      <div><p class="lead">${copy('team')}</p>
+      </div>
+    </section>
+    <form class="split" action="/contact" hidden>
+      <input type="hidden" name="topic" value="partner">
+      <div class="split-head"><h2>Who leads each task?</h2><button type="reset">Reset</button></div>
+      <div class="routing">
+        <div class="sources" aria-hidden="true"><span>Your team<b></b></span><span>Shafol<b></b></span></div>
+        <svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div>${['Visual design','Website build','Enquiry form','Customer replies'].map((task,i)=>`
+          <div class="assignment" role="group" aria-label="${task}"><strong>${task}</strong>
+            <div>${['Your team','Shafol'].map((name,j)=>`<label><input type="radio" name="role${i}" value="${j}" ${Number(i===1||i===2)===j?'checked':''}><span>${name}</span></label>`).join('')}</div>
+          </div>`).join('')}</div>
+      </div>
+      <div class="split-foot"><p aria-live="polite" aria-atomic="true"><span></span><span></span></p>
+        <button class="button">Review draft</button></div>
+    </form>
+    <div class="jump">${link('/services','Need a service?')}${link('/work','See our work')}</div>
+    <section class="terms-duet"><h2>Working together</h2>${questions([
+      ['How could it work?', 'Imagine a walking tour. Your designers choose the layout and photos. Shafol builds the website and connects the form so visitors can ask your guides about dates without searching for a phone number.'],
+      ['What should I share?', 'Tell us what your team does best, share a non-confidential example of your work and name a contact person.'],
+      ['Who takes the lead?', 'Before work starts, both teams agree on responsibilities, approvals, fees and confidentiality. We also agree on files, access and support after handover.'],
+      ['Who answers the customer?', 'We name one contact for questions and tell customers which business handles each part. Before they decide, we explain how either team’s involvement affects their options and who will see their information.']
+    ])}</section>
+    </div>
+    <section class="closing partner-meeting"><div class="wrap">
+      <div><h2>Discuss a partnership</h2>${link('/ventures#founders','Looking for a co-founder?')}</div>
+      ${model('bridge')}${button('partner')}
+    </div></section>`
 }
 
 function community(copy){
