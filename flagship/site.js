@@ -41,6 +41,33 @@ if (offer) {
   window.addEventListener('pageshow',compare)
 }
 
+const checklist = document.querySelector('.community .launch')
+if (checklist) {
+  const tracker = document.querySelector('.step-count')
+  const progress = tracker.querySelector('progress')
+  progress.max = checklist.elements.length
+  const updateCount = () => {
+    progress.value = checklist.querySelectorAll(':checked').length
+    tracker.querySelector('output').value = progress.value+' of '+progress.max+' steps complete'
+  }
+  updateCount()
+  tracker.hidden = false
+  checklist.addEventListener('change', updateCount)
+  window.addEventListener('pageshow', updateCount)
+}
+
+for (const item of document.querySelectorAll('.community details')) {
+  item.addEventListener('toggle', async () => {
+    if (!item.open) return
+    await Promise.allSettled(item.getAnimations({subtree:true}).map(animation => animation.finished))
+    const {top,bottom} = item.getBoundingClientRect()
+    if (item.open && top >= 0 && top < innerHeight && bottom > innerHeight) {
+      const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches
+      item.scrollIntoView({block:'nearest',behavior:smooth?'smooth':'instant'})
+    }
+  })
+}
+
 const form = document.querySelector('#meeting')
 if (form) {
   const query = new URLSearchParams(location.search)
@@ -58,6 +85,7 @@ if (form) {
   const messageLabel = form.querySelector('label[for="message"]')
   const defaultLabel = messageLabel.textContent
   const prompts = {
+    community: 'What is your organisation, who does it serve and what do you need help with?',
     new: 'What should customers be able to do on your website?',
     start: 'What’s your idea, who might buy it and what are you unsure about?',
     venture: 'Who needs your product, what can each founder contribute and where could Shafol help? Leave out private records.',

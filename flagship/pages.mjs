@@ -1,5 +1,5 @@
 import {link,button,intro,rows,questions,closing,preview,escapeText,siteGroups} from './components.mjs'
-import {home,display,devices,model,opener,go,servicePage,venturePage,firstQuestions} from './features.mjs'
+import {home,display,model,opener,go,servicePage,venturePage,firstQuestions} from './features.mjs'
 import {projects,editable} from './directory.mjs'
 import {collections} from './portfolio.mjs'
 import {contact,planner} from './contact.mjs'
@@ -25,13 +25,16 @@ const practice=`<ol>
   <li><strong>Handle a change.</strong> We ask for a large instead. Check availability, update the order and confirm the change before packing.</li>
 </ol>`
 
-const launch=`<fieldset class="launch" aria-label="Launch checklist">
-  ${['Choose a name and a photo that shows the product.',
-    'Write a short description with the price and delivery terms.',
-    'Test the phone number or chat link customers will use.',
-    'Decide who replies, packs the order and arranges delivery.'
-  ].map(task=>`<label><input type="checkbox"><span>${task}</span></label>`).join('')}
+const checklist=(label,tasks)=>`<fieldset class="launch" aria-label="${label}">
+  ${tasks.map(task=>`<label><input type="checkbox"><span>${task}</span></label>`).join('')}
 </fieldset>`
+
+const launch=checklist('Launch checklist',[
+  'Choose a name and a photo that shows the product.',
+  'Write a short description with the price and delivery terms.',
+  'Test the phone number or chat link customers will use.',
+  'Decide who replies, packs the order and arranges delivery.'
+])
 
 const start=opener('Start a business','Bring the idea you have, even if you haven’t chosen a name yet. We’ll agree on what you want to learn and practise taking your first order together.',
   model('start',true),button('start','Talk about my idea')+link('/ventures#founders','Looking for a co-founder?'))+
@@ -163,12 +166,32 @@ function partners(copy){
 
 function community(copy){
   const society=projects[0]
-  return opener('Community websites',copy('community'),devices(society,true),button('community'))+
-    `<div class="wrap">${rows([
-      [society.title,copy(society.id),society.url,society.action],
-      ['Planning a site for your group','Tell us about your members, what they look for and who can approve the material. We’ll discuss what support is possible.'],
-      ['Keeping it useful','A committee can change every year. Decide who will update the calendar, look after the archive and pass access to the next team.']
-    ])}</div>`+closing('Tell us about your community.','community')
+  const meeting=button('community','Request a meeting')
+  const preview=`<a class="society-view" href="/work#${society.id}">
+    <img src="/media/${society.id}.webp" width="1440" height="900" alt="${society.name} homepage" fetchpriority="high">
+    <span class="link">View ${society.name} in our work</span>
+  </a>`
+  return opener('Community and social responsibility',copy('community'),preview,meeting)+
+    `<div class="wrap startup community">${rows([
+      [society.title,`Shafol built the website. A student committee runs the society. ${copy(society.id)}`,society.url,society.action],
+      ['How a community project works',{
+        intro:'Which steps has your group taken?<span class="step-count" hidden><progress aria-hidden="true"></progress><output></output></span>',
+        exercise:checklist('Community project checklist',[
+          'Ask members what they need.',
+          'Approve the content as a group.',
+          'Agree on support with Shafol.',
+          'Choose a site editor.'
+        ])
+      }],
+      ['Continuity and costs',{
+        intro:'Plan for a change of committee.',
+        exercise:questions([
+          ['Who posts updates?','Your editor keeps events and resources current. We discuss ongoing support with each group based on our capacity.'],
+          ['Who owns the accounts?','Keep domain and hosting accounts in your organisation’s name. Pass access and renewal dates to the next committee.'],
+          ['What might it cost?','We review domain and hosting costs with each group and agree who pays for setup and renewals.']
+        ])
+      }]
+    ])}</div>`+closing('Discuss a community project','community',`<p>Tell us about your group, who it serves and where you need help. We review each request.</p>${meeting}`)
 }
 
 function about(copy){
@@ -235,7 +258,7 @@ export function pagesFor({copy:changes={},featured='els'}={}){
     pricing:page('Website pricing and quotes','Learn what affects website pricing, from content and catalogue size to booking forms, hosting and ongoing support.',pricing(copy)),
     ventures:page('Businesses and ventures','Meet Jazura, TeaVerse and Shilpo BD. Learn how Shafol works with founders to build a business together.',venturePage(copy)),
     partners:page('B2B partnerships','Work with Shafol on a client website, a product page or an enquiry process for a shared project.',partners(copy)),
-    community:page('Community websites','Explore the English Language Society of MBSTU website and discuss a site for your own community.',community(copy)),
+    community:page('Community and CSR','See how Shafol supported the English Language Society of MBSTU and plan a community project for your group.',community(copy)),
     about:page('About Shafol','Meet founder Md. Nazmul Hasan Bhuiyan and explore Shafol’s digital services, ventures and community work in Tangail, Bangladesh.',about(copy)),
     faq:page('Frequently asked questions','Answers about starting a website, pricing, domain names, hosting, ventures and meetings.',faq),
     tools:page('Project planner','Choose the tasks your website needs to support and prepare an editable enquiry.',

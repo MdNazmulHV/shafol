@@ -233,10 +233,31 @@ footer{padding-top:0;background:#fff}
 .launch input{margin:0;flex:none;width:20px;height:20px;align-self:start;margin-top:.27em;cursor:pointer}
 .launch input:checked+span{color:var(--blue);text-decoration:line-through}
 :is(.startup,.sample)+.closing p{max-width:48ch;text-wrap:balance}
-.consulting .questions{margin:0}
-.consulting summary{font-size:clamp(18px,1.5vw,23px);padding-block:17px}
-.consulting details:not([open]) summary span:after{content:'Show'}
-.consulting details p{padding-block:10px 24px}
+:is(.consulting,.community) .questions{margin:0}
+:is(.consulting,.community) summary{font-size:clamp(18px,1.5vw,23px);padding-block:17px}
+:is(.consulting,.community) details:not([open]) summary span:after{content:'Show'}
+:is(.consulting,.community) details p{padding-block:10px 24px}
+.society-view{display:block;text-align:center;text-decoration:none}
+.society-view img{border-radius:12px;box-shadow:0 14px 36px color-mix(in srgb,var(--ink) 15%,transparent)}
+.society-view .link{margin-top:14px}
+.society-view:hover .link{text-decoration-color:currentColor}
+.step-count{display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--blue);font-weight:700;font-size:16px}
+.step-count progress{width:min(34%,156px);height:12px;accent-color:var(--blue)}
+.community details{scroll-margin-bottom:12px}
+.community .launch label{min-height:48px}
+@media(prefers-reduced-motion:no-preference){
+  .society-view img,.community summary span,.community .launch span{transition:transform .28s var(--ease),color .2s,background-color .2s}
+  .society-view:is(:hover,:focus-visible) img{transform:translateY(-5px)}
+  .community .launch input:checked+span{transform:translateX(4px)}
+  .community details[open] p{animation:arrive .24s var(--ease)}
+  @supports (interpolate-size:allow-keywords){
+    .community details::details-content{
+      interpolate-size:allow-keywords;block-size:0;overflow:clip;
+      transition:block-size .25s var(--ease),content-visibility .25s allow-discrete
+    }
+    .community details[open]::details-content{block-size:auto}
+  }
+}
 .action-plan{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;margin:0;padding:clamp(18px,2.5vw,36px);background:var(--ice);font-size:clamp(17px,1.3vw,20px)}
 .action-plan dt{font-weight:750;color:var(--blue)}
 .action-plan dd{margin:0;color:var(--text);text-wrap:pretty}
