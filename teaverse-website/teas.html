@@ -75,16 +75,25 @@ body{background:#fff;color:#2a1408}body::after{display:none}
 <section class="teas-hero"><div class="wrap">
 <h1 data-en="All types of tea." data-bn="সব ধরনের চা।">All types of tea.</h1>
 <p class="lede" data-en="74 authentic teas with documented history. 18 from Bangladesh and 56 from the world. Tap any tea for its history, full recipe with quantities, where to find it, and a how-to-make video." data-bn="নথিভুক্ত ইতিহাসসহ 74টি খাঁটি চা। বাংলাদেশের 18টি আর বিশ্বের 56টি। যেকোনো চায়ে ট্যাপ করুন, ইতিহাস, পরিমাণসহ পুরো রেসিপি, কোথায় পাবেন, আর বানানোর ভিডিও পাবেন।">74 authentic teas with documented history. 18 from Bangladesh and 56 from the world. Tap any tea for its history, full recipe with quantities, where to find it, and a how-to-make video.</p>
+<div class="tea-search"><input id="teaSearch" type="search" placeholder="Search teas" aria-label="Search teas"></div>
 <div class="tea-filters" id="filters"></div>
 <p class="tea-count" id="teaCount"></p>
 </div></section>
-<section style="padding-top:1rem"><div class="wrap"><div class="tea-grid" id="teaGrid"></div></div></section>
+<section style="padding-top:1rem"><div class="wrap"><div class="tea-grid" id="teaGrid"></div><p class="show-more-wrap"><button class="show-more" id="teaMore" type="button">Show more teas</button></p></div></section>
 <section class="teas-note"><div class="wrap">
 <h2 data-en="One leaf, many cups." data-bn="এক পাতা, অনেক কাপ।">One leaf, many cups.</h2>
 <p data-en="Black, green, white, oolong and pu-erh all come from one plant, Camellia sinensis. The difference is what happens after picking: oxidation, rolling, firing, ageing. Herbal cups come from other plants. Every tea here has a documented history, a recipe, and a source. Shop and map links go to real places, video links open the maker video." data-bn="কালো, গ্রিন, হোয়াইট, উলং আর পু-এর, সব একই গাছের পাতা। পার্থক্য তোলার পরের প্রক্রিয়ায়। প্রতিটি চায়ের এখানে নথিভুক্ত ইতিহাস, রেসিপি আর তথ্যসূত্র আছে। দোকান আর ম্যাপের লিংক আসল জায়গায় যায়।">Black, green, white, oolong and pu-erh all come from one plant, Camellia sinensis.</p>
 </div></section>
 </main>
-<footer><figure class="footer-finish"><img src="assets/night-exterior-16x9.webp" alt="TeaVerse at night, Cantonment Cumilla" loading="lazy"><figcaption>TeaVerse, Cantonment, Cumilla</figcaption></figure><div class="footer-grid"><div><img src="assets/teaverse-logo-dark.svg" alt="TeaVerse"><p>Let your senses be enlightened by the taste of our delicacy at TeaVerse.</p></div><div><h3>Pages</h3><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="teas.html">Teas</a></li><li><a href="story.html">Story</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="visit.html">Visit</a></li></ul></div><div><h3>Archive</h3><ul><li><a href="https://www.facebook.com/TeaVerseBD" target="_blank" rel="noopener">Facebook, TeaVerseBD</a></li><li><a href="https://www.instagram.com/teaversebd" target="_blank" rel="noopener">Instagram, @teaversebd</a></li><li><a href="mailto:teaversebd@gmail.com">teaversebd@gmail.com</a></li></ul></div><div><h3>TeaVerse</h3><ul><li>Cantonment, Cumilla</li><li>Est. 28 January 2022</li></ul></div></div><div class="footer-ornament" aria-hidden="true"><span></span><i></i><span></span></div><p class="footer-ventures">TeaVerse is a <a href="https://shafol.dpdns.org" target="_blank" rel="noopener">Shafol Ventures</a> business, by <a href="https://shafol.dpdns.org" target="_blank" rel="noopener">Shafol, Your Digital Business Solution</a>.</p></footer>
+<footer>
+ <div class="footer-row">
+  <a class="footer-logo" href="index.html" aria-label="TeaVerse home"><img src="assets/teaverse-logo-light.svg" alt="TeaVerse"></a>
+  <nav class="footer-links" aria-label="Pages"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="teas.html">Teas</a><a href="story.html">Story</a><a href="gallery.html">Gallery</a><a href="visit.html">Visit</a></nav>
+  <div class="footer-social"><a href="https://www.facebook.com/TeaVerseBD" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/teaversebd" target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+ <p class="footer-ventures-line"><span data-en="TeaVerse is a " data-bn="টিভার্স একটি ">TeaVerse is a </span><a href="https://shafol.dpdns.org" target="_blank" rel="noopener">Shafol Ventures</a><span data-en=" business, by Shafol, Your Digital Business Solution." data-bn=" ব্যবসা, Shafol, Your Digital Business Solution-এর।"> business, by Shafol, Your Digital Business Solution.</span></p>
+ <p class="footer-small" data-en="Archive of the TeaVerse record, 2022 to 2023. Prices shown are archive prices. The business is closed, so no current hours or phone are claimed here." data-bn="TeaVerse record-এর archive, 2022 থেকে 2023। দেখানো দাম archive দাম। ব্যবসা বন্ধ, তাই বর্তমান সময় বা phone এখানে দাবি করা হয়নি।">Archive of the TeaVerse record, 2022 to 2023. Prices shown are archive prices. The business is closed, so no current hours or phone are claimed here.</p>
+</footer>
 <div class="modal-back" id="modalBack" role="dialog" aria-modal="true"><div class="modal" id="modalBox"></div></div>
 <script src="js/teas-data-1.js"></script><script src="js/teas-data-2.js"></script><script src="js/teas-data-3.js"></script><script src="js/teas-data-4.js"></script><script src="js/teas-data-5.js"></script><script src="js/teas-data-6.js"></script>
 <script src="js/main.js"></script>
@@ -92,24 +101,34 @@ body{background:#fff;color:#2a1408}body::after{display:none}
 (function(){
  var grid=document.getElementById('teaGrid'),count=document.getElementById('teaCount'),filters=document.getElementById('filters');
  var back=document.getElementById('modalBack'),box=document.getElementById('modalBox');
- var F=[['all','All teas','সব চা'],['bd','Bangladesh','বাংলাদেশ'],['world','World','বিশ্ব'],['black','Black tea','কালো চা'],['green','Green tea','গ্রিন টি'],['milk','Milk cha','দুধ চা'],['herbal','Herbal','ভেষজ'],['iced','Iced','ঠান্ডা'],['spiced','Spiced','মসলাদার']];
- var cur='all';
+ var F=[['all','All teas','সব চা'],['bd','Bangladesh','বাংলাদেশ'],['world','World','বিশ্ব'],['milk','Milk cha','দুধ চা']];
+ var cur='all',shown=12,query='';
  function bn(){return document.documentElement.lang==='bn'}
  function L(t,k){return bn()?(t[k+'_bn']||t[k+'_en']):t[k+'_en']}
  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function renderFilters(){
   filters.innerHTML=F.map(function(f){return '<button class="tea-filter'+(f[0]===cur?' on':'')+'" data-f="'+f[0]+'">'+(bn()?f[2]:f[1])+'</button>'}).join('');
-  filters.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.f;render()}});
+  filters.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.f;shown=12;render()}});
  }
  function render(){
   renderFilters();
-  var list=window.TEAS.filter(function(t){return cur==='all'||t.region===cur||(t.types||[]).indexOf(cur)>=0});
-  count.textContent=bn()?list.length+'টি চা দেখানো হচ্ছে':list.length+' teas shown';
-  grid.innerHTML=list.map(function(t){
+  var q=query.trim().toLowerCase();
+  var list=window.TEAS.filter(function(t){
+   if(!(cur==='all'||t.region===cur||(t.types||[]).indexOf(cur)>=0))return false;
+   if(!q)return true;
+   var hay=[t.name_en,t.name_bn,t.origin_en,t.origin_bn,t.taste_en,t.taste_bn,t.region,(t.types||[]).join(' ')].join(' ').toLowerCase();
+   return hay.indexOf(q)>=0;
+  });
+  var visible=list.slice(0,shown);
+  count.textContent=bn()?('দেখানো হচ্ছে '+visible.length+' / '+list.length+'টি চা'):('Showing '+visible.length+' of '+list.length+' teas');
+  grid.innerHTML=visible.map(function(t){
    var i=window.TEAS.indexOf(t);
-   return '<button class="tea-card" data-i="'+i+'"><img src="'+esc(t.img)+'" alt="'+esc(t.name_en)+'" loading="lazy"><div class="tea-body"><h3>'+esc(L(t,'name'))+'</h3><p>'+esc(L(t,'origin'))+'</p><p>'+esc(L(t,'taste'))+'</p><span class="tea-open">'+(bn()?'ইতিহাস, রেসিপি ও ভিডিও দেখুন':'History, recipe and video')+'</span></div></button>';
+   return '<button class="tea-card" data-i="'+i+'"><img src="'+esc(t.img)+'" alt="'+esc(t.name_en)+'" loading="lazy"><div class="tea-body"><h3>'+esc(L(t,'name'))+'</h3><p>'+esc(L(t,'origin'))+'</p><p>'+esc(L(t,'taste'))+'</p></div></button>';
   }).join('');
   grid.querySelectorAll('.tea-card').forEach(function(c){c.onclick=function(){openTea(window.TEAS[+c.dataset.i])}});
+  var more=document.getElementById('teaMore');
+  more.style.display=shown<list.length?'':'none';
+  more.textContent=bn()?'আরও চা দেখুন':'Show more teas';
  }
  function openTea(t){
   var recipe=(bn()?(t.recipe_bn||t.recipe_en):t.recipe_en)||[];
@@ -128,6 +147,8 @@ body{background:#fff;color:#2a1408}body::after{display:none}
  function close(){back.classList.remove('open');document.body.style.overflow='';box.innerHTML=''}
  back.onclick=function(e){if(e.target===back)close()};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ document.getElementById('teaMore').onclick=function(){shown+=12;render()};
+ document.getElementById('teaSearch').addEventListener('input',function(e){query=e.target.value;shown=12;render()});
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  render();
  var q=new URLSearchParams(location.search).get('tea'); if(q){var t=window.TEAS.find(function(x){return x.slug===q}); if(t)openTea(t);}

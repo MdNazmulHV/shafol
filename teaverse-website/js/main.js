@@ -50,7 +50,7 @@ if (imgs.length && dishName && dotsWrap) {
   restart();
 }
 
-/* the pour: smooth scroll scrub, 8 locked-composition frames */
+/* the pour: short section, 8 locked-composition frames cycle once in view */
 const pour = document.getElementById('pour');
 if (pour) {
   const frames = [...pour.querySelectorAll('.pour-frame')];
@@ -65,114 +65,27 @@ if (pour) {
     [0.9, 'Steam rises.', 'A full cup of cha, foam and steam on top.', 'ধোঁয়া উঠছে।', 'ভাঁড় ভরা চা, উপরে ফেনা ও ধোঁয়া।'],
   ];
   frames.forEach(f => { const im = new Image(); im.src = f.src; if (im.decode) im.decode().catch(() => {}); });
-  const clamp01 = v => Math.min(1, Math.max(0, v));
-  let target = 0, current = 0, phase = -1, raf = null;
-  function measure() {
-    const r = pour.getBoundingClientRect();
-    const total = Math.max(1, pour.offsetHeight - innerHeight);
-    target = reduced ? 1 : clamp01(-r.top / total);
-  }
-  function draw() {
-    const seg = current * (frames.length - 1);
-    const lo = Math.floor(seg), frac = seg - lo;
-    frames.forEach((f, i) => {
-      f.style.opacity = i === lo ? (1 - frac).toFixed(3) : i === lo + 1 ? frac.toFixed(3) : '0';
-    });
-    if (pourBar) pourBar.style.transform = `scaleX(${current.toFixed(4)})`;
-    let next = 0;
-    phases.forEach((ph, i) => { if (current >= ph[0]) next = i; });
-    if (next !== phase) {
-      phase = next;
+  frames.forEach((f, i) => { f.style.opacity = i === frames.length - 1 ? '1' : '0'; });
+  if (pourTitle) pourTitle.textContent = reduced ? 'Steam rises.' : 'The kettle rises.';
+  let played = false;
+  const play = () => {
+    if (played || reduced) return;
+    played = true;
+    let step = 0;
+    const timer = setInterval(() => {
+      frames.forEach((f, i) => { f.style.opacity = i === step ? '1' : '0'; });
       const bn = document.documentElement.lang === 'bn';
-      pourTitle.textContent = bn ? phases[next][3] : phases[next][1];
-      pourText.textContent = bn ? phases[next][4] : phases[next][2];
-    }
-  }
-  function tick() {
-    measure();
-    const diff = target - current;
-    current += diff * 0.14;              // lerp: no jump cuts, stream grows continuously
-    if (Math.abs(diff) < 0.0004) current = target;
-    draw();
-    const r = pour.getBoundingClientRect();
-    const near = r.bottom > -innerHeight && r.top < innerHeight * 2;
-    raf = (near || Math.abs(target - current) > 0.0004) ? requestAnimationFrame(tick) : null;
-  }
-  function wake() { if (!raf) raf = requestAnimationFrame(tick); }
-  addEventListener('scroll', wake, { passive: true });
-  addEventListener('resize', wake);
-  measure(); current = target; draw(); wake();
-}
-
-/* menu tabs, items slide in top to bottom */
-const MENU = {
-  cha: [
-    ['Tandoori Cha', 'তান্দুরি চা', 'hero-premium/hero-tandoori-desktop', '20 taka, menu card 2022'],
-    ['Tandoori Malai Cha', 'তান্দুরি মালাই চা', 'hero-premium/hero-malai-desktop', '30 taka, menu card 2022'],
-    ['Tandoori Chocolate Cha', 'তান্দুরি চকোলেট চা', 'real/chocolate-tea', '30 taka, menu card 2022'],
-    ['Kaju Badam Cha', 'কাজু বাদাম চা', 'kaju-badam-cha-4x5', '30 taka, menu card 2022'],
-    ['Horlicks Cha', 'হরলিক্স চা', 'real/horlicks-tea', '30 taka, menu card 2022'],
-    ['TeaVerse Special Cha', 'টিভার্স স্পেশাল চা', 'teaverse-special-cha-4x5', '60 taka, menu card 2022'],
-  ],
-  coffee: [
-    ['Tandoori Coffee', 'তান্দুরি কফি', 'real/tandoori-coffee', '30 taka, menu card 2022'],
-    ['Lemon Mint', 'লেমন মিন্ট', 'real/lemon-mint-fb', '20 taka, 2023'],
-    ['Chocolate Cold Coffee', 'চকলেট কোল্ড কফি', 'real/chocolate-tea', 'Price not recorded, 2023'],
-  ],
-  food: [
-    ['Chicken Pasta', 'চিকেন পাস্তা', 'hero-premium/hero-pasta-desktop', '90 taka, 2022'],
-    ['Special Pasta', 'স্পেশাল পাস্তা', 'real/chicken-pasta-ig', '130 taka, 2023'],
-    ['Vegetable Pasta', 'ভেজিটেবল পাস্তা', 'pasta', 'Nazmul-confirmed, no record, no price'],
-    ['Chicken Chaap Masala', 'চিকেন চাপ মাসালা', 'hero-premium/hero-chaap-desktop', '100 taka, 2022'],
-    ['Luchi', 'লুচি', 'luchi-only-4x5', '10 taka per piece, 2022'],
-    ['Chicken Chowmein', 'চিকেন চাওমিন', 'real/chicken-pasta-ig', '100 taka, 2023'],
-  ],
-};
-const list = document.getElementById('menuList');
-if (list) {
-  const menuImg = document.getElementById('menuImg');
-  const menuImgName = document.getElementById('menuImgName');
-  const menuImgBn = document.getElementById('menuImgBn');
-  function setPhoto(item) {
-    const src = `assets/${item[2]}.webp`;
-    if (menuImg.getAttribute('src') !== src) {
-      menuImg.classList.add('swap');
-      setTimeout(() => { menuImg.src = src; menuImg.alt = item[0]; menuImg.classList.remove('swap'); }, reduced ? 0 : 220);
-    }
-    menuImgName.textContent = item[0];
-    menuImgBn.textContent = item[1];
-  }
-  function renderMenu(cat) {
-    list.innerHTML = '';
-    MENU[cat].forEach((item, i) => {
-      const li = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.className = 'menu-item' + (i === 0 ? ' selected' : '');
-      btn.style.transitionDelay = (i * 90) + 'ms';
-      btn.innerHTML = `<span class="num">0${i + 1}</span><span class="name">${item[0]}</span><span class="bn" lang="bn">${item[1]}</span><span class="price">${item[3]}</span>`;
-      btn.title = item[3];
-      const pick = () => {
-        list.querySelectorAll('.menu-item').forEach(el => el.classList.remove('selected'));
-        btn.classList.add('selected');
-        setPhoto(item);
-      };
-      btn.addEventListener('mouseenter', pick);
-      btn.addEventListener('click', pick);
-      btn.addEventListener('focus', pick);
-      li.appendChild(btn);
-      list.appendChild(li);
-      requestAnimationFrame(() => requestAnimationFrame(() => btn.classList.add('in')));
-    });
-    setPhoto(MENU[cat][0]);
-  }
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.onclick = () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      renderMenu(tab.dataset.cat);
-    };
-  });
-  renderMenu('cha');
+      let next = 0;
+      phases.forEach((ph, i) => { if (step / (frames.length - 1) >= ph[0]) next = i; });
+      if (pourTitle) pourTitle.textContent = bn ? phases[next][3] : phases[next][1];
+      if (pourText) pourText.textContent = bn ? phases[next][4] : phases[next][2];
+      step += 1;
+      if (step >= frames.length) clearInterval(timer);
+    }, 320);
+  };
+  new IntersectionObserver((es, ob) => {
+    if (es.some(e => e.isIntersecting)) { play(); ob.disconnect(); }
+  }, { threshold: 0.35 }).observe(pour);
 }
 
 /* reveal on scroll */
@@ -188,7 +101,7 @@ setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => {
 
 /* EN/BN toggle: English default, Bangla translates UI and headings */
 const I18N = {
- 'Home':'হোম','Menu':'মেনু','Story':'গল্প','Gallery':'গ্যালারি','Visit':'ভিজিট','Pages':'পেজ','Archive':'আর্কাইভ',
+ 'Home':'হোম','Menu':'মেনু','Teas':'চা','Facebook':'ফেসবুক','Instagram':'ইনস্টাগ্রাম','See all 82 photos':'সব 82টা ছবি দেখুন','Story':'গল্প','Gallery':'গ্যালারি','Visit':'ভিজিট','Pages':'পেজ','Archive':'আর্কাইভ',
  'Cantonment, Cumilla. Tandoori cha in a clay cup.':'ক্যান্টনমেন্ট, কুমিল্লা। মাটির কাপে তান্দুরি চা।',
  'Tandoori cha,':'তান্দুরি চা,','poured from':'ঢালা হয়','a height.':'উঁচু থেকে।',
  'Poured the way Al-Amin vai poured it':'আল-আমিন ভাই যেভাবে ঢালতেন, ঠিক সেভাবে',
