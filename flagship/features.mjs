@@ -50,7 +50,7 @@ function path(){
         <p id="explain-${id}">${example}</p>
       </div>`).join('')}
       </div>
-      ${go('/services','Explore solutions')}
+      ${go('/services','Explore services')}
     </div>
     <div class="models" aria-hidden="true">${journeys.map(j=>model(j.id)).join('')}</div>
   </section>`
@@ -99,7 +99,7 @@ export function home(copy,featured){
   </section>
   ${path()}
   <section class="wrap section sample">
-    <div class="section-head"><h2>Fictional business demos</h2>${link('/work#demo','See more examples')}</div>
+    <div class="section-head"><h2>Fictional business demos</h2>${link('/demos','See more examples')}</div>
     <div class="projects">${preview('red-queen')}${preview('sadaikhana')}</div>
   </section>
   ${spotlight(copy,featured)}
@@ -164,8 +164,8 @@ export function venturePage(copy){
       ${link('/contact?topic=venture','Tell us about your venture')}
     </div>
     <div><h3>Running the business yourself?</h3>
-      <p>Practise taking your first order with training or work through a problem with a consultant. For paid services like a website, choose Solutions.</p>
-      <div class="jump">${link('/start-a-business','I need help starting')}${link('/business-consulting','Business consulting')}${link('/services','Explore solutions')}</div>
+      <p>Practise taking your first order with training or work through a problem with a consultant. For paid services like a website, choose Services.</p>
+      <div class="jump">${link('/start-a-business','I need help starting')}${link('/business-consulting','Business consulting')}${link('/services','Explore services')}</div>
     </div>
   </section>
   ${closing('Tell us about your venture','venture',button('venture'))}`

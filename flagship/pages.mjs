@@ -99,7 +99,7 @@ function work(copy){
   return intro('Our work','Browse fictional demos, community work and free projects.',
     `<nav class="jump filters" aria-label="Work categories">${link('#all','All')+link('#demo','Demo')+link('#community','Community')+link('#commercial','Commercial')+link('#open','Free projects')}</nav>`)+
     `<div class="wrap portfolio" id="all" tabindex="-1">
-      <section id="demo" tabindex="-1">
+      <section class="sample" id="demo" tabindex="-1">
         <div class="section-head"><div><h2>Fictional demos</h2><p>Explore a salon’s services or browse a grocery catalogue.</p></div>${link('/demos','All demos')}</div>
         <div class="projects">${preview('red-queen')}${preview('sadaikhana')}</div>
       </section>
@@ -162,11 +162,18 @@ const demos=intro('Website demos','Businesses, results and reviews are fictional
 
 function pricing(copy){
   const quote=button()
-  return `<section class="wrap opener pricing">
+  return `<section class="wrap pricing price-intro">
       <div>
         <h1>Website packages</h1>
         <p class="lead">${copy('scope')}</p>
         <div class="jump">${quote+link('#packages','Compare packages')+link('#examples','Website examples')}</div>
+      </div>
+    </section>
+    <div class="wrap" id="packages" tabindex="-1">${comparison}
+      <div class="conditions"><p>${costs}</p><p>${payment}</p><p>${scope}</p></div>
+    </div>
+    <div class="wrap opener pricing">
+      <div>
         <section>
           <h2>What support do you need?</h2>
           ${questions([
@@ -176,10 +183,7 @@ function pricing(copy){
           ])}
         </section>
       </div>
-      ${model('plan',true)}
-    </section>
-    <div class="wrap" id="packages" tabindex="-1">${comparison}
-      <div class="conditions"><p>${costs}</p><p>${payment}</p><p>${scope}</p></div>
+      ${model('plan')}
     </div>
     <section class="wrap scope" id="examples" tabindex="-1">
       <div class="section-head"><h2>Website examples</h2></div>

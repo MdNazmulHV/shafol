@@ -40,6 +40,19 @@ test('all three owner journeys accept a local meeting request with its topic int
   assert.deepEqual(rows().map(row=>row.need).sort(),topics.sort())
 })
 
+test('script-free corrections keep escaped text, topic and consent without putting data into URLs',async t=>{
+  const {post}=await setup(t)
+  const data={...example,contact:'wrong',preferred:'Next week',whatsapp:'yes',message:'Test </textarea> & $&'}
+  const res=await post(new URLSearchParams(data).toString(),{accept:'text/html','content-type':'application/x-www-form-urlencoded'})
+  const body=await res.text()
+  assert.equal(res.status,422)
+  assert.ok(body.includes('Test &lt;/textarea&gt; &amp; $&amp;'))
+  assert.ok(body.includes('value="Next week"'))
+  assert.ok(body.includes('data-topic="new" selected'))
+  assert.ok(body.includes('value="yes" checked'))
+  assert.ok(!body.includes('href="/contact?message='))
+})
+
 test('JSON and plain HTML share a deduplicating writer and honest local result',async t=>{
   const {post,rows}=await setup(t)
   const first=await post(example)

@@ -11,7 +11,13 @@
 .offer-summary p+p{margin-top:2px}
 .shop img{width:100%;height:auto}
 .shop figcaption{color:var(--text);text-align:right;font-size:13px}
-.packages section,.upcoming{display:grid;grid-template-columns:1fr 1.8fr auto;align-items:baseline;gap:28px;padding:34px 0;border-top:1px solid var(--line)}
+.price-intro{padding-block:clamp(32px,3.4vw,52px)}
+.price-intro .lead{margin-top:14px}
+.price-intro .jump{margin-top:22px}
+.pricing.opener h2{margin-top:0}
+.reader .questions summary span,.faq .questions summary span{border-radius:8px}
+@media(min-width:901px){.collection .projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.packages section,.upcoming{display:grid;grid-template-columns:1fr 1.8fr auto;align-items:baseline;gap:28px;padding:28px 0;border-top:1px solid var(--line)}
 .packages h2,.upcoming h2{font-size:clamp(32px,3.4vw,48px)}
 .packages b{font-size:clamp(21px,2.25vw,32px);font-variant-numeric:tabular-nums}
 .packages p,.conditions p,.upcoming p+p{margin-top:8px}

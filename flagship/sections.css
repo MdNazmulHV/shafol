@@ -607,7 +607,7 @@ a.project:is(:hover,:focus-visible) .visit,.collection .visit:is(:hover,:focus-v
 .footer-base{flex-wrap:wrap;gap:6px 26px}
 @media(max-width:1000px){
   .opener h1{font-size:clamp(44px,5.6vw,58px)}
-  .pricing h1{font-size:5.45vw}
+  .price-intro h1{font-size:clamp(36px,10.4vw,60px)}
   .opener p{font-size:17px}
   .opener .jump{gap:8px 16px}
   .opener .button{min-height:52px;padding-inline:20px}
@@ -637,7 +637,6 @@ a.project:is(:hover,:focus-visible) .visit,.collection .visit:is(:hover,:focus-v
   .opener h1,.inside .intro h1{font-size:clamp(43px,11.5vw,64px)}
   .opener .jump{margin-top:25px;gap:10px 22px}
   .opener .model{max-width:450px;justify-self:center}
-  .opener.pricing h1{font-size:clamp(36px,11.3vw,64px)}
   .pricing .jump{gap:6px 14px}
   .pricing .button{padding-inline:14px}
   .service-list>section:not(#catalogue)>div:first-child{display:contents}

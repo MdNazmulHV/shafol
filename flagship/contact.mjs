@@ -1,5 +1,5 @@
 import {topics} from './intake.mjs'
-import {link,tagline,whatsapp} from './components.mjs'
+import {link,tagline,whatsapp,escapeText} from './components.mjs'
 import {model} from './features.mjs'
 
 const goals = ['Understand our services','Browse a catalogue','Ask for a quote','Request an appointment','Find our location','Get in touch on WhatsApp']
@@ -31,7 +31,9 @@ export const contact = `<div class="wrap opener">
 
 export const enquiry=contact.replace('Contact Shafol','Book a meeting')
 
-export function localContact(query,booking=false){
+export function localContact(query,booking=false,values={},errors={}){
+  const value=name=>escapeText(typeof values[name]==='string'?values[name]:'')
+  const selected=Object.keys(topics).find(key=>topics[key]===values.need)
   const params=new URLSearchParams(query)
   const question=!booking && (params.get('intent')==='question'||(!params.has('intent')&&!params.has('topic')&&!params.has('goal')))
   return `<div class="wrap enquiry">
@@ -42,6 +44,7 @@ export function localContact(query,booking=false){
   </div>
   <div>
     <p class="local">Local preview. Use sample details only.</p>
+    ${Object.keys(errors).length?'<p class="error" role="alert">'+escapeText(Object.values(errors).join(' '))+'</p>':''}
     <form id="meeting" action="/api/meeting" method="post" data-goals="${goals.join('|')}">
       <div id="enquiry-fields">
         <fieldset class="intent"><legend>How can we help?</legend>
@@ -49,15 +52,15 @@ export function localContact(query,booking=false){
           <label><input type="radio" name="intent" value="question"${question?' checked':''}> Ask a question</label>
         </fieldset>
         <div class="reply-details">
-          ${field('name','Your name','<input FIELD autocomplete="name" required maxlength="80">')}
-          ${field('contact','Email or phone number','<input FIELD required maxlength="200" autocapitalize="none" spellcheck="false">')}
+          ${field('name','Your name',`<input FIELD value="${value('name')}" autocomplete="name" required maxlength="80">`)}
+          ${field('contact','Email or phone number',`<input FIELD value="${value('contact')}" required maxlength="200" autocapitalize="none" spellcheck="false">`)}
         </div>
-        ${field('business','Business or organisation (optional)','<input FIELD autocomplete="organization" maxlength="120">')}
-        ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${options(params.get('topic'))}</select><span class="topic-text" aria-hidden="true"></span>`)}
+        ${field('business','Business or organisation (optional)',`<input FIELD value="${value('business')}" autocomplete="organization" maxlength="120">`)}
+        ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${options(selected||params.get('topic'))}</select><span class="topic-text" aria-hidden="true"></span>`)}
         <a class="link" href="/tools" hidden>Plan a website first</a>
-        ${field('message','Where do you need help?','<textarea FIELD rows="3" maxlength="1500" required></textarea>')}
-        <div id="time-hint">${field('preferred','Preferred meeting time and zone (optional)','<input FIELD maxlength="100" placeholder="Sunday afternoon, Dhaka time">')}</div>
-        <label class="permission"><input type="checkbox" name="whatsapp" id="whatsapp" value="yes" aria-describedby="whatsapp-error"> You may reply on WhatsApp using the number above.</label>
+        ${field('message','Where do you need help?',`<textarea FIELD rows="3" maxlength="1500" required>${value('message')}</textarea>`)}
+        <div id="time-hint">${field('preferred','Preferred meeting time and zone (optional)',`<input FIELD value="${value('preferred')}" maxlength="100" placeholder="Sunday afternoon, Dhaka time">`)}</div>
+        <label class="permission"><input type="checkbox" name="whatsapp" id="whatsapp" value="yes"${values.whatsapp==='yes'?' checked':''} aria-describedby="whatsapp-error"> You may reply on WhatsApp using the number above.</label>
         <p class="error" id="whatsapp-error"></p>
         <p class="small">By submitting, you agree to a reply about this request.</p>
         <div hidden><label>Leave empty<input name="website" autocomplete="off" tabindex="-1"></label></div>

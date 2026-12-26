@@ -1,3 +1,4 @@
+import {layout} from './components.mjs'
 import {dashboard} from './dashboard.mjs'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
@@ -52,7 +53,10 @@ function redirect(destination,query){
 const mime={'.webmanifest':'application/manifest+json','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain','.woff2':'font/woff2','.glb':'model/gltf-binary'}
 export function application({save,limit,now,db,approve,root='dist'}) {
   const owner=db && dashboard(db,approve,now)
-  const respond=intake({save,limit,now,local:true})
+  const respond=intake({save,limit,now,local:true,recover:(values,errors)=>layout('contact',{
+    title:'Check your request',description:'Review your details.',
+    content:localContact('',values.intent==='meeting',values,errors)
+  })})
   return createServer(async (req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff')
     res.setHeader('Referrer-Policy','strict-origin-when-cross-origin')
@@ -66,7 +70,7 @@ export function application({save,limit,now,db,approve,root='dist'}) {
     const [path,query]=req.url.split(/\?(.*)/)
     const suffix=query?'?'+query:''
     if(owner && ['/sign-in','/dashboard','/api/sign-in','/api/sign-out','/api/status'].includes(path)){
-      res.setHeader('Referrer-Policy','no-referrer')
+      res.setHeader('Referrer-Policy','same-origin')
       try{return await owner(req,res,path,query)}
       catch{return res.writeHead(503).end('Dashboard unavailable.')}
     }

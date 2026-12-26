@@ -10,7 +10,11 @@ if(filters){
       if(a.hash===(active?'#'+active.id:'#all')) a.setAttribute('aria-current','true')
       else a.removeAttribute('aria-current')
     }
-    if(active){target.focus({preventScroll:true});target.scrollIntoView({behavior:'instant'})}
+    if(active){
+      target.focus({preventScroll:true})
+      const anchor=target===active?filters:target
+      anchor.scrollIntoView({behavior:'instant'})
+    }
   }
   addEventListener('hashchange',filterWork)
   filterWork()
@@ -356,8 +360,8 @@ if (form) {
       const data = await response.json()
       if (response.status === 201 && typeof data.message==='string' && data.message.trim()) {
         const question = form.elements.intent.value === 'question'
-        result.querySelector('h2').textContent = data.local ? 'Local test complete' : question ? 'Question received' : 'Request received'
-        result.querySelector('p').textContent = data.message
+        result.querySelector('h2').textContent = data.local ? 'Local test complete' : question ? 'Question received' : 'Request received.'
+        result.querySelector('p').textContent = data.message.replace(/^Request received\. /,'')
         form.hidden = true
         form.reset()
         result.hidden = false

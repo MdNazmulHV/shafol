@@ -102,6 +102,7 @@ try {
       await visit(path)
       const metrics=await evaluate('({width:document.documentElement.scrollWidth,viewport:innerWidth,links:document.links.length,broken:[...document.images].filter(im=>im.complete&&!im.naturalWidth).map(im=>im.src),title:document.title})')
       assert.equal(metrics.width,w,JSON.stringify(metrics))
+      if(slug==='pricing')assert.ok(await evaluate('parseFloat(getComputedStyle(document.querySelector("h1")).fontSize)>=36'),'Package heading at '+w)
       assert.ok(metrics.links>8,path+' '+JSON.stringify(metrics))
       assert.deepEqual(metrics.broken,[])
       if (path==='/') {
@@ -396,7 +397,8 @@ try {
     assert.deepEqual(await evaluate('[...document.querySelectorAll("main nav a")].map(a=>a.getAttribute("href"))'),['#all','#demo','#community','#commercial','#open'])
     for(const id of ['demo','commercial','community','open']){
       await click('main nav a[href="#'+id+'"]')
-      await until('location.hash==="#'+id+'" && document.activeElement.id==="'+id+'"')
+      await until('location.hash==="#'+id+'" && document.activeElement.id==="'+id+'" && document.querySelector(".filters [aria-current]").hash===location.hash')
+      assert.deepEqual(await evaluate('[...document.querySelectorAll("#demo,#community,#commercial,#open")].filter(el=>!el.hidden).map(el=>el.id)'),[id])
     }
     assert.equal(await evaluate('document.querySelector("#els .link").pathname'),'/community')
     assert.equal(await evaluate('document.querySelectorAll("#japan .photo-credit a").length'),2)
@@ -510,7 +512,9 @@ try {
   assert.ok(await evaluate('[...document.querySelectorAll(".choice p")].every(p=>p.offsetHeight>0)'))
   await click('.before-talk summary')
   assert.ok(await evaluate('!!document.querySelector(".before-talk details[open]")'))
-  await visit('/contact')
+  await visit('/enquiry')
+  await evaluate('document.querySelector("#preferred").value="Tuesday"')
+  await click('input[value="question"]')
   assert.equal(await evaluate('document.querySelector("#meeting").method'),'post')
   assert.ok(await evaluate('!document.querySelector(".local").hidden'))
   await evaluate('document.querySelector("#name").value="Script free test";document.querySelector("#contact").value="test@example.invalid";document.querySelector("select").selectedIndex=2;document.querySelector("textarea").value="Test"')
@@ -518,6 +522,7 @@ try {
   await ready('/api/meeting')
   assert.match(await evaluate('document.querySelector("h1").textContent'),/saved locally/)
   assert.equal(database.db.prepare('select count(*) n from meeting_requests').get().n,3)
+  assert.equal(database.db.prepare("select preferred from meeting_requests where name='Script free test'").get().preferred,'')
   assert.deepEqual(errors,[])
   console.log('Reduced motion, script-free form markup and local-only network checks passed.')
 } finally {

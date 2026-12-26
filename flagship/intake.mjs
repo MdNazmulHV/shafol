@@ -15,7 +15,7 @@ export function validate(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).some(key => !fields.includes(key) || typeof data[key] !== 'string')) {
     return {errors:{form:'Please check the form and try again.'}}
   }
-  const [name, contact, business, need, message, trap, intent, preferred, whatsapp] = fields.map(key => text(data[key]))
+  const [name, contact, business, need, message, trap, intent, time, whatsapp] = fields.map(key => text(data[key]))
   if (!['meeting','question'].includes(intent)) return {errors:{form:'Please choose a meeting or a question.'}}
   if (trap) return {errors:{form:'Please leave the website field empty.'}}
   const simple = (s,max) => s.length <= max && !/[\u0000-\u001f\u007f]/u.test(s)
@@ -24,7 +24,8 @@ export function validate(data) {
   const digits = contact.replace(/[০-৯]/g, d=>String(d.charCodeAt(0)-0x9e6)).replace(/[ ()-]/g,'')
   const phone = /^\+?[0-9]{7,15}$/.test(digits)
   if (!simple(contact,200) || (!phone && !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/u.test(contact))) errors.contact = 'Enter an email address or phone number.'
-  if (!simple(preferred,100) || (preferred && intent!=='meeting')) errors.preferred='Use up to 100 characters for a meeting time.'
+  const preferred=intent==='meeting'?time:''
+  if (!simple(preferred,100)) errors.preferred='Use up to 100 characters for a meeting time.'
   if (whatsapp && (whatsapp!=='yes' || !phone)) errors.whatsapp='Enter a phone number above or clear WhatsApp permission.'
   if (!needs.includes(need)) errors.need = 'Choose what you want to discuss.'
   if (!message || message.length > 1500 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(message)) errors.message = 'Describe your goal in up to 1,500 characters.'
@@ -48,11 +49,12 @@ export function hostedWriter(env=process.env, send=fetch) {
   }
 }
 
-export function intake({save, limit, local=false, now=Date.now}) {
+export function intake({save, limit, local=false, now=Date.now, recover}) {
   return async function handle(req,res) {
     const json = (req.headers.accept || '').includes('application/json')
     res.setHeader('Cache-Control','no-store')
     res.setHeader('X-Content-Type-Options','nosniff')
+    let data
     function result(status,message,errors={}) {
       res.statusCode=status
       if (json) {
@@ -60,6 +62,8 @@ export function intake({save, limit, local=false, now=Date.now}) {
         return res.end(JSON.stringify({message,errors,local}))
       }
       res.setHeader('Content-Type','text/html; charset=utf-8')
+      if(local && recover && data && [422,503].includes(status))
+        return res.end(recover(data,status===503?{form:message}:errors))
       res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Meeting request | Shafol</title><link rel="stylesheet" href="/site.css"><main class="wrap page"><h1>'+message+'</h1><p>'+Object.values(errors).join(' ')+'</p><a href="'+(status===201?'/':'/contact')+'">Back to '+(status===201?'Shafol':'contact')+'</a></main></html>')
     }
     if (req.method !== 'POST') {
@@ -83,7 +87,6 @@ export function intake({save, limit, local=false, now=Date.now}) {
       res.setHeader('Retry-After',String(wait))
       return result(429,'Please wait '+wait+' second'+(wait===1?'':'s')+' before trying again.')
     }
-    let data
     try {
       let raw=''
       for await (const chunk of req) {

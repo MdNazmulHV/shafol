@@ -54,7 +54,7 @@ $('#enter').onclick=async()=>{
     for(const path of new Set(fields.map(f=>f.path.split('#')[0])))$('#path').add(new Option(path==='/'?'Home':path.slice(1),path))
     for(const filter of all('#filters select')){
       filter.add(new Option('All',''))
-      for(const value of [...new Set(data.directory.map(item=>item[filter.id]))].sort())filter.add(new Option(value,value))
+      for(const value of [...new Set(data.directory.map(item=>item[filter.id]).filter(Boolean))].sort())filter.add(new Option(value,value))
       filter.onchange=list
     }
     $('#held').textContent=data.directory.filter(item=>item.placement==='Private').map(item=>item.name+' ('+item.status.toLowerCase()+')').join(', ') || 'Review project and brand approvals.'
@@ -89,7 +89,7 @@ function list(){
     const row=document.createElement('details')
     const summary=node('summary',item.name)
     summary.append(node('span',item.status))
-    row.append(summary,node('p',[item.sector,item.role,item.placement].join(' · ')))
+    row.append(summary,node('p',[item.sector,item.role,item.placement].filter(Boolean).join(' · ')))
     if(item.text)row.append(node('p',item.text))
     if(item.url){
       const a=node('a',item.url)
