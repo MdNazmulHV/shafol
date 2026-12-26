@@ -2,6 +2,12 @@ import {button,closing,link,questions,tagline,scene} from './components.mjs'
 import {journeys,projects,ventures} from './directory.mjs'
 
 const symbols={
+  idea:'<path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4M12 17v-6l-2-2m2 2 2-2"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  key:'<path d="M10 11a6 6 0 1 1 4 4l-2 2h-2v2H8v2H3v-4z"/><circle cx="16" cy="8" r="1"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
+  people:'<circle cx="9" cy="8" r="4"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5"/>',
+  search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
   products:'<path d="M4 7h16l1 14H3L4 7Zm4 3V6a4 4 0 1 1 8 0v4"/>',
   address:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   catalogue:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M9 9v11M5.5 6.5h.02M8 6.5h.02"/>',
@@ -30,7 +36,7 @@ const ownerChoices=(onSolutions=false)=>`<div class="owner-choices">
 
 export const firstQuestions=[
   ['Can I start with just an idea?','Yes. Tell us what you want to offer and who you think would buy it. We’ll help you test the idea and practise taking an order. <a href="/start-a-business">See how to start a business</a>.'],
-  ['How do you prepare a quote?','We discuss what you need, what you already have and who will do each part. We then put the work, timing and costs in writing for you to review. <a href="/pricing">See what shapes a website quote</a>.']
+  ['How do you prepare a quote?','The price depends on the work we agree on and who handles each part. We put the scope, timing and costs in writing. <a href="/pricing">See how pricing works</a>.','website fees budget']
 ]
 
 function path(){

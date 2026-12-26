@@ -312,17 +312,55 @@ function about(copy){
     </section>`+closing()
 }
 
-const faq=intro('Frequently asked questions','What to bring, how quotes work and what happens when you ask for a meeting.')+
-  `<div class="wrap faq">${questions([
-    ...firstQuestions,
-    ['How can Shafol help a running business?','We can help you trace a problem from the first enquiry to delivery. You may need a clearer reply process, a website or a change to how your team handles orders. <a href="/business-consulting">Explore business consulting</a>.'],
-    ['Can we start with one page?','Yes. A single page can explain a service, answer common questions and collect enquiries. Separate pages help people compare several services or product ranges.'],
-    ['What should I bring to a first meeting?','Bring a description of your business, questions customers often ask and any public links you already use. A rough idea is enough to start.'],
-    ['How long will it take?','The schedule depends on the work, the content you have ready and who approves it. We agree on timing with you before we start.'],
-    ['Who looks after my domain and hosting?','You register and pay for these services directly. Keep ownership of the accounts. We can help you choose the setup and discuss ongoing support.'],
-    ['Can I approach Shafol as a founder?','Yes. Start by explaining the product, who needs it and what you can contribute. <a href="/ventures#founders">Read how Shafol Ventures works</a>.'],
-    ['Does the form reserve a meeting?','It sends a request. We still need to agree on a time and a way to meet. You can also send a question on its own.']
-  ])}</div>`+closing('Still have a question?','',go('/contact?topic=other&amp;intent=question','Ask a question','primary'))
+const faqTopics=[
+  ['getting-started','Getting started','idea',[
+    firstQuestions[0],
+    ['What if I already have a business?','Bring a problem you see often, like missed enquiries or late deliveries. <a href="/business-consulting">Business consulting</a> can help you trace where it starts.']
+  ]],
+  ['digital-setup','Digital setup','catalogue',[
+    ['Can we start with one page?','Yes. One page can explain your offer, answer common questions and collect enquiries. <a href="/tools">Plan your website</a>.'],
+    ['What should I bring to a first meeting?','Bring a short description of your business, common customer questions and any website or profile links. A rough idea is enough.']
+  ]],
+  ['cost-and-timing','Cost and timing','clock',[
+    firstQuestions[1],
+    ['How long will it take?','The schedule depends on the scope, when your material is ready and who approves it. We agree on timing before work starts.']
+  ]],
+  ['ownership','Ownership and updates','key',[
+    ['Who owns the domain?','You do. Keep the domain and hosting accounts in your name and pay the providers directly. We can help you choose a setup.'],
+    ['Who updates the site?','We agree on access and instructions at handover. Your team can handle updates, or we can discuss ongoing support separately.']
+  ]],
+  ['collaboration','Working together','people',[
+    ['Can I approach Shafol as a founder?','Yes. Tell us about the product, who needs it and what you can contribute. <a href="/ventures#founders">Explore co-founding</a>.'],
+    ['Can our teams work on a client project?','Yes. Share your expertise and the part you want Shafol to handle. <a href="/partners">Plan a B2B partnership</a>.'],
+    ['Where should a community organiser start?','Tell us who your group serves and what members need to find online. <a href="/community">Explore community work</a>.']
+  ]],
+  ['meetings','Meetings','connect',[
+    ['Does requesting a meeting confirm my booking?','No. The form sends a request. Your meeting is booked once we agree on a time and how to meet.'],
+    ['Can I ask a question without a meeting?','Yes. Choose “Ask a question” on the Contact page. You can skip the meeting details.']
+  ]]
+]
+const faq=`<div class="wrap faq">
+  <div class="faq-hero">
+    <h1>Frequently asked questions</h1>${model('answers',true)}
+    <div class="find-answer" role="search" hidden>
+      ${icon('search')}
+      <input type="search" id="faq-search" aria-label="Search questions and answers" placeholder="Search questions and answers" autocomplete="off">
+      <button type="button" hidden>Clear</button>
+    </div>
+  </div>
+  <div class="faq-body">
+    <nav aria-label="Question topics" id="topics">${faqTopics.map(([id,name,symbol])=>
+      `<a href="#${id}">${icon(symbol)}${name}</a>`).join('')}
+      <a href="#all-questions" hidden>${icon('list')}All questions</a>
+    </nav>
+    <div class="answers" id="all-questions" tabindex="-1">
+      <div role="status"></div>
+      ${faqTopics.map(([id,name,,items])=>
+        `<section id="${id}" tabindex="-1"><h2>${name}</h2>${questions(items)}</section>`).join('')}
+      <p id="faq-empty" hidden>Try “website”, “quote” or “meeting”.</p>
+    </div>
+  </div>
+</div>`+closing('Still have a question?','',go('/contact?topic=other&amp;intent=question','Ask a question','primary'))
 
 const privacy=article('Privacy','How we use your details','This page covers the information you share through Shafol’s meeting and enquiry form.',[
   ['What we collect','When you submit the form, we store your name, contact details, topic and message. We also record the time and any business name you provide.'],

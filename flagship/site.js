@@ -58,7 +58,7 @@ if (checklist) {
 
 
 
-for (const item of document.querySelectorAll('.community details, .pricing details, .partnership details')) {
+for (const item of document.querySelectorAll('.community details, .pricing details, .partnership details, .faq details')) {
   item.addEventListener('toggle', async () => {
     if (!item.open) return
     // The browser may fire toggle before the newly visible answer starts animating.
@@ -70,6 +70,71 @@ for (const item of document.querySelectorAll('.community details, .pricing detai
       item.scrollIntoView({block:'nearest',behavior:smooth?'smooth':'instant'})
     }
   })
+}
+
+const faqSearch = document.querySelector('#faq-search')
+if (faqSearch) {
+  const nav = document.querySelector('#topics')
+  const links = [...nav.querySelectorAll('a')]
+  const answers = document.querySelector('.answers')
+  const groups = [...answers.querySelectorAll('section')]
+  const clear = faqSearch.nextElementSibling
+  const index = [...answers.querySelectorAll('details')].map(item => ({
+    item, text: [item.closest('section').querySelector('h2').textContent,item.textContent,item.dataset.keywords].join(' ').toLowerCase()
+  }))
+  function showAnswers() {
+    const terms = faqSearch.value.toLowerCase().replace(/\b(?:how much|prices)\b/g,'price')
+      .replace(/\b(?:does|will|a|the|is|it|for|my)\b/g,' ').replace(/[?.,]/g,'').split(/\s+/).filter(Boolean)
+    const searching = terms.length > 0
+    const topic = links.find(a => a.hash === location.hash) || links[0]
+    for (const link of links) {
+      if (!searching && link === topic) link.setAttribute('aria-current','location')
+      else link.removeAttribute('aria-current')
+    }
+    let count = 0
+    for (const {item,text} of index) {
+      item.hidden = !terms.every(term => text.includes(term))
+      if (!item.hidden) count++
+    }
+    for (const group of groups) {
+      group.hidden = searching ? !group.querySelector('details:not([hidden])')
+        : topic.hash !== '#all-questions' && topic.hash !== '#'+group.id
+    }
+    clear.hidden = !faqSearch.value
+    answers.querySelector('[role=status]').textContent = !searching ? ''
+      : !count ? 'No matches' : count+' matching question'+(count===1?'':'s')
+    document.querySelector('#faq-empty').hidden = count !== 0
+  }
+  faqSearch.parentElement.hidden = false
+  nav.lastElementChild.hidden = false
+  faqSearch.addEventListener('input',showAnswers)
+  faqSearch.addEventListener('keydown',event=>{
+    if (event.key === 'Enter' && !event.isComposing) {
+      answers.querySelector('section:not([hidden]) details:not([hidden]) summary')?.focus()
+    }
+  })
+  clear.onclick = () => {
+    faqSearch.value = ''
+    showAnswers()
+    faqSearch.focus()
+  }
+  for (const link of links) link.addEventListener('click',event=>{
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (location.hash !== link.hash) history.pushState(null,'',link.hash)
+    faqSearch.value = ''
+    showAnswers()
+    const target = document.getElementById(link.hash.slice(1))
+    if (!event.detail) target.focus({preventScroll:true})
+    const first = target.querySelector('summary')
+    if (first.getBoundingClientRect().bottom > innerHeight || target.getBoundingClientRect().top < 0) {
+      const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches
+      target.scrollIntoView({block:'start',behavior:smooth?'smooth':'instant'})
+    }
+  })
+  window.addEventListener('hashchange',showAnswers)
+  window.addEventListener('pageshow',showAnswers)
+  showAnswers()
 }
 
 const form = document.querySelector('#meeting')

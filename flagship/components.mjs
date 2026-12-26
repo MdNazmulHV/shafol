@@ -111,8 +111,8 @@ export const rows=items=>`<div class="rows">${items.map(([heading,detail,url,lab
 export const closing=(heading='What are you building?',topic='',action=button(topic))=>
   `<section class="closing"><div class="wrap"><h2>${heading}</h2>${action}</div></section>`
 
-export const questions=items=>`<div class="questions">${items.map(([heading,answer])=>
-  `<details><summary>${heading}<span aria-hidden="true"></span></summary><p>${answer}</p></details>`).join('')}</div>`
+export const questions=items=>`<div class="questions">${items.map(([heading,answer,keywords])=>
+  `<details${keywords?' data-keywords="'+escapeText(keywords)+'"':''}><summary>${heading}<span aria-hidden="true"></span></summary><p>${answer}</p></details>`).join('')}</div>`
 
 export function preview(id, gallery=false){
   const [name,subject,url]=demos.find(entry=>entry[3]===id)

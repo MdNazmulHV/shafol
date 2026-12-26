@@ -405,7 +405,69 @@ function consulting(root){
   return {target:1.86,span:9.2,azimuth:.37,tilt:.38}
 }
 
-const makers={address,catalogue,connect,plan,bridge,start,consulting}
+function answers(root){
+  // Open handbook with bowed paper, a cloth spine and a ribbon marker.
+  box(root,deep,0,.21,0,6.45,.32,4.23,.14)
+  box(root,navy,0,.23,0,.52,.42,4.26,.18)
+  for(const side of [-1,1]){
+    const leaf=group(root)
+    leaf.scale.x=side
+    for(let i=0;i<8;i++){
+      const edge=new T.Shape()
+      edge.moveTo(0,0)
+      edge.bezierCurveTo(.88,.45,2.16,.23,3.06,.02)
+      edge.lineTo(3.06,.076)
+      edge.bezierCurveTo(2.16,.286,.88,.506,0,.056)
+      edge.closePath()
+      shape(leaf,i===7?snow:i%2?ivory:0xe4d9bf,0,.38+i*.072,-1.99,edge,3.98,.012)
+    }
+  }
+  const ribbon=new T.Shape()
+  ribbon.moveTo(0,1.13)
+  ribbon.lineTo(.39,1.13)
+  ribbon.lineTo(.39,.1)
+  ribbon.lineTo(.195,.29)
+  ribbon.lineTo(0,.1)
+  ribbon.closePath()
+  shape(root,brass,1.62,0,2.025,ribbon,.05,.01)
+  box(root,brass,1.815,1.128,1.78,.4,.04,.56,.018)
+  const bubble=(x,y,z,angle,color,side)=>{
+    const node=group(root,x,y,z,angle)
+    const outline=new T.Shape()
+    outline.moveTo(-1,-1.18)
+    outline.lineTo(-.94,-1.86)
+    outline.lineTo(-.13,-1.18)
+    outline.lineTo(1.06,-1.18)
+    outline.quadraticCurveTo(1.68,-1.18,1.68,-.56)
+    outline.lineTo(1.68,.56)
+    outline.quadraticCurveTo(1.68,1.18,1.06,1.18)
+    outline.lineTo(-1.06,1.18)
+    outline.quadraticCurveTo(-1.68,1.18,-1.68,.56)
+    outline.lineTo(-1.68,-.56)
+    outline.quadraticCurveTo(-1.68,-1.18,-1,-1.18)
+    shape(node,color,0,0,-.22,outline,.44,.12).scale.x=side
+    return node
+  }
+  const ask=bubble(-1.12,3.52,-.66,.03,teal,1)
+  pipe(ask,ivory,.155,[-.57,.32,.37],[-.45,.64,.37],[0,.79,.37],[.47,.62,.37],[.54,.26,.37],[.29,.01,.37],[.05,-.15,.37],[0,-.31,.37])
+  for(const [x,y,r] of [[-.57,.32,.155],[0,-.31,.155],[0,-.8,.19]])globe(ask,ivory,x,y,.37,r)
+  const reply=bubble(1.32,2.65,.72,-.64,ivory,-1)
+  reply.scale.setScalar(.71)
+  for(const x of [-.8,0,.8])globe(reply,deep,x,0,.36,.23)
+  for(const [x,y,r] of [[1.26,4.56,.39],[2.04,4.17,.21],[-2.78,2.15,.21]]){
+    const star=group(root,x,y,0,-.32)
+    const sparkle=new T.Shape()
+    sparkle.moveTo(0,r)
+    sparkle.quadraticCurveTo(.08*r,.08*r,r,0)
+    sparkle.quadraticCurveTo(.08*r,-.08*r,0,-r)
+    sparkle.quadraticCurveTo(-.08*r,-.08*r,-r,0)
+    sparkle.quadraticCurveTo(-.08*r,.08*r,0,r)
+    shape(star,brass,0,0,0,sparkle,.07,.028)
+  }
+  return {target:2.1,span:8.42,azimuth:-.33,tilt:.32}
+}
+
+const makers={address,catalogue,connect,plan,bridge,start,consulting,answers}
 
 export async function render(name,width,count){
   const root=group(scene)
