@@ -128,31 +128,58 @@ const demos=intro('Website demos','Explore fictional businesses and products. Th
   </div>`+closing('Which idea fits your business?','new')
 
 function pricing(copy){
-  return opener('Website pricing',copy('scope'),model('plan',true),button('new','Discuss a quote')+link('/tools','Make a brief'))+
-    `<section class="wrap scope">
-      <div class="section-head"><div><h2>What shapes a quote?</h2><p>Choose the closest starting point to see what we’ll need to discuss.</p></div></div>
+  const quote=button('','Discuss a quote')
+  return `<section class="wrap opener pricing">
+      <div>
+        <h1>How pricing works</h1>
+        <p class="lead">${copy('scope')}</p>
+        <div class="jump">${quote+link('#examples','Website examples')}</div>
+        <section>
+          <h2>What support do you need?</h2>
+          ${questions([
+            ['Founder training','Training depends on your stage and what you want to practise, like pricing a product or taking orders.'+link('/start-a-business','Explore founder training')],
+            ['Business consulting','The cost depends on the problem. We might review one missed enquiry or your entire order process.'+link('/business-consulting','Explore consulting')],
+            ['Digital setup','We look at your channels, the content you have, which tools need to connect and who can grant account access.'+link('/services#digital','Explore digital setup')]
+          ])}
+        </section>
+      </div>
+      ${model('plan',true)}
+    </section>
+    <section class="wrap scope" id="examples" tabindex="-1">
+      <div class="section-head"><h2>Website examples</h2></div>
       <div class="scope-examples" data-switcher>
         <div class="switches" role="group" aria-label="Project type" hidden>
           <button type="button" aria-pressed="true" aria-controls="service-site">Service website</button>
           <button type="button" aria-pressed="false" aria-controls="catalogue-site">Product catalogue</button>
           <button type="button" aria-pressed="false" aria-controls="improve-site">Existing website</button>
         </div>
-        <article id="service-site"><h3>A clear way to enquire</h3>
-          <p>A single service may need one page with examples and a short form. More services may need separate pages to help customers compare them.</p>
-          ${link('/tools?goal=0&amp;goal=2','Plan a service website')}</article>
-        <article id="catalogue-site"><h3>A catalogue people can browse</h3>
-          <p>The work depends on your products, colours, sizes and photos. We’ll also decide how visitors ask about an item and how you update it.</p>
-          ${link('/tools?goal=1&amp;goal=5','Plan a catalogue')}</article>
-        <article id="improve-site"><h3>A fix for an existing problem</h3>
-          <p>Share a public link and describe what a customer tried to do. We’ll check what needs to change and what can stay.</p>
-          ${link('/contact?topic=existing','Discuss an improvement')}</article>
+        <article id="service-site">
+          <div><h3>How do customers request a quote?</h3>
+            <p>Each service may need its own examples and different questions on the quote form.</p>
+            ${link('/tools?goal=0&amp;goal=2','Plan a service website')}</div>
+          ${model('address')}
+        </article>
+        <article id="catalogue-site">
+          <div><h3>What can a buyer choose?</h3>
+            <p>Sizes, colours and product photos shape the catalogue. Who will update it when stock changes?</p>
+            ${link('/tools?goal=1&amp;goal=5','Plan a catalogue')}</div>
+          ${model('catalogue')}
+        </article>
+        <article id="improve-site">
+          <div><h3>Where did a customer get stuck?</h3>
+            <p>Share the affected page and what the customer tried to do, such as sending a booking request.</p>
+            ${link('/contact?topic=existing','Discuss an improvement')}</div>
+          ${model('connect')}
+        </article>
       </div>
     </section>
     <div class="wrap">${rows([
-      ['Your materials','Tell us which photos, descriptions and brand files are ready. We can include writing or organising content in the quote.'],
-      ['Domain and hosting','You register your domain and hosting in your own name and pay the providers directly. We’ll identify any recurring costs before you decide.'],
-      ['A written proposal','Before work starts, review the pages, features, responsibilities, timing, price and payment terms. Agree separately on any ongoing support.']
-    ])}</div>`+closing('Tell us about your plans.','new')
+      ['Your materials','Tell us which photos, descriptions and brand files are ready. When we talk, let us know who approves changes.','/tools','Try the website planner'],
+      ['Domain and hosting','Register both in your name and pay the providers directly. These costs are separate from building your website.'],
+      ['After launch','Need help updating products or changing photos? We agree on ongoing support and its cost separately.']
+    ])}</div>`+closing('What goes in writing?','',`
+      <p>Check what’s included, what’s excluded and who supplies materials or handles each task. Review the price, timing, payment terms and handover.</p>
+      ${quote}<div class="jump">${link('/terms','Terms')+link('/faq','FAQ')}</div>`)
 }
 
 function partners(copy){
@@ -255,7 +282,7 @@ export function pagesFor({copy:changes={},featured='els'}={}){
     'business-consulting':page('Business consulting','Trace missed enquiries, delayed replies and delivery problems with Shafol. Choose one change and check what improves.',consulting),
     work:page('Our work','Explore the ELS MBSTU community website, Unseen Japan travel project, OmniMorph image converter and website demos.',work(copy)),
     demos:page('Website demos','Explore fictional websites for local businesses, creative tools, technology, commerce and travel.',demos),
-    pricing:page('Website pricing and quotes','Learn what affects website pricing, from content and catalogue size to booking forms, hosting and ongoing support.',pricing(copy)),
+    pricing:page('Pricing and quotes','See what shapes a quote for founder training, business consulting or digital setup, and which website costs you pay directly.',pricing(copy)),
     ventures:page('Businesses and ventures','Meet Jazura, TeaVerse and Shilpo BD. Learn how Shafol works with founders to build a business together.',venturePage(copy)),
     partners:page('B2B partnerships','Work with Shafol on a client website, a product page or an enquiry process for a shared project.',partners(copy)),
     community:page('Community and CSR','See how Shafol supported the English Language Society of MBSTU and plan a community project for your group.',community(copy)),

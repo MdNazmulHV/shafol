@@ -40,7 +40,7 @@ export const fields={
   pages:[
     edit('intro','Homepage introduction','We help you start a business, solve problems as you grow and reach customers online.','/',128),
     edit('about','About Shafol','Shafol began in Tangail, Bangladesh. We build websites and connect the places where customers find, compare and contact a business.','/about'),
-    edit('scope','Pricing introduction','We quote for the work your business needs. Start with what visitors should be able to do and what you already have.','/pricing'),
+    edit('scope','Pricing introduction','We quote for the work your business needs. We agree on the scope and cost in writing.','/pricing'),
     edit('team','B2B introduction','Bring Shafol into a client project when your team needs help planning a website, building it or connecting its enquiry forms.','/partners'),
     edit('community','Community introduction','A student needs the venue for tonight’s event. We help societies keep those details easy to find online.','/community'),
     edit('venture','Businesses introduction','Shafol helped start Jazura, a custom footwear brand. Our founder, Nazmul, also worked with partners in food and handmade crafts.','/ventures')

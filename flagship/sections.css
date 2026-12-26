@@ -233,29 +233,29 @@ footer{padding-top:0;background:#fff}
 .launch input{margin:0;flex:none;width:20px;height:20px;align-self:start;margin-top:.27em;cursor:pointer}
 .launch input:checked+span{color:var(--blue);text-decoration:line-through}
 :is(.startup,.sample)+.closing p{max-width:48ch;text-wrap:balance}
-:is(.consulting,.community) .questions{margin:0}
-:is(.consulting,.community) summary{font-size:clamp(18px,1.5vw,23px);padding-block:17px}
-:is(.consulting,.community) details:not([open]) summary span:after{content:'Show'}
-:is(.consulting,.community) details p{padding-block:10px 24px}
+:is(.consulting,.community,.pricing) .questions{margin:0}
+:is(.consulting,.community,.pricing) summary{font-size:clamp(18px,1.5vw,23px);padding-block:17px}
+:is(.consulting,.community,.pricing) details:not([open]) summary span:after{content:'Show'}
+:is(.consulting,.community,.pricing) details p{padding-block:10px 24px}
 .society-view{display:block;text-align:center;text-decoration:none}
 .society-view img{border-radius:12px;box-shadow:0 14px 36px color-mix(in srgb,var(--ink) 15%,transparent)}
 .society-view .link{margin-top:14px}
 .society-view:hover .link{text-decoration-color:currentColor}
 .step-count{display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--blue);font-weight:700;font-size:16px}
 .step-count progress{width:min(34%,156px);height:12px;accent-color:var(--blue)}
-.community details{scroll-margin-bottom:12px}
+:is(.community,.pricing) details{scroll-margin-bottom:12px}
 .community .launch label{min-height:48px}
 @media(prefers-reduced-motion:no-preference){
-  .society-view img,.community summary span,.community .launch span{transition:transform .28s var(--ease),color .2s,background-color .2s}
+  .society-view img,:is(.community,.pricing) summary span,.community .launch span{transition:transform .28s var(--ease),color .2s,background-color .2s}
   .society-view:is(:hover,:focus-visible) img{transform:translateY(-5px)}
   .community .launch input:checked+span{transform:translateX(4px)}
-  .community details[open] p{animation:arrive .24s var(--ease)}
+  :is(.community,.pricing) details[open] p,.scope-examples article:not([hidden]){animation:arrive .24s var(--ease)}
   @supports (interpolate-size:allow-keywords){
-    .community details::details-content{
+    :is(.community,.pricing) details::details-content{
       interpolate-size:allow-keywords;block-size:0;overflow:clip;
       transition:block-size .25s var(--ease),content-visibility .25s allow-discrete
     }
-    .community details[open]::details-content{block-size:auto}
+    :is(.community,.pricing) details[open]::details-content{block-size:auto}
   }
 }
 .action-plan{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;margin:0;padding:clamp(18px,2.5vw,36px);background:var(--ice);font-size:clamp(17px,1.3vw,20px)}
@@ -373,15 +373,32 @@ html:has(#preview[open]){overflow:hidden}
 .filter .button{min-height:54px}
 .filter p{grid-column:1/-1;font-weight:600}
 .collection h2{font-size:clamp(36px,3.8vw,56px);margin-bottom:32px}
-.scope{padding-top:58px;margin-bottom:var(--space);border-top:1px solid var(--line)}
+.pricing{align-items:start}
+.pricing .model{margin-top:4%}
+.pricing h2{font-size:clamp(26px,2.25vw,36px);margin:44px 0 16px}
+.pricing details p{margin:0;padding-top:0}
+.pricing details .link{display:flex;width:fit-content;margin-top:8px}
+.scope{padding-top:clamp(32px,4vw,58px);margin-bottom:var(--space);border-top:1px solid var(--line)}
 .scope .section-head{margin-bottom:28px}
-.scope-examples .switches{margin-bottom:28px}
+.scope-examples{display:grid;grid-template-columns:minmax(0,1fr)}
+.scope-examples .switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:680px;margin-bottom:22px}
+.scope-examples .switches button{padding-inline:6px}
 .scope-examples button{background:white;color:var(--ink);border-color:#93aeb5}
 .scope-examples button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .scope-examples button[aria-pressed=false]:hover{background:var(--ice);color:var(--ink);border-color:var(--blue)}
-.scope-examples article{background:var(--ice);padding:clamp(32px,4vw,62px);border-radius:12px}
-.scope-examples p{margin-top:18px;max-width:65ch}
-.scope-examples:not(:has(.switches:not([hidden]))) article+article{margin-top:15px}
+.scope-examples article{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:5%;align-items:center;
+  background:var(--ice);padding:clamp(28px,3.4vw,56px) clamp(32px,4vw,62px);border-radius:12px
+}
+.scope-examples img{max-width:340px;justify-self:center}
+.scope-examples p{margin-top:16px}
+/* Reserve the tallest example so switching never moves the following rows. */
+.scope-examples .switches:not([hidden])~article{grid-area:2/1}
+.scope-examples article[hidden]{display:grid!important;visibility:hidden}
+.scope-examples .switches[hidden]~article+article{margin-top:15px}
+.pricing~.closing p{max-width:52ch;text-wrap:balance}
+.pricing~.closing .jump{margin-top:-12px}
+.pricing~.closing .link{min-width:52px;color:var(--ink)}
 .market{margin-block:-14px 0}
 .market img{width:100%;border-radius:12px;aspect-ratio:2.34;object-fit:cover}
 .market figcaption{margin-top:14px;color:var(--text);font-size:15px}
@@ -396,6 +413,7 @@ html:has(#preview[open]){overflow:hidden}
 .footer-base{flex-wrap:wrap;gap:6px 26px}
 @media(max-width:1000px){
   .opener h1{font-size:clamp(44px,5.6vw,58px)}
+  .pricing h1{font-size:5.45vw}
   .opener p{font-size:17px}
   .opener .jump{gap:8px 16px}
   .opener .button{min-height:52px;padding-inline:20px}
@@ -425,6 +443,9 @@ html:has(#preview[open]){overflow:hidden}
   .opener h1,.inside .intro h1{font-size:clamp(43px,11.5vw,64px)}
   .opener .jump{margin-top:25px;gap:10px 22px}
   .opener .model{max-width:450px;justify-self:center}
+  .opener.pricing h1{font-size:clamp(36px,11.3vw,64px)}
+  .pricing .jump{gap:6px 14px}
+  .pricing .button{padding-inline:14px}
   .service-list>section:not(#catalogue)>div:first-child{display:contents}
   .service-list .model{order:1;width:min(76%,300px);margin-top:4px}
   .opener .devices{margin-block:10px 0}
@@ -445,9 +466,11 @@ html:has(#preview[open]){overflow:hidden}
   .filter .search{grid-column:1/-1}
   .filter input,.filter select{padding-inline:10px}
   .filter .button{padding-inline:18px}
-  .scope-examples .switches{display:flex;gap:9px}
-  .scope-examples .switches button{font-size:15px;padding:12px 15px}
-  .scope-examples article{padding:26px}
+  .pricing .model{margin-top:0;max-width:244px}
+  .scope-examples .switches{gap:7px}
+  .scope-examples .switches button{font-size:clamp(14px,3.8vw,16px);padding:10px 3px;line-height:1.35;text-wrap:balance;overflow-wrap:anywhere}
+  .scope-examples article{grid-template-columns:1fr;gap:8px;padding:clamp(18px,6vw,36px)}
+  .scope-examples img{width:60%;max-width:210px}
   .scope-examples .link{justify-content:start;text-align:left}
   .map-list nav{gap:5px 12px}
   .footer-base{gap:0 20px}

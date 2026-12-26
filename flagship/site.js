@@ -56,9 +56,11 @@ if (checklist) {
   window.addEventListener('pageshow', updateCount)
 }
 
-for (const item of document.querySelectorAll('.community details')) {
+for (const item of document.querySelectorAll('.community details, .pricing details')) {
   item.addEventListener('toggle', async () => {
     if (!item.open) return
+    // The browser may fire toggle before the newly visible answer starts animating.
+    await new Promise(requestAnimationFrame)
     await Promise.allSettled(item.getAnimations({subtree:true}).map(animation => animation.finished))
     const {top,bottom} = item.getBoundingClientRect()
     if (item.open && top >= 0 && top < innerHeight && bottom > innerHeight) {
