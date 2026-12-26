@@ -61,7 +61,7 @@ for url,path in _pages():
  if sm:
   if _app_js is None:
    open(os.path.join(OUT,'assets/style.css'),'w').write(sm.group(1)+_css_extra)
-  s=s.replace(sm.group(0),'<style>body{margin:0;background:#FBF3E8}.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50}.hero{min-height:72svh;background:#123528;color:#fff}</style><link rel="stylesheet" href="/assets/style.css">',1)
+  s=s.replace(sm.group(0),'<style>body{margin:0;background:#FFFFFF}.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50}.hero{min-height:72svh;background:#123528;color:#fff}</style><link rel="stylesheet" href="/assets/style.css">',1)
  # shared JS: extract final big inline script
  scripts=list(re.finditer(r'<script>(const io=.*?)</script>',s,re.S))
  if scripts:
@@ -72,7 +72,6 @@ for url,path in _pages():
  # accessibility: skip link, main id, alt fill, search nav link
  s=s.replace('<body>','<body><a class="skip" href="#main">Skip to content</a>',1)
  s=s.replace('<main>','<main id="main">',1)
- s=s.replace('<a href="/contact/">যোগাযোগ</a>','<a href="/search/">Search</a><a href="/contact/">যোগাযোগ</a>',1)
  def _alt(m):
   tag=m.group(0)
   if 'alt=""' in tag and 'hero' not in tag and 'carousel' not in tag:

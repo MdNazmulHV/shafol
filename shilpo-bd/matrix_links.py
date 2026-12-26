@@ -16,10 +16,9 @@ def _cards(items):
  for u,im,t,sub,b in items:
   if im in USED_IMGS or im in seen: links.append((u,t));continue
   seen.add(im);keep.append((u,im,t,sub,b))
-  if len(keep)>=6: break
+  if len(keep)>=4: break
  USED_IMGS.update(seen)
  out='<div class="grid">'+''.join(card(u,im,t,sub,b) for u,im,t,sub,b in keep)+'</div>' if keep else ''
- if links: out+=_cloud(links)
  return out
 def _rot(items,url):
  if len(items)<2: return items
@@ -38,75 +37,39 @@ def _v_card(e): return (f"/craft-villages/{e['slug']}/",village_img(e),e['name']
 def _ents(pred,limit=8):
  return [(f'/entrepreneurs/#ent-{i}',(r['business'] or r['name'])+' · '+r['product_gi']) for i,r in enumerate(_ent) if pred(r)][:limit]
 def related_for(url):
+ # Clutter fix: one related block, max 4 cards, detail pages only.
+ # Hub and simple pages get no tail; full inventory lives on /sitemap/.
  seg=[x for x in url.split('/') if x]
- out=''
- if len(seg)==2 and seg[0]=='districts':
-  d=next((x for x in districts if slug(x)==seg[1]),None)
+ if len(seg)!=2: return ''
+ kind,name=seg
+ if kind=='districts':
+  d=next((x for x in districts if slug(x)==name),None)
   if not d: return ''
   gis=[g for g in gi if d.lower() in g['place'].lower()]
-  vils=[e for e in VILLAGES if e['district']==d]
-  prods_d=[prods[slug(x['product'])] for x in districts[d]]
-  out+=_sec('এই জেলার GI পণ্য',_cards([_gi_card(g) for g in gis]))
-  out+=_sec('এই জেলার শিল্পের গ্রাম',_cards([_v_card(e) for e in vils]))
-  out+=_sec('এই জেলার উদ্যোক্তা',_cloud(_ents(lambda r:r['district']==d)))
-  out+=_sec('আরও ঘুরুন',_cloud([(f'/products/{slug(x["product"])}/',prodbn(x)) for x in prods_d]+[('/heritage/','ঐতিহ্য'),('/lost-arts/','বিলুপ্ত শিল্প'),('/artisans/','কারিগর'),('/suppliers/','সাপ্লায়ার'),('/gift-box/','জেলার গিফট বক্স'),('/custom-order/','কাস্টম অর্ডার')]+[(f'/stories/{s}/',s.replace('-',' ').title()) for s,(dd,_) in STORIES.items() if dd==d]))
-  dl=sorted(districts); out+=_pn([(f'/districts/{slug(x)}/',bn(x)+' '+x) for x in dl],dl.index(d))
- elif len(seg)==2 and seg[0]=='gi':
-  g=next((x for x in gi if slug(x['name'])==seg[1]),None)
+  if gis: out=_sec('এই জেলার GI পণ্য',_cards([_gi_card(g) for g in gis]))
+  else: out=_sec('এই জেলার শিল্পের গ্রাম',_cards([_v_card(e) for e in VILLAGES if e['district']==d]))
+  dl=sorted(districts); return out+_pn([(f'/districts/{slug(x)}/',bn(x)) for x in dl],dl.index(d))
+ if kind=='gi':
+  g=next((x for x in gi if slug(x['name'])==name),None)
   if not g: return ''
   ds=[d for d in districts if d.lower() in g['place'].lower()]
-  kws=_kw(g['name'])
-  ps=[x for x in prods.values() if _match(kws,x['product'])][:6]
-  vils=[e for e in VILLAGES if e['district'] in ds or _match(kws,e['craft']+' '+e['name'])][:6]
-  same=_rot([x for x in gi if x is not g and (x['type']==g['type'] or any(d.lower() in x['place'].lower() for d in ds))],url)[:6]
-  out+=_sec('জেলা',_cards([_d_card(d) for d in ds]))
-  out+=_sec('সম্পর্কিত পণ্য',_cards([_p_card(x) for x in ps]))
-  out+=_sec('শিল্পের গ্রাম',_cards([_v_card(e) for e in vils]))
-  out+=_sec('এই পণ্য নিয়ে কাজ করা উদ্যোক্তা',_cloud(_ents(lambda r:_match(kws,r['product_gi']))))
-  out+=_sec('একই ধরনের GI পণ্য',_cards([_gi_card(x) for x in same]))
-  out+=_sec('আরও ঘুরুন',_cloud(HUBS+[(f'/stories/{s}/',s.replace('-',' ').title()) for s,(_,no) in STORIES.items() if no==g['no']]))
-  out+=_pn([(f"/gi/{slug(x['name'])}/",gibn(x)) for x in gi],gi.index(g))
- elif len(seg)==2 and seg[0]=='products':
-  x=prods.get(seg[1])
+  same=_rot([x for x in gi if x is not g and (x['type']==g['type'] or any(d.lower() in x['place'].lower() for d in ds))],url)
+  return _sec('একই ধরনের GI পণ্য',_cards([_gi_card(x) for x in same]))+_pn([(f"/gi/{slug(x['name'])}/",gibn(x)) for x in gi],gi.index(g))
+ if kind=='products':
+  x=prods.get(name)
   if not x: return ''
   kws=_kw(x['product'])
-  gis=[g for g in gi if _match(kws,g['name']) or any(d.lower() in g['place'].lower() for d in x['districts'])][:6]
-  vils=[e for e in VILLAGES if e['district'] in x['districts'] or _match(kws,e['craft'])][:6]
-  same=_rot([y for y in prods.values() if y is not x and (y['district'] in x['districts'] or y['type']==x['type'])],url)[:6]
-  out+=_sec('জেলা',_cards([_d_card(d) for d in x['districts']]))
-  out+=_sec('সম্পর্কিত GI পণ্য',_cards([_gi_card(g) for g in gis]))
-  out+=_sec('শিল্পের গ্রাম',_cards([_v_card(e) for e in vils]))
-  out+=_sec('উদ্যোক্তা',_cloud(_ents(lambda r:_match(kws,r['product_gi']) or r['district'] in x['districts'])))
-  out+=_sec('একই জেলা ও ধরনের পণ্য',_cards([_p_card(y) for y in same]))
-  out+=_sec('আরও ঘুরুন',_cloud(HUBS))
-  pl=list(prods.values()); out+=_pn([(f"/products/{slug(y['product'])}/",prodbn(y)) for y in pl],pl.index(x))
- elif len(seg)==2 and seg[0]=='craft-villages':
-  e=next((x for x in VILLAGES if x['slug']==seg[1]),None)
+  gis=[g for g in gi if _match(kws,g['name']) or any(d.lower() in g['place'].lower() for d in x['districts'])]
+  return _sec('সম্পর্কিত GI পণ্য',_cards([_gi_card(g) for g in gis]))
+ if kind=='craft-villages':
+  e=next((x for x in VILLAGES if x['slug']==name),None)
   if not e: return ''
-  gis=[g for g in gi if e['district'].lower() in g['place'].lower()][:6]
-  ps=[prods[slug(x['product'])] for x in districts.get(e['district'],[])][:6]
-  same=_rot([x for x in VILLAGES if x is not e and (x['category']==e['category'] or x['division']==e['division'])],url)[:6]
-  out+=_sec('জেলা',_cards([_d_card(e['district'])] if e['district'] in districts else []))
-  out+=_sec('এই জেলার GI পণ্য',_cards([_gi_card(g) for g in gis]))
-  out+=_sec('এই জেলার পণ্য',_cards([_p_card(x) for x in ps]))
-  out+=_sec('উদ্যোক্তা',_cloud(_ents(lambda r:r['district']==e['district'])))
-  out+=_sec('একই কাজ ও বিভাগের গ্রাম',_cards([_v_card(x) for x in same]))
-  out+=_sec('আরও ঘুরুন',_cloud(HUBS))
-  out+=_pn([(f"/craft-villages/{x['slug']}/",x['name']) for x in VILLAGES],VILLAGES.index(e))
- elif len(seg)==2 and seg[0]=='stories':
-  d,no=STORIES.get(seg[1],(None,None)); g=next((x for x in gi if x['no']==no),None)
-  out+=_sec('গল্পের জেলা ও GI পণ্য',_cards(([ _d_card(d)] if d in districts else [])+([_gi_card(g)] if g else [])))
-  out+=_sec('শিল্পের গ্রাম',_cards([_v_card(e) for e in VILLAGES if e['district']==d][:6]))
-  out+=_sec('উদ্যোক্তা',_cloud(_ents(lambda r:r['district']==d)))
-  out+=_sec('আরও গল্প ও ঘোরাঘুরি',_cloud([(f'/stories/{s}/',s.replace('-',' ').title()) for s in STORIES if s!=seg[1]]+HUBS))
- else:
-  # home + every hub/simple page: spokes to all hubs and featured spokes
-  feat_g=[g for g in gi if g['no'] in (1,31,30,12,8,37)]
-  out+=_sec('সব পথ এক জায়গায়',_cloud(HUBS))
-  if url!='/':
-   out+=_sec('বিখ্যাত GI পণ্য',_cards([_gi_card(g) for g in feat_g]))
-   out+=_sec('বিখ্যাত জেলা',_cloud([(f'/districts/{slug(d)}/',bn(d)+' '+d) for d in ['Tangail','Dhaka','Narayanganj','Jamalpur','Sylhet','Rajshahi','Cumilla','Bogura','Rangpur','Kushtia','Chattogram','Khulna'] if d in districts]))
- return out
+  same=_rot([x for x in VILLAGES if x is not e and x['category']==e['category']],url)
+  return _sec('একই কাজের গ্রাম',_cards([_v_card(x) for x in same]))+_pn([(f"/craft-villages/{x['slug']}/",x['name']) for x in VILLAGES],VILLAGES.index(e))
+ if kind=='stories':
+  d,no=STORIES.get(name,(None,None)); g=next((x for x in gi if x['no']==no),None)
+  return _sec('গল্পের জেলা ও GI পণ্য',_cards(([ _d_card(d)] if d in districts else [])+([_gi_card(g)] if g else [])))
+ return ''
 # contextual body linkification: first mention of district/GI names inside <p>/<li>
 TERMS=[]
 for d in districts: TERMS.append((d,f'/districts/{slug(d)}/')); TERMS.append((bn(d),f'/districts/{slug(d)}/'))
@@ -119,7 +82,7 @@ def linkify(doc,url):
  used=set(); count=[0]
  def repl_p(m):
   inner=m.group(2)
-  if '<a ' in inner or count[0]>=14: return m.group(0)
+  if '<a ' in inner or count[0]>=14 or len(inner)<80: return m.group(0)
   for term,u in TERMS:
    if u==url or u in used or len(term)<4: continue
    if term in inner:
@@ -144,16 +107,28 @@ for url,path in urls:
   if rel: doc=doc.replace('<section class="finish">',rel+'<section class="finish">',1)
  doc=linkify(doc,url)
  open(path,'w').write(doc)
-# sitemap hub page + xml (every page linked, zero orphans)
-groups={}
-for url,_ in sorted(urls):
- key=url.strip('/').split('/')[0] or 'home'; groups.setdefault(key,[]).append(url)
-sm=''.join(f'<h2>{esc(k)} ({len(v)})</h2>'+_cloud([(u,u) for u in v]) for k,v in sorted(groups.items()))
-page('sitemap/index.html','Sitemap',f'<div class="wrap"><h2>Sitemap</h2><p>Shilpo BD-র সব page, {len(urls)+1}টি।</p>{sm}</div>',hero=IMG['hero-tablet-river-delta-loom'],herotitle='Sitemap',herosub='সব page এক জায়গায়।')
-doc=open(os.path.join(OUT,'sitemap/index.html')).read()
-USED_IMGS.clear(); USED_IMGS.update(re.findall(r'<img[^>]+src="(/assets/[^"]+\.webp)"',doc))
-doc=doc.replace('<section class="finish">',related_for('/sitemap/')+'<section class="finish">',1)
-open(os.path.join(OUT,'sitemap/index.html'),'w').write(doc)
+# sitemap hub page + xml (every page linked, zero orphans, human names)
+NAMES={'/':'Home','/map/':'Craft Map','/districts/':'64 Districts','/gi/':'67 GI Products','/products/':'Products','/craft-villages/':'Craft Villages','/heritage/':'Heritage','/lost-arts/':'Lost Arts','/entrepreneurs/':'Entrepreneurs','/artisans/':'Artisans','/suppliers/':'Suppliers','/stories/':'Stories','/passport/':'Craft Passport','/gift-box/':'Gift Box','/custom-order/':'Custom Order','/about/':'About','/faq/':'FAQ','/contact/':'Contact','/credits/':'Credits','/search/':'Search','/sitemap/':'Sitemap'}
+for g in gi: NAMES[f"/gi/{slug(g['name'])}/"]=gibn(g)+' · '+g['name']
+for d in districts: NAMES[f'/districts/{slug(d)}/']=bn(d)+' · '+d
+for e in VILLAGES: NAMES[f"/craft-villages/{e['slug']}/"]=e['name']+' · '+bn(e['district'])
+for sl,x in prods.items(): NAMES[f'/products/{sl}/']=prodbn(x)+' · '+x['product']
+for sl in STORIES: NAMES[f'/stories/{sl}/']=sl.replace('-',' ').title()
+def _human(u):
+ return NAMES.get(u,u.strip('/').split('/')[-1].replace('-',' ').title() or 'Home')
+GROUPS=[('Main pages',[u for u in NAMES if u.count('/')<=2 and u in [x for x,_ in urls]+['/sitemap/','/search/']]),
+ ('GI products',[f"/gi/{slug(g['name'])}/" for g in gi]),
+ ('Districts',[f'/districts/{slug(d)}/' for d in districts]),
+ ('Craft villages',[f"/craft-villages/{e['slug']}/" for e in VILLAGES]),
+ ('Products',[f'/products/{sl}/' for sl in prods])]
+_used=set(u for _,us in GROUPS for u in us)
+_rest=[u for u,_ in sorted(urls) if u not in _used]
+if _rest: GROUPS.append(('Heritage, stories and more',_rest))
+sm=''
+for i,(title,us) in enumerate(GROUPS):
+ us=sorted(set(us))
+ sm+=f'<details class="sitemap-group"{" open" if i==0 else ""}><summary>{esc(title)} ({len(us)})</summary>'+_cloud([(u,_human(u)) for u in us])+'</details>'
+page('sitemap/index.html','Sitemap',f'<div class="wrap"><p>Shilpo BD-র সব page, নাম ধরে সাজানো।</p>{sm}</div>',hero=IMG['hero-tablet-river-delta-loom'],herotitle='Sitemap',herosub='সব page এক জায়গায়।')
 allurls=sorted(set([u for u,_ in urls]+['/sitemap/']))
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://shilpo-bd.vercel.app{u}</loc></url>\n' for u in allurls)+'</urlset>\n')
 open(os.path.join(OUT,'robots.txt'),'w').write('User-agent: *\nAllow: /\nSitemap: https://shilpo-bd.vercel.app/sitemap.xml\n')
