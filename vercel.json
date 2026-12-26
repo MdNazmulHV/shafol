@@ -108,13 +108,8 @@
       "permanent": true
     },
     {
-      "source": "/enquiry",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
       "source": "/book",
-      "destination": "/contact",
+      "destination": "/enquiry",
       "permanent": true
     },
     { "source": "/bn", "destination": "/", "permanent": true },

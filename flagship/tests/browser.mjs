@@ -93,7 +93,7 @@ try {
   const key=async (key,code)=>{
     for (const type of ['keyDown','keyUp']) await call('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code,text: key==='Enter'&&type==='keyDown'?'\r':''})
   }
-  const screens=[[1440,900],[1024,768],[768,1024],[390,844],[320,640]]
+  const screens=[[1440,900],[1024,768],[768,1024],[390,844],[320,640],[360,800],[1280,800]]
   for(const [w,h] of screens){
     await view(w,h)
     const name=w===1440?'desktop':w===390?'mobile':'width-'+w
@@ -143,7 +143,7 @@ try {
     await call('Page.reload')
     await until('document.body && !document.body.dataset.beforeReload')
     await ready('/services')
-    assert.equal(await evaluate('document.querySelectorAll("main section").length'),8)
+    assert.equal(await evaluate('document.querySelectorAll("main section").length'),9)
     for (const id of ['digital','address','catalogue','connect']){
       await click('main a[href="#'+id+'"]')
       await until(`location.hash==="#${id}" && document.activeElement.id==="${id}"`)
@@ -171,7 +171,7 @@ try {
     assert.equal(await evaluate(numberOfDemos),'27 demos')
     await evaluate('document.querySelector("#demo-category").value="technology";document.querySelector("#demo-category").dispatchEvent(new Event("change"))')
     await click('.closing a')
-    await ready('/contact')
+    await ready('/enquiry')
     assert.equal(await evaluate('location.search'),'?topic=new')
     await evaluate('history.back()')
     await ready('/demos')
@@ -186,7 +186,7 @@ try {
     ]){
       await visit('/services')
       await click(selector)
-      await ready('/contact')
+      await ready(selector==='.closing a'?'/enquiry':'/contact')
       assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),topic)
       assert.equal(await evaluate('document.querySelector("#meeting").elements.intent.value'),intent)
     }
@@ -202,7 +202,7 @@ try {
       assert.ok((await evaluate('document.querySelector("#offer output").value')).includes(expected),price)
     }
     await click('.closing a')
-    await ready('/contact')
+    await ready('/enquiry')
     assert.equal(await evaluate('location.search'),'?topic=start')
     assert.equal(await evaluate('document.querySelector("#message").value'),'')
     assert.match(await evaluate('document.querySelector("#message").labels[0].textContent'),/who might buy it/)
@@ -216,7 +216,7 @@ try {
     await click('.consulting summary')
     assert.ok(await evaluate('document.querySelector(".consulting details").open'))
     await click('.closing a')
-    await ready('/contact')
+    await ready('/enquiry')
     assert.equal(await evaluate('location.search'),'?topic=consulting')
     const prompt='document.querySelector("#message").labels[0].textContent'
     assert.match(await evaluate(prompt),/What happened.*private business records/)
@@ -313,19 +313,19 @@ try {
     await shot((w<700?'mobile':'desktop')+'-confirmed')
     await visit('/')
     await click('.hero a')
-    await ready('/contact')
+    await ready('/enquiry')
     assert.ok(await evaluate('document.querySelector("#meeting").checkValidity()===false'))
     for (const [url,topic] of [['/start-a-business','start'],['/business-consulting','consulting'],['/services#digital','digital']]){
       await visit('/')
       await click('.owner-choices a[href="'+url+'"]')
       await ready(url.split('#')[0])
       assert.equal(await evaluate('location.pathname+location.hash'),url)
-      await click('main a[href="/contact?topic='+topic+'"]')
-      await ready('/contact')
+      await click('main a[href="/enquiry?topic='+topic+'"]')
+      await ready('/enquiry')
       assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),topic)
     }
     await visit('/')
-    assert.equal(await evaluate('document.querySelectorAll("main>section").length'),8)
+    assert.equal(await evaluate('document.querySelectorAll("main>section").length'),7)
     for(const id of ['catalogue','connect','address']){
       await click('#show-'+id)
       await until('document.getElementById("show-'+id+'").checked && getComputedStyle(document.querySelector(".models img[src=\\\"/media/'+id+'.webp\\\"]")).opacity==="1"')
@@ -355,7 +355,7 @@ try {
     await click('.find-answer button')
     assert.ok(await evaluate('document.activeElement.id==="faq-search" && !document.querySelector("#ownership").hidden'))
     await click('#topics a[href="#all-questions"]')
-    assert.equal(await evaluate('document.querySelectorAll(".answers section:not([hidden]) details:not([hidden])").length'),13)
+    assert.equal(await evaluate('document.querySelectorAll(".answers section:not([hidden]) details:not([hidden])").length'),15)
     await click('.closing a')
     await ready('/contact')
     assert.equal(await evaluate('document.querySelector("#meeting button").textContent'),'Send question')
@@ -374,7 +374,7 @@ try {
     await ready('/ventures')
     assert.equal(await evaluate('location.hash'),'#founders')
     await click('.closing a')
-    await ready('/contact')
+    await ready('/enquiry')
     assert.equal(await evaluate('document.querySelector("select").value'),'A venture conversation')
     assert.match(await evaluate('document.querySelector("label[for=message]").textContent'),/each founder/)
     console.log(w+' keyboard, navigation, planner, validation, request, direct CTA and venture topic passed')
@@ -393,15 +393,15 @@ try {
       await click('#preview form button')
       await until('!document.querySelector("#preview").open')
     }
-    assert.deepEqual(await evaluate('[...document.querySelectorAll("main nav a")].map(a=>a.getAttribute("href"))'),['#community','#open','/demos','/ventures'])
-    for(const id of ['community','open']){
+    assert.deepEqual(await evaluate('[...document.querySelectorAll("main nav a")].map(a=>a.getAttribute("href"))'),['#all','#demo','#community','#commercial','#open'])
+    for(const id of ['demo','commercial','community','open']){
       await click('main nav a[href="#'+id+'"]')
       await until('location.hash==="#'+id+'" && document.activeElement.id==="'+id+'"')
     }
     assert.equal(await evaluate('document.querySelector("#els .link").pathname'),'/community')
     assert.equal(await evaluate('document.querySelectorAll("#japan .photo-credit a").length'),2)
     await click('.closing a')
-    await ready('/contact')
+    await ready('/enquiry')
     assert.equal(await evaluate('location.search'),'?topic=new')
     assert.equal(await evaluate('document.querySelector("#need").value'),'A new website')
     assert.match(await evaluate('document.querySelector("label[for=message]").textContent'),/customers/)
@@ -423,15 +423,15 @@ try {
     await evaluate('document.querySelector(".community summary").scrollIntoView({block:"end"});document.querySelector(".community summary").focus()')
     await key('Enter',13)
     await until('document.querySelector(".community details").open && document.querySelector(".community details p").getBoundingClientRect().bottom<=innerHeight && document.querySelector(".community details p").offsetHeight>0')
-    assert.equal(await evaluate('document.querySelector(".opener .button").getAttribute("href")'),'/contact?topic=community')
+    assert.equal(await evaluate('document.querySelector(".opener .button").getAttribute("href")'),'/enquiry?topic=community')
     await click('.closing a')
-    await ready('/contact')
+    await ready('/enquiry')
     assert.equal(await evaluate('location.search'),'?topic=community')
     assert.equal(await evaluate('document.querySelector("#need").value'),'A community website')
     assert.match(await evaluate('document.querySelector("#message").labels[0].textContent'),/organisation.*approves updates/)
     console.log(w+' Community portfolio links, checklist, disclosure and meeting prompt passed')
     await visit('/pricing')
-    assert.equal(await evaluate('document.querySelectorAll("main section").length'),7)
+    assert.equal(await evaluate('document.querySelectorAll("main section").length'),10)
     for (const path of ['/start-a-business','/business-consulting','/services#digital']){
       await click('.pricing details:has(a[href="'+path+'"]) summary')
       await until('document.querySelector(\'.pricing details[open] a[href="'+path+'"]\').offsetHeight>0')
@@ -450,9 +450,9 @@ try {
       else assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),'existing')
     }
     await visit('/pricing')
-    assert.deepEqual(await evaluate('[...document.querySelectorAll("main .button")].map(a=>a.getAttribute("href"))'),['/contact','/contact'])
+    assert.deepEqual(await evaluate('[...document.querySelectorAll("main .button")].map(a=>a.getAttribute("href"))'),['/enquiry','/enquiry'])
     await click('.closing .button')
-    await ready('/contact')
+    await ready('/enquiry')
     assert.equal(await evaluate('document.querySelector("#need").value'),'')
     console.log(w+' Pricing support, website choices, planner goals and general quote passed')
     await click('#meeting button')
@@ -496,7 +496,7 @@ try {
   assert.equal(await evaluate('document.querySelectorAll(".street-answer>div:not([hidden]),.ways article:not([hidden])").length'),7)
   assert.ok(await evaluate('[...document.querySelectorAll(".switches")].every(e=>e.hidden)'))
   await visit('/faq')
-  assert.equal(await evaluate('[...document.querySelectorAll("main summary")].filter(el=>el.offsetHeight).length'),13)
+  assert.equal(await evaluate('[...document.querySelectorAll("main summary")].filter(el=>el.offsetHeight).length'),15)
   assert.ok(await evaluate('document.querySelector(".find-answer").hidden'))
   await click('#meetings summary')
   assert.ok(await evaluate('!!document.querySelector("#meetings details[open]")'))

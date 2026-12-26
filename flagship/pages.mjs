@@ -2,7 +2,8 @@ import {link,button,intro,rows,questions,closing,preview,escapeText,siteGroups,w
 import {home,display,model,icon,opener,go,servicePage,venturePage,firstQuestions} from './features.mjs'
 import {projects,editable} from './directory.mjs'
 import {collections} from './portfolio.mjs'
-import {contact,planner} from './contact.mjs'
+import {comparison,priceSummary,costs,payment,scope,review} from './packages.mjs'
+import {contact,planner,enquiry} from './contact.mjs'
 
 const page=(title,description,content)=>({title,description,content})
 const questionPath='/contact?topic=other&amp;intent=question'
@@ -95,9 +96,13 @@ const consulting=opener('Where is your business getting stuck?','Are replies lat
   ])+'</div>'+closing('Discuss a business problem','consulting',`<p>Tell us what you expected, what happened and what you’ve tried. Leave out customer details and private business records.</p>${consultingMeeting}`)
 
 function work(copy){
-  return intro('Our work','Explore a website we built for students, two free tools and two demos.',
-    `<nav class="jump" aria-label="Work categories"><a class="link" href="#community" aria-label="Community work on this page">Community</a>${link('#open','Free projects')+link('/demos','Website demos')+link('/ventures','Businesses')}</nav>`)+
-    `<div class="wrap portfolio">
+  return intro('Our work','Browse fictional demos, community work and free projects.',
+    `<nav class="jump filters" aria-label="Work categories">${link('#all','All')+link('#demo','Demo')+link('#community','Community')+link('#commercial','Commercial')+link('#open','Free projects')}</nav>`)+
+    `<div class="wrap portfolio" id="all" tabindex="-1">
+      <section id="demo" tabindex="-1">
+        <div class="section-head"><div><h2>Fictional demos</h2><p>Explore a salon’s services or browse a grocery catalogue.</p></div>${link('/demos','All demos')}</div>
+        <div class="projects">${preview('red-queen')}${preview('sadaikhana')}</div>
+      </section>
       <div id="community" tabindex="-1">${display(projects[0],copy,{eager:true})}</div>
       <section id="open" tabindex="-1">
         <h2>Free projects</h2>
@@ -117,11 +122,11 @@ function work(copy){
         <form method="dialog"><button>Close</button></form>
       </div>
     </dialog>
-    <section class="wrap section sample">
-      <div class="section-head"><div><h2>Website demos</h2><p>Build a six-pack or plan a product release. Both brands are fictional.</p></div>
-        ${go('/demos','Explore all demos')}</div>
-      <div class="projects">${['fizzhouse','orbit'].map(id=>preview(id)).join('')}</div>
-    </section>`+closing('What would your customers need?','new',`<p>Mention one feature in your meeting request, like choosing a delivery date.</p>${button('new')}`)
+    <section class="wrap section sample" id="commercial" tabindex="-1">
+      <h2>Commercial work</h2><p>We have no paid client work cleared for publication yet.</p>
+      <div class="jump">${link('#community','See community work')}${link('#demo','Explore fictional demos')}</div>
+    </section>
+    <div class="wrap jump">${link('/pricing','Compare packages')}${link('/ventures','Explore ventures')}</div>`+closing('What would your customers need?','new',`<p>Mention one feature in your meeting request, like choosing a delivery date.</p>${button('new')}`)
 }
 
 const gallery=Object.entries(collections).map(([name,ids],i)=>({name,ids,id:['local','creative','technology','commerce'][i]}))
@@ -156,12 +161,12 @@ const demos=intro('Website demos','Businesses, results and reviews are fictional
   </div>`+closing('Which idea fits your business?','new',`<p>Tell us the demo name and one feature you’d like.</p>${button('new')}`)
 
 function pricing(copy){
-  const quote=button('','Discuss a quote')
+  const quote=button()
   return `<section class="wrap opener pricing">
       <div>
-        <h1>How pricing works</h1>
+        <h1>Website packages</h1>
         <p class="lead">${copy('scope')}</p>
-        <div class="jump">${quote+link('#examples','Website examples')}</div>
+        <div class="jump">${quote+link('#packages','Compare packages')+link('#examples','Website examples')}</div>
         <section>
           <h2>What support do you need?</h2>
           ${questions([
@@ -173,6 +178,9 @@ function pricing(copy){
       </div>
       ${model('plan',true)}
     </section>
+    <div class="wrap" id="packages" tabindex="-1">${comparison}
+      <div class="conditions"><p>${costs}</p><p>${payment}</p><p>${scope}</p></div>
+    </div>
     <section class="wrap scope" id="examples" tabindex="-1">
       <div class="section-head"><h2>Website examples</h2></div>
       <div class="scope-examples" data-switcher>
@@ -206,7 +214,7 @@ function pricing(copy){
       ['Domain and hosting','Register both in your name and pay the providers directly. These costs are separate from building your website.'],
       ['After launch','Need help updating products or changing photos? We agree on ongoing support and its cost separately.']
     ])}</div>`+closing('What goes in writing?','',`
-      <p>Check what’s included, what’s excluded and who supplies materials or handles each task. Review the price, timing, payment terms and handover.</p>
+      <p>${review}</p>
       ${quote}<div class="jump">${link('/terms','Terms')+link('/faq','FAQ')}</div>`)
 }
 
@@ -333,6 +341,8 @@ const faqTopics=[
   ]],
   ['cost-and-timing','Cost and timing','clock',[
     firstQuestions[1],
+    ['When do I pay?',payment+' '+costs],
+    ['How do I review the work?',review],
     ['How long will it take?','The schedule depends on the scope, when your material is ready and who approves it. We agree on timing before work starts.']
   ]],
   ['ownership','Ownership and updates','key',[
@@ -349,6 +359,11 @@ const faqTopics=[
     ['Can I ask a question without a meeting?','Yes. Choose “Ask a question” on the Contact page. You can skip the meeting details.']
   ]]
 ]
+const plain=text=>text.replace(/<[^>]+>/g,'')
+const schema={'@context':'https://schema.org','@type':'FAQPage',
+  mainEntity:faqTopics.flatMap(group=>group[3].map(([name,text])=>({
+    '@type':'Question',name,acceptedAnswer:{'@type':'Answer',text:plain(text)}
+  })))}
 const faq=`<div class="wrap faq">
   <div class="faq-hero">
     <h1>Frequently asked questions</h1>${model('answers',true)}
@@ -373,13 +388,17 @@ const faq=`<div class="wrap faq">
 </div>`+closing('Still have a question?','',go('/contact?topic=other&amp;intent=question','Ask a question','primary'))
 
 export const publicNotice='When the form is unavailable, you can edit a draft here. WhatsApp opens with a greeting. You choose what to copy and send.'
-export const previewNotice='This test form saves your name, phone or email, optional business name, topic, request type, message and submission time on this computer. Use sample details only. No one receives a notification.'
+export const previewNotice='This test form saves your name, phone or email, optional business name, topic, request type, preferred time, WhatsApp permission, message and submission time on this computer. Use sample details only. No one receives a notification.'
 const privacy=article('Privacy','How we use your details','What happens when you ask a question or request a meeting.','letter',[
   ['What you share',publicNotice],
   ['How requests are handled','We use your message to answer you or arrange a meeting. The test form stores a duplicate check based on the request and date. It counts attempts using a code derived from the network address and records when the limit resets.'],
+  ['Who can see a request?','Only Nazmul can review requests in the private dashboard. Closed requests stay on file indefinitely unless he expressly approves removal. There is no automatic deletion or scheduled review.'],
+  ['Contact permission','Submitting lets us respond to your question or arrange a meeting. WhatsApp permission is optional. A web form does not start a chat.'],
   ['WhatsApp and other sites','Form entries stay out of WhatsApp unless you copy them. WhatsApp and linked projects have their own privacy practices. Shafol’s public pages use no analytics scripts or tracking cookies.']
 ],['Questions and corrections','Ask about a message or tell us what needs correcting. Leave private documents out.'],'Ask about your details')
 const terms=article('Terms','Using this website','How to use the examples, project work and contact options on Shafol.','agreement',[
+  ['Packages and payment',priceSummary+'. '+costs+' '+payment],
+  ['Written scope and handover',scope+' '+review+' Ongoing maintenance needs a separate agreement.'],
   ['Demos and examples','The businesses, orders, figures and reviews in our demos are fictional. Use sample details only.'],
   ['Projects and credit','Project links take you to other websites. Ask the relevant owner before reusing designs, photos, code or writing.'],
   ['Enquiries and agreements','A request starts a conversation. We agree on scope, fees, timing, ownership and support in a separate proposal. <a href="/pricing">See how pricing works</a>.']
@@ -387,7 +406,7 @@ const terms=article('Terms','Using this website','How to use the examples, proje
 const accessibility=article('Accessibility','Using Shafol comfortably','Move around with your keyboard, enlarge the text or pause motion.','reading',[
   ['Keyboard navigation','Press Tab to reach “Skip to content” and Enter to follow it. Tab moves forward and Shift + Tab goes back. Use Escape to close the mobile menu, or press its Menu button again.'],
   ['Reading and zoom','Use your browser’s zoom controls or pinch to enlarge the page. On a computer, press Ctrl and + to zoom in, or Command and + on a Mac.'],
-  ['Pause motion','Choose “Pause motion” on the moving doorway on <a href="/">Home</a>. Turn on reduced motion on your device for a still image.']
+  ['Reduce motion','Turn on reduced motion on your device to limit transitions and smooth scrolling.']
 ],['Report an issue','Tell us the page and what you tried to do. Your device or browser is optional. If the form gets in the way, use WhatsApp.'],'Report an issue')
 const sitemap=`<div class="wrap map-list">
   <div class="faq-hero">
@@ -413,13 +432,14 @@ export function pagesFor({copy:changes={},featured='els'}={}){
     'business-consulting':page('Business consulting','Trace missed enquiries, delayed replies and delivery problems with Shafol. Choose one change and check what improves.',consulting),
     work:page('Our work','Explore the ELS MBSTU community website, Unseen Japan travel project, OmniMorph image converter and website demos.',work(copy)),
     demos:page('Website demos','Explore fictional websites for local businesses, creative tools, technology, commerce and travel.',demos),
-    pricing:page('Pricing and quotes','See what shapes a quote for founder training, business consulting or digital setup, and which website costs you pay directly.',pricing(copy)),
-    ventures:page('Businesses and ventures','Meet Jazura, TeaVerse and Shilpo BD. Learn how Shafol works with founders to build a business together.',venturePage(copy)),
+    pricing:page('Pricing and quotes','Compare Essential, Professional and Custom website packages, payment terms and separate domain and hosting costs.',pricing(copy)),
+    ventures:page('Businesses and ventures','Meet Jazura, TeaVerse, Shilpo BD, Haate Gora and Wovriko. Learn how Shafol works with founders to build a business together.',venturePage(copy)),
     partners:page('B2B partnerships','Work with Shafol on a client website, a product page or an enquiry process for a shared project.',partners(copy)),
     community:page('Community and CSR','See how Shafol supported the English Language Society of MBSTU and plan a community project for your group.',community(copy)),
     about:page('About Shafol','Meet founder Md. Nazmul Hasan Bhuiyan and explore Shafol’s digital services, ventures and community work in Tangail, Bangladesh.',about(copy)),
-    faq:page('Frequently asked questions','Answers about starting a website, pricing, domain names, hosting, ventures and meetings.',faq),
+    faq:{schema,...page('Frequently asked questions','Answers about starting a website, pricing, domain names, hosting, ventures and meetings.',faq)},
     tools:page('Project planner','Choose the tasks your website needs to support and prepare an editable enquiry.',planner),
+    enquiry:page('Book a meeting','Request a meeting with Shafol and suggest a time. We agree on the time with you before booking.',enquiry),
     contact:page('Contact Shafol','Ask a question or request a meeting about your business, website, partnership or community project.',contact),
     privacy,terms,accessibility,sitemap:page('Site map','Find all Shafol pages, including services, ventures, community projects, demos and ways to get in touch.',sitemap),
     404:page('Page unavailable','This address could not be found.',opener('Page not found','The address may have changed. Visit the homepage or choose a page from the site map.',model('address',true),go('/','Back to Shafol','primary')+link('/sitemap','View site map')))

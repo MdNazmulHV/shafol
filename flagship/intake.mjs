@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto'
 import {isIP} from 'node:net'
 
-const fields = ['name', 'contact', 'business', 'need', 'message', 'website', 'intent']
+const fields = ['name', 'contact', 'business', 'need', 'message', 'website', 'intent', 'preferred', 'whatsapp']
 export const topics = {
   start:'Starting a business', consulting:'Business consulting', digital:'Digital setup',
   new:'A new website', existing:'Improve an existing site', profiles:'Business profiles and content',
@@ -15,7 +15,7 @@ export function validate(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).some(key => !fields.includes(key) || typeof data[key] !== 'string')) {
     return {errors:{form:'Please check the form and try again.'}}
   }
-  const [name, contact, business, need, message, trap, intent] = fields.map(key => text(data[key]))
+  const [name, contact, business, need, message, trap, intent, preferred, whatsapp] = fields.map(key => text(data[key]))
   if (!['meeting','question'].includes(intent)) return {errors:{form:'Please choose a meeting or a question.'}}
   if (trap) return {errors:{form:'Please leave the website field empty.'}}
   const simple = (s,max) => s.length <= max && !/[\u0000-\u001f\u007f]/u.test(s)
@@ -24,9 +24,11 @@ export function validate(data) {
   const digits = contact.replace(/[০-৯]/g, d=>String(d.charCodeAt(0)-0x9e6)).replace(/[ ()-]/g,'')
   const phone = /^\+?[0-9]{7,15}$/.test(digits)
   if (!simple(contact,200) || (!phone && !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/u.test(contact))) errors.contact = 'Enter an email address or phone number.'
+  if (!simple(preferred,100) || (preferred && intent!=='meeting')) errors.preferred='Use up to 100 characters for a meeting time.'
+  if (whatsapp && (whatsapp!=='yes' || !phone)) errors.whatsapp='Enter a phone number above or clear WhatsApp permission.'
   if (!needs.includes(need)) errors.need = 'Choose what you want to discuss.'
   if (!message || message.length > 1500 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(message)) errors.message = 'Describe your goal in up to 1,500 characters.'
-  return {errors,record:{name, contact:phone ? digits : contact, business, need, message, intent}}
+  return {errors,record:{name, contact:phone ? digits : contact, business, need, message, intent, preferred, whatsapp:whatsapp==='yes'}}
 }
 
 // The local server injects a SQLite writer. The hosted handler never falls
@@ -105,7 +107,7 @@ export function intake({save, limit, local=false, now=Date.now}) {
       return unavailable()
     }
     const question=record.intent==='question'
-    const reply=question ? 'We’ll reply using the contact details you provided.' : 'We’ll contact you to agree on a time.'
+    const reply=question ? 'We’ll reply using the contact details you provided.' : 'Request received. We’ll contact you to agree on a time.'
     const preview=question ? 'Test question saved locally. No message was sent.' : 'Test request saved locally. No meeting has been arranged.'
     return result(201,local ? preview : reply)
   }

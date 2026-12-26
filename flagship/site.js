@@ -1,3 +1,20 @@
+const filters=document.querySelector('.filters')
+if(filters){
+  const links=[...filters.querySelectorAll('a')]
+  const groups=links.slice(1).map(a=>document.querySelector(a.hash))
+  function filterWork(){
+    const target=document.getElementById(location.hash.slice(1))
+    const active=groups.find(group=>group.contains(target))
+    for(const group of groups) group.hidden=!!active && active!==group
+    for(const a of links){
+      if(a.hash===(active?'#'+active.id:'#all')) a.setAttribute('aria-current','true')
+      else a.removeAttribute('aria-current')
+    }
+    if(active){target.focus({preventScroll:true});target.scrollIntoView({behavior:'instant'})}
+  }
+  addEventListener('hashchange',filterWork)
+  filterWork()
+}
 const menu = document.querySelector('.menu')
 if (menu) {
   document.addEventListener('keydown', event => {
@@ -284,11 +301,12 @@ if (form) {
     heading.textContent = question ? 'Ask a question' : 'Book a meeting'
     submit.textContent = question ? 'Send question' : 'Send request'
     messageLabel.textContent = prompts[id] || defaultLabel
-    form.elements.message.setAttribute('aria-describedby',question ? 'message-error' : 'message-error time-hint')
+    form.querySelector('#time-hint').hidden=question
+    form.elements.preferred.disabled=question
     form.querySelector('.topic-text').textContent = form.elements.need.value
     plannerLink.hidden = !['new','existing'].includes(id) || tasks.length>0
   }
-  if (query.get('intent') === 'question') form.elements.intent.value = 'question'
+  if (location.pathname==='/contact' && query.get('intent') === 'question') form.elements.intent.value = 'question'
   setLabel()
   form.addEventListener('change', ({target}) => {
     if (target.name==='need' || target.name==='intent') setLabel()

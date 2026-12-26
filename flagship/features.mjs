@@ -1,4 +1,5 @@
-import {button,closing,link,questions,tagline,scene,whatsapp} from './components.mjs'
+import {button,closing,link,questions,tagline,whatsapp,preview} from './components.mjs'
+import {priceSummary,priceLine,costs,payment,scope,review} from './packages.mjs'
 import {journeys,projects,ventures} from './directory.mjs'
 
 const symbols={
@@ -36,7 +37,7 @@ const ownerChoices=(onSolutions=false)=>`<div class="owner-choices">
 
 export const firstQuestions=[
   ['Can I start with just an idea?','Yes. Tell us what you want to offer and who you think would buy it. We’ll help you test the idea and practise taking an order. <a href="/start-a-business">See how to start a business</a>.'],
-  ['How do you prepare a quote?','The price depends on the work we agree on and who handles each part. We put the scope, timing and costs in writing. <a href="/pricing">See how pricing works</a>.','website fees budget']
+  ['How do you prepare a quote?',''+priceLine+'. '+scope+' <a href="/pricing">See how pricing works</a>.','website fees budget price cost']
 ]
 
 function path(){
@@ -75,24 +76,6 @@ function spotlight(copy,selection){
     </div>
   </section>`
 }
-function brands(){
-  return `<section class="wrap section brands" aria-labelledby="our-ventures">
-    <div class="section-head">
-      <div><h2 id="our-ventures">Businesses across sectors</h2>
-      <p>Shafol helped start Jazura. Our founder, Nazmul, also worked with partners in crafts and food.</p></div>
-      ${go('/ventures','Explore our businesses')}
-    </div>
-    <ul class="marks">
-      ${ventures.map(v=>`<li>
-        <a href="${v.url||'/ventures#'+v.id}">
-          <span>${brandImage(v)}</span>
-          <p><strong>${v.sector}</strong>${v.state}</p>
-          <span class="link">${v.action||'Read the '+v.name+' story'}</span>
-        </a>
-      </li>`).join('')}
-    </ul>
-  </section>`
-}
 export function home(copy,featured){
   return `<section class="hero">
     <div class="wrap hero-copy">
@@ -100,23 +83,29 @@ export function home(copy,featured){
       ${tagline}
       <p class="lead">${copy('intro')}</p>
       ${button()}
+      <div class="offer-summary"><a href="/pricing">${priceSummary.split(' · ').map(item=>'<span>'+item+'</span>').join('')}</a>
+        <p>${payment}</p><p>${costs}</p>
+      </div>
     </div>
-    ${scene}
+    <figure class="wrap shop">
+      <picture><source media="(max-width: 680px)" srcset="/media/shop-phone.webp">
+        <img src="/media/shop.webp" width="2172" height="724" alt="A textile seller checks a phone order while packing a sari." fetchpriority="high"></picture>
+      <figcaption>Generated illustration of a fictional business.</figcaption>
+    </figure>
   </section>
   <section class="wrap section support">
     <h2>What do you need help with?</h2>
     ${ownerChoices()}
   </section>
   ${path()}
-  ${spotlight(copy,featured)}
-  ${brands()}
-  <section class="wrap routes" aria-label="Community and partners">
-    <div><h2>Community and CSR</h2><p>See how students at MBSTU find events and practise English through their society’s website.</p>${link('/community','Explore community work')}</div>
-    <div><h2>Partner with Shafol</h2><p>Bring us into a client project when your team needs help with a website, content or enquiries.</p>${link('/partners','Explore B2B partnerships')}</div>
+  <section class="wrap section sample">
+    <div class="section-head"><h2>Fictional business demos</h2>${link('/work#demo','See more examples')}</div>
+    <div class="projects">${preview('red-queen')}${preview('sadaikhana')}</div>
   </section>
+  ${spotlight(copy,featured)}
   <section class="wrap section support before-talk">
     <h2>Before we talk</h2>
-    ${questions(firstQuestions)}
+    ${questions([...firstQuestions,['What happens after we agree?',review]])}
     ${link('/faq','All questions')}
   </section>
   ${closing()}`
@@ -158,6 +147,11 @@ export function venturePage(copy){
   return opener('Businesses and ventures',copy('venture'),index,go('#founders','Build a venture together',''))+`
   <div class="wrap portfolio">
     ${display(jazura,copy,{eager:true})}
+    <section class="upcoming" id="haate-gora"><h2>Haate Gora</h2>
+      <div><p>Shafol Ventures is preparing a Bangladeshi marketplace for independent artists and craftspeople. Artist profiles, a catalogue and a gallery inspired by museums are in development.</p>
+      <p>The plan is to pair paintings, calligraphy, textiles, jewellery and home décor with each artist’s name, portrait and story. Orders haven’t opened.</p></div>
+    </section>
+    <section class="upcoming" id="wovriko"><h2>Wovriko</h2><p>Upcoming venture</p></section>
     ${past.map(v=>`<section id="${v.id}" class="past" tabindex="-1">
       <div aria-hidden="true">${brandImage(v)}</div>
       <div class="show-text"><h2>${v.name}</h2><p class="kind">${v.status}</p><p>${v.fact}</p><p>${copy(v.id)}</p></div>
@@ -174,7 +168,7 @@ export function venturePage(copy){
       <div class="jump">${link('/start-a-business','I need help starting')}${link('/business-consulting','Business consulting')}${link('/services','Explore solutions')}</div>
     </div>
   </section>
-  ${closing('Tell us about your venture','venture',button('venture','Discuss co-founding'))}`
+  ${closing('Tell us about your venture','venture',button('venture'))}`
 }
 
 export function servicePage(copy){
@@ -191,7 +185,8 @@ export function servicePage(copy){
       <div class="jump">${link('/contact?topic=digital','Discuss WhatsApp automation')}${whatsapp('Try WhatsApp')}</div>`
   }
   return `<section class="wrap section support solutions">
-    <div><h1>Business solutions</h1><p class="lead">Tell us where you are in your business.</p></div>
+    <div><h1>Services</h1><p class="lead">From branding to your website, Facebook Page and Google Business Profile, we help customers find you and get in touch.</p>
+    <div class="jump">${link('/work#demo','Explore examples')}${link('/pricing','Compare packages')}</div></div>
     ${ownerChoices(true)}
   </section>
   <div id="digital" class="tint" tabindex="-1">${opener('Your digital setup',example,model('catalogue'),button('digital','Discuss your digital setup')+link('/tools','Plan your website'),'h2')}</div>
@@ -229,5 +224,6 @@ export function servicePage(copy){
     <p>Unsure whether you need a website? <a href="/contact?topic=digital&amp;intent=question">Ask for advice</a> and describe your channels in one message.</p>
     <div class="jump">${link('/work','See our work')}${link('/pricing','Website pricing')}${link('/tools','Project planner')}</div></div>
   </section>
+  <section class="wrap section support"><h2>Planning your budget</h2><p>${priceSummary}</p><p>${costs} ${payment}</p>${link('/pricing','See what each package includes')}</section>
   ${closing('Discuss your digital setup','digital')}`
 }

@@ -12,12 +12,14 @@ import {layout} from '../components.mjs'
 import {pagesFor} from '../pages.mjs'
 
 const directory=[
-  ...ventures.map(v=>({name:v.name,sector:v.sector,status:v.status,role:v.id==='jazura'?'Founding partner':'Founder history',text:v.fact,url:v.url,placement:'Businesses and Home'})),
+  ...ventures.map(v=>({name:v.name,sector:v.sector,status:v.status,role:v.id==='jazura'?'Founding partner':'Founder history',text:v.fact,url:v.url,placement:'Ventures'})),
+  {name:'Haate Gora',sector:'Arts and crafts',status:'In preparation',role:'Marketplace',placement:'Ventures'},
+  {name:'Wovriko',status:'Upcoming venture',placement:'Ventures'},
   ...projects.map(p=>({name:p.name,sector:p.kind,status:'Listed',role:p.id==='els'?'Community':'Free project',
     text:p.text,url:p.url,placement:p.id==='els'?'Work, Home and Community':'Work and Home'})),
   {name:'Md. Nazmul Hasan Bhuiyan',sector:'Shafol',role:'Founder',status:'Listed',placement:'About'},
   ...demos.map(([name,sector,url,id])=>({name,sector,url,role:'Demo',status:url?'Fictional':'On hold',
-    placement:!url?'Private':['orbit','fizzhouse'].includes(id)?'Website demos and Work':'Website demos'}))
+    placement:!url?'Private':['red-queen','sadaikhana'].includes(id)?'Website demos, Work and Home':'Website demos'}))
 ]
 const types={'.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.js':'text/javascript','.html':'text/html; charset=utf-8'}
 const previewPages=new Set(['/',...Object.values(editable).map(f=>f.path.split('#')[0])])

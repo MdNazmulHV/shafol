@@ -29,9 +29,11 @@ export const contact = `<div class="wrap opener">
   </div>${model('connect',true)}
 </div>`
 
-export function localContact(query){
+export const enquiry=contact.replace('Contact Shafol','Book a meeting')
+
+export function localContact(query,booking=false){
   const params=new URLSearchParams(query)
-  const question=params.get('intent')==='question'
+  const question=!booking && (params.get('intent')==='question'||(!params.has('intent')&&!params.has('topic')&&!params.has('goal')))
   return `<div class="wrap enquiry">
   <div>
     <h1>${question?'Ask a question':'Book a meeting'}</h1>${tagline}
@@ -54,7 +56,10 @@ export function localContact(query){
         ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${options(params.get('topic'))}</select><span class="topic-text" aria-hidden="true"></span>`)}
         <a class="link" href="/tools" hidden>Plan a website first</a>
         ${field('message','Where do you need help?','<textarea FIELD rows="3" maxlength="1500" required></textarea>')}
-        <p id="time-hint">You can suggest a time and time zone.</p>
+        <div id="time-hint">${field('preferred','Preferred meeting time and zone (optional)','<input FIELD maxlength="100" placeholder="Sunday afternoon, Dhaka time">')}</div>
+        <label class="permission"><input type="checkbox" name="whatsapp" id="whatsapp" value="yes" aria-describedby="whatsapp-error"> You may reply on WhatsApp using the number above.</label>
+        <p class="error" id="whatsapp-error"></p>
+        <p class="small">By submitting, you agree to a reply about this request.</p>
         <div hidden><label>Leave empty<input name="website" autocomplete="off" tabindex="-1"></label></div>
         <p class="small">Leave out passwords, payment details and private documents. ${link('/privacy','Privacy')}</p>
       </div>

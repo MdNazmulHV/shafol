@@ -1,8 +1,8 @@
 import {demos} from './portfolio.mjs'
 
 export const origin='https://shafol.dpdns.org'
-const nav={services:'Solutions',ventures:'Businesses',work:'Work',community:'Community',about:'About',contact:'Contact'}
-const connections={'start-a-business':'Start a business','business-consulting':'Business consulting',pricing:'Pricing',tools:'Project planner',demos:'Website demos',partners:'B2B partnerships',faq:'FAQ'}
+const nav={services:'Services',work:'Work',pricing:'Pricing',ventures:'Ventures',about:'About',contact:'Contact'}
+const connections={'start-a-business':'Start a business','business-consulting':'Business consulting',community:'Community',tools:'Project planner',demos:'Website demos',partners:'B2B partnerships',faq:'FAQ'}
 export const tagline='<p class="brand-line" lang="bn">তুমি সফল হলে, সফল হবে বাংলাদেশ</p>'
 export const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 
@@ -11,7 +11,7 @@ const chat=`<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" 
 export const whatsappURL='https://wa.me/8801521749687?text='+encodeURIComponent('Hello Shafol, I’d like to discuss my business.')
 export const whatsapp=(label='WhatsApp')=>`<a href="${whatsappURL}" class="button whatsapp" rel="noreferrer">${chat}${label}</a>`
 export const link=(url,label)=>`<a class="link" href="${url}">${label}</a>`
-export const button=(topic='',label='Book a meeting')=>`<a class="button" href="/contact${topic?'?topic='+topic:''}">${calendar}${label}</a>`
+export const button=(topic='',label='Book a meeting')=>`<a class="button" href="/enquiry${topic?'?topic='+topic:''}">${calendar}${label}</a>`
 
 function wordmark(){
   return '<a class="brand" href="/" aria-label="Shafol home"><img src="/logo-mark.png" width="44" height="41" alt="">Shafol</a>'
@@ -31,11 +31,11 @@ function header(slug){
     </details>
   </header>`
 }
-const {demos:demoLabel,partners,...support}=connections
+const {demos:demoLabel,partners,community,...support}=connections
 export const siteGroups={
-  'Business support':{services:nav.services,...support},
+  'Business support':{services:nav.services,pricing:nav.pricing,...support},
   'Explore our work':{ventures:nav.ventures,work:nav.work,demos:demoLabel,community:'Community and CSR'},
-  'About Shafol':{about:nav.about,partners,contact:nav.contact},
+  'About Shafol':{about:nav.about,partners,contact:nav.contact,enquiry:'Enquiry'},
   'Site information':{privacy:'Privacy',terms:'Terms',accessibility:'Accessibility',sitemap:'Site map'}
 }
 export const publicPaths=['/',...Object.values(siteGroups).flatMap(group=>Object.keys(group).map(slug=>'/'+slug))]
@@ -73,7 +73,7 @@ export const scene=`<div class="scene">
   <button type="button" hidden class="motion"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/><path d="M3 1l11 7-11 7z"/></svg><span>Pause motion</span></button>
 </div>`
 
-export function layout(slug,{title,description,content}){
+export function layout(slug,{title,description,content,schema}){
   const path=slug==='index'?'/':'/'+slug
   const home=slug==='index'
   return `<!doctype html>
@@ -84,17 +84,29 @@ export function layout(slug,{title,description,content}){
   <title>${escapeText(title)} | Shafol</title>
   <meta name="description" content="${escapeText(description)}">
   ${slug==='404'?'<meta name="robots" content="noindex">':'<link rel="canonical" href="'+origin+path+'">'}
+  <meta name="theme-color" content="#0A192F">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="apple-touch-icon" href="/media/app-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${origin+path}">
+  <meta property="og:title" content="${escapeText(title)} | Shafol">
+  <meta property="og:description" content="${escapeText(description)}">
+  <meta property="og:image" content="${origin}/media/share.jpg">
+  <meta property="og:image:alt" content="Illustration of a textile seller checking an order">
+  <meta name="twitter:card" content="summary_large_image">
+  ${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':''}
   <link rel="icon" href="/logo-mark.png">
   <link rel="preload" as="font" href="/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/fonts/manrope.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
   <script defer src="/site.js"></script>
-  ${home?'<script type="module" src="/scene.js"></script>':''}
+
 </head>
 <body class="${home?'home':'inside'}">
   ${header(slug)}
   <main id="main" tabindex="-1">${content}</main>
   ${footer(slug)}
+  <nav class="dock" aria-label="Quick links">${links(slug,{index:'Home',work:'Work',pricing:'Pricing',enquiry:'Enquiry'}).replace('href="/index"','href="/"')}</nav>
 </body>
 </html>`
 }

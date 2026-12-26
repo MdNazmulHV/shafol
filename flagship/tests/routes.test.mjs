@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises'
 import {application} from '../server.mjs'
 import {demos,collections} from '../portfolio.mjs'
 
-const routes=['/','/about','/accessibility','/business-consulting','/community','/contact','/demos','/faq','/partners','/pricing','/privacy','/services','/sitemap','/start-a-business','/terms','/tools','/ventures','/work']
+const routes=['/','/about','/accessibility','/business-consulting','/community','/contact','/demos','/enquiry','/faq','/partners','/pricing','/privacy','/services','/sitemap','/start-a-business','/terms','/tools','/ventures','/work']
 const config=JSON.parse(await readFile('vercel.json','utf8'))
 const server=application({})
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
@@ -58,11 +58,12 @@ test('Contact offers direct WhatsApp without a form when intake is unavailable',
 })
 
 test('normalises direct, old and trailing slash URLs, preserving enquiry topics',async()=>{
-  for(const path of ['/enquiry','/book','/free-demo']){
-    assert.ok(config.redirects.some(entry=>entry.source===path && entry.destination==='/contact'))
+  for(const path of ['/book','/free-demo']){
+    const target=path==='/book'?'/enquiry':'/contact'
+    assert.ok(config.redirects.some(entry=>entry.source===path && entry.destination===target))
     const res=await fetch(root+path+'?topic=venture',{redirect:'manual'})
     assert.equal(res.status,308)
-    assert.equal(res.headers.get('location'),'/contact?topic=venture')
+    assert.equal(res.headers.get('location'),target+'?topic=venture')
   }
   for(const path of routes.slice(1)){
     for(const suffix of ['/','.html']) {

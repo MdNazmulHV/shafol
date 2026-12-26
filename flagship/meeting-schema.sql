@@ -9,6 +9,12 @@ create table public.meeting_requests (
   contact text not null check (length(trim(contact)) between 5 and 200),
   business text not null check (length(business) <= 120),
   intent text not null check (intent in ('meeting','question')),
+  preferred text not null default '' check (length(preferred)<=100),
+  whatsapp boolean not null default false,
+  status text not null default 'New' check (status in ('New','Follow up','Meeting confirmed','Closed')),
+  schedule text not null default '' check (length(schedule)<=120),
+  email_alert text not null default 'pending',
+  chat_alert text not null default 'disabled',
   need text not null check (length(need) between 1 and 100),
   message text not null check (length(trim(message)) between 1 and 1500)
 );

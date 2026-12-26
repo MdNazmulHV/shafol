@@ -2,7 +2,7 @@
 export const ventures=[
   {id:'jazura',name:'Jazura',sector:'Custom footwear',state:'Shafol is a founding partner',
     url:'https://jazura.vercel.app/',action:'Visit Jazura',logo:[1536,1024],
-    status:'Catalogue online',fact:'Shafol is a founding partner alongside Jazura’s seven individual founders.',
+    status:'Catalogue online',fact:'Shafol is a founding partner. The ownership split is still under discussion.',
     text:'Jazura turns denim from old jeans into custom flip-flop straps. Explore the different colours and finishes in its design catalogue.'},
   {id:'shilpo',name:'Shilpo BD',sector:'Handmade crafts',state:'Nazmul and two friends · Paused',logo:[1544,976],
     status:'Paused',fact:'Nazmul started Shilpo BD with two friends. A transfer to Shafol remains unconfirmed.',
@@ -38,9 +38,9 @@ export const journeys=[
 const edit=(key,label,text,path,max=240)=>({key,label,text,path,max})
 export const fields={
   pages:[
-    edit('intro','Homepage introduction','We help you start a business, solve problems as you grow and reach customers online.','/',128),
+    edit('intro','Homepage introduction','We build your website and connect your brand, Facebook Page and Google Business Profile.','/',128),
     edit('about','About Shafol','Shafol began in Tangail, Bangladesh. A shop can be easy to find on the street but hard to find or contact online.','/about'),
-    edit('scope','Pricing introduction','We quote for the work your business needs. We agree on the scope and cost in writing.','/pricing'),
+    edit('scope','Pricing introduction','Choose what customers should be able to do. We agree on the details in writing.','/pricing'),
     edit('team','B2B introduction','Bring your design skills or industry expertise. We can build the website and connect customer enquiries to your team.','/partners'),
     edit('community','Community introduction','A student needs the venue for tonight’s event. We help societies keep those details easy to find online.','/community'),
     edit('venture','Businesses introduction','Shafol helped start Jazura, a custom footwear brand. Our founder, Nazmul, also worked with partners in food and handmade crafts.','/ventures')
