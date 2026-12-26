@@ -9,6 +9,15 @@ Run commands from the website checkout. Use Node 22.23.5 or a compatible release
 | `npm test` | Build and test routes, portfolio links, validation, error states and persistence. |
 | `npm run test:browser` | Build and run the Edge check. Set CHROMIUM to a compatible executable if necessary. Screenshots default to .preview. |
 | `npm run preview` | Serve an existing build. |
+| `npm run editor` | Start the separate local draft editor in an interactive terminal. |
+
+## Local draft editor
+
+Open http://127.0.0.1:4174/ after starting the editor. Select **Sign in** and compare the two words on screen with the terminal prompt. Type **allow** in that terminal only when you initiated the matching request. Any other answer denies it. Approval expires after one minute. Access assumes a trusted local OS user and a private terminal. Never expose this service to a network or use it for hosted access.
+
+Use **Page copy** or **Featured work**, then **Review** to compare against the public version. **Save draft** appends a local revision. Save before refreshing, signing out or the 30-minute session limit. A second approved sign-in replaces the earlier session. Stop the process with Ctrl+C. Drafts persist in the ignored `.local-data/drafts.sqlite`. The optional private records live in `.local-data/directory.json` on this computer only. Keep both files out of Git and hosting.
+
+The preview is a static rendering with links and scripts disabled. The editor cannot publish or read the enquiries database. Public releases still need a separate reviewed source change. The editor and its data stay out of the static build.
 
 The browser check uses a dedicated temporary profile, loopback server and in-memory database. It exercises the local form with fictional details. It does not follow public portfolio links. The normal preview stores sample requests in the ignored .local-data/preview.sqlite file. Use synthetic inputs only. No calendar entry or notification is created.
 
@@ -29,6 +38,6 @@ The optional planner at `/tools` uses goal numbers 0 to 5 in display order. Pric
 
 Local submissions use server.mjs. Hosted POST requests use api/meeting.mjs and intake.mjs. The hosted adapter requires the production environment, an approved SHAFOL_CONFIRMED_PROJECT, a matching SHAFOL_SUPABASE_URL and the server-only SHAFOL_INSERT_KEY. No default project, client credential or public read endpoint is provided. Leave these settings unset until the project and permissions have been verified by the owner.
 
-The proposed meeting-schema.sql has not been run. Review the actual database role, existing schema, insert and conflict handling, retention policy, recipient workflow and shared rate limits before considering production use. The local rate limiter is per process. The sample SQL does not restrict the privileges of an administrator credential. Use an appropriately scoped credential. A duplicate payload within a UTC day uses the same database key. The API returns a generic error when storage fails.
+The proposed meeting-schema.sql has not been run. Review the actual database role, existing schema, insert and conflict handling, retention policy, recipient workflow and shared rate limits before considering production use. Local servers sharing one SQLite file share its limits. Hosted intake has no configured shared limiter and returns 503 without saving. The sample SQL does not restrict the privileges of an administrator credential. Use an appropriately scoped credential. A duplicate payload within a UTC day uses the same database key. The API returns a generic error when storage fails.
 
 Production hosting, database changes and external submissions each require separate approval. Local testing cannot verify the hosted route mapping, account settings, write permissions or delivery to an inbox.

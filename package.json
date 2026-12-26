@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node flagship/build.mjs && node flagship/server.mjs",
+    "editor": "node flagship/build.mjs && node flagship/editor/server.mjs",
     "build": "node flagship/build.mjs",
     "test": "node flagship/build.mjs && node --test flagship/tests/*.test.mjs",
     "test:browser": "node flagship/build.mjs && node flagship/tests/browser.mjs",

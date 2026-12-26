@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shafol editor</title>
+  <link rel="icon" href="/logo-mark.png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/editor.css">
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand"><img src="/logo-mark.png" width="44" height="41" alt="">Shafol</div>
+    <button id="exit" hidden>Sign out</button>
+  </header>
+  <main class="wrap">
+    <section id="gate">
+      <div>
+        <h1>Private editor</h1>
+        <p>Sign in on this computer. Approve your browser in the terminal running the editor.</p>
+        <button id="enter" class="primary">Sign in</button>
+      </div>
+      <img src="/media/letter.webp" alt="">
+    </section>
+    <p role="status" id="notice"></p>
+    <div id="workspace" hidden>
+      <nav aria-label="Editor">
+        <button data-view="overview">Overview</button>
+        <button data-view="copy">Page copy</button>
+        <button data-view="directory">Directory</button>
+        <button data-view="feature">Featured work</button>
+        <button data-view="review">Review</button>
+      </nav>
+      <div class="title"><h1 tabindex="-1"></h1><p id="state"></p></div>
+      <section id="overview">
+        <div>
+          <h2>Draft changes</h2><div id="changes"></div>
+          <div class="actions"><button class="primary" data-view="copy">Edit copy</button><button data-view="review">Review draft</button></div>
+          <h2>Before release</h2>
+          <p id="held"></p>
+          <p>Check external destinations in the directory. Enquiries stay locked until access, routing and retention are confirmed.</p>
+          <button data-view="directory">Check directory</button>
+        </div>
+        <img src="/media/agreement.webp" alt="">
+      </section>
+      <section id="directory" hidden>
+        <div id="filters">
+          <label>Sector<select id="sector"></select></label>
+          <label>Relationship<select id="role"></select></label>
+          <label>Status<select id="status"></select></label>
+        </div>
+        <p id="found" role="status"></p>
+        <div id="entries"></div>
+      </section>
+      <section id="copy" hidden>
+        <label>Page or section<select id="field"></select></label>
+        <label>Proposed text<textarea id="text" rows="5" aria-describedby="limit"></textarea></label>
+        <p id="limit"></p>
+        <div class="actions"><button id="restore">Use original</button><button class="primary" data-view="review">Review changes</button></div>
+      </section>
+      <section id="feature" hidden>
+        <p>Choose which project comes first on Home.</p>
+        <div id="choices"></div>
+        <button class="primary" data-view="review">Review changes</button>
+      </section>
+      <section id="review" hidden>
+        <div id="comparison"></div>
+        <p id="save-error" role="alert"></p>
+        <div class="actions"><button id="edit">Back to editing</button><button class="primary" id="save">Save draft</button></div>
+        <p>Saved drafts stay on this computer. Saving does not publish changes.</p>
+      </section>
+      <section id="draft-preview" hidden>
+        <div class="actions">
+          <h2>Private preview</h2>
+          <label>Page<select id="path"></select></label>
+          <button id="desktop" aria-pressed="true">Desktop</button>
+          <button id="mobile" aria-pressed="false">Mobile</button>
+        </div>
+        <p id="frame-status" role="status"></p>
+        <div class="viewport" tabindex="0" role="region" aria-label="Preview area"><iframe sandbox="allow-same-origin" title="Draft page, links disabled"></iframe></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
