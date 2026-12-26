@@ -1,5 +1,5 @@
 import {mkdir,copyFile,writeFile,readFile,cp} from 'node:fs/promises'
-import {origin,layout} from './components.mjs'
+import {origin,layout,publicPaths} from './components.mjs'
 import {pages} from './pages.mjs'
 import {demos} from './portfolio.mjs'
 
@@ -20,11 +20,10 @@ for (const name of ['media','fonts']) {
   await cp('flagship/'+name,'dist/'+name,{recursive:true})
 }
 
-const paths = Object.keys(pages).filter(slug=>slug!=='404').map(slug=>slug==='index'?'/':'/'+slug)
-const urls = paths.map(path=>`<url><loc>${origin}${path}</loc></url>`).join('\n')
+const urls = publicPaths.map(path=>`<url><loc>${origin}${path}</loc></url>`).join('\n')
 await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>\n`)
 await writeFile('dist/robots.txt','User-agent: *\nDisallow: /api/\nSitemap: '+origin+'/sitemap.xml\n')
-console.log('Built '+paths.length+' pages, a 404 page and '+demos.length+' demo previews.')
+console.log('Built '+publicPaths.length+' pages, a 404 page and '+demos.length+' demo previews.')

@@ -1,4 +1,4 @@
-import {button,closing,link,questions,tagline,scene} from './components.mjs'
+import {button,closing,link,questions,tagline,scene,whatsapp} from './components.mjs'
 import {journeys,projects,ventures} from './directory.mjs'
 
 const symbols={
@@ -188,7 +188,7 @@ export function servicePage(copy){
       <blockquote>“Thanks for asking. We’ll check which sizes we have and reply here.”</blockquote>
       <p>Your shop assistant checks stock and answers in the same chat. If automation fails, the assistant handles the enquiry manually.</p>
       <p>Before recommending automation, we check platform access, what’s possible and any provider fees with you.</p>
-      ${link('/contact?topic=digital','Discuss WhatsApp automation')}`
+      <div class="jump">${link('/contact?topic=digital','Discuss WhatsApp automation')}${whatsapp('Try WhatsApp')}</div>`
   }
   return `<section class="wrap section support solutions">
     <div><h1>Business solutions</h1><p class="lead">Tell us where you are in your business.</p></div>

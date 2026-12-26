@@ -78,6 +78,37 @@ test('normalises direct, old and trailing slash URLs, preserving enquiry topics'
     assert.equal((await fetch(root+path)).status,404)
 })
 
+test('site map covers the same public inventory and keeps recovery separate',async()=>{
+  const main=async path=>(await (await fetch(root+path)).text()).split('<main')[1].split('</main>')[0]
+  const index=await main('/sitemap')
+  assert.deepEqual([...index.matchAll(/href="(.*?)"/g)].map(m=>m[1]).sort(),routes.filter(r=>r!=='/sitemap'))
+  assert.match(index,/aria-current="page">Site map/)
+  assert.match(await main('/terms'),/href="\/pricing"/)
+  assert.match(await main('/accessibility'),/href="https:\/\/wa.me\//)
+  assert.doesNotMatch(await main('/privacy'),/on this computer/)
+  for(const path of ['/old.address','/moved%20page','/404']){
+    const res=await fetch(root+path)
+    assert.equal(res.status,404)
+    assert.match(await res.text(),/Back to Shafol[\s\S]*View site map/)
+  }
+})
+
+test('legacy language and service URLs land on equivalent pages and sections',async()=>{
+  const targets={'/bn':'/','/website-designer-tangail':'/about','/whatsapp-order':'/services#connect'}
+  for(const page of ['services','pricing','work','about','faq','contact']) targets['/bn/'+page]='/'+page
+  for(const page of ['business-website','portfolio-website','landing-page']) targets['/'+page]='/services#catalogue'
+  for(const [from,to] of Object.entries(targets)){
+    const res=await fetch(root+from,{redirect:'manual'})
+    assert.equal(res.status,308)
+    assert.equal(res.headers.get('location'),to)
+    const [page,fragment]=to.split('#')
+    const body=await (await fetch(root+page)).text()
+    if(fragment) assert.ok(body.includes('id="'+fragment+'"'))
+  }
+  const res=await fetch(root+'/bn/contact?intent=question&goal=1&goal=5&name=sample',{redirect:'manual'})
+  assert.equal(res.headers.get('location'),'/contact?intent=question&goal=1&goal=5')
+})
+
 test('all demos displayed once with their selected URL and all preview files',async()=>{
   const body=await readFile('dist/demos.html','utf8')
   assert.equal(demos.length,27)

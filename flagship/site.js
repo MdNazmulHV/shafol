@@ -72,6 +72,47 @@ for (const item of document.querySelectorAll('.community details, .pricing detai
   })
 }
 
+const fold = document.querySelector('.fold')
+if (fold) {
+  const entries = [...document.querySelectorAll('.reader details')]
+  const update = () => {fold.textContent = entries.every(e=>e.open) ? 'Collapse all' : 'Expand all'}
+  fold.hidden = false
+  fold.onclick = () => {
+    const expand = !entries.every(e=>e.open)
+    for (const entry of entries) entry.open = expand
+  }
+  for (const entry of entries) entry.addEventListener('toggle',update)
+  window.addEventListener('pageshow',update)
+}
+
+const pageSearch = document.querySelector('#page-search')
+if (pageSearch) {
+  const map = document.querySelector('.map-list')
+  const pages = [...map.querySelectorAll('a,[aria-current]')]
+  const clear = pageSearch.nextElementSibling
+  const filter = () => {
+    const phrase = pageSearch.value.trim().toLowerCase()
+    let count = 0
+    for (const page of pages) {
+      const label = [page.textContent,page.getAttribute('href'),page.closest('section')?.querySelector('h2').textContent].join(' ')
+      page.hidden = !label.toLowerCase().includes(phrase)
+      if (!page.hidden) count++
+    }
+    for (const group of map.querySelectorAll('section')) group.hidden = !group.querySelector('nav > :not([hidden])')
+    clear.hidden = !pageSearch.value
+    map.querySelector('[role=status]').textContent = !phrase ? '' : count ? count+(count===1?' page':' pages') : 'No matches. Try “work” or “pricing”.'
+  }
+  pageSearch.parentElement.hidden = false
+  clear.onclick = () => {
+    pageSearch.value = ''
+    filter()
+    pageSearch.focus()
+  }
+  pageSearch.addEventListener('input',filter)
+  window.addEventListener('pageshow',filter)
+  filter()
+}
+
 const faqSearch = document.querySelector('#faq-search')
 if (faqSearch) {
   const nav = document.querySelector('#topics')

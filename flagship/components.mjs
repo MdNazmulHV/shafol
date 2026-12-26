@@ -34,10 +34,11 @@ function header(slug){
 const {demos:demoLabel,partners,...support}=connections
 export const siteGroups={
   'Business support':{services:nav.services,...support},
-  'Explore':{ventures:nav.ventures,work:nav.work,demos:demoLabel,community:'Community and CSR'},
-  'Shafol':{about:nav.about,partners,contact:nav.contact},
+  'Explore our work':{ventures:nav.ventures,work:nav.work,demos:demoLabel,community:'Community and CSR'},
+  'About Shafol':{about:nav.about,partners,contact:nav.contact},
   'Site information':{privacy:'Privacy',terms:'Terms',accessibility:'Accessibility',sitemap:'Site map'}
 }
+export const publicPaths=['/',...Object.values(siteGroups).flatMap(group=>Object.keys(group).map(slug=>'/'+slug))]
 const footer=slug=>`<footer>
   <div class="wrap">
     <div class="footer-main">
@@ -111,8 +112,8 @@ export const rows=items=>`<div class="rows">${items.map(([heading,detail,url,lab
 export const closing=(heading='What are you building?',topic='',action=button(topic))=>
   `<section class="closing"><div class="wrap"><h2>${heading}</h2>${action}</div></section>`
 
-export const questions=items=>`<div class="questions">${items.map(([heading,answer,keywords])=>
-  `<details${keywords?' data-keywords="'+escapeText(keywords)+'"':''}><summary>${heading}<span aria-hidden="true"></span></summary><p>${answer}</p></details>`).join('')}</div>`
+export const questions=(items,openFirst=false)=>`<div class="questions">${items.map(([heading,answer,keywords],i)=>
+  `<details${openFirst && i===0?' open':''}${keywords?' data-keywords="'+escapeText(keywords)+'"':''}><summary>${heading}<span aria-hidden="true"></span></summary><p>${answer}</p></details>`).join('')}</div>`
 
 export function preview(id, gallery=false){
   const [name,subject,url]=demos.find(entry=>entry[3]===id)

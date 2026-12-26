@@ -116,7 +116,19 @@
       "source": "/book",
       "destination": "/contact",
       "permanent": true
-    }
+    },
+    { "source": "/bn", "destination": "/", "permanent": true },
+    { "source": "/bn/services", "destination": "/services", "permanent": true },
+    { "source": "/bn/pricing", "destination": "/pricing", "permanent": true },
+    { "source": "/bn/work", "destination": "/work", "permanent": true },
+    { "source": "/bn/about", "destination": "/about", "permanent": true },
+    { "source": "/bn/faq", "destination": "/faq", "permanent": true },
+    { "source": "/bn/contact", "destination": "/contact", "permanent": true },
+    { "source": "/business-website", "destination": "/services#catalogue", "permanent": true },
+    { "source": "/portfolio-website", "destination": "/services#catalogue", "permanent": true },
+    { "source": "/landing-page", "destination": "/services#catalogue", "permanent": true },
+    { "source": "/website-designer-tangail", "destination": "/about", "permanent": true },
+    { "source": "/whatsapp-order", "destination": "/services#connect", "permanent": true }
   ],
   "cleanUrls": true,
   "trailingSlash": false,

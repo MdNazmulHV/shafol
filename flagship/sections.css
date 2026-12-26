@@ -569,7 +569,38 @@ a.project:is(:hover,:focus-visible) .visit,.collection .visit:is(:hover,:focus-v
   #topics a,.faq summary span,.faq summary span:after{transition:background-color .24s,color .24s,transform .32s var(--ease)}
   .faq-hero img{animation:arrive .48s var(--ease)}
 }
+.reader{display:grid;grid-template-columns:40% 1fr;gap:8%;padding:clamp(40px,6vw,96px) 0 var(--space);overflow-wrap:anywhere}
+.reader-cover{display:flex;flex-direction:column;align-items:start;gap:18px}
+.reader-cover h1{font-size:clamp(44px,5vw,76px)}
+.reader-cover img{order:1;width:min(92%,395px);align-self:center}
+.fold{display:block;margin:0 0 12px auto;padding:8px 18px;background:var(--sky);color:var(--blue);font-weight:750;border:0;border-radius:12px;min-height:44px}
+.fold:hover{background:var(--ink);color:white}
+.reader .questions{margin-bottom:44px}
+.reader summary{font-size:clamp(18px,1.55vw,25px);font-weight:700;padding:20px 0;gap:10px}
+.reader .questions p{font-size:clamp(16px,1.27vw,19px);padding-bottom:24px}
+.reader .questions a{color:var(--blue);font-weight:700}
+.reader h2{font-size:clamp(31px,2.95vw,43px);margin-bottom:14px}
+.reader .jump{gap:12px}
+.reader .questions summary span{min-width:38px;background:var(--sky);border:0;border-radius:50%;height:38px;padding:0;font-size:24px;line-height:36px}
+.reader .questions summary span:after{content:'+'}
+.reader .questions [open] summary span:after{content:'−'}
+.reader .questions :is([open],:hover)>summary span{background:var(--blue);color:white}
+@media(max-width:860px){
+  .reader{display:block;padding-top:30px}
+  .reader-cover{display:grid;grid-template-columns:1.62fr 1fr;gap:18px 10px;margin-bottom:16px;align-items:center}
+  .reader-cover h1{font-size:clamp(29px,7.55vw,57px)}
+  .reader-cover img{order:0;width:100%}
+  .reader-cover p{grid-column:1/-1;font-size:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .reader-cover img,.reader details[open] p,.map-list .model{animation:arrive .28s var(--ease)}
+}
 .map-list{padding-bottom:var(--space)}
+.map-list .faq-hero img{max-width:304px}
+.map-list [role=status]:not(:empty){margin-bottom:20px}
+.map-list [aria-current]{padding:10px 0;color:var(--text)}
+.map-list>section{border-top:1px solid var(--line);margin-top:10px}
+.map-list a.link{justify-content:start;text-align:left;min-width:44px}
 .map-list>section{display:grid;grid-template-columns:2fr 3fr;padding:42px 0;gap:28px}
 .map-list nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start;gap:8px 25px}
 .map-list h2{font-size:clamp(32px,3.4vw,48px)}

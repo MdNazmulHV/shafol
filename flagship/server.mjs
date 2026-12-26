@@ -3,7 +3,9 @@ import {readFile} from 'node:fs/promises'
 import {mkdirSync} from 'node:fs'
 import {resolve,extname} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {intake} from './intake.mjs'
+import {intake,topics} from './intake.mjs'
+import {publicNotice,previewNotice} from './pages.mjs'
+import hosting from '../vercel.json' with {type:'json'}
 import {contact,localContact} from './contact.mjs'
 import {localRateLimit} from './rate-limit.mjs'
 import {DatabaseSync} from 'node:sqlite'
@@ -16,6 +18,16 @@ export function localStore(filename) {
   return {db,limit:localRateLimit(db),save:r=>insert.run(r.request_key,r.name,r.contact,r.business,r.need,r.message,r.intent)}
 }
 
+const aliases=new Map(hosting.redirects.filter(r=>!r.has && r.destination.startsWith('/')).map(r=>[r.source,r.destination]))
+aliases.set('/index.html','/')
+function redirect(destination,query){
+  const target=new URL(destination,'http://localhost')
+  if (target.pathname==='/contact') for(const [key,value] of new URLSearchParams(query)){
+    if ((key==='topic' && Object.hasOwn(topics,value)) || (key==='intent' && ['question','meeting'].includes(value)) ||
+        (key==='goal' && /^[0-5]$/.test(value))) target.searchParams.append(key,value)
+  }
+  return target.pathname+target.search+target.hash
+}
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain','.woff2':'font/woff2','.glb':'model/gltf-binary'}
 export function application({save,limit,now,root='dist'}) {
   const respond=intake({save,limit,now,local:true})
@@ -33,22 +45,27 @@ export function application({save,limit,now,root='dist'}) {
     const suffix=query?'?'+query:''
     if (path==='/api/meeting') return respond(req,res)
     if (!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end()
-    const alias={'/free-demo':'/contact','/enquiry':'/contact','/book':'/contact','/index.html':'/'}
-    if (Object.hasOwn(alias,path)) return res.writeHead(308,{location:alias[path]+suffix}).end()
-    if (!/^\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]*(?:\.[a-z0-9]+)?$/.test(path)) return res.writeHead(404).end()
+    if (aliases.has(path)) return res.writeHead(308,{location:redirect(aliases.get(path),query)}).end()
+    const missing=async()=>{
+      const body=await readFile(resolve(root,'404.html')).catch(()=>Buffer.from('Missing page'))
+      res.writeHead(404,{'Content-Type':mime['.html']}).end(body)
+    }
+    if (!/^\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]*(?:\.[a-z0-9]+)?$/.test(path)) return missing()
     if (path!=='/' && path.endsWith('/')) return res.writeHead(308,{location:path.slice(0,-1)+suffix}).end()
     if (path.endsWith('.html')) return res.writeHead(308,{location:path.slice(0,-5)+suffix}).end()
     const file=path==='/'?'index.html':path.slice(1)+(extname(path)?'':'.html')
     const type=mime[extname(file)]
-    if (!type) return res.writeHead(404).end()
+    if (!type) return missing()
     try {
       const body=await readFile(resolve(root,file))
       res.writeHead(file==='404.html'?404:200,{'Content-Type':type})
-      const preview=file==='contact.html' && typeof save==='function' && typeof limit==='function'
-      res.end(preview?body.toString().replace(contact,localContact):body)
+      if (typeof save==='function' && typeof limit==='function'){
+        if (file==='contact.html') return res.end(body.toString().replace(contact,localContact))
+        if (file==='privacy.html') return res.end(body.toString().replace(publicNotice,previewNotice))
+      }
+      res.end(body)
     } catch {
-      const missing=await readFile(resolve(root,'404.html')).catch(()=>Buffer.from('Missing page'))
-      res.writeHead(404,{'Content-Type':mime['.html']}).end(missing)
+      return missing()
     }
   })
 }

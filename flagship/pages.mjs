@@ -1,12 +1,22 @@
-import {link,button,intro,rows,questions,closing,preview,escapeText,siteGroups} from './components.mjs'
+import {link,button,intro,rows,questions,closing,preview,escapeText,siteGroups,whatsapp} from './components.mjs'
 import {home,display,model,icon,opener,go,servicePage,venturePage,firstQuestions} from './features.mjs'
 import {projects,editable} from './directory.mjs'
 import {collections} from './portfolio.mjs'
 import {contact,planner} from './contact.mjs'
 
 const page=(title,description,content)=>({title,description,content})
-const article=(title,heading,description,items)=>page(title,description,
-  intro(heading,description)+'<div class="wrap">'+rows(items)+'</div>')
+const questionPath='/contact?topic=other&amp;intent=question'
+function article(title,heading,description,image,items,help,action){
+  return page(title,description,`<div class="wrap reader">
+    <div class="reader-cover"><h1>${heading}</h1>${model(image,true)}<p class="lead">${description}</p></div>
+    <div class="reader-body">
+      <button class="fold" type="button" hidden>Expand all</button>
+      ${questions(items,true)}
+      <section><h2>${help[0]}</h2><p>${help[1]}</p>
+        <div class="jump">${go(questionPath,action,'primary')}${image==='reading'?whatsapp('Use WhatsApp'):''}</div>
+      </section>
+    </div></div>`)
+}
 
 const offer=`<fieldset class="offer" id="offer">
   <legend>Try your own idea</legend>
@@ -362,25 +372,37 @@ const faq=`<div class="wrap faq">
   </div>
 </div>`+closing('Still have a question?','',go('/contact?topic=other&amp;intent=question','Ask a question','primary'))
 
-const privacy=article('Privacy','How we use your details','This page covers the information you share through Shafol’s meeting and enquiry form.',[
-  ['What we collect','When you submit the form, we store your name, contact details, topic and message. We also record the time and any business name you provide.'],
-  ['Why we use it','We use this information to respond and arrange a conversation. We check for duplicate requests and limit repeated submissions. The form does not subscribe you to marketing.'],
-  ['Other websites','Choosing WhatsApp opens a draft for you to review. WhatsApp, demo sites and linked projects have their own privacy practices.'],
-  ['Questions and changes','Ask us about your details or request a correction or removal. Please leave confidential information out of your message.','/contact?topic=other&amp;intent=question','Contact Shafol']
-])
-const terms=article('Terms','Using this website','How to interpret the examples, project information and contact options on this site.',[
-  ['Demos and examples','Demo sites show design and functionality. Any sample businesses, figures, orders or reviews on those sites are fictional. Use sample details only.'],
-  ['Enquiries and agreements','A meeting request starts a conversation. Any price, delivery schedule, ownership arrangement or partnership needs separate agreement.'],
-  ['Projects and credit','Linked work can include contributions from other people and organisations. Check with the relevant owner before reusing their work.','/contact?topic=other&amp;intent=question','Ask about a project']
-])
-const accessibility=article('Accessibility','Using Shafol comfortably','Use your keyboard, adjust motion and let us know if something gets in your way.',[
-  ['Keyboard navigation','Press Tab to reach the skip link and move between controls. Use Enter to open a link and Escape to close the mobile menu.'],
-  ['Motion','The homepage has a pause button when the water is moving. If your device asks for reduced motion, the page shows a still image.'],
-  ['Report an issue','Tell us the page, what you tried to do and which browser or device you used. Please leave out private details.','/contact?topic=other&amp;intent=question','Report an issue']
-])
-const sitemap=intro('Site map','Find a service, visit a project or get in touch.')+
-  `<div class="wrap map-list">${link('/','Home')}${Object.entries(siteGroups).map(([name,items])=>
-    `<section><h2>${name}</h2><nav aria-label="${name}">${Object.entries(items).map(([slug,label])=>link('/'+slug,label)).join('')}</nav></section>`).join('')}</div>`
+export const publicNotice='When the form is unavailable, you can edit a draft here. WhatsApp opens with a greeting. You choose what to copy and send.'
+export const previewNotice='This test form saves your name, phone or email, optional business name, topic, request type, message and submission time on this computer. Use sample details only. No one receives a notification.'
+const privacy=article('Privacy','How we use your details','What happens when you ask a question or request a meeting.','letter',[
+  ['What you share',publicNotice],
+  ['How requests are handled','We use your message to answer you or arrange a meeting. The test form stores a duplicate check based on the request and date. It counts attempts using a code derived from the network address and records when the limit resets.'],
+  ['WhatsApp and other sites','Form entries stay out of WhatsApp unless you copy them. WhatsApp and linked projects have their own privacy practices. Shafol’s public pages use no analytics scripts or tracking cookies.']
+],['Questions and corrections','Ask about a message or tell us what needs correcting. Leave private documents out.'],'Ask about your details')
+const terms=article('Terms','Using this website','How to use the examples, project work and contact options on Shafol.','agreement',[
+  ['Demos and examples','The businesses, orders, figures and reviews in our demos are fictional. Use sample details only.'],
+  ['Projects and credit','Project links take you to other websites. Ask the relevant owner before reusing designs, photos, code or writing.'],
+  ['Enquiries and agreements','A request starts a conversation. We agree on scope, fees, timing, ownership and support in a separate proposal. <a href="/pricing">See how pricing works</a>.']
+],['Questions about these terms','Tell us which example, project or proposal you mean.'],'Ask a question')
+const accessibility=article('Accessibility','Using Shafol comfortably','Move around with your keyboard, enlarge the text or pause motion.','reading',[
+  ['Keyboard navigation','Press Tab to reach “Skip to content” and Enter to follow it. Tab moves forward and Shift + Tab goes back. Use Escape to close the mobile menu, or press its Menu button again.'],
+  ['Reading and zoom','Use your browser’s zoom controls or pinch to enlarge the page. On a computer, press Ctrl and + to zoom in, or Command and + on a Mac.'],
+  ['Pause motion','Choose “Pause motion” on the moving doorway on <a href="/">Home</a>. Turn on reduced motion on your device for a still image.']
+],['Report an issue','Tell us the page and what you tried to do. Your device or browser is optional. If the form gets in the way, use WhatsApp.'],'Report an issue')
+const sitemap=`<div class="wrap map-list">
+  <div class="faq-hero">
+    <h1>Site map</h1>${model('atlas',true)}
+    <div class="find-answer" role="search" hidden>
+      ${icon('search')}<input type="search" id="page-search" aria-label="Find a page" placeholder="Find a page" autocomplete="off">
+      <button type="button" hidden>Clear</button>
+    </div>
+  </div>
+  <p role="status"></p>
+  ${link('/','Home')}
+  ${Object.entries(siteGroups).map(([name,items])=>
+    `<section><h2>${name}</h2><nav aria-label="Site map, ${name}">${Object.entries(items).map(([slug,label])=>
+      slug==='sitemap'?'<span aria-current="page">Site map (current page)</span>':link('/'+slug,label)).join('')}</nav></section>`).join('')}
+</div>`
 
 export function pagesFor({copy:changes={},featured='els'}={}){
   const copy=key=>escapeText(changes[key]??editable[key].text)

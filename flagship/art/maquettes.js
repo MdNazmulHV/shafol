@@ -467,7 +467,84 @@ function answers(root){
   return {target:2.1,span:8.42,azimuth:-.33,tilt:.32}
 }
 
-const makers={address,catalogue,connect,plan,bridge,start,consulting,answers}
+function letter(root){
+  const e=group(root,0,1.75,0)
+  e.rotation.x=-.16
+  box(e,deep,0,0,0,5.1,3.42,.85,.21)
+  const sheet=group(e,-.1,1,0)
+  sheet.rotation.z=.14
+  box(sheet,ivory,0,0,0,4.22,3.42,.13,.06)
+  for(let i=0;i<4;i++)box(sheet,i?foam:brass,-.4,1.22-i*.36,.07,i?2.5:1.8,.11,.04,.02)
+  for(const side of [-1,1]){
+    const flap=new T.Shape()
+    flap.moveTo(-2.41,1.47)
+    flap.lineTo(1.66,-1.58)
+    flap.lineTo(-2.41,-1.58)
+    flap.closePath()
+    shape(e,side<0?teal:aqua,0,0,.44,flap,.04,.075).scale.x=side
+  }
+  const seal=group(e,1.42,-.64,.97,.26)
+  ring(seal,brass,0,.87,0,.55,.15)
+  box(seal,brass,0,0,0,1.96,1.7,.8,.24)
+  globe(seal,navy,0,.15,.4,.21,.21,.04)
+  box(seal,navy,0,-.11,.4,.18,.5,.075,.035)
+  return {target:2.22,span:7.35,azimuth:.38,tilt:.29}
+}
+
+function agreement(root){
+  const pad=group(root,-.36,.32,0,-.19)
+  box(pad,deep,0,0,0,4.38,.45,5.72,.2)
+  for(let i=0;i<4;i++)box(pad,i%2?ivory:stone,0,.25+i*.06,0,3.98,.06,5.31,.03)
+  box(pad,brass,0,.61,-2.41,2.23,.25,.72,.11)
+  box(pad,navy,0,.72,-2.44,1.7,.12,.21,.04)
+  for(let i=0;i<5;i++)box(pad,i?foam:deep,i===0?-.63:0,.49,-1.37+i*.46,i===0?1.85:3.11,.05,.16,.025)
+  pipe(pad,teal,.056,[-1.45,.54,1.96],[-.9,.54,1.27],[-1,.54,1.93],[-.57,.54,1.55],[-.53,.54,1.83],[.42,.54,1.68])
+  const pen=group(root,1.93,1.37,.14,.46)
+  pen.rotation.x=-1.2
+  drum(pen,teal,0,.16,0,.29,3.86)
+  for(const y of [-1.7,.68,2.06])drum(pen,brass,0,y,0,.315,.13)
+  drum(pen,brass,0,-2.1,0,.28,.75,.03)
+  box(pen,brass,-.31,1.4,0,.14,1.28,.16,.07)
+  return {target:.83,span:8.1,azimuth:.35,tilt:.78}
+}
+
+function reading(root){
+  for(let i=0;i<3;i++){
+    const book=group(root,0,.38+.73*i,0,[.16,-.14,.05][i])
+    box(book,ivory,0,0,0,4.94,.52,3.38,.05)
+    const cover=[deep,brass,teal][i]
+    for(const y of [-.31,.31])box(book,cover,0,y,0,5.25,.12,3.61,.05)
+    box(book,cover,-2.45,0,0,.46,.74,3.61,.19)
+  }
+  const glasses=group(root,0,2.31,.67,-.28)
+  glasses.rotation.x=-.14
+  for(const s of [-1,1]){
+    ring(glasses,navy,s*1.28,.94,0,.94,.115)
+    pipe(glasses,brass,.078,[s*2.19,1.17,0],[s*2.19,1.14,-1.6],[s*2.04,.83,-2.32],[s*1.84,.53,-2.46])
+    globe(glasses,brass,s*2.22,1.19,0,.14)
+  }
+  pipe(glasses,brass,.095,[-.4,1.25,0],[0,1.44,0],[.4,1.25,0])
+  return {target:1.99,span:7.63,azimuth:-.1,tilt:.38}
+}
+
+function atlas(root){
+  for(let i=0;i<3;i++){
+    const panel=group(root,(i-1)*1.91,.47,0)
+    panel.rotation.z=i===1?-.32:.32
+    box(panel,ivory,0,0,0,2.03,.15,4.04,.065)
+    for(let j=0;j<3;j++)for(let k=0;k<2;k++){
+      box(panel,[foam,stone,0x94bf90,0xf1ca88][(i+k+j*2)%4],k-.5,.085,(j-1)*1.27,.81,.052,1.06,.025)
+    }
+  }
+  pin(root,.94,1.24,-.6,1.37)
+  for(let i=0;i<8;i++){
+    const x=-2.61+i*.48
+    globe(root,deep,x,.63+(i<2?i*.15:i<6?(4-i)*.15:(i-8)*.15),1+.51*Math.sin(i*.74),.121)
+  }
+  return {target:1.85,span:8.35,azimuth:-.36,tilt:.45}
+}
+
+const makers={address,catalogue,connect,plan,bridge,start,consulting,answers,letter,agreement,reading,atlas}
 
 export async function render(name,width,count){
   const root=group(scene)
