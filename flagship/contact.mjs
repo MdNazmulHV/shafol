@@ -21,6 +21,10 @@ const options = Object.entries(groups).map(([label,ids])=>
 export const contact = `<div class="wrap opener">
   <div><h1>Contact Shafol</h1>${tagline}
     <p class="lead">The form is temporarily unavailable. Ask a question or request a meeting on WhatsApp.</p>
+    <div class="field" id="offline-plan" hidden>
+      <label for="draft">Edit your draft and copy it into WhatsApp</label>
+      <textarea id="draft" rows="4" data-goals="${goals.join('|')}"></textarea>
+    </div>
     <div class="jump">${whatsapp('Chat on WhatsApp')}</div>
   </div>${model('connect',true)}
 </div>`
@@ -63,12 +67,23 @@ export const localContact = `<div class="wrap enquiry">
   </div>
 </div>`
 
-export const planner = `<div class="wrap planner"><form id="planner" action="/contact" method="get">
-  <fieldset><legend>What should visitors be able to do?</legend>
-  ${goals.map((goal,i)=>
-    `<label><input type="checkbox" value="${i}" name="goal"> ${goal}</label>`).join('')}
-  </fieldset>
-  <p>Choose any that apply. You can edit your answers in the enquiry form.</p>
-  <button class="button" type="submit">Prepare my enquiry</button>
-  <noscript><p>With JavaScript off, include your choices in the message on the next page.</p></noscript>
-</form></div>`
+export const planner = `<div class="wrap enquiry planner">
+  <div>
+    <h1>Plan your website</h1>
+    <p class="lead">Pick as many goals as you like. Edit your draft on the next page.</p>
+    ${link('/contact','Go straight to Contact')}
+    ${model('plan')}
+  </div>
+  <form id="planner" action="/contact" method="get">
+    <fieldset><legend>What should visitors be able to do?</legend>
+      ${goals.map((goal,i)=>
+        `<label><input type="checkbox" value="${i}" name="goal"> ${goal}</label>`).join('')}
+    </fieldset>
+    <div class="plan-summary" hidden>
+      <output></output>
+      <button type="button" class="link">Clear all</button>
+    </div>
+    <noscript><p>With JavaScript off, type your choices into the message on the next page.</p></noscript>
+    <button class="button" type="submit">Prepare my enquiry</button>
+  </form>
+</div>`

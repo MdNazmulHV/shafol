@@ -71,15 +71,26 @@ for (const item of document.querySelectorAll('.community details, .pricing detai
 }
 
 const form = document.querySelector('#meeting')
+const offlineDraft = document.querySelector('#draft')
+const query = new URLSearchParams(location.search)
+const choices = query.getAll('goal')
+const tasks = (form || offlineDraft)?.dataset.goals.split('|').filter((_,i) => choices.includes(String(i))) || []
+const draft = 'I want visitors to be able to:\n' + tasks.map(task => '• '+task).join('\n')
+if (offlineDraft && tasks.length) {
+  offlineDraft.parentElement.hidden = false
+  offlineDraft.value ||= draft
+  offlineDraft.rows = tasks.length + 2
+}
 if (form) {
-  const query = new URLSearchParams(location.search)
   const topic = [...form.elements.need.options].find(option => option.dataset.topic === query.get('topic'))
   if (topic) topic.selected = true
-  const choices = query.getAll('goal')
-  const tasks = form.dataset.goals.split('|').filter((_,i) => choices.includes(String(i)))
-  if (tasks.length && !topic && !form.elements.message.value) {
-    form.elements.message.value = 'I want visitors to be able to:\n' + tasks.map(task => '• '+task).join('\n')
+  const fromPlanner = tasks.length > 0 && !topic
+  if (fromPlanner) {
+    form.elements.message.value ||= draft
+    form.elements.message.rows = tasks.length + 2
     form.querySelector('[data-topic="new"]').selected = true
+    // Review the plan before entering personal details, including in keyboard order.
+    form.querySelector('#time-hint').after(form.querySelector('.reply-details'), form.elements.business.closest('.field'))
   }
 
   const alert = form.querySelector('[role="alert"]')
@@ -94,7 +105,7 @@ if (form) {
   const defaultLabel = messageLabel.textContent
   const prompts = {
     community: 'Who uses your organisation’s site and who approves updates?',
-    new: 'What should customers be able to do on your website?',
+    new: fromPlanner ? 'Review your draft' : 'What should customers be able to do on your website?',
     start: 'What’s your idea, who might buy it and what are you unsure about?',
     venture: 'What are you building and what can each founder contribute?',
     consulting: 'What happened and what have you tried? Leave out private business records.',
@@ -284,10 +295,30 @@ if (filter) {
   window.addEventListener('pageshow',refine)
 }
 
-const planner=document.querySelector('#planner')
-if(planner){
-  const prefill=new URLSearchParams(location.search).getAll('goal')
-  for(const goal of planner.querySelectorAll('[name="goal"]')){
-    if(prefill.includes(goal.value))goal.checked=true
+const planner = document.querySelector('#planner')
+if (planner) {
+  const summary = planner.querySelector('.plan-summary')
+  const clear = summary.querySelector('button')
+  const goals = planner.querySelectorAll('[name=goal]')
+  const count = () => {
+    const selected = planner.querySelectorAll(':checked').length
+    summary.querySelector('output').value = selected+' selected'
+    clear.hidden = !selected
   }
+  const update = () => {
+    count()
+    // Keep Back and reload in sync with edits to a Pricing preset.
+    const params = new URLSearchParams(new FormData(planner)).toString()
+    history.replaceState(history.state, '', location.pathname + (params ? '?'+params : '') + location.hash)
+  }
+  for (const goal of goals) goal.checked = choices.includes(goal.value)
+  count()
+  summary.hidden = false
+  planner.addEventListener('change', update)
+  window.addEventListener('pageshow', count)
+  clear.addEventListener('click', () => {
+    planner.reset()
+    update()
+    goals[0].focus()
+  })
 }

@@ -288,8 +288,7 @@ export function pagesFor({copy:changes={},featured='els'}={}){
     community:page('Community and CSR','See how Shafol supported the English Language Society of MBSTU and plan a community project for your group.',community(copy)),
     about:page('About Shafol','Meet founder Md. Nazmul Hasan Bhuiyan and explore Shafol’s digital services, ventures and community work in Tangail, Bangladesh.',about(copy)),
     faq:page('Frequently asked questions','Answers about starting a website, pricing, domain names, hosting, ventures and meetings.',faq),
-    tools:page('Project planner','Choose the tasks your website needs to support and prepare an editable enquiry.',
-      intro('Plan your website','Start a short project brief by choosing the tasks that matter to your customers.')+planner),
+    tools:page('Project planner','Choose the tasks your website needs to support and prepare an editable enquiry.',planner),
     contact:page('Contact Shafol','Ask a question or request a meeting about your business, website, partnership or community project.',contact),
     privacy,terms,accessibility,sitemap:page('Site map','Find all Shafol pages, including services, ventures, community projects, demos and ways to get in touch.',sitemap),
     404:page('Page unavailable','This address could not be found.',opener('Page not found','The address may have changed. Visit the homepage or choose a page from the site map.',model('address',true),go('/','Back to Shafol','primary')+link('/sitemap','View site map')))

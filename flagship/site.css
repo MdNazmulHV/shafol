@@ -171,7 +171,7 @@ footer{padding-top:62px}
 .intro>.link,.jump{margin-top:26px}
 .jump{display:flex;flex-wrap:wrap;gap:10px 36px}
 
-.rows,.questions,.planner,.enquiry{margin-bottom:var(--space)}
+.rows,.questions,.enquiry{margin-bottom:var(--space)}
 .rows>section,.enquiry,.feature{display:grid;grid-template-columns:42fr 58fr;gap:clamp(40px,7vw,112px)}
 .rows>section{border-block-end:1px solid var(--line);padding-block:clamp(30px,3.5vw,56px)}
 .rows>section:first-child,.questions details:first-child{border-top:1px solid var(--line)}
@@ -219,6 +219,7 @@ footer{padding-top:62px}
 textarea{resize:vertical;min-height:112px}
 .enquiry [href="/tools"]{margin:-8px 0 12px}
 #time-hint{margin-top:-8px;font-size:1rem}
+#time-hint:has(+.reply-details){margin-bottom:16px}
 #meeting:has([value=question]:checked) #time-hint,.topic-text{display:none}
 #enquiry-fields{container-type:inline-size;overflow-wrap:anywhere}
 @container (width < 17em){
@@ -240,7 +241,7 @@ form .button{margin-top:22px}
 #confirmation{padding:clamp(22px,3vw,44px);background:var(--ice);border-radius:12px}
 #confirmation h2{font-size:clamp(30px,3vw,42px);margin-bottom:18px}
 @media(prefers-reduced-motion:no-preference){
-  .intent label,.field :is(input,select,textarea){transition:background-color .18s,color .18s,border-color .18s}
+  .intent label,.planner label,.field :is(input,select,textarea){transition:background-color .18s,color .18s,border-color .18s}
   #confirmation,.enquiry [href="/tools"]{animation:arrive .25s var(--ease)}
 }
 @media(max-width:900px){
@@ -248,11 +249,37 @@ form .button{margin-top:22px}
   .intent{grid-template-columns:1.15fr 1fr}
   .enquiry h1{font-size:5.65vw}
 }
+#offline-plan{margin-top:22px}
+.planner .lead{min-height:0;max-width:38ch}
+.planner .model{max-width:390px;margin-top:0}
+#planner{min-width:0}
 .planner fieldset{border:0;padding:0;min-width:0}
-.planner legend{margin-bottom:24px}
-.planner label{display:flex;gap:14px;align-items:center;min-height:50px;cursor:pointer;font-size:18px}
-.planner input{accent-color:var(--blue);width:21px;height:21px}
-.planner p{margin-top:20px}
+.planner legend{padding:0;margin-bottom:22px}
+.planner label{
+  display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 14px;
+  cursor:pointer;font-size:1.125rem;font-weight:600;line-height:1.4;border-bottom:1px solid var(--line)
+}
+.planner label:first-of-type{border-top:1px solid var(--line)}
+.planner label:hover{background:var(--ice)}
+.planner label:has(:checked){color:var(--blue);background:var(--sky)}
+.planner label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:-3px}
+.planner input{width:21px;height:21px;margin:0;flex:none;cursor:pointer}
+@media(forced-colors:none){
+  .planner input{appearance:none;display:grid;place-items:center;border:1.5px solid #567783;border-radius:5px}
+  .planner input:checked{background:var(--blue);border-color:var(--blue)}
+  .planner input:before{
+    content:"";width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;
+    transform:translateY(-1px) rotate(45deg) scale(0)
+  }
+  .planner input:checked:before{transform:translateY(-1px) rotate(45deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .planner input:before{transition:transform .18s var(--ease)}
+}
+.plan-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:44px;margin-top:6px;color:var(--text)}
+.plan-summary .link{margin:0;border:0;background:none}
+.planner .button{margin-top:12px}
+.planner noscript p{margin-top:16px}
 @media(max-width:1100px){
   .footer-main{grid-template-columns:repeat(4,1fr)}
   .footer-main>div{grid-column:1/-1}
@@ -297,6 +324,12 @@ form .button{margin-top:22px}
   .jump{gap:4px 24px}
   .intro .lead,.enquiry .lead{margin-top:18px}
   .enquiry h1{font-size:clamp(38px,10.2vw,64px)}
+  .planner{padding-block:30px;gap:26px}
+  .planner .lead{margin-top:12px}
+  .planner .lead+.link{margin-top:4px}
+  .planner legend{margin-bottom:14px}
+  .planner label{min-height:50px;font-size:1rem;padding-inline:10px;gap:12px}
+  .planner .button{width:100%;margin-top:6px}
 }
 @media(max-width:560px){
   .footer-main{grid-template-columns:1fr;gap:30px}

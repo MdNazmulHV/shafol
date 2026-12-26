@@ -23,6 +23,8 @@ The browser check uses a dedicated temporary profile, loopback server and in-mem
 
 The static Contact page offers WhatsApp while hosted storage and rate limiting remain unverified. The preview server renders the local form only with both a writer and a limiter. Restart the preview after editing contact.mjs. Keep the local preview notice and test confirmations separate from any future hosted form.
 
+The optional planner at `/tools` uses goal numbers 0 to 5 in display order. Pricing links use those numbers. Only selected numbers pass to Contact, where the visitor can edit the draft. If the form is unavailable, the draft stays on screen for manual copying. WhatsApp receives only the standard greeting.
+
 Local submissions use server.mjs. Hosted POST requests use api/meeting.mjs and intake.mjs. The hosted adapter requires the production environment, an approved SHAFOL_CONFIRMED_PROJECT, a matching SHAFOL_SUPABASE_URL and the server-only SHAFOL_INSERT_KEY. No default project, client credential or public read endpoint is provided. Leave these settings unset until the project and permissions have been verified by the owner.
 
 The proposed meeting-schema.sql has not been run. Review the actual database role, existing schema, insert and conflict handling, retention policy, recipient workflow and shared rate limits before considering production use. The local rate limiter is per process. The sample SQL does not restrict the privileges of an administrator credential. Use an appropriately scoped credential. A duplicate payload within a UTC day uses the same database key. The API returns a generic error when storage fails.
