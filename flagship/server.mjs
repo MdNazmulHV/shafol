@@ -24,7 +24,8 @@ function redirect(destination,query){
   const target=new URL(destination,'http://localhost')
   if (target.pathname==='/contact') for(const [key,value] of new URLSearchParams(query)){
     if ((key==='topic' && Object.hasOwn(topics,value)) || (key==='intent' && ['question','meeting'].includes(value)) ||
-        (key==='goal' && /^[0-5]$/.test(value))) target.searchParams.append(key,value)
+        (key==='goal' && /^[0-5]$/.test(value)) || (/^role[0-3]$/.test(key) && /^[01]$/.test(value)))
+      target.searchParams.append(key,value)
   }
   return target.pathname+target.search+target.hash
 }
@@ -60,7 +61,7 @@ export function application({save,limit,now,root='dist'}) {
       const body=await readFile(resolve(root,file))
       res.writeHead(file==='404.html'?404:200,{'Content-Type':type})
       if (typeof save==='function' && typeof limit==='function'){
-        if (file==='contact.html') return res.end(body.toString().replace(contact,localContact))
+        if (file==='contact.html') return res.end(body.toString().replace(contact,localContact(query)))
         if (file==='privacy.html') return res.end(body.toString().replace(publicNotice,previewNotice))
       }
       res.end(body)

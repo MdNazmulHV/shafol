@@ -263,8 +263,6 @@ if (form) {
   const fields = form.querySelector('#enquiry-fields')
   const fallback = form.querySelector('.send span')
   const heading = document.querySelector('.enquiry h1')
-  const lead = document.querySelector('.enquiry .lead')
-  const meetingLead = lead.textContent
   const plannerLink = form.querySelector('[href="/tools"]')
   const messageLabel = form.querySelector('label[for="message"]')
   const defaultLabel = messageLabel.textContent
@@ -284,7 +282,6 @@ if (form) {
     const question = form.elements.intent.value === 'question'
     const id = form.elements.need.selectedOptions[0]?.dataset.topic
     heading.textContent = question ? 'Ask a question' : 'Book a meeting'
-    lead.textContent = question ? 'We’ll reply using the contact details you provide.' : meetingLead
     submit.textContent = question ? 'Send question' : 'Send request'
     messageLabel.textContent = prompts[id] || defaultLabel
     form.elements.message.setAttribute('aria-describedby',question ? 'message-error' : 'message-error time-hint')

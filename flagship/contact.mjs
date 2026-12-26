@@ -14,8 +14,8 @@ const groups = {
   'Website work':['new','existing','profiles'],
   'Working with Shafol':['venture','partner','community','other']
 }
-const options = Object.entries(groups).map(([label,ids])=>
-  `<optgroup label="${label}">${ids.map(id=>`<option data-topic="${id}">${topics[id]}</option>`).join('')}</optgroup>`).join('')
+const options = topic=>Object.entries(groups).map(([label,ids])=>
+  `<optgroup label="${label}">${ids.map(id=>`<option data-topic="${id}"${id===topic?' selected':''}>${topics[id]}</option>`).join('')}</optgroup>`).join('')
 
 // Static hosting stays on the direct contact route until hosted intake is ready.
 export const contact = `<div class="wrap opener">
@@ -29,10 +29,13 @@ export const contact = `<div class="wrap opener">
   </div>${model('connect',true)}
 </div>`
 
-export const localContact = `<div class="wrap enquiry">
+export function localContact(query){
+  const params=new URLSearchParams(query)
+  const question=params.get('intent')==='question'
+  return `<div class="wrap enquiry">
   <div>
-    <h1>Book a meeting</h1>${tagline}
-    <p class="lead">Your meeting is booked once we agree on a time.</p>
+    <h1>${question?'Ask a question':'Book a meeting'}</h1>${tagline}
+    <p class="lead">Test entries stay on this computer. No message is sent or meeting booked.</p>
     ${model('connect',true)}
   </div>
   <div>
@@ -40,15 +43,15 @@ export const localContact = `<div class="wrap enquiry">
     <form id="meeting" action="/api/meeting" method="post" data-goals="${goals.join('|')}">
       <div id="enquiry-fields">
         <fieldset class="intent"><legend>How can we help?</legend>
-          <label><input type="radio" name="intent" value="meeting" checked> Request a meeting</label>
-          <label><input type="radio" name="intent" value="question"> Ask a question</label>
+          <label><input type="radio" name="intent" value="meeting"${question?'':' checked'}> Request a meeting</label>
+          <label><input type="radio" name="intent" value="question"${question?' checked':''}> Ask a question</label>
         </fieldset>
         <div class="reply-details">
           ${field('name','Your name','<input FIELD autocomplete="name" required maxlength="80">')}
           ${field('contact','Email or phone number','<input FIELD required maxlength="200" autocapitalize="none" spellcheck="false">')}
         </div>
         ${field('business','Business or organisation (optional)','<input FIELD autocomplete="organization" maxlength="120">')}
-        ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${options}</select><span class="topic-text" aria-hidden="true"></span>`)}
+        ${field('need','What would you like to discuss?',`<select FIELD required><option value="">Choose a topic</option>${options(params.get('topic'))}</select><span class="topic-text" aria-hidden="true"></span>`)}
         <a class="link" href="/tools" hidden>Plan a website first</a>
         ${field('message','Where do you need help?','<textarea FIELD rows="3" maxlength="1500" required></textarea>')}
         <p id="time-hint">You can suggest a time and time zone.</p>
@@ -57,7 +60,7 @@ export const localContact = `<div class="wrap enquiry">
       </div>
       <p class="error" role="alert" tabindex="-1"></p>
       <div class="send">
-        <button class="button" type="submit">Send request</button>
+        <button class="button" type="submit">${question?'Send question':'Send request'}</button>
         <span hidden>${whatsapp('Use WhatsApp')}</span>
       </div>
     </form>
@@ -66,6 +69,7 @@ export const localContact = `<div class="wrap enquiry">
     </div>
   </div>
 </div>`
+}
 
 export const planner = `<div class="wrap enquiry planner">
   <div>
