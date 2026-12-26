@@ -60,6 +60,17 @@ test('hidden meeting time is discarded after switching to a question without scr
   assert.equal(record.preferred,'')
   assert.ok(validate({...q,whatsapp:'yes'}).errors.whatsapp)
 })
+test('the landing reel leads with ELS and links to the seven chosen profiles',async()=>{
+  const body=await read('/')
+  const hero=body.split('<section class="hero">')[1].split('</section>')[0]
+  assert.doesNotMatch(hero,/View pricing|\/demo-/)
+  assert.deepEqual([...hero.matchAll(/href="\/(work|ventures)#([\w-]+)"/g)].map(m=>m[2]),
+    ['els','japan','jazura','teaverse','shilpo','wovriko','haate-gora'])
+  assert.match(hero,/Inactive since 2023[\s\S]+Paused[\s\S]+Upcoming venture[\s\S]+In development/)
+  assert.ok(body.includes('src="/reel.js"'))
+  assert.ok(!(await read('/enquiry')).includes('src="/reel.js"'))
+})
+
 test('direct booking, demo gallery and public venture facts',async()=>{
   assert.match(await read('/'),/href="\/enquiry"[^>]*>.*Book a meeting/)
   assert.match(await read('/'),/href="\/demos">See more examples/)

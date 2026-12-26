@@ -38,7 +38,7 @@ export const journeys=[
 const edit=(key,label,text,path,max=240)=>({key,label,text,path,max})
 export const fields={
   pages:[
-    edit('intro','Homepage introduction','We build your website and connect your brand, Facebook Page and Google Business Profile.','/',128),
+    edit('intro','Homepage introduction','We build websites and connect your business across Facebook, Google and WhatsApp.','/',128),
     edit('about','About Shafol','Shafol began in Tangail, Bangladesh. A shop can be easy to find on the street but hard to find or contact online.','/about'),
     edit('scope','Pricing introduction','Choose what customers should be able to do. We agree on the details in writing.','/pricing'),
     edit('team','B2B introduction','Bring your design skills or industry expertise. We can build the website and connect customer enquiries to your team.','/partners'),

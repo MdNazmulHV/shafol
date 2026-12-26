@@ -1,4 +1,4 @@
-import {button,closing,link,questions,tagline,whatsapp,preview} from './components.mjs'
+import {button,closing,link,questions,tagline,whatsapp} from './components.mjs'
 import {priceSummary,priceLine,costs,payment,scope,review} from './packages.mjs'
 import {journeys,projects,ventures} from './directory.mjs'
 
@@ -42,7 +42,7 @@ export const firstQuestions=[
 
 function path(){
   return `<section class="wrap section journey">
-    <div class="journey-copy"><h2>From search to enquiry</h2>
+    <div class="journey-copy"><h2>How customers find you</h2>
       <div class="choices" role="radiogroup" aria-label="Follow a pottery shop customer">
       ${journeys.map(({id,label,example},i)=>`<div class="choice">
         <input id="show-${id}" type="radio" name="step" value="${id}" aria-describedby="explain-${id}"${i===0?' checked':''}>
@@ -77,19 +77,49 @@ function spotlight(copy,selection){
   </section>`
 }
 export function home(copy,featured){
+  const selection=[
+    ['els','English Language Society of MBSTU','Community website'],
+    ['japan','Unseen Japan','Travel project'],
+    ['jazura','Jazura','Custom footwear'],
+    ['teaverse','TeaVerse','Inactive since 2023'],
+    ['shilpo','Shilpo BD','Paused'],
+    ['wovriko','Wovriko','Upcoming venture'],
+    ['haate-gora','Haate Gora','In development']
+  ]
+  const plate=i=>`<img src="/media/${i<3?'':'front-'}${selection[i][0]}.webp" width="480" height="300" alt="" decoding="async"${i===0?' fetchpriority="high"':''}>`
   return `<section class="hero">
-    <div class="wrap hero-copy">
-      <h1>Your Digital <span>Business Solution.</span></h1>
+    <div class="hero-copy">
+      <h1><span>Your Digital</span> <span>Business Solution<span class="stop">.</span></span></h1>
       ${tagline}
       <p class="lead">${copy('intro')}</p>
-      ${button()}
+      <div class="hero-actions">${button()}</div>
+    </div>
+    <div class="reel">
+      <div class="sweep" aria-hidden="true">
+        ${[3,1,0,2,4].map(plate).join('')}
+      </div>
+      <div class="wrap exhibit">
+        <div class="section-head"><h2>Projects and ventures</h2>${link('/demos','See more examples')}</div>
+        <div class="demo-wall">
+          ${selection.map(([id,name,status],i)=>`<a href="/${i<2?'work':'ventures'}#${id}">
+            ${plate(i)}<span>${name}<small>${status}</small></span></a>`).join('')}
+        </div>
+      </div>
+      <canvas aria-hidden="true" hidden></canvas>
+    </div>
+  </section>
+  <section class="wrap shop-story">
+    <div class="story-copy">
+      <h2>From a Facebook post to an order</h2>
+      <p>A customer sees a sari on Facebook. They check the colours on your website, then ask about delivery on WhatsApp.</p>
       <div class="offer-summary"><a href="/pricing">${priceSummary.split(' · ').map(item=>'<span>'+item+'</span>').join('')}</a>
         <p>${payment}</p><p>${costs}</p>
       </div>
+      ${link('/pricing','Compare packages')}
     </div>
-    <figure class="wrap shop">
+    <figure class="shop">
       <picture><source media="(max-width: 680px)" srcset="/media/shop-phone.webp">
-        <img src="/media/shop.webp" width="2172" height="724" alt="A textile seller checks a phone order while packing a sari." fetchpriority="high"></picture>
+        <img src="/media/shop.webp" width="2172" height="724" alt="A textile seller checks a phone order while packing a sari." loading="lazy"></picture>
       <figcaption>Generated illustration of a fictional business.</figcaption>
     </figure>
   </section>
@@ -98,17 +128,16 @@ export function home(copy,featured){
     ${ownerChoices()}
   </section>
   ${path()}
-  <section class="wrap section sample">
-    <div class="section-head"><h2>Fictional business demos</h2>${link('/demos','See more examples')}</div>
-    <div class="projects">${preview('red-queen')}${preview('sadaikhana')}</div>
-  </section>
   ${spotlight(copy,featured)}
   <section class="wrap section support before-talk">
     <h2>Before we talk</h2>
     ${questions([...firstQuestions,['What happens after we agree?',review]])}
     ${link('/faq','All questions')}
   </section>
-  ${closing()}`
+  <section class="closing">
+    <div class="orbit" aria-hidden="true">${[0,1,2].map(row=>`<div>${selection.map((_,i)=>plate((i+row*2)%selection.length)).join('')}</div>`).join('')}</div>
+    <div class="wrap"><h2>What are you building?</h2>${button()}</div>
+  </section>`
 }
 export function display(project,copy,{eager=false,nested=false}={}){
   const heading=nested?'h3':'h2'

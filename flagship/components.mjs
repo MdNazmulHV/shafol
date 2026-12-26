@@ -99,8 +99,10 @@ export function layout(slug,{title,description,content,schema}){
   <link rel="preload" as="font" href="/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/fonts/manrope.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
+  ${home?'<link rel="stylesheet" href="/landing.css">':''}
   <link rel="stylesheet" href="/motion.css" media="(prefers-reduced-motion: no-preference)">
   <script defer src="/site.js"></script>
+  ${home?'<script type="module" src="/reel.js"></script>':''}
 
 </head>
 <body class="${home?'home':'inside'}">

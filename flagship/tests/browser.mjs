@@ -42,7 +42,10 @@ try {
   const pending=new Map(),errors=[]
   ws.onmessage=({data})=>{
     const {id,result,error,method,params}=JSON.parse(data)
-    if (method==='Runtime.exceptionThrown') errors.push(params.exceptionDetails.text)
+    if (method==='Runtime.exceptionThrown'){
+      const {text,exception,url,lineNumber}=params.exceptionDetails
+      errors.push([text,exception?.description,url,lineNumber].filter(Boolean).join(' '))
+    }
     if (method==='Log.entryAdded' && params.entry.level==='error' && params.entry.source!=='network') errors.push(params.entry.text)
     if (method==='Network.requestWillBeSent' && !params.request.url.startsWith(base+'/') && params.request.url.startsWith('http')) errors.push('Nonlocal request: '+params.request.url)
     const job=pending.get(id)
@@ -72,8 +75,17 @@ try {
     }
     throw Error('Timeout waiting for '+expression+' on '+await evaluate('location.href'))
   }
-  const view=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700})
-  const ready=path=>until('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector("h1")')
+  // Changing the viewport or motion preference mid-transition aborts Chromium's navigation animation.
+  const transitionDone=()=>until('!document.activeViewTransition && (!CSS.supports("selector(:active-view-transition)") || !document.documentElement.matches(":active-view-transition"))')
+  const view=async(width,height)=>{
+    await transitionDone()
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700})
+  }
+  const ready=async path=>{
+    await until('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector("h1")')
+    // An immediate reload or navigation can otherwise freeze an unfinished transition in the back/forward cache.
+    await transitionDone()
+  }
   const visit=async path=>{
     await call('Page.navigate',{url:base+path})
     await ready(path.split('?')[0])
@@ -88,7 +100,7 @@ try {
   }
   const click=async selector=>{
     // A cross-document transition can still be presenting the previous page after load.
-    await until('!document.activeViewTransition && (!CSS.supports("selector(:active-view-transition)") || !document.documentElement.matches(":active-view-transition"))')
+    await transitionDone()
     const point=await evaluate('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.scrollIntoView({block:"center",behavior:"instant"});const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()')
     for(const type of ['mousePressed','mouseReleased']) await call('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
   }
@@ -133,6 +145,7 @@ try {
       assert.equal(await evaluate('document.activeElement.tagName'),'SUMMARY')
       await key('Enter',13)
       await until('document.querySelector(".menu").open')
+      assert.equal(await evaluate('document.documentElement.scrollWidth'),w,'Open landing menu stays inside the viewport')
       await shot('mobile-menu')
       await key('Escape',27)
       assert.ok(await evaluate('!document.querySelector(".menu").open && document.activeElement.tagName==="SUMMARY"'))
@@ -376,6 +389,8 @@ try {
     await click('a[href="/ventures#founders"]')
     await ready('/ventures')
     assert.equal(await evaluate('location.hash'),'#founders')
+    // Let the browser finish scrolling to the fragment before moving to the next action.
+    await until('Math.abs(document.querySelector("#founders").getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))<2 || scrollY+innerHeight>=document.documentElement.scrollHeight-1')
     await click('.closing a')
     await ready('/enquiry')
     assert.equal(await evaluate('document.querySelector("select").value'),'A venture conversation')
@@ -486,6 +501,7 @@ try {
     console.log(w+' Contact topics, draft, errors and question shortcuts passed')
   }
   assert.deepEqual(database.db.prepare('select intent from meeting_requests order by intent').all().map(r=>r.intent),['meeting','question'])
+  await transitionDone()
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
   await visit('/')
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".hero .button")).transitionDuration'),'0s')
