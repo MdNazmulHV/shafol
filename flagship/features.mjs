@@ -114,16 +114,17 @@ export function home(copy,featured){
   </section>
   ${closing()}`
 }
-export function display(project,copy,{eager=false,short=false}={}){
+export function display(project,copy,{eager=false,nested=false}={}){
+  const heading=nested?'h3':'h2'
   return `<section class="show case" id="${project.id}" tabindex="-1">
     ${devices(project,eager)}
-    <div class="show-text"><h2>${project.title||project.name}</h2>
+    <div class="show-text"><${heading}>${project.title||project.name}</${heading}>
       <p class="kind">${project.kind||project.status}</p>
       ${project.fact?`<p>${project.fact}</p>`:''}
       <p>${copy(project.id)}</p>
       ${go(project.url,project.action)}
       ${project.id==='japan'?credit:''}
-      ${short&&project.id==='els'?link('/community','Community projects'):''}
+      ${project.id==='els'?link('/community','Community and CSR'):''}
     </div>
   </section>`
 }

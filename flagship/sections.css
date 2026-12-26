@@ -232,7 +232,7 @@ footer{padding-top:0;background:#fff}
 .launch label{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--text);font-size:clamp(16px,1.2vw,19px)}
 .launch input{margin:0;flex:none;width:20px;height:20px;align-self:start;margin-top:.27em;cursor:pointer}
 .launch input:checked+span{color:var(--blue);text-decoration:line-through}
-.startup+.closing p{max-width:48ch;text-wrap:balance}
+:is(.startup,.sample)+.closing p{max-width:48ch;text-wrap:balance}
 .consulting .questions{margin:0}
 .consulting summary{font-size:clamp(18px,1.5vw,23px);padding-block:17px}
 .consulting details:not([open]) summary span:after{content:'Show'}
@@ -261,9 +261,50 @@ footer{padding-top:0;background:#fff}
 .improvement{padding-block:0}
 .service-list,.portfolio{padding-bottom:16px}
 .portfolio .show-text .link{display:flex;margin-top:16px;width:fit-content}
-#open .case:first-child .devices{order:2}
-#open .case:first-child{grid-template-columns:1fr 1.52fr}
+@media(min-width:1001px){
+  .intro:has(+.portfolio){display:grid;grid-template-columns:38% 1fr;padding-block:clamp(56px,5vw,84px)}
+  .intro:has(+.portfolio) h1{grid-row:span 2}
+  .intro:has(+.portfolio) .lead{margin-top:0}
+  .intro:has(+.portfolio) .jump{margin-top:16px}
+}
+#open{padding-top:clamp(48px,5vw,72px);border-top:1px solid var(--line)}
+#japan .devices{order:2}
+#japan{grid-template-columns:1fr 1.52fr;border-top:0;padding-top:clamp(32px,3.5vw,50px)}
+#japan .photo-credit a{display:inline-block;padding-block:11px;margin-block:-7px}
 .portfolio .case{min-height:0}
+.enlarge{
+  position:absolute;inset:0 0 -10px;display:flex;align-items:end;justify-content:end;
+  border:0;background:transparent;cursor:zoom-in;padding:0
+}
+.enlarge span{
+  display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;background:white;
+  color:var(--ink);font-size:15px;font-weight:750;border:1px solid var(--blue);border-radius:10px
+}
+#japan .enlarge{justify-content:start}
+.enlarge:is(:hover,:focus-visible) span{background:var(--ink);color:white}
+html:has(#preview[open]){overflow:hidden}
+#preview{
+  width:min(1440px,100%);height:100dvh;max-width:none;max-height:none;
+  padding:clamp(12px,2.4vmin,28px);border:0;background:var(--ink);color:white
+}
+#preview::backdrop{background:var(--ink)}
+#preview[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,2vmin,20px)}
+#preview h2{font-size:clamp(23px,3.6vmin,38px);text-align:center}
+.preview-stage{min-height:0;cursor:zoom-out}
+.preview-stage div{height:100%;display:flex;align-items:center;justify-content:center}
+.preview-stage img{max-height:100%;width:auto;object-fit:contain;border-radius:8px}
+#preview .switches{margin:0;justify-content:center;gap:8px}
+#preview button{padding:8px clamp(10px,3vw,22px);min-height:44px}
+#preview button:focus-visible{outline-color:white;outline-offset:2px}
+#preview form{margin-left:clamp(2px,2vw,24px)}
+@media(prefers-reduced-motion:no-preference){
+  html:has(#preview){scroll-behavior:smooth}
+  .portfolio .screen,.enlarge span{transition:transform .32s var(--ease),background-color .18s,color .18s}
+  .devices:has(.enlarge:is(:hover,:focus-visible)) .desktop-screen{transform:translateY(-4px)}
+  .devices:has(.enlarge:is(:hover,:focus-visible)) .phone-screen{transform:translateY(-8px)}
+  #preview[open] img{animation:preview-in .24s var(--ease)}
+  @keyframes preview-in{from{opacity:.4;transform:scale(.97)}}
+}
 .venture-index a{
   display:grid;grid-template-columns:30% 1fr;gap:5%;align-items:center;
   padding-block:14px;text-decoration:none;color:var(--text);text-wrap:pretty
@@ -340,12 +381,12 @@ footer{padding-top:0;background:#fff}
   .inside .jump .link{font-size:16px}
   .case,.past,.founder,.improvement,.founders,.service-list>section{gap:5%}
   .past{grid-template-columns:1fr 1fr}
-  #open .case:first-child{grid-template-columns:1fr 1.15fr}
+  #japan{grid-template-columns:1fr 1.15fr}
   .service-list>section h2{gap:15px}
 }
 @media(max-width:840px){
-  .case,.past,#open .case:first-child{grid-template-columns:1fr;gap:32px}
-  #open .case:first-child .devices{order:0}
+  .case,.past,#japan{grid-template-columns:1fr;gap:32px}
+  #japan .devices{order:0}
   .case .devices{width:min(100%,600px);margin-inline:auto}
   .past>div:first-child{justify-content:start}
   .past .identity{max-height:150px;max-width:270px;width:68%}

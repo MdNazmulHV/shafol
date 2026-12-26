@@ -58,6 +58,7 @@ if (form) {
   const messageLabel = form.querySelector('label[for="message"]')
   const defaultLabel = messageLabel.textContent
   const prompts = {
+    new: 'What should customers be able to do on your website?',
     start: 'What’s your idea, who might buy it and what are you unsure about?',
     venture: 'Who needs your product, what can each founder contribute and where could Shafol help? Leave out private records.',
     consulting: 'What did you expect, what happened and what have you tried? Leave out customer details and private business records.'
@@ -124,7 +125,7 @@ if (form) {
 // All work is readable as a stack when scripting is unavailable.
 for (const group of document.querySelectorAll('[data-switcher]')) {
   const bar=group.querySelector('.switches')
-  const toggles=[...bar.querySelectorAll('button')]
+  const toggles=[...bar.querySelectorAll('button[aria-controls]')]
   const select=selected=>{
     for (const toggle of toggles) {
       const active=toggle===selected
@@ -135,6 +136,40 @@ for (const group of document.querySelectorAll('[data-switcher]')) {
   for (const toggle of toggles) toggle.addEventListener('click',()=>select(toggle))
   select(toggles[0])
   bar.hidden=false
+}
+const preview=document.querySelector('#preview')
+if(preview?.showModal){
+  const screens=preview.querySelectorAll('.preview-stage > div')
+  const modes=preview.querySelectorAll('[aria-controls]')
+  for(const figure of document.querySelectorAll('.portfolio .devices')){
+    const images=figure.querySelectorAll('img')
+    const name=figure.closest('.case').querySelector('h2,h3').textContent
+    const open=document.createElement('button')
+    open.className='enlarge'
+    open.innerHTML='<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Preview</span>'
+    open.setAttribute('aria-label','Preview '+name)
+    open.setAttribute('aria-haspopup','dialog')
+    open.addEventListener('click',event=>{
+      preview.querySelector('h2').textContent=name
+      screens.forEach((screen,i)=>{
+        const image=new Image()
+        image.src=images[i].src
+        image.alt=name+' on '+modes[i].textContent.toLowerCase()
+        screen.replaceChildren(image)
+      })
+      const tapped=event.detail && event.target===open &&
+        document.elementsFromPoint(event.clientX,event.clientY).find(el=>el.classList.contains('screen'))
+      const mobile=tapped ? tapped.classList.contains('phone-screen') : matchMedia('(max-width:740px)').matches
+      const selected=modes[mobile?1:0]
+      selected.click()
+      preview.showModal()
+      selected.focus()
+    })
+    figure.append(open)
+  }
+  preview.addEventListener('click',event=>{
+    if(event.target===preview||event.target.closest('.preview-stage'))preview.close()
+  })
 }
 const filter=document.querySelector('.filter')
 if (filter) {

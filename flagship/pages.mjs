@@ -82,17 +82,33 @@ const consulting=opener('Where is your business getting stuck?','Are replies lat
   ])+'</div>'+closing('Discuss a business problem','consulting',`<p>Tell us what you expected, what happened and what you’ve tried. Leave out customer details and private business records.</p>${consultingMeeting}`)
 
 function work(copy){
-  return intro('Our work','Visit a university society’s website, try our free projects or explore a design for a fictional business.',
-    `<nav class="jump" aria-label="Work categories">${link('#community','Community')+link('#open','Free projects')+link('/demos','Website demos')+link('/ventures','Ventures')}</nav>`)+
+  return intro('Our work','Explore a website we built for students, two free tools and two demos.',
+    `<nav class="jump" aria-label="Work categories"><a class="link" href="#community" aria-label="Community work on this page">Community</a>${link('#open','Free projects')+link('/demos','Website demos')+link('/ventures','Businesses')}</nav>`)+
     `<div class="wrap portfolio">
-      <div id="community">${display(projects[0],copy,{eager:true,short:true})}</div>
-      <div id="open">${display(projects[1],copy)}${display(projects[2],copy)}</div>
+      <div id="community" tabindex="-1">${display(projects[0],copy,{eager:true})}</div>
+      <section id="open" tabindex="-1">
+        <h2>Free projects</h2>
+        ${display(projects[1],copy,{nested:true})}
+        ${display(projects[2],copy,{nested:true})}
+      </section>
     </div>
+    <dialog id="preview" aria-labelledby="preview-name" data-switcher>
+      <h2 id="preview-name"></h2>
+      <div class="preview-stage">
+        <div id="desktop-view"></div>
+        <div id="mobile-view"></div>
+      </div>
+      <div class="switches" role="group" aria-label="Screen size">
+        <button type="button" aria-controls="desktop-view">Desktop</button>
+        <button type="button" aria-controls="mobile-view">Mobile</button>
+        <form method="dialog"><button>Close</button></form>
+      </div>
+    </dialog>
     <section class="wrap section sample">
-      <div class="section-head"><div><h2>Website demos</h2><p>These examples show how a fictional business might present its work. Each demo opens as a working website.</p></div>
+      <div class="section-head"><div><h2>Website demos</h2><p>Build a six-pack or plan a product release. Both brands are fictional.</p></div>
         ${go('/demos','Explore all demos')}</div>
       <div class="projects">${['fizzhouse','orbit'].map(preview).join('')}</div>
-    </section>`+closing()
+    </section>`+closing('What would your customers need?','new',`<p>Mention one feature in your meeting request, like choosing a delivery date.</p>${button('new')}`)
 }
 
 const gallery=Object.entries(collections).map(([name,ids],i)=>({name,ids,id:['local','creative','technology','commerce'][i]}))

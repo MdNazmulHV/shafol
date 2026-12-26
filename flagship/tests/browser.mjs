@@ -87,7 +87,7 @@ try {
     await writeFile(join(out,name+'.png'),Buffer.from(data,'base64'))
   }
   const click=async selector=>{
-    const point=await evaluate('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.scrollIntoView({block:"center"});const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()')
+    const point=await evaluate('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.scrollIntoView({block:"center",behavior:"instant"});const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()')
     for(const type of ['mousePressed','mouseReleased']) await call('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
   }
   const key=async (key,code)=>{
@@ -277,6 +277,34 @@ try {
     assert.equal(await evaluate('document.querySelector("select").value'),'A venture conversation')
     assert.match(await evaluate('document.querySelector("label[for=message]").textContent'),/each founder/)
     console.log(w+' keyboard, navigation, planner, validation, request, direct CTA and venture topic passed')
+    await visit('/work')
+    await click('#els .enlarge span')
+    await until('document.querySelector("#preview").open')
+    assert.equal(await evaluate('document.activeElement.textContent'),w===390?'Mobile':'Desktop')
+    await click('#preview [aria-pressed="false"]')
+    assert.equal(await evaluate('document.querySelector("#preview [aria-pressed=true]").textContent'),w===390?'Desktop':'Mobile')
+    await key('Escape',27)
+    await until('document.activeElement.matches("#els .enlarge") && !document.querySelector("#preview").open')
+    for(const device of ['phone','desktop']){
+      await click('#els .'+device+'-screen')
+      await until('document.querySelector("#preview").open')
+      assert.equal(await evaluate('document.activeElement.textContent'),device==='phone'?'Mobile':'Desktop')
+      await click('#preview form button')
+      await until('!document.querySelector("#preview").open')
+    }
+    assert.deepEqual(await evaluate('[...document.querySelectorAll("main nav a")].map(a=>a.getAttribute("href"))'),['#community','#open','/demos','/ventures'])
+    for(const id of ['community','open']){
+      await click('main nav a[href="#'+id+'"]')
+      await until('location.hash==="#'+id+'" && document.activeElement.id==="'+id+'"')
+    }
+    assert.equal(await evaluate('document.querySelector("#els .link").pathname'),'/community')
+    assert.equal(await evaluate('document.querySelectorAll("#japan .photo-credit a").length'),2)
+    await click('.closing a')
+    await ready('/contact')
+    assert.equal(await evaluate('location.search'),'?topic=new')
+    assert.equal(await evaluate('document.querySelector("#need").value'),'A new website')
+    assert.match(await evaluate('document.querySelector("label[for=message]").textContent'),/customers/)
+    console.log(w+' Work navigation, photo credit and new website request passed')
   }
   assert.deepEqual(database.db.prepare('select intent from meeting_requests order by intent').all().map(r=>r.intent),['meeting','question'])
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})

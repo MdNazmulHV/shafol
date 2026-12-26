@@ -14,13 +14,13 @@ export const ventures=[
 export const projects=[
   {id:'els',name:'ELS MBSTU',title:'English Language Society of MBSTU',kind:'Community website',
     url:'https://elsmbstu.qzz.io/',action:'Visit ELS MBSTU',
-    text:'A home for a university society. Students can find the next event, meet their committee and practise English between sessions.'},
+    text:'Students can find events, meet the committee and practise English with free lessons.'},
   {id:'japan',name:'Unseen Japan',kind:'Free travel project',
     url:'https://unseen-japan.vercel.app/',action:'Explore Unseen Japan',
-    text:'A travel project born out of curiosity. Start with a prefecture, explore places on the map and put together a trip through Japan.'},
+    text:'Explore the Knowledge Map, then build a day-by-day itinerary in the Trip Planner.'},
   {id:'omni',name:'OmniMorph',kind:'Free image tool',
     url:'https://omnimorph.vercel.app/',action:'Open OmniMorph',
-    text:'Convert PNG, JPEG and WebP images in your browser. The conversion runs on your device, so your files stay with you.'}
+    text:'Convert a PNG product photo to WebP in your browser. Your image stays on your device.'}
 ]
 
 export const journeys=[
