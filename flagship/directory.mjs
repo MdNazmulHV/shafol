@@ -39,7 +39,7 @@ const edit=(key,label,text,path,max=240)=>({key,label,text,path,max})
 export const fields={
   pages:[
     edit('intro','Homepage introduction','We help you start a business, solve problems as you grow and reach customers online.','/',128),
-    edit('about','About Shafol','Shafol began in Tangail, Bangladesh. We build websites and connect the places where customers find, compare and contact a business.','/about'),
+    edit('about','About Shafol','Shafol began in Tangail, Bangladesh. A shop can be easy to find on the street but hard to find or contact online.','/about'),
     edit('scope','Pricing introduction','We quote for the work your business needs. We agree on the scope and cost in writing.','/pricing'),
     edit('team','B2B introduction','Bring your design skills or industry expertise. We can build the website and connect customer enquiries to your team.','/partners'),
     edit('community','Community introduction','A student needs the venue for tonight’s event. We help societies keep those details easy to find online.','/community'),

@@ -1,5 +1,5 @@
 import {link,button,intro,rows,questions,closing,preview,escapeText,siteGroups} from './components.mjs'
-import {home,display,model,opener,go,servicePage,venturePage,firstQuestions} from './features.mjs'
+import {home,display,model,icon,opener,go,servicePage,venturePage,firstQuestions} from './features.mjs'
 import {projects,editable} from './directory.mjs'
 import {collections} from './portfolio.mjs'
 import {contact,planner} from './contact.mjs'
@@ -265,23 +265,51 @@ function community(copy){
 }
 
 function about(copy){
+  const street=[
+    ['address','Where’s the shop?','A map pin and opening hours help shoppers plan a visit.','Business profiles'],
+    ['catalogue','What do they sell?','Product photos let shoppers compare items before a trip.','Product pages'],
+    ['connect','Can I order ahead?','A WhatsApp link lets shoppers ask the seller directly.','Customer enquiries']
+  ]
+  const paths=[
+    ['Business','start','Start or improve a business','Test a new idea or solve a problem in a business you run.','/start-a-business','Founder training','/business-consulting','Business consulting'],
+    ['Digital','catalogue','Reach customers online','Connect your website, business profiles and WhatsApp.','/services#digital','Digital services','/work','Explore our work'],
+    ['Partnerships','bridge','Build a venture or team up','Start a business together or bring Shafol into a client project.','/ventures#founders','Build a venture','/partners','B2B partnerships'],
+    ['Community','connect','Support a community','Give members one place to find events and learning resources.','/community','Community work','/contact?topic=community','Discuss a project']
+  ]
   return intro('About Shafol',copy('about'))+
-    `<figure class="wrap market"><img src="/media/tangail.webp" width="1920" height="820" alt="A neighbourhood business opening for the day in Tangail" fetchpriority="high">
-     <figcaption>An illustration of a morning in Tangail, Bangladesh.</figcaption></figure>
-    <section class="wrap founder section">
+    `<div class="wrap market" data-switcher>
+     <figure>
+      <div class="street">
+        <img src="/media/tangail.webp" width="1920" height="820" alt="Illustration of a shop opening beside a busy street in Tangail, Bangladesh" fetchpriority="high">
+        <div class="switches" role="group" aria-label="Explore a shopper’s questions" hidden>
+          ${street.map(([id,q])=>`<button type="button" aria-label="${q}" aria-controls="shop-${id}">${icon(id==='catalogue'?'products':id)}<span>${q}</span></button>`).join('')}
+        </div>
+      </div>
+      <figcaption>Illustration of a morning in Tangail, Bangladesh.</figcaption>
+     </figure>
+      <div class="street-answer" aria-live="polite" aria-atomic="true">
+        ${street.map(([id,q,text,label])=>`<div id="shop-${id}"><p><strong>${q}</strong> ${text}</p>${link('/services#'+id,label)}</div>`).join('')}
+      </div>
+    </div>
+    <section class="wrap today"><h2>Shafol today</h2><div>
+      <p>We bring websites, business profiles, content and WhatsApp together. We also train founders, advise business owners and list businesses by sector.</p>
+      <div class="jump">${link('/services','Services')}${link('/ventures','Business directory')}${link('/work','Our work')}</div></div>
+    </section>
+    <section class="wrap founder">
       <img loading="lazy" src="/media/founder.webp" alt="Md. Nazmul Hasan Bhuiyan" width="660" height="660">
       <div><h2>Md. Nazmul Hasan Bhuiyan</h2>
         <p class="kind">Founder of Shafol</p>
-        <p>Nazmul started Shafol in Tangail. The idea was simple. A customer should be able to find a business online and know how to reach it.</p>
-        <p>Today, the work brings websites, business profiles, content and WhatsApp together. Shafol also works with founders and community organisations.</p>
-        ${link('/work','Explore our work')}</div>
+        <p>Nazmul started Shafol in Tangail to help local businesses show customers what they offer and how to reach them online.</p>
+      </div>
     </section>
-    <div class="wrap">${rows([
-      ['For clients','Hire us to plan or improve a website, organise content and connect your business profiles. We agree on a scope and price first.','/services','See our services'],
-      ['For founders','We consider ventures where founders bring complementary skills and want to build a business together.','/ventures','Meet the ventures'],
-      ['For other businesses','Work with us on a client project while keeping your own business and customer relationships.','/partners','Discuss a B2B partnership'],
-      ['For the community','A society can share events and learning resources in one place. We also make free projects for people to explore on their own.','/community','Explore community work']
-    ])}</div>`+closing()
+    <section class="wrap ways" data-switcher>
+      <h2>Work with us</h2>
+      <div class="switches" role="group" aria-label="Ways to work with Shafol" hidden>
+        ${paths.map(([label,id])=>`<button type="button" aria-controls="way-${id}">${label}</button>`).join('')}
+      </div>
+      <div aria-live="polite" aria-atomic="true">${paths.map(([,id,title,text,url,label,other,action])=>`
+        <article id="way-${id}">${model(id)}<div><h3>${title}</h3><p>${text}</p><div class="jump">${link(url,label)}${link(other,action)}</div></div></article>`).join('')}</div>
+    </section>`+closing()
 }
 
 const faq=intro('Frequently asked questions','What to bring, how quotes work and what happens when you ask for a meeting.')+

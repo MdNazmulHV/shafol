@@ -264,6 +264,21 @@ try {
     await ready('/contact')
     assert.equal(await evaluate('document.querySelector("select").value'),'A B2B partnership')
     assert.match(await evaluate('document.querySelector("#message").value'),/Customer replies by Shafol/)
+    await visit('/about')
+    for(const group of ['market','ways']){
+      const buttons='.'+group+' .switches button'
+      for(const id of await evaluate('Array.from(document.querySelectorAll("'+buttons+'"),b=>b.getAttribute("aria-controls"))')){
+        await click('button[aria-controls="'+id+'"]')
+        assert.ok(await evaluate('document.getElementById("'+id+'").offsetHeight>0'))
+        assert.equal(await evaluate('document.querySelector("'+buttons+'[aria-pressed=true]").getAttribute("aria-controls")'),id)
+      }
+      await key('ArrowRight',39)
+      assert.ok(await evaluate('document.activeElement===document.querySelector("'+buttons+'")'))
+    }
+    await click('.ways button[aria-controls="way-bridge"]')
+    await click('#way-bridge a[href="/partners"]')
+    await ready('/partners')
+    console.log(w+' About street questions, work options, keyboard and partner link passed')
     await visit('/tools')
     await click('[name=goal][value="1"]')
     await click('[name=goal][value="3"]')
@@ -462,6 +477,8 @@ try {
   assert.equal(await evaluate('document.querySelectorAll(".scope-examples article:not([hidden])").length'),3)
   assert.ok(await evaluate('document.querySelector(".scope-examples .switches").hidden'))
   await visit('/about')
+  assert.equal(await evaluate('document.querySelectorAll(".street-answer>div:not([hidden]),.ways article:not([hidden])").length'),7)
+  assert.ok(await evaluate('[...document.querySelectorAll(".switches")].every(e=>e.hidden)'))
   await visit('/')
   assert.equal(await evaluate('document.querySelectorAll(".showcase article:not([hidden])").length'),3)
   assert.ok(await evaluate('[...document.querySelectorAll(".choice p")].every(p=>p.offsetHeight>0)'))

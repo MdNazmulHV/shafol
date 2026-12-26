@@ -2,6 +2,7 @@ import {button,closing,link,questions,tagline,scene} from './components.mjs'
 import {journeys,projects,ventures} from './directory.mjs'
 
 const symbols={
+  products:'<path d="M4 7h16l1 14H3L4 7Zm4 3V6a4 4 0 1 1 8 0v4"/>',
   address:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   catalogue:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M9 9v11M5.5 6.5h.02M8 6.5h.02"/>',
   connect:'<path d="M4 17a9 9 0 1 1 4 3L3 21z"/><path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.7"/>'

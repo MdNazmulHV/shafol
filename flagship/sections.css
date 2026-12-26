@@ -439,11 +439,78 @@ a.project:is(:hover,:focus-visible) .visit,.collection .visit:is(:hover,:focus-v
 .pricing~.closing p{max-width:52ch;text-wrap:balance}
 .pricing~.closing .jump{margin-top:-12px}
 .pricing~.closing .link{min-width:52px;color:var(--ink)}
-.market{margin-block:-14px 0}
-.market img{width:100%;border-radius:12px;aspect-ratio:2.34;object-fit:cover}
-.market figcaption{margin-top:14px;color:var(--text);font-size:15px}
-.founder{grid-template-columns:.68fr 1fr}
-.founder img{width:clamp(190px,21vw,295px);border-radius:50%;justify-self:center}
+.inside .intro:has(+.market){padding-block:clamp(30px,4vw,64px)}
+.street{position:relative;overflow:hidden;border-radius:18px}
+.market img{width:100%;aspect-ratio:2.52;object-fit:cover}
+.market .switches{position:absolute;inset:0;margin:0}
+.market .switches button{position:absolute;display:flex;align-items:center;padding:12px;border:0;border-radius:28px;background:white;color:var(--ink);box-shadow:0 0 0 6px #ffffff42,0 4px 20px #00102155;font-size:16px;line-height:1.4}
+.market .switches button:focus-visible{outline:3px solid var(--ink);outline-offset:1px;box-shadow:0 0 0 7px white}
+.market button:first-child{left:15%;top:24%}
+.market button:nth-child(2){left:42%;top:60%}
+.market button:last-child{right:16%;top:35%;flex-direction:row-reverse}
+.market button span{white-space:nowrap;overflow:hidden;max-width:0}
+.market button:is([aria-pressed=true],:focus-visible) span{max-width:190px;padding-inline:10px}
+.market button[aria-pressed=true]{background:#a6ecf2}
+.market .switches button[aria-pressed=false]:hover{background:var(--ice);color:var(--ink)}
+.market button:focus-visible{z-index:1}
+@media(hover:hover){
+  .market button:hover span{max-width:190px;padding-inline:10px}
+  .market button:hover{z-index:1}
+}
+.market figcaption{margin-top:10px;color:var(--text);font-size:14px}
+.street-answer>div,.today,.ways article{display:grid;align-items:center;gap:6%;grid-template-columns:36% 1fr}
+.street-answer>div{grid-template-columns:1fr auto;gap:16px;padding-block:12px;border-bottom:1px solid var(--line)}
+.street-answer p,.today p{font-size:clamp(17px,1.45vw,21px)}
+.market:has([aria-pressed]) strong{display:none}
+.today,.market~.founder,.ways{padding-block:clamp(45px,5vw,76px)}
+.today{align-items:start}
+.founder{border-block:1px solid var(--line);grid-template-columns:36% 1fr;gap:6%}
+.founder img{width:min(100%,228px);border-radius:50%;justify-self:center}
+.ways{display:grid;grid-template-columns:36% 1fr;column-gap:6%;align-items:start}
+.ways .switches{grid-column:1;display:grid;gap:6px;margin:22px 0 0}
+.ways .switches button{text-align:left;font-size:17px;color:var(--ink);border-color:transparent;padding:12px 18px}
+.ways .switches button[aria-pressed=false]:hover{background:var(--sky)}
+.ways [aria-live]{grid-area:1/2/3;align-self:center}
+.ways article{grid-template-columns:38% 1fr}
+.ways .switches[hidden]+div article+article{margin-top:32px}
+.ways h3{margin-bottom:14px}
+.ways .jump,.today .jump{gap:0 24px;margin-top:14px}
+.ways+.closing{padding:36px 0 clamp(66px,7vw,105px)}
+@media(min-width:901px){
+  .intro:has(+.market){display:grid;grid-template-columns:44% 1fr;align-items:center}
+  .inside .intro:has(+.market) .lead{margin:0}
+}
+@media(max-width:900px){
+  .ways,.market~.founder,.today{grid-template-columns:1fr;gap:20px}
+  .ways [aria-live]{grid-area:auto}
+  .ways .switches{grid-template-columns:1fr 1fr;margin:0}
+  .ways .switches button{text-align:center;padding-inline:4px;background:var(--ice);font-size:clamp(14px,4vw,16px)}
+  .market~.founder img{width:152px}
+}
+.ways .switches button[aria-pressed=true]{background:#a6ecf2;font-weight:800}
+.ways .switches button[aria-pressed=true]:after{content:"";display:inline-block;width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 1px 10px}
+@media(max-width:740px){
+  .street{aspect-ratio:1.2}
+  .market img{height:100%;width:auto;max-width:none;aspect-ratio:1920/820;transform:translateX(-16%)}
+  .street:has([aria-controls=shop-catalogue][aria-pressed=true]) img{transform:translateX(-6%)}
+  .street:has([aria-controls=shop-connect][aria-pressed=true]) img{transform:translateX(-48%)}
+  .market button:first-child{left:8%;top:7%}
+  .market button:nth-child(2){left:9%;top:71%}
+  .market button:last-child{right:8%;top:calc(7% + 56px)}
+  .market .switches button{font-size:14px}
+}
+@media(max-width:640px){
+  .street-answer>div{grid-template-columns:1fr;justify-items:start;gap:4px}
+  .ways article{grid-template-columns:1fr;gap:14px}
+  .ways .model{width:190px;justify-self:center}
+}
+@media(prefers-reduced-motion:no-preference){
+  .market img{transition:transform .65s var(--ease)}
+  .market button span{transition:max-width .42s var(--ease),padding .42s var(--ease)}
+  .street-answer>div,.ways article{animation:arrive .36s var(--ease)}
+  .market button[aria-pressed=false]:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px white;animation:beacon 1.6s ease-out 2;pointer-events:none}
+  @keyframes beacon{to{transform:scale(1.42);opacity:0}}
+}
 .founder .kind{margin-bottom:26px}
 .faq .questions p{max-width:72ch}
 .map-list{padding-bottom:var(--space)}
@@ -499,9 +566,7 @@ a.project:is(:hover,:focus-visible) .visit,.collection .visit:is(:hover,:focus-v
   .case,.past,.service-list>section{padding-block:42px}
   .sample{padding-block:52px}
   .sample .section-head{gap:22px;margin-bottom:28px}
-  .founder img{justify-self:start;width:162px}
-  .market{margin-top:0}
-  .market img{aspect-ratio:1.2;object-position:32% center}
+  .founder img{justify-self:start}
   .filter{grid-template-columns:minmax(0,1fr) auto;margin-bottom:30px}
   .filter .search{grid-column:1/-1;justify-content:space-between}
   .filter:has(#reset-demos[hidden])>label{grid-column:1/-1}

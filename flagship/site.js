@@ -280,7 +280,25 @@ for (const group of document.querySelectorAll('[data-switcher]')) {
       document.getElementById(toggle.getAttribute('aria-controls')).hidden=!active
     }
   }
-  for (const toggle of toggles) toggle.addEventListener('click',()=>select(toggle))
+  const about = group.matches('.market,.ways')
+  for (const toggle of toggles) toggle.addEventListener('click',()=>{
+    select(toggle)
+    if (!about) return
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'))
+    const bottom = panel.getBoundingClientRect().bottom
+    if (bottom > innerHeight && bottom - toggle.getBoundingClientRect().top < innerHeight - 24) {
+      const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches
+      panel.scrollIntoView({block:'nearest',behavior:smooth?'smooth':'instant'})
+    }
+  })
+  if (about) bar.addEventListener('keydown',event=>{
+    if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return
+    event.preventDefault()
+    const step = event.key === 'ArrowRight' ? 1 : -1
+    const next = toggles[(toggles.indexOf(event.target)+step+toggles.length)%toggles.length]
+    next.focus()
+    next.click()
+  })
   select(toggles[0])
   bar.hidden=false
 }
