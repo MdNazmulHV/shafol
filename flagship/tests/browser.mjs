@@ -87,6 +87,8 @@ try {
     await writeFile(join(out,name+'.png'),Buffer.from(data,'base64'))
   }
   const click=async selector=>{
+    // A cross-document transition can still be presenting the previous page after load.
+    await until('!document.activeViewTransition && (!CSS.supports("selector(:active-view-transition)") || !document.documentElement.matches(":active-view-transition"))')
     const point=await evaluate('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.scrollIntoView({block:"center",behavior:"instant"});const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()')
     for(const type of ['mousePressed','mouseReleased']) await call('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
   }

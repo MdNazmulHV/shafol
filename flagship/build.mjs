@@ -13,7 +13,7 @@ for (const file of ['logo-mark.png','els-homepage.webp',...demos.map(d=>'demo-'+
 }
 const styles=await Promise.all(['site','sections','revision'].map(name=>readFile('flagship/'+name+'.css','utf8')))
 await writeFile('dist/site.css',styles.join('\n'))
-for (const file of ['site.js','scene.js','cove.js']) {
+for (const file of ['site.js','scene.js','cove.js','motion.css']) {
   await copyFile('flagship/'+file,'dist/'+file)
 }
 for (const name of ['media','fonts']) {

@@ -62,8 +62,8 @@ export function intake({save, limit, local=false, now=Date.now, recover}) {
         return res.end(JSON.stringify({message,errors,local}))
       }
       res.setHeader('Content-Type','text/html; charset=utf-8')
-      if(local && recover && data && [422,503].includes(status))
-        return res.end(recover(data,status===503?{form:message}:errors))
+      if(local && recover && data && [422,429,503].includes(status))
+        return res.end(recover(data,status===422?errors:{form:message}))
       res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Meeting request | Shafol</title><link rel="stylesheet" href="/site.css"><main class="wrap page"><h1>'+message+'</h1><p>'+Object.values(errors).join(' ')+'</p><a href="'+(status===201?'/':'/contact')+'">Back to '+(status===201?'Shafol':'contact')+'</a></main></html>')
     }
     if (req.method !== 'POST') {
@@ -79,14 +79,17 @@ export function intake({save, limit, local=false, now=Date.now, recover}) {
     const address=local ? req.socket?.remoteAddress : req.headers['x-vercel-forwarded-for']
     // A missing or unavailable shared limiter must never allow a write.
     const unavailable=()=>result(503,'We could not confirm your request. Please try again.')
-    if (typeof limit!=='function' || !isIP(address)) return unavailable()
-    let wait
-    try { wait=await limit(address,time) } catch { return unavailable() }
-    if (!Number.isSafeInteger(wait) || wait<0) return unavailable()
-    if (wait>0) {
-      res.setHeader('Retry-After',String(wait))
-      return result(429,'Please wait '+wait+' second'+(wait===1?'':'s')+' before trying again.')
+    let wait,stop
+    if (typeof limit==='function' && isIP(address)){
+      try { wait=await limit(address,time) } catch { wait=undefined }
     }
+    if (!Number.isSafeInteger(wait) || wait<0) stop=unavailable
+    else if (wait>0) {
+      res.setHeader('Retry-After',String(wait))
+      stop=()=>result(429,'Please wait '+wait+' second'+(wait===1?'':'s')+' before trying again.')
+    }
+    // Only a local, script-free retry needs the bounded form body to restore the fields.
+    if (stop && (!local || json || type!=='application/x-www-form-urlencoded')) return stop()
     try {
       let raw=''
       for await (const chunk of req) {
@@ -101,6 +104,7 @@ export function intake({save, limit, local=false, now=Date.now, recover}) {
         data=type==='application/json' ? JSON.parse(body) : Object.fromEntries(new URLSearchParams(body))
       }
     } catch { return result(400,'Please check your form.') }
+    if (stop) return stop()
     const {errors,record}=validate(data)
     if (Object.keys(errors).length) return result(422,'Check the highlighted fields.',errors)
     const fingerprint=createHash('sha256').update(JSON.stringify([Math.floor(time/86400000),record])).digest('hex')

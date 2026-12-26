@@ -73,6 +73,9 @@ export function localContact(query,booking=false,values={},errors={}){
       </div>
     </form>
     <div id="confirmation" role="status" tabindex="-1" hidden>
+      <svg width="48" height="40" viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M6 21l11 11L42 7"/>
+      </svg>
       <h2></h2><p></p>${link('/','Back to Shafol')}
     </div>
   </div>

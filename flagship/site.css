@@ -239,6 +239,7 @@ textarea{resize:vertical;min-height:112px}
 [aria-invalid]{border-color:#a02b23!important}
 form .button{margin-top:22px}
 #confirmation{padding:clamp(22px,3vw,44px);background:var(--ice);border-radius:12px}
+#confirmation svg{display:block;margin-bottom:14px;color:var(--blue)}
 #confirmation h2{font-size:clamp(30px,3vw,42px);margin-bottom:18px}
 @media(prefers-reduced-motion:no-preference){
   .intent label,.planner label,.field :is(input,select,textarea){transition:background-color .18s,color .18s,border-color .18s}

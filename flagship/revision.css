@@ -11,6 +11,10 @@
 .offer-summary p+p{margin-top:2px}
 .shop img{width:100%;height:auto}
 .shop figcaption{color:var(--text);text-align:right;font-size:13px}
+@media (forced-colors:none){
+  .choice label:after{content:"";margin-left:auto;flex:none;width:18px;height:18px;border:2px solid var(--blue);border-radius:50%}
+  .choice input:checked+label:after{background:var(--blue);box-shadow:inset 0 0 0 3px white}
+}
 .price-intro{padding-block:clamp(32px,3.4vw,52px)}
 .price-intro .lead{margin-top:14px}
 .price-intro .jump{margin-top:22px}
@@ -45,6 +49,9 @@
   body:has(input:focus,textarea:focus,select:focus,.menu[open],dialog[open]) .dock{display:none}
 }
 @media(max-width:680px){
+  .inside .intro:has(+.portfolio){padding-bottom:24px}
+  .intro .jump.filters{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:14px}
+  .portfolio .sample{padding-top:24px}
   .shop img{aspect-ratio:850/700;object-fit:cover}
   .offer-summary{margin:17px auto 22px}
 }

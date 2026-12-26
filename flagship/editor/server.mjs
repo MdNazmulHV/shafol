@@ -112,6 +112,7 @@ export function editor({db,approve,privateEntries=[],now=Date.now}){
       const slug=data.path==='/'?'index':data.path.slice(1)
       const page=pagesFor(draft)[slug]
       const html=layout(slug,page).replace(/<script[^>]*><\/script>/g,'')
+        .replace(/<link [^>]*href="\/(?:motion\.css|app\.webmanifest)"[^>]*>/g,'')
         .replace(/(<a [^>]*?)href="[^"]*"/g,'$1tabindex="-1"').replaceAll('loading="lazy"','loading="eager"')
       return json(200,{html})
     }catch{return error(500,'Cannot read or save this draft. Check local storage.')}

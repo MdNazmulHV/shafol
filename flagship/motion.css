@@ -1,0 +1,35 @@
+/* Only public pages load this sheet, and only with full motion enabled. */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:320ms;animation-timing-function:var(--ease)}
+::view-transition-old(root){animation:page-leave 320ms var(--ease) both}
+::view-transition-new(root){animation:page-enter 320ms var(--ease) both;mix-blend-mode:normal}
+::view-transition{pointer-events:none}
+@keyframes page-leave{
+  to{opacity:.48;transform:translateY(-10px)}
+}
+@keyframes page-enter{
+  from{clip-path:polygon(0 95%,100% 116%,100% 116%,0 116%)}
+  to{clip-path:polygon(0 -21%,100% 0,100% 116%,0 116%)}
+}
+
+/* The shop opens outwards from the seller, keeping the headline and action still. */
+.shop picture{display:block;animation:open-shop 780ms cubic-bezier(.17,.83,.23,1) both}
+@keyframes open-shop{
+  from{clip-path:polygon(36% 0,67% 0,60% 100%,29% 100%)}
+  to{clip-path:polygon(0 0,107% 0,100% 100%,-7% 100%)}
+}
+#commercial:target,#all>:target:not([hidden]){animation:work-in 280ms var(--ease)}
+@keyframes work-in{
+  from{opacity:.45;transform:translateY(12px)}
+}
+#confirmation path{stroke-dasharray:1;animation:draw-tick 380ms var(--ease) both}
+@keyframes draw-tick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(hover:hover){
+  .header .desktop a{position:relative}
+  .header .desktop a:not([aria-current]):hover{text-decoration:none}
+  .header .desktop a:not([aria-current]):after{
+    content:"";position:absolute;inset:auto 0 4px;height:2px;background:var(--aqua);
+    transform:scaleX(0);transform-origin:right;transition:transform 210ms var(--ease)
+  }
+  .header .desktop a:not([aria-current]):hover:after{transform:scaleX(1);transform-origin:left}
+}

@@ -115,7 +115,9 @@ test('two local servers and a restart share one limit, ignoring forwarded addres
   })
   assert.equal(blocked.status,429)
   assert.equal(blocked.headers.get('retry-after'),'1')
-  assert.match(await blocked.text(),/wait 1 second /)
+  const retryPage=await blocked.text()
+  assert.match(retryPage,/wait 1 second /)
+  assert.ok(retryPage.includes(example.message))
   assert.equal(restarted.rows().length,10)
   time+=999
   assert.equal((await restarted.post(example)).status,201)
@@ -147,6 +149,11 @@ test('a limiter outage prevents storage and rolls back before retry',async t=>{
   const failed=await post(example)
   assert.equal(failed.status,503)
   assert.doesNotMatch(await failed.text(),/sqlite|readonly|meeting_rate/i)
+  const page=await post(new URLSearchParams(example).toString(),{
+    accept:'text/html','content-type':'application/x-www-form-urlencoded'
+  })
+  assert.equal(page.status,503)
+  assert.ok((await page.text()).includes(example.message))
   assert.equal(writes,0)
   db.exec('PRAGMA query_only=OFF')
   assert.equal((await post(example)).status,201)
