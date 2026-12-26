@@ -114,8 +114,14 @@ export const closing=(heading='What are you building?',topic='',action=button(to
 export const questions=items=>`<div class="questions">${items.map(([heading,answer])=>
   `<details><summary>${heading}<span aria-hidden="true"></span></summary><p>${answer}</p></details>`).join('')}</div>`
 
-export function preview(id){
+export function preview(id, gallery=false){
   const [name,subject,url]=demos.find(entry=>entry[3]===id)
+  if (!url) return ''
+  if (gallery) return `<article class="project" data-search="${escapeText(name+' '+subject)}">
+    <figure><img loading="lazy" decoding="async" src="/demo-${id}.jpg" alt="" width="1400" height="990"></figure>
+    <div><strong>${name}</strong><span>${subject}</span></div>
+    <a class="visit" href="${url}" aria-label="View ${escapeText(name)} demo">View demo</a>
+  </article>`
   return `<a class="project" data-search="${escapeText(name+' '+subject)}" href="${url}">
     <img loading="lazy" decoding="async" src="/demo-${id}.jpg" alt="" width="1280" height="720">
     <div><strong>${name}</strong><span>${subject} demo</span></div>

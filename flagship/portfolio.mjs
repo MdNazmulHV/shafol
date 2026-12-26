@@ -2,7 +2,7 @@
 export const demos = [
   ["TazaHaat", "Grocery delivery", "https://sadaikhana-demo.vercel.app/", "sadaikhana"],
   ["M/S. Goti Motors", "Motorcycle dealer", "https://mamun-motors-demo.vercel.app/", "mamun-motors"],
-  ["Kacchi Adda", "Biryani house", "https://kacchi-dine-demo.netlify.app/", "kacchi-dine"],
+  ["Kacchi Adda", "Biryani restaurant", "https://kacchi-dine-demo.netlify.app/", "kacchi-dine"],
   ["SwadGhar Restaurant", "Restaurant", "https://sugandha-demo.vercel.app/", "sugandha"],
   ["Alpona Beauty Parlour", "Beauty parlour", "https://red-queen-demo-eight.vercel.app/", "red-queen"],
   ["FizzHouse", "Craft soda", "https://fizzhouse-demo.netlify.app/", "fizzhouse"],
@@ -30,7 +30,7 @@ export const demos = [
 ]
 
 export const collections = {
-  'Local businesses': ['sadaikhana','mamun-motors','kacchi-dine','sugandha','red-queen','fizzhouse'],
+  'Local businesses': ['sadaikhana','mamun-motors','sugandha','kacchi-dine','red-queen','fizzhouse'],
   'Creative tools': ['kinetiq','canvasly','vectorly','dreamfield','reelcraft','weave','artboard'],
   'Work and technology': ['shuffle-labs','orbit','novamind','sage','quest','flowpad','launchly','keyflow','loopwork','tablewise','codebase'],
   'Commerce and travel': ['paylane','shopbase','staynest']

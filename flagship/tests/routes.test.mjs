@@ -81,10 +81,17 @@ test('normalises direct, old and trailing slash URLs, preserving enquiry topics'
 test('all demos displayed once with their selected URL and all preview files',async()=>{
   const body=await readFile('dist/demos.html','utf8')
   assert.equal(demos.length,27)
-  assert.equal(new Set(demos.map(d=>d[2])).size,demos.length)
+  const destinations=demos.map(d=>d[2]).filter(Boolean)
+  assert.equal(new Set(destinations).size,destinations.length)
   assert.deepEqual(Object.values(collections).flat().sort(),demos.map(d=>d[3]).sort())
-  for (const [, ,url,id] of demos) {
+  assert.deepEqual(Object.values(collections).map(ids=>ids.length),[6,7,11,3])
+  for (const [name, ,url,id] of demos) {
+    if (!url) {
+      assert.ok(!body.includes('src="/demo-'+id+'.jpg"'))
+      continue
+    }
     assert.equal(body.split('href="'+url+'"').length,2)
+    assert.ok(body.includes('aria-label="View '+name+' demo"'))
     assert.ok(body.includes('src="/demo-'+id+'.jpg"'))
   }
 })

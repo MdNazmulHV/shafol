@@ -19,6 +19,8 @@ The browser check uses a dedicated temporary profile, loopback server and in-mem
 - site.css handles layout and motion preferences. shore.svg is a static place for future artwork. site.js enhances the native menu, carries selected goals into the editable message and displays field errors. The native form also submits without scripts.
 - portfolio.mjs distinguishes fictional demos by use. Community, free and venture projects have separate sections. Do not add unapproved identities or claims.
 
+Check public demo destinations before release. If a destination breaks, clear its URL in portfolio.mjs to hide that example. Keep the slug, screenshot and collection entry. Restore the URL only after verifying the correct fictional demo and attribution. The gallery counts rendered examples and keeps filters in the current browser history entry.
+
 ## Hosted boundaries
 
 The static Contact page offers WhatsApp while hosted storage and rate limiting remain unverified. The preview server renders the local form only with both a writer and a limiter. Restart the preview after editing contact.mjs. Keep the local preview notice and test confirmations separate from any future hosted form.

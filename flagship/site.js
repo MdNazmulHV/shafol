@@ -229,16 +229,29 @@ const preview=document.querySelector('#preview')
 if(preview?.showModal){
   const screens=preview.querySelectorAll('.preview-stage > div')
   const modes=preview.querySelectorAll('[aria-controls]')
-  for(const figure of document.querySelectorAll('.portfolio .devices')){
+  for(const figure of document.querySelectorAll('.portfolio .devices, .collection figure')){
     const images=figure.querySelectorAll('img')
-    const name=figure.closest('.case').querySelector('h2,h3').textContent
+    const project=figure.closest('.project')
+    const name=project ? project.querySelector('strong').textContent : figure.closest('.case').querySelector('h2,h3').textContent
     const open=document.createElement('button')
     open.className='enlarge'
     open.innerHTML='<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Preview</span>'
     open.setAttribute('aria-label','Preview '+name)
     open.setAttribute('aria-haspopup','dialog')
     open.addEventListener('click',event=>{
-      preview.querySelector('h2').textContent=name
+      preview.querySelector('h2').textContent=project ? name+' (fictional demo)' : name
+      if (project) {
+        const link=project.querySelector('a')
+        const visit=preview.querySelector('a')
+        visit.href=link.href
+        visit.setAttribute('aria-label',link.getAttribute('aria-label'))
+        const image=new Image()
+        image.src=images[0].src
+        image.alt=name+' website'
+        preview.querySelector('.demo-stage').replaceChildren(image)
+        preview.showModal()
+        return
+      }
       screens.forEach((screen,i)=>{
         const image=new Image()
         image.src=images[i].src
@@ -258,6 +271,22 @@ if(preview?.showModal){
   preview.addEventListener('click',event=>{
     if(event.target===preview||event.target.closest('.preview-stage'))preview.close()
   })
+  const zoom=preview.querySelector('.zoom')
+  if (zoom) {
+    const stage=preview.querySelector('.demo-stage')
+    zoom.addEventListener('click',()=>{
+      const enlarged=stage.classList.toggle('enlarged')
+      zoom.textContent=enlarged?'Fit image':'Zoom in'
+      if (enlarged) {
+        stage.scrollTo(0,0)
+        stage.focus()
+      }
+    })
+    preview.addEventListener('close',()=>{
+      stage.classList.remove('enlarged')
+      zoom.textContent='Zoom in'
+    })
+  }
 }
 const filter=document.querySelector('.filter')
 if (filter) {
@@ -265,6 +294,8 @@ if (filter) {
   const category=document.getElementById('demo-category')
   const collections=[...document.querySelectorAll('.collection')]
   const count=document.getElementById('demo-count')
+  const empty=document.getElementById('no-demos')
+  const resetButton=document.getElementById('reset-demos')
   function refine(){
     const words=search.value.toLowerCase().trim().split(/\s+/)
     let n=0
@@ -280,19 +311,55 @@ if (filter) {
       section.hidden=!visible
       n+=visible
     }
-    count.textContent=n===0?'No demos match. Try another term or reset the filters.':n===1?'1 demo':n+' demos'
+    count.textContent=n===1?'1 demo':n+' demos'
+    empty.hidden=n>0
+    resetButton.hidden=!n
+    for (const section of collections) section.querySelector('.link').hidden=n<=3
   }
-  search.addEventListener('input',refine)
-  category.addEventListener('change',refine)
-  document.getElementById('reset-demos').addEventListener('click',()=>{
+  function changeFilters(){
+    if (history.state?.gallery) history.replaceState(null,'')
+    refine()
+  }
+  search.addEventListener('input',changeFilters)
+  category.addEventListener('change',changeFilters)
+  function reset(){
     search.value=''
     category.value=''
-    refine()
+    changeFilters()
     search.focus()
+  }
+  resetButton.addEventListener('click',reset)
+  empty.querySelector('button').addEventListener('click',reset)
+  for (const section of collections) {
+    const back=section.querySelector('.link')
+    back.addEventListener('click',event=>{
+      event.preventDefault()
+      search.focus({preventScroll:true})
+      filter.scrollIntoView({block:'start'})
+    })
+  }
+  // Restore this history entry without exposing search text to another site.
+  const saved=history.state?.gallery
+  if (saved) {
+    search.value=saved.search
+    category.value=saved.category
+  }
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a:not([href^="#"])')
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (preview.open) preview.close()
+    history.replaceState({gallery:{search:search.value,category:category.value,y:scrollY,link:link.href}},'')
   })
   filter.hidden=false
   refine()
-  window.addEventListener('pageshow',refine)
+  window.addEventListener('pageshow',event=>{
+    refine()
+    if (saved && !event.persisted) {
+      const previous=[...document.querySelectorAll('.project .visit')].find(link=>link.href===saved.link)
+      previous?.focus({preventScroll:true})
+      window.scrollTo({top:saved.y,behavior:'instant'})
+    }
+  })
 }
 
 const planner = document.querySelector('#planner')

@@ -110,22 +110,40 @@ function work(copy){
     <section class="wrap section sample">
       <div class="section-head"><div><h2>Website demos</h2><p>Build a six-pack or plan a product release. Both brands are fictional.</p></div>
         ${go('/demos','Explore all demos')}</div>
-      <div class="projects">${['fizzhouse','orbit'].map(preview).join('')}</div>
+      <div class="projects">${['fizzhouse','orbit'].map(id=>preview(id)).join('')}</div>
     </section>`+closing('What would your customers need?','new',`<p>Mention one feature in your meeting request, like choosing a delivery date.</p>${button('new')}`)
 }
 
 const gallery=Object.entries(collections).map(([name,ids],i)=>({name,ids,id:['local','creative','technology','commerce'][i]}))
-const demos=intro('Website demos','Explore fictional businesses and products. The figures and reviews inside these demos are examples. Use sample details only.')+
+const demos=intro('Website demos','Businesses, results and reviews are fictional. Use sample details only.')+
   `<div class="wrap catalogue">
-    <div class="filter" hidden>
-      <label class="search">Search demos<input type="search" id="demo-search" autocomplete="off" placeholder="Try restaurant, travel or design"></label>
-      <label>Category<select id="demo-category"><option value="">All categories</option>${gallery.map(g=>`<option value="${g.id}">${g.name}</option>`).join('')}</select></label>
+    <div class="filter" role="search" aria-label="Find a demo" hidden>
+      <div class="search">
+        <label for="demo-search">Search demos</label><span role="status" id="demo-count"></span>
+        <input type="search" id="demo-search" autocomplete="off" placeholder="Try restaurant, travel or design">
+      </div>
+      <label>Category<select id="demo-category" autocomplete="off"><option value="">All categories</option>${gallery.map(g=>`<option value="${g.id}">${g.name}</option>`).join('')}</select></label>
       <button class="button outline" type="button" id="reset-demos">Reset</button>
-      <p role="status" aria-live="polite" id="demo-count"></p>
+    </div>
+    <div id="no-demos" hidden>
+      <h2>No matching demos</h2>
+      <p>Try another keyword or category.</p>
+      <button class="link" type="button">Reset filters</button>
     </div>
     <noscript><nav class="jump" aria-label="Demo categories">${gallery.map(g=>link('#'+g.id,g.name)).join('')}</nav></noscript>
-    ${gallery.map(g=>`<section class="collection" id="${g.id}"><h2>${g.name}</h2><div class="projects">${g.ids.map(preview).join('')}</div></section>`).join('')}
-  </div>`+closing('Which idea fits your business?','new')
+    ${gallery.map(g=>`<section class="collection" id="${g.id}" tabindex="-1"><h2>${g.name}</h2>
+      <div class="projects">${g.ids.map(id=>preview(id,true)).join('')}</div>
+      <a class="link" href="#demo-search" hidden>Back to search</a></section>`).join('')}
+    <dialog id="preview" class="demo-view" aria-labelledby="preview-name">
+      <h2 id="preview-name"></h2>
+      <div class="demo-stage" tabindex="0" role="region" aria-label="Screenshot"></div>
+      <div class="switches">
+        <button type="button" class="zoom">Zoom in</button>
+        <a class="button">View demo</a>
+        <form method="dialog"><button>Close</button></form>
+      </div>
+    </dialog>
+  </div>`+closing('Which idea fits your business?','new',`<p>Tell us the demo name and one feature you’d like.</p>${button('new')}`)
 
 function pricing(copy){
   const quote=button('','Discuss a quote')
