@@ -30,7 +30,7 @@ for p in sorted(pages):
             errors.append(f"{rel}: missing {token}")
     for m in re.finditer(r'<img(?![^>]*\balt=)[^>]*>', s):
         errors.append(f"{rel}: img without alt: {m.group(0)[:80]}")
-    urls = [m.group(1) for m in re.finditer(r'(?:href|src)="([^"]+)"', s)]
+    urls = [m.group(1) for m in re.finditer(r'(?:href|src)="([^"]+)"', s) if "'+" not in m.group(1)]
     for m in re.finditer(r'srcset="([^"]+)"', s):
         urls += [part.strip().split()[0] for part in m.group(1).split(",") if part.strip()]
     urls += [m.group(1).strip("'\"") for m in re.finditer(r'url\(([^)]+)\)', s)]

@@ -183,3 +183,4 @@ details.deep{padding:14px 18px;margin:12px 0;border-radius:16px}
 .hub{background:#123528;color:#fff;border-radius:16px;padding:18px;text-decoration:none}.hub b{display:block;font-size:1.08rem}.hub span{opacity:.85;font-size:.9rem}
 @media(max-width:760px){.wrap{padding:30px 18px}.grid{gap:12px}.card img{height:112px}.hero{min-height:300px;padding:104px 18px 34px}.hero.hero-pic{min-height:max(72svh,560px)}footer{padding:38px 18px 92px}.finish img{height:150px}.hubgrid{grid-template-columns:1fr 1fr}}
 
+.skip{position:absolute;left:-9999px;top:0;background:#151513;color:#fff;padding:12px 20px;z-index:99;border-radius:0 0 14px 0}.skip:focus{left:0}.trust{background:#fff;border:1px dashed #d9a05b;border-radius:16px;padding:16px 20px;margin:18px 0;font-size:.95rem}@media(prefers-reduced-motion:reduce){.carousel img,.gi-car figure,.card,.card img{transition:none!important}}

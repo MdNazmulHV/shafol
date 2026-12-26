@@ -368,11 +368,7 @@ def page(path,title,body,hero=None,herotitle=None,herosub='',hero_set=None,searc
    imgs=''.join(parts)
    dots=''.join(f'<button class="{"on" if i==0 else ""}" aria-label="ছবি {i+1}"></button>' for i in range(len(slides)))
    car_html=f'<div class="carousel" id="car">{imgs}</div><div class="dots" id="dots">{dots}</div>'
-  h=(f'<section class="hero hero-pic">'+car_html+'<picture style="display:none">'
-     f'<source media="(max-width:640px)" srcset="{m}">'
-     f'<source media="(max-width:1024px)" srcset="{t}">'
-     f'<img src="{d}" alt="" fetchpriority="high"></picture>'
-     f'<div><h1>{herotitle}</h1><p>{herosub}</p>'+(GLASS if search else '')+'</div></section>')
+  h=(f'<section class="hero hero-pic">'+car_html+f'<div><h1>{herotitle}</h1><p>{herosub}</p>'+(GLASS if search else '')+'</div></section>')
  elif hero:
   h=f'<section class="hero" style="--bg:url({hero})"><div><h1>{herotitle}</h1><p>{herosub}</p></div></section>'
  else:
@@ -498,7 +494,7 @@ feat=[g for g in gi if g['no'] in (1,31,30,12)]
 body=f'''<section class="stats"><div><b>64</b><span>জেলা</span></div><div><b>67</b><span>GI পণ্য</span></div><div><b>170</b><span>জেলাভিত্তিক পণ্যের তথ্য</span></div><div><b>1</b><span>মানচিত্র</span></div></section>
 <div class="wrap"><h2>জেলা ধরে ঘুরুন</h2><p>কোন জেলা কিসের জন্য বিখ্যাত, মানচিত্রে দেখুন।</p><div class="grid">{''.join(card('/districts/'+slug(d)+'/',district_img(d,img_for(v[0]['product'])),bn(d),prodbn(v[0])+' · '+d) for d,v in list(districts.items())[:4])}</div><p><a class="btn" href="/map/">মানচিত্র খুলুন</a></p></div>
 <div class="wrap"><h2>GI পণ্য</h2><p>বাংলাদেশের স্বীকৃত GI পণ্য, জায়গার নামসহ।</p><div class="grid">{''.join(card('/gi/'+slug(g['name'])+'/',gi_img(g),gibn(g),place_bn(g['place'])+' · '+g['name'],'GI '+str(g['no'])) for g in feat)}</div><p><a class="btn" href="/gi/">সব GI পণ্য</a></p></div>
-<div class="wrap split"><img src="{IMG['artisan-man-weaver']}" alt="তাঁতি তাঁতে কাজ করছেন"><div><h2>কারিগরের হাত, জেলার নাম</h2><p>প্রতিটা পণ্যের পেছনে একজন মানুষ আছেন। তাঁর গ্রাম আছে, তাঁর কাজের ধরন আছে। Shilpo BD সেই পরিচয়টাই সামনে আনে।</p><a class="btn" href="/artisans/">কারিগরদের কথা</a></div></div>
+<div class="wrap split"><img src="{IMG['artisan-elderly-master-weaver']}" alt="প্রবীণ তাঁতি তাঁতে কাজ করছেন"><div><h2>কারিগরের হাত, জেলার নাম</h2><p>প্রতিটা পণ্যের পেছনে একজন মানুষ আছেন। তাঁর গ্রাম আছে, তাঁর কাজের ধরন আছে। Shilpo BD সেই পরিচয়টাই সামনে আনে।</p><a class="btn" href="/artisans/">কারিগরদের কথা</a></div></div>
 <div class="wrap"><h2>সব hub এক জায়গায়</h2><div class="hubgrid"><a class="hub" href="/craft-villages/"><b>শিল্পের গ্রাম</b><span>95 গ্রাম ও cluster</span></a><a class="hub" href="/heritage/"><b>ঐতিহ্য</b><span>চলমান ঐতিহাসিক পণ্য</span></a><a class="hub" href="/lost-arts/"><b>বিলুপ্ত শিল্প</b><span>হারানো ও বিপন্ন শিল্প</span></a><a class="hub" href="/entrepreneurs/"><b>উদ্যোক্তা</b><span>Entrepreneur Journey</span></a><a class="hub" href="/stories/"><b>গল্প</b><span>মানুষ আর জায়গা</span></a><a class="hub" href="/passport/"><b>Craft Passport</b><span>64 জেলা tick ও quiz</span></a><a class="hub" href="/gift-box/"><b>গিফট বক্স</b><span>জেলার জিনিস এক বাক্সে</span></a><a class="hub" href="/custom-order/"><b>কাস্টম অর্ডার</b><span>নিজের মতো বানানো</span></a></div></div>'''
 passport=''.join(f'<label><input type="checkbox" class="pp" value="{slug(d)}">{esc(bn(d))} · <a href="/districts/{slug(d)}/">{esc(d)}</a></label>' for d in districts)
 PASSPORT_BODY=open(os.path.join(ROOT,'home_extra.tmpl')).read().replace('{passport}',passport)
@@ -603,7 +599,8 @@ page('entrepreneurs/index.html','উদ্যোক্তা',_body,hero=IMG['ar
 
 exec(open(os.path.join(ROOT,'heritage_pages.py')).read())
 exec(open(os.path.join(ROOT,'matrix_links.py')).read())
-open(os.path.join(OUT,'assets/style.css'),'w').write(CSS)
+exec(open(os.path.join(ROOT,'optimize.py')).read())
+open(os.path.join(OUT,'assets/style.css'),'a').write('') if os.path.exists(os.path.join(OUT,'assets/style.css')) else open(os.path.join(OUT,'assets/style.css'),'w').write(CSS)
 open(os.path.join(OUT,'README.md'),'w').write('# Shilpo BD\n\nMulti-page website. Bangladesh district craft map, GI products, artisans, suppliers.\n\nWhatsApp 01521-749687. A Shafol venture: https://shafol.dpdns.org\n')
 open(os.path.join(OUT,'vercel.json'),'w').write('{"cleanUrls":true,"trailingSlash":true,"buildCommand":"python3 decode_assets.py","headers":[{"source":"/assets/(.*)" ,"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},{"source":"/(.*).html" ,"headers":[{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}]}]}\n')
 pages=sum(len([f for f in fs if f.endswith('.html')]) for _,_,fs in os.walk(OUT))

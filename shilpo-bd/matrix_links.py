@@ -10,8 +10,20 @@ def _cloud(items):
  for u,t in items:
   if u not in [x[0] for x in seen]: seen.append((u,t))
  return '<div class="linkcloud">'+''.join(f'<a href="{u}">{esc(t)}</a>' for u,t in seen)+'</div>' if seen else ''
+USED_IMGS=set()
 def _cards(items):
- return '<div class="grid">'+''.join(card(u,im,t,sub,b) for u,im,t,sub,b in items[:6])+'</div>' if items else ''
+ seen=set();keep=[];links=[]
+ for u,im,t,sub,b in items:
+  if im in USED_IMGS or im in seen: links.append((u,t));continue
+  seen.add(im);keep.append((u,im,t,sub,b))
+  if len(keep)>=6: break
+ USED_IMGS.update(seen)
+ out='<div class="grid">'+''.join(card(u,im,t,sub,b) for u,im,t,sub,b in keep)+'</div>' if keep else ''
+ if links: out+=_cloud(links)
+ return out
+def _rot(items,url):
+ if len(items)<2: return items
+ k=sum(ord(c) for c in url)%len(items); return items[k:]+items[:k]
 def _sec(title,inner):
  return f'<div class="wrap related"><h2>{title}</h2>{inner}</div>' if inner else ''
 def _pn(items,idx):
@@ -46,7 +58,7 @@ def related_for(url):
   kws=_kw(g['name'])
   ps=[x for x in prods.values() if _match(kws,x['product'])][:6]
   vils=[e for e in VILLAGES if e['district'] in ds or _match(kws,e['craft']+' '+e['name'])][:6]
-  same=[x for x in gi if x is not g and (x['type']==g['type'] or any(d.lower() in x['place'].lower() for d in ds))][:6]
+  same=_rot([x for x in gi if x is not g and (x['type']==g['type'] or any(d.lower() in x['place'].lower() for d in ds))],url)[:6]
   out+=_sec('জেলা',_cards([_d_card(d) for d in ds]))
   out+=_sec('সম্পর্কিত পণ্য',_cards([_p_card(x) for x in ps]))
   out+=_sec('শিল্পের গ্রাম',_cards([_v_card(e) for e in vils]))
@@ -60,7 +72,7 @@ def related_for(url):
   kws=_kw(x['product'])
   gis=[g for g in gi if _match(kws,g['name']) or any(d.lower() in g['place'].lower() for d in x['districts'])][:6]
   vils=[e for e in VILLAGES if e['district'] in x['districts'] or _match(kws,e['craft'])][:6]
-  same=[y for y in prods.values() if y is not x and (y['district'] in x['districts'] or y['type']==x['type'])][:6]
+  same=_rot([y for y in prods.values() if y is not x and (y['district'] in x['districts'] or y['type']==x['type'])],url)[:6]
   out+=_sec('জেলা',_cards([_d_card(d) for d in x['districts']]))
   out+=_sec('সম্পর্কিত GI পণ্য',_cards([_gi_card(g) for g in gis]))
   out+=_sec('শিল্পের গ্রাম',_cards([_v_card(e) for e in vils]))
@@ -73,7 +85,7 @@ def related_for(url):
   if not e: return ''
   gis=[g for g in gi if e['district'].lower() in g['place'].lower()][:6]
   ps=[prods[slug(x['product'])] for x in districts.get(e['district'],[])][:6]
-  same=[x for x in VILLAGES if x is not e and (x['category']==e['category'] or x['division']==e['division'])][:6]
+  same=_rot([x for x in VILLAGES if x is not e and (x['category']==e['category'] or x['division']==e['division'])],url)[:6]
   out+=_sec('জেলা',_cards([_d_card(e['district'])] if e['district'] in districts else []))
   out+=_sec('এই জেলার GI পণ্য',_cards([_gi_card(g) for g in gis]))
   out+=_sec('এই জেলার পণ্য',_cards([_p_card(x) for x in ps]))
@@ -127,6 +139,7 @@ for r,ds,fs in os.walk(OUT):
 for url,path in urls:
  doc=open(path).read()
  if 'class="wrap related"' not in doc:
+  USED_IMGS.clear(); USED_IMGS.update(re.findall(r'<img[^>]+src="(/assets/[^"]+\.webp)"',doc))
   rel=related_for(url)
   if rel: doc=doc.replace('<section class="finish">',rel+'<section class="finish">',1)
  doc=linkify(doc,url)
@@ -138,9 +151,10 @@ for url,_ in sorted(urls):
 sm=''.join(f'<h2>{esc(k)} ({len(v)})</h2>'+_cloud([(u,u) for u in v]) for k,v in sorted(groups.items()))
 page('sitemap/index.html','Sitemap',f'<div class="wrap"><h2>Sitemap</h2><p>Shilpo BD-র সব page, {len(urls)+1}টি।</p>{sm}</div>',hero=IMG['hero-tablet-river-delta-loom'],herotitle='Sitemap',herosub='সব page এক জায়গায়।')
 doc=open(os.path.join(OUT,'sitemap/index.html')).read()
+USED_IMGS.clear(); USED_IMGS.update(re.findall(r'<img[^>]+src="(/assets/[^"]+\.webp)"',doc))
 doc=doc.replace('<section class="finish">',related_for('/sitemap/')+'<section class="finish">',1)
 open(os.path.join(OUT,'sitemap/index.html'),'w').write(doc)
-allurls=sorted([u for u,_ in urls]+['/sitemap/'])
+allurls=sorted(set([u for u,_ in urls]+['/sitemap/']))
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://shilpo-bd.vercel.app{u}</loc></url>\n' for u in allurls)+'</urlset>\n')
 open(os.path.join(OUT,'robots.txt'),'w').write('User-agent: *\nAllow: /\nSitemap: https://shilpo-bd.vercel.app/sitemap.xml\n')
 print('matrix: pages',len(allurls))
