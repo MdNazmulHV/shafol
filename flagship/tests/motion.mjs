@@ -252,7 +252,7 @@ async function logos(width,height){
 
 async function resilience(){
   const p=await open(1280,800,{},async page=>{
-    await page.route(host+'media/els-events-phone.webp',r=>r.abort())
+    await page.route(host+'media/els-detail-phone.webp',r=>r.abort())
     await page.route(host+'media/alpona-detail.webp',r=>r.abort())
     await page.route(host+'media/jazura-detail-phone.webp',async r=>{
       await new Promise(resolve=>setTimeout(resolve,530))

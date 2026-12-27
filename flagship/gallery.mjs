@@ -20,6 +20,6 @@ export const gallery = [
     'Find a place on the map, explore a prefecture or start a day-by-day trip plan.']
 ].map(([id,name,kind,host,story,logoOrder])=>({
   id,name,kind,url:'https://'+host+'/',story,logoOrder,
-  detail:story?(id==='els'?'els-events':id+'-detail'):'',
+  detail:story?id+'-detail':'',
   short:id==='els'?'ELS MBSTU':id==='calendar'?'MBSTU Calendar':id==='alpona'?'Alpona':name
 }))

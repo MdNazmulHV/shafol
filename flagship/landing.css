@@ -69,8 +69,6 @@
 .spotlight .devices .phone-screen{width:21.8%;padding:.65%;left:auto;right:0}
 .spotlight .devices .phone-screen img{aspect-ratio:390/844;object-fit:cover;object-position:top}
 .spotlight .devices .desktop-screen img{aspect-ratio:1.6;object-fit:cover;object-position:top}
-/* Frame the salon story behind the phone. Keep its statistics outside the close-up. */
-#view-alpona .desktop-screen img[src$="/alpona-detail.webp"]{object-view-box:inset(41% 0 0 38%)}
 .spotlight .show:not(#view-japan) .photo-credit{display:none}
 .spotlight .photo-credit{position:absolute;bottom:clamp(10px,2vw,36px);inset-inline:var(--gutter);text-align:center;font-size:13px;line-height:1.4;color:#c3d9ea;margin:0}
 .spotlight .show-text{container-type:inline-size;--project-size:clamp(46px,5.45vw,94px)}
