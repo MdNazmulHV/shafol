@@ -239,7 +239,7 @@ async function logos(width,height){
   await reveal(marks)
   const start=await centre(first)
   for(const dir of [-1,1]){
-    for(let n=0;n<=count;n++)await L('[data-logo-step="'+dir+'"]').click()
+    for(let n=0;n<count;n++)await L('[data-logo-step="'+dir+'"]').click()
     assert.deepEqual(await centre(first),start)
   }
   assert.equal(await active(p),'view-els','Logo changed the device choice')
@@ -297,7 +297,7 @@ async function resilience(){
   const plain=await open(390,844,{javaScriptEnabled:false})
   assert.equal(await plain.locator('.demo-wall a').count(),gallery.length)
   assert.equal(await plain.locator('.story-step figure').count(),3)
-  assert.equal(await plain.locator('.mark-loop a').count(),4)
+  assert.equal(await plain.locator('.mark-loop a').count(),gallery.length+2)
   assert.equal(await plain.locator('.reel-controls').isVisible(),false)
   assert.ok(await plain.locator('.closing .button').isVisible())
   await plain.close()

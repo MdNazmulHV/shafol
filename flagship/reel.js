@@ -376,40 +376,55 @@ reduced.addEventListener('change',()=>{
   if(focused.matches(':focus-visible'))requestAnimationFrame(()=>focused.scrollIntoView({block:'nearest',behavior:'instant'}))
 })
 
-// Only the generous two-column layout shares an illustration across the story.
-// The same three figures remain in reading order on phones and in calm mode.
+// Keep the check private to this page. Every recommendation is also available without JS.
 const story=document.querySelector('.customer-story')
 const steps=[...story.querySelectorAll('.story-step')]
-const figures=steps.map(step=>step.querySelector('figure'))
-const pinned=matchMedia('(min-width:841px) and (min-height:600px) and (prefers-reduced-motion:no-preference)')
-function setScene(active){
+const choices=[...story.querySelectorAll('[data-check]')]
+const result=story.querySelector('.check-result')
+const answers=new Map()
+function showCheck(index,focus=true){
+  result.hidden=index!==-1
   steps.forEach((step,i)=>{
-    step.classList.toggle('current',i===active)
-    figures[i].classList.toggle('current',i===active)
+    step.hidden=index!==i
+    choices[i].setAttribute('aria-current',i===index?'step':'false')
+    choices[i].dataset.state=answers.get(i)||''
+    for(const b of step.querySelectorAll('[data-answer]'))
+      b.setAttribute('aria-pressed',String(answers.get(i)===b.dataset.answer))
   })
-}
-const storyView=document.createElement('div')
-storyView.className='story-stage'
-const sceneObserver=new IntersectionObserver(entries=>{
-  if(!pinned.matches)return
-  const current=entries.find(entry=>entry.isIntersecting)
-  if(current)setScene(steps.indexOf(current.target))
-},{rootMargin:'-48% 0px -48% 0px'})
-function displayStory(){
-  story.classList.toggle('scenes',pinned.matches)
-  if(pinned.matches){
-    storyView.append(...figures)
-    story.append(storyView)
-    setScene(0)
-    steps.forEach(step=>sceneObserver.observe(step))
-  }else{
-    sceneObserver.disconnect()
-    steps.forEach((step,i)=>step.append(figures[i]))
-    storyView.remove()
+  if(index===-1){
+    const gaps=steps.filter((_,i)=>answers.get(i)==='no')
+    result.querySelector('h3').textContent=gaps.length?'What to fix first':'All three steps are clear'
+    const list=result.querySelector('div')
+    list.replaceChildren(...gaps.map(step=>step.querySelector('.fix').cloneNode(true)))
+    if(!gaps.length){
+      list.textContent='Try a complete order with a friend. Check what you keep after delivery and fees. '
+      const link=document.createElement('a')
+      link.href='#profit'
+      link.className='link'
+      link.textContent='Check order profit'
+      list.append(link)
+    }
+  }
+  if(focus){
+    const panel=steps[index]||result
+    panel.querySelector('h3').focus({preventScroll:true})
+    if(story.getBoundingClientRect().top<0||panel.getBoundingClientRect().bottom>innerHeight-65)
+      story.scrollIntoView({block:'start'})
   }
 }
-displayStory()
-pinned.addEventListener('change',displayStory)
+story.querySelector('nav').hidden=false
+steps.forEach((step,i)=>{
+  choices[i].onclick=()=>showCheck(i)
+  step.querySelector('.answers').hidden=false
+  step.querySelector('.answers').onclick=e=>{
+    if(!e.target.dataset.answer)return
+    answers.set(i,e.target.dataset.answer)
+    showCheck(steps.findIndex((_,n)=>!answers.has(n)))
+  }
+})
+result.querySelector('button').onclick=()=>{answers.clear();showCheck(0)}
+showCheck(0,false)
+story.classList.add('ready')
 
 const arrivals=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.intersectionRatio>=.28){

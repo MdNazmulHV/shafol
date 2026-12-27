@@ -12,7 +12,7 @@ For an approved addition, add one entry in `flagship/gallery.mjs` and provide it
 
 The Windows x64 bundle includes the local browser and image-processing libraries. Microsoft Edge and Node are required. From the extracted root after building, run `node flagship/tests/landing.mjs` to exercise the business tools and a local capture fixture. Run `node flagship/tests/motion.mjs` for both interactive rows, device changes, failed images, touch gestures and the 27-entry sample. These checks stay local.
 
-The book and Biman Tech slots are for local review. Confirm approved wording, assets, rights and destinations or omit those slots before a public release. The tools do not store a saved account history. Print or save invoices before leaving the page.
+The book and BemanTech slots are for local review. BemanTech uses the embedded original from the local brand presentation and links to the partnerships page. Haate Gora links to its local profile. The strip also includes the nine projects, with a text wordmark for Wovriko and header marks from the four saved screenshots. Confirm approved wording, assets, rights and destinations or omit those slots before a public release. The tools do not store a saved account history. Print or save invoices before leaving the page.
 
 Run commands from the website checkout. Use Node 22.23.5 or a compatible release with built-in SQLite. The local server uses Node's experimental SQLite module. There are no package installation steps for the flagship. Existing React and Vite dependencies belong to the previous site.
 

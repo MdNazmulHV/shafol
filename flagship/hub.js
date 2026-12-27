@@ -43,9 +43,8 @@ function stage(grow){
   help.textContent=grow?'Get business support':'Get help starting out'
   const order=grow?['profit','invoice','pricing-tool','domains','launch']:panels.map(p=>p.id)
   const guideList=$('.guide-list')
-  for(const [i,id] of order.entries()){
+  for(const id of order){
     const a=links.find(a=>a.hash==='#'+id)
-    a.firstElementChild.textContent='0'+(i+1)
     a.parentElement.append(a)
     guideList.insertBefore($('#guide-'+id),$('#guide-website'))
   }
@@ -71,19 +70,20 @@ const launch=$('#launch form')
 function buildTasks(){
   const service=launch.elements.offer.selectedIndex===1
   const tasks=[
-    ['Describe one customer and what they need','/start-a-business'],
-    [service?'Prepare a sample of your work':'Photograph your first product','#guide-ai'],
-    ['Set a price that covers your costs','#pricing-tool'],
-    [['Add ordering instructions to your profile','Choose a domain and plan your site','Make a sign with your opening hours'][launch.elements.channel.selectedIndex],['/services#digital','#domains','/services#address'][launch.elements.channel.selectedIndex]],
-    [service?'Write a quotation and agree on delivery':'Test an order, delivery and return','#'+(service?'invoice':'profit')]
+    ['Identify your first customer','/start-a-business','Define your audience'],
+    [service?'Prepare a work sample':'Take a product photo','#guide-ai','Plan your product page'],
+    ['Price your offer','#pricing-tool','Calculate a price'],
+    [['Explain how to order','Pick a domain name','Post your opening hours'][launch.elements.channel.selectedIndex],['/services#digital','#domains','/services#address'][launch.elements.channel.selectedIndex],['Connect your channels','Check a domain','Set up your listing'][launch.elements.channel.selectedIndex]],
+    [service?'Send a quote with a delivery date':'Test an order and a return','#'+(service?'invoice':'profit'),service?'Prepare a quote':'Check your profit']
   ]
   const list=launch.querySelector('.tasks')
   list.replaceChildren()
-  tasks.forEach(([text,url],i)=>{
+  tasks.forEach(([text,url,action])=>{
     const label=document.createElement('label')
     const input=document.createElement('input')
     input.type='checkbox'
     input.dataset.url=url
+    input.dataset.action=action
     input.checked=completed.has(text)
     input.addEventListener('change',()=>{
       if(input.checked)completed.add(text)
@@ -98,11 +98,11 @@ function buildTasks(){
 const completed=new Set()
 function progress(){
   const left=all('.tasks input:not(:checked)')
-  launch.querySelector('output').textContent=(5-left.length)+' of 5 ready'
-  launch.querySelector('progress').value=5-left.length
+  $('#launch output').textContent=(5-left.length)+' of 5 ready'
+  $('#launch .task-ring circle').style.strokeDashoffset=left.length
   const next=$('.hub-next')
   next.replaceChildren()
-  const a=line('a',left.length?'Next · '+left[0].parentElement.textContent:'Plan your website',next)
+  const a=line('a',left.length?left[0].dataset.action:'Plan your website',next)
   a.href=left.length?left[0].dataset.url:'/tools'
 }
 launch.addEventListener('change',e=>{if(e.target.matches('select'))buildTasks()})
@@ -164,15 +164,26 @@ function result(out,label,sum){
   line('strong',bdt(sum),row)
 }
 const sale=value=>Math.ceil(value('cost')*10000/(100-value('margin'))-1e-7)/100
+function split(out,price,cost){
+  if(!price&&!cost)return
+  const rest=price-cost
+  const bar=line('div','',out)
+  bar.className='cost-split'
+  bar.style.setProperty('--cost',100*cost/Math.max(cost,price)+'%')
+  line('b','Cost '+bdt(cost),bar)
+  line('b',rest<0?'Loss':price?Math.round(100*rest/price)+'% left':'No sale',bar)
+}
 calculate('pricing-tool',(out,value)=>{
   const price=sale(value)
   result(out,'Selling price',price)
   result(out,'Left per unit',price-value('cost'))
+  split(out,price,value('cost'))
 })
 const profitUpdate=calculate('profit',(out,value)=>{
   const cost=value('pack')+value('delivery')
   result(out,'Delivered',value('price')-cost-value('payment')-value('purchase'))
   result(out,'Returned',-cost-value('back'))
+  split(out,value('price'),cost+value('payment')+value('purchase'))
 })
 $('[data-use-price]').addEventListener('click',()=>{
   const f=$('#pricing-tool form')

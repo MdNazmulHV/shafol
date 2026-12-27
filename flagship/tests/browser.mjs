@@ -135,6 +135,7 @@ try {
             await until('Number(getComputedStyle(document.querySelector(".hero-copy")).opacity)<.05')
             await until('Number(getComputedStyle(document.querySelector(".orbit-mark")).opacity)>.95')
             const scene='getComputedStyle(document.querySelector(".hero-copy")).transform'
+            await until('new DOMMatrix('+scene+').a<.29001')
             const turn=await evaluate(scene)
             assert.notEqual(turn,'none')
             assert.ok(await evaluate('Math.abs(document.querySelector(".hero h1").getBoundingClientRect().top-innerHeight*.45)<innerHeight*.2'))
@@ -143,6 +144,7 @@ try {
             assert.equal(await evaluate('getComputedStyle(document.querySelector(".demo-wall img")).opacity'),'1')
             await evaluate('scrollTo(0,'+midpoint+')')
             await until('!document.querySelector(".reel").classList.contains("landed")')
+            await until('Number(getComputedStyle(document.querySelector(".orbit-mark")).opacity)>.95')
             assert.equal(await evaluate(scene),turn)
             await evaluate('scrollTo(0,0)')
             await until('scrollY===0&&getComputedStyle(document.querySelector(".hero-copy")).transform==="none"&&getComputedStyle(document.querySelector(".hero-copy")).opacity==="1"')
@@ -371,13 +373,13 @@ try {
     await visit('/')
     assert.equal(await evaluate('document.querySelectorAll("main>section").length'),10)
     for(const [i,id] of ['address','catalogue','connect'].entries()){
-      await evaluate(`document.querySelectorAll('.story-step')[${i}].scrollIntoView({block:'center',behavior:'instant'})`)
-      await until(`(() => {
-        const story=document.querySelector('.customer-story')
-        const img=story.querySelector('img[src="/media/${id}.webp"]')
-        return img.naturalWidth>0&&(story.classList.contains('scenes')?img.parentElement.classList.contains('current'):img.offsetWidth>0)
-      })()`)
+      await until(`document.querySelector('.story-step:not([hidden]) img[src="/media/${id}.webp"]')!==null`)
+      await evaluate('Promise.all(document.querySelector(".customer-story").getAnimations({subtree:true}).map(a=>a.finished))')
+      await click('.story-step:not([hidden]) [data-answer="'+(i===1?'no':'yes')+'"]')
     }
+    await until("document.querySelector('.check-result:not([hidden]) a').hash==='#pricing-tool'")
+    await click('.check-result button')
+    await until("document.querySelector('[data-check=\"0\"]').getAttribute('aria-current')==='step'")
     await evaluate("document.querySelector('.gallery-heading a').focus()")
     await key('Tab',9)
     for(const [direction,id] of [[-1,'japan'],[-1,'teaverse'],[1,'japan'],[1,'els']]){

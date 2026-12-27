@@ -43,21 +43,24 @@ export const firstQuestions=[
 ]
 
 function path(){
-  const scenes=[
-    ['address','Find the shop','A customer searches for handmade pottery in Tangail and finds your shop on Google.','Handmade pottery in Tangail'],
-    ['catalogue','Choose a vase','They compare colours and check the height of a blue vase on your website.','Blue vase'],
-    ['connect','Ask about pickup','The product page opens a WhatsApp draft. Your customer can check it before sending.','Can I pick up the blue vase on Friday?']
+  const checks=[
+    ['address','Find you','Can a new customer find you by name?','Search for your business and area in a private browser window. Check the hours, location and phone number.','Use the same name, service area and phone number on your website and social profiles.','Connect your profiles','/services#digital'],
+    ['catalogue','Choose','Can they tell what they’ll pay?','Open your most popular offer. Look for the price, what’s included and any delivery fees.','Show one real example with a price, delivery fee and what the customer gets.','Set a selling price','#pricing-tool'],
+    ['connect','Order','Can they order from a phone?','Try the order button on your phone. Can you choose an item and reach the seller without searching for a number?','Put an order link beside the price. Test it on a phone with the item name and quantity filled in.','Plan a test order','#launch']
   ]
   return `<section class="pottery" aria-labelledby="story-title">
     <div class="wrap">
-      <h2 id="story-title">How customers find you</h2>
+      <h2 id="story-title">How easy is it to buy from you?</h2>
       <div class="customer-story">
-        <ol>${scenes.map(([id,label,text,note],i)=>`<li class="story-step">
-          <div><h3>${label}</h3><p>${text}</p>
-            ${i===2?go('/services','Explore services'):''}
+        <nav aria-label="Customer journey" hidden>${checks.map(([id,title],i)=>`<button type="button" data-check="${i}">${icon(id)}${title}</button>`).join('')}</nav>
+        <ol>${checks.map(([id,title,question,test,tip,action,url],i)=>`<li class="story-step">
+          <figure>${model(id)}</figure>
+          <div><h3 tabindex="-1">${question}</h3><p>${test}</p>
+            <div class="answers" hidden><button type="button" data-answer="yes">Yes</button><button type="button" data-answer="no">Not yet</button></div>
+            <div class="fix">${tip} ${link(url,action)}</div>
           </div>
-          <figure>${model(id)}<figcaption>${note}</figcaption></figure>
         </li>`).join('')}</ol>
+        <div class="check-result" hidden><h3 tabindex="-1"></h3><div></div><button type="button">Start again</button></div>
       </div>
     </div>
   </section>`
