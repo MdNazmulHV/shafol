@@ -14,7 +14,15 @@
 .home .hero-actions .button{min-height:56px;box-shadow:none}
 .home .calendar{color:#4be4f6}
 .reel{position:relative;--band:clamp(360px,min(38vw,58svh),720px);margin-top:calc(var(--band)*-.305)}
-.reel canvas{width:100%;height:100%;position:absolute;top:0;left:0;pointer-events:none}
+.reel canvas{width:100%;height:100vh;position:absolute;top:0;left:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .reel.enhanced .sweep{margin-bottom:90svh}
+  .home .hero-copy.in-flight:not(:has(:focus-visible)){transform:translate3d(0,var(--travel),0) rotate(var(--turn)) scale(var(--scale));opacity:var(--title)}
+  .home .hero-copy.in-flight:not(:has(:focus-visible))>:not(h1){opacity:var(--detail)}
+  .home .hero-copy.receded:not(:has(:focus-visible))>*{pointer-events:none}
+  .home .hero-copy.in-flight:has(:focus-visible)+.reel canvas{visibility:hidden}
+  .home .hero-copy.in-flight:has(:focus-visible)+.reel .sweep img{visibility:visible}
+}
 .sweep{height:var(--band);position:relative;isolation:isolate;pointer-events:none;perspective:95vw}
 .sweep:before{content:"";position:absolute;inset:68% 3% -4%;border-radius:50%;background:radial-gradient(ellipse,#07152e50,transparent 70%);transform:rotate(2deg);filter:blur(13px)}
 .sweep img{position:absolute;width:24vw;top:36%;left:50%;aspect-ratio:1.6;object-fit:cover;object-position:top;border:2px solid white;transform-origin:center}
@@ -114,7 +122,6 @@
   .sweep img{width:52vw;top:37%}
   .exhibit{padding-top:44px}
   .exhibit .section-head{margin-bottom:20px;gap:5px;align-items:start;flex-direction:column}
-  .reel.enhanced.moving:not(:focus-within) .section-head{transform:translateY(calc(-.75 * var(--rise) * var(--band)))}
   .exhibit .section-head p{margin-top:8px}
   .demo-wall{gap:22px 12px}
   .demo-wall a{font-size:14px}

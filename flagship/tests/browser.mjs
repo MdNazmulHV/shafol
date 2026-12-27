@@ -81,8 +81,11 @@ try {
     await transitionDone()
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700})
   }
+  let scriptsEnabled=true
   const ready=async path=>{
     await until('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector("h1")')
+    // A cross-document transition can be pending until the first rendered frame.
+    if(scriptsEnabled)await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))')
     // An immediate reload or navigation can otherwise freeze an unfinished transition in the back/forward cache.
     await transitionDone()
   }
@@ -98,10 +101,10 @@ try {
     const {data}=await call('Page.captureScreenshot',params)
     await writeFile(join(out,name+'.png'),Buffer.from(data,'base64'))
   }
-  const click=async selector=>{
+  const click=async (selector,block='center')=>{
     // A cross-document transition can still be presenting the previous page after load.
     await transitionDone()
-    const point=await evaluate('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.scrollIntoView({block:"center",behavior:"instant"});const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()')
+    const point=await evaluate('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.scrollIntoView({block:'+JSON.stringify(block)+',behavior:"instant"});const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()')
     for(const type of ['mousePressed','mouseReleased']) await call('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
   }
   const key=async (key,code)=>{
@@ -122,6 +125,23 @@ try {
       if (path==='/') {
         await shot(name)
         if (w===1440 || w===390) {
+          if(await evaluate('!!document.querySelector(".reel.enhanced")')){
+            const midpoint=await evaluate('Math.round(document.querySelector(".exhibit").getBoundingClientRect().top*.4)')
+            await evaluate('scrollTo(0,'+midpoint+')')
+            await until('!!document.querySelector(".hero-copy.in-flight")')
+            const scene='getComputedStyle(document.querySelector(".hero-copy")).transform'
+            const turn=await evaluate(scene)
+            assert.notEqual(turn,'none')
+            assert.ok(await evaluate('Math.abs(document.querySelector(".hero h1").getBoundingClientRect().top-innerHeight*.45)<innerHeight*.2'))
+            await evaluate('document.querySelector(".exhibit").scrollIntoView({behavior:"instant"})')
+            await until('document.querySelector(".reel canvas").hidden')
+            assert.equal(await evaluate('getComputedStyle(document.querySelector(".demo-wall img")).opacity'),'1')
+            await evaluate('scrollTo(0,'+midpoint+')')
+            await until('!document.querySelector(".reel canvas").hidden')
+            assert.equal(await evaluate(scene),turn)
+            await evaluate('scrollTo(0,0)')
+            await until('!document.querySelector(".hero-copy.in-flight")')
+          }
           await evaluate('(async()=>{for(const img of document.images)img.loading="eager"; for(let y=0;y<document.body.scrollHeight;y+=innerHeight*.77){scrollTo(0,y);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))} await Promise.all([...document.images].map(i=>i.decode()))})()')
           await until('[...document.images].every(im=>im.complete&&im.naturalWidth>0)')
           await evaluate('window.scrollTo(0,0)')
@@ -328,7 +348,7 @@ try {
     assert.match(await evaluate('document.querySelector("#confirmation").innerText'),/saved locally/)
     await shot((w<700?'mobile':'desktop')+'-confirmed')
     await visit('/')
-    await click('.hero a')
+    await click('.hero a','nearest')
     await ready('/enquiry')
     assert.ok(await evaluate('document.querySelector("#meeting").checkValidity()===false'))
     for (const [url,topic] of [['/start-a-business','start'],['/business-consulting','consulting'],['/services#digital','digital']]){
@@ -502,9 +522,13 @@ try {
   }
   assert.deepEqual(database.db.prepare('select intent from meeting_requests order by intent').all().map(r=>r.intent),['meeting','question'])
   await transitionDone()
+  await call('Page.navigate',{url:'about:blank'})
+  await until('location.href==="about:blank" && document.readyState==="complete"')
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
   await visit('/')
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".hero .button")).transitionDuration'),'0s')
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".sweep")).marginBottom'),'0px')
+  scriptsEnabled=false
   await call('Emulation.setScriptExecutionDisabled',{value:true})
   await visit('/demos')
   assert.equal(await evaluate('document.querySelectorAll(".collection:not([hidden])").length'),4)
