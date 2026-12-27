@@ -1,3 +1,5 @@
+import {gallery} from './gallery.mjs'
+import {hub,learning,brands} from './hub.mjs'
 import {button,closing,link,questions,tagline,whatsapp} from './components.mjs'
 import {priceSummary,priceLine,costs,payment,scope,review} from './packages.mjs'
 import {journeys,projects,ventures} from './directory.mjs'
@@ -69,6 +71,7 @@ function spotlight(copy,selection){
           <div class="show-text"><h3>${project.title||project.name}</h3>
             <p class="kind">${project.kind}</p><p>${copy(project.id)}</p>
             ${go(project.url,project.action,'light')}
+            ${project.id==='els'?'<button type="button" class="els-tour" hidden>Preview events and practice</button>':''}
             ${project.id==='japan'?credit:''}
           </div>
         </article>`).join('')}
@@ -77,37 +80,35 @@ function spotlight(copy,selection){
   </section>`
 }
 export function home(copy,featured){
-  const selection=[
-    ['els','English Language Society of MBSTU','Community website'],
-    ['japan','Unseen Japan','Travel project'],
-    ['jazura','Jazura','Custom footwear'],
-    ['teaverse','TeaVerse','Inactive since 2023'],
-    ['shilpo','Shilpo BD','Paused'],
-    ['wovriko','Wovriko','Upcoming venture'],
-    ['haate-gora','Haate Gora','In development']
-  ]
-  const plate=i=>`<img src="/media/${i<3?'':'front-'}${selection[i][0]}.webp" width="480" height="300" alt="" decoding="async"${i===0?' fetchpriority="high"':''}>`
   return `<section class="hero">
-    <div class="hero-copy">
-      <h1><span>Your Digital</span> <span>Business Solution<span class="stop">.</span></span></h1>
-      ${tagline}
-      <p class="lead">${copy('intro')}</p>
-      <div class="hero-actions">${button()}</div>
-    </div>
-    <div class="reel">
-      <div class="sweep" aria-hidden="true">
-        ${[3,1,0,2,4].map(plate).join('')}
+    <div class="stage">
+      <div class="hero-copy">
+        <h1><span>Your Digital</span> <span>Business Solution<span class="stop">.</span></span></h1>
+        ${tagline}
+        <p class="lead">${copy('intro')}</p>
+        <div class="hero-actions">${button()}<a class="free-tools" href="#tools">Free tools</a></div>
       </div>
-      <div class="wrap exhibit">
-        <div class="section-head"><h2>Projects and ventures</h2>${link('/demos','See more examples')}</div>
+      <div class="reel" role="region" aria-label="Selected websites" aria-roledescription="carousel">
+        <div class="gallery-heading wrap"><h2>Explore our work</h2>${link('/demos','See more examples')}</div>
         <div class="demo-wall">
-          ${selection.map(([id,name,status],i)=>`<a href="/${i<2?'work':'ventures'}#${id}">
-            ${plate(i)}<span>${name}<small>${status}</small></span></a>`).join('')}
+          ${gallery.map(({id,name,kind,url},i)=>`<a href="${url}" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="${name}, ${kind} (opens in a new tab)">
+            <img src="/media/gallery/${id}.webp" width="960" height="600" alt="" draggable="false" decoding="async" fetchpriority="${i===0?'high':i>2&&i<7?'low':'auto'}">
+            <span>${name}<small>${kind}</small></span></a>`).join('')}
+        </div>
+        <p class="reel-hint" hidden>Drag to explore · Scroll to spin</p>
+        <div class="reel-controls" hidden>
+          <button type="button" data-step="-1">Previous</button>
+          <button type="button" data-play>Pause</button>
+          <button type="button" data-step="1">Next</button>
         </div>
       </div>
-      <canvas aria-hidden="true" hidden></canvas>
     </div>
+    <div class="exhibit" aria-hidden="true"></div>
   </section>
+  ${hub()}
+  ${spotlight(copy,featured)}
+  ${brands()}
+  ${learning()}
   <section class="wrap shop-story">
     <div class="story-copy">
       <h2>From a Facebook post to an order</h2>
@@ -128,14 +129,13 @@ export function home(copy,featured){
     ${ownerChoices()}
   </section>
   ${path()}
-  ${spotlight(copy,featured)}
   <section class="wrap section support before-talk">
     <h2>Before we talk</h2>
     ${questions([...firstQuestions,['What happens after we agree?',review]])}
     ${link('/faq','All questions')}
   </section>
   <section class="closing">
-    <div class="orbit" aria-hidden="true">${[0,1,2].map(row=>`<div>${selection.map((_,i)=>plate((i+row*2)%selection.length)).join('')}</div>`).join('')}</div>
+    <div class="closing-curve" aria-hidden="true"></div>
     <div class="wrap"><h2>What are you building?</h2>${button()}</div>
   </section>`
 }

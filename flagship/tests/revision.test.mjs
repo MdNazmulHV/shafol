@@ -14,7 +14,7 @@ test('English pages, original domain, sharing images and approved terms',async()
   for(const path of [...publicPaths,'/404']){
     const body=await read(path)
     assert.match(body,/<html lang="en"/)
-    assert.doesNotMatch(body.replaceAll('তুমি সফল হলে, সফল হবে বাংলাদেশ',''),/[\u0980-\u09ff]/)
+    assert.doesNotMatch(body.replaceAll('তুমি সফল হলে, সফল হবে বাংলাদেশ','').replace('<option>.বাংলা</option>',''),/[\u0980-\u09ff]/)
     assert.doesNotMatch(body,/(?:three|five|3|5)[ -]+days?|\bfree demo\b|vercel\.app\/sitemap|shafolbd\.vercel/i)
     if(path!=='/404')assert.ok(body.includes('<link rel="canonical" href="'+origin+path+'">'))
     assert.ok(body.includes('property="og:url" content="'+origin+path+'"'))
@@ -60,13 +60,16 @@ test('hidden meeting time is discarded after switching to a question without scr
   assert.equal(record.preferred,'')
   assert.ok(validate({...q,whatsapp:'yes'}).errors.whatsapp)
 })
-test('the landing reel leads with ELS and links to the seven chosen profiles',async()=>{
+test('the landing reel leads with ELS and links directly to the nine chosen websites',async()=>{
   const body=await read('/')
   const hero=body.split('<section class="hero">')[1].split('</section>')[0]
   assert.doesNotMatch(hero,/View pricing|\/demo-/)
-  assert.deepEqual([...hero.matchAll(/href="\/(work|ventures)#([\w-]+)"/g)].map(m=>m[2]),
-    ['els','japan','jazura','teaverse','shilpo','wovriko','haate-gora'])
-  assert.match(hero,/Inactive since 2023[\s\S]+Paused[\s\S]+Upcoming venture[\s\S]+In development/)
+  assert.deepEqual([...hero.matchAll(/href="https:\/\/([^/]+)\/"/g)].map(m=>m[1]),
+    ['elsmbstu.qzz.io','jazura.vercel.app','shilpo-bd.vercel.app','red-queen-demo-eight.vercel.app',
+    'bangladesh-holidays-2027.vercel.app','fizzhouse-demo.netlify.app','wovriko.vercel.app',
+    'teaverse-website.vercel.app','unseen-japan.vercel.app'])
+  assert.equal([...hero.matchAll(/src="\/media\/gallery\//g)].length,9)
+  assert.match(hero,/Alpona Beauty Parlour, Salon demo/)
   assert.ok(body.includes('src="/reel.js"'))
   assert.ok(!(await read('/enquiry')).includes('src="/reel.js"'))
 })

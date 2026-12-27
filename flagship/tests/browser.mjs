@@ -44,6 +44,7 @@ try {
     const {id,result,error,method,params}=JSON.parse(data)
     if (method==='Runtime.exceptionThrown'){
       const {text,exception,url,lineNumber}=params.exceptionDetails
+      console.error('Page exception',url,exception?.description)
       errors.push([text,exception?.description,url,lineNumber].filter(Boolean).join(' '))
     }
     if (method==='Log.entryAdded' && params.entry.level==='error' && params.entry.source!=='network') errors.push(params.entry.text)
@@ -82,16 +83,19 @@ try {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700})
   }
   let scriptsEnabled=true
-  const ready=async path=>{
+  const ready=async (path,fromClick=true)=>{
     await until('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector("h1")')
     // A cross-document transition can be pending until the first rendered frame.
-    if(scriptsEnabled)await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))')
+    if(scriptsEnabled)await evaluate('document.fonts.ready.then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))')
     // An immediate reload or navigation can otherwise freeze an unfinished transition in the back/forward cache.
     await transitionDone()
+    // Give the new document a settled frame before the harness replaces it via CDP.
+    if(scriptsEnabled&&fromClick)await delay(120)
   }
   const visit=async path=>{
+    await transitionDone()
     await call('Page.navigate',{url:base+path})
-    await ready(path.split('?')[0])
+    await ready(path.split('?')[0],false)
   }
   const shot=async (name,full=false)=>{
     await evaluate('document.fonts.ready.then(()=>true)')
@@ -133,11 +137,11 @@ try {
             const turn=await evaluate(scene)
             assert.notEqual(turn,'none')
             assert.ok(await evaluate('Math.abs(document.querySelector(".hero h1").getBoundingClientRect().top-innerHeight*.45)<innerHeight*.2'))
-            await evaluate('document.querySelector(".exhibit").scrollIntoView({behavior:"instant"})')
-            await until('document.querySelector(".reel canvas").hidden')
+            await evaluate('scrollTo(0,document.querySelector(".exhibit").offsetHeight)')
+            await until('document.querySelector(".reel").classList.contains("landed")')
             assert.equal(await evaluate('getComputedStyle(document.querySelector(".demo-wall img")).opacity'),'1')
             await evaluate('scrollTo(0,'+midpoint+')')
-            await until('!document.querySelector(".reel canvas").hidden')
+            await until('!document.querySelector(".reel").classList.contains("landed")')
             assert.equal(await evaluate(scene),turn)
             await evaluate('scrollTo(0,0)')
             await until('!document.querySelector(".hero-copy.in-flight")')
@@ -176,6 +180,7 @@ try {
     }
     await ready('/services')
     await evaluate('document.body.dataset.beforeReload="yes"')
+    await transitionDone()
     await call('Page.reload')
     await until('document.body && !document.body.dataset.beforeReload')
     await ready('/services')
@@ -209,6 +214,7 @@ try {
     await click('.closing a')
     await ready('/enquiry')
     assert.equal(await evaluate('location.search'),'?topic=new')
+    await transitionDone()
     await evaluate('history.back()')
     await ready('/demos')
     assert.equal(await evaluate(numberOfDemos),'11 demos')
@@ -280,6 +286,7 @@ try {
     assert.equal(await evaluate('location.search'),'?goal=1&goal=5')
     assert.ok(await evaluate('document.querySelector("#message").getBoundingClientRect().bottom <= innerHeight'))
     assert.equal(await evaluate('document.querySelector("#message").value'),'I want visitors to be able to:\n• Browse a catalogue\n• Get in touch on WhatsApp')
+    await transitionDone()
     await evaluate('history.back()')
     await ready('/tools')
     assert.deepEqual(await evaluate('[...document.querySelectorAll("#planner input:checked")].map(e=>e.value)'),['1','5'])
@@ -361,7 +368,7 @@ try {
       assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),topic)
     }
     await visit('/')
-    assert.equal(await evaluate('document.querySelectorAll("main>section").length'),7)
+    assert.equal(await evaluate('document.querySelectorAll("main>section").length'),10)
     for(const id of ['catalogue','connect','address']){
       await click('#show-'+id)
       await until('document.getElementById("show-'+id+'").checked && getComputedStyle(document.querySelector(".models img[src=\\\"/media/'+id+'.webp\\\"]")).opacity==="1"')
@@ -527,7 +534,7 @@ try {
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
   await visit('/')
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".hero .button")).transitionDuration'),'0s')
-  assert.equal(await evaluate('getComputedStyle(document.querySelector(".sweep")).marginBottom'),'0px')
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".exhibit")).height'),'0px')
   scriptsEnabled=false
   await call('Emulation.setScriptExecutionDisabled',{value:true})
   await visit('/demos')

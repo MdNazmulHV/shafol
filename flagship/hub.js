@@ -1,0 +1,288 @@
+const $=s=>document.querySelector(s)
+const all=s=>[...document.querySelectorAll(s)]
+const tour=$('.els-tour')
+if(tour){
+  tour.hidden=false
+  let events=false
+  tour.addEventListener('click',()=>{
+    events=!events
+    const [desktop,phone]=all('#view-els .devices img')
+    const path=events?'/media/els-events':'/media/els'
+    desktop.src=path+'.webp'
+    phone.src=path+'-phone.webp'
+    desktop.alt=events?'ELS events and daily English practice':'English Language Society of MBSTU homepage'
+    tour.textContent=events?'Preview homepage':'Preview events and practice'
+    if(desktop.getBoundingClientRect().bottom<60)desktop.scrollIntoView({block:'center'})
+  })
+}
+const panels=all('.tool')
+const links=all('.tool-index nav a')
+const money=new Intl.NumberFormat('en-BD',{style:'currency',currency:'BDT',currencyDisplay:'code'})
+const bdt=n=>money.format(Math.abs(n)<.005?0:n)
+const round=n=>Math.round((n+Number.EPSILON)*100)/100
+const line=(tag,text,root)=>{
+  const el=document.createElement(tag)
+  el.textContent=text
+  root.append(el)
+  return el
+}
+function select(id,focus=false){
+  const tool=panels.find(t=>t.id===id)
+  if(!tool)return
+  for(const panel of panels)panel.hidden=panel!==tool
+  for(const a of links){
+    if(a.hash==='#'+id)a.setAttribute('aria-current','true')
+    else a.removeAttribute('aria-current')
+  }
+  if(focus){
+    tool.querySelector('h3').focus({preventScroll:true})
+    const rect=tool.getBoundingClientRect()
+    if(rect.top<0||rect.top>innerHeight*.45)tool.scrollIntoView({block:'start'})
+  }
+}
+function route(){
+  const id=location.hash.slice(1)
+  const panel=panels.find(p=>p.id===id)
+  const guide=all('.guide-list details').find(g=>g.id===id)
+  if(panel)select(id,true)
+  if(guide){
+    guide.open=true
+    guide.scrollIntoView({block:'start'})
+    guide.querySelector('summary').focus({preventScroll:true})
+  }
+}
+function stage(grow){
+  for(const b of all('[data-path]'))b.setAttribute('aria-pressed',String((b.dataset.path==='grow')===grow))
+  const help=$('[data-help]')
+  help.href=grow?'/business-consulting':'/start-a-business'
+  help.textContent=grow?'Get business support':'Get help starting out'
+  const order=grow?['profit','invoice','pricing-tool','domains','launch']:panels.map(p=>p.id)
+  const guideList=$('.guide-list')
+  for(const [i,id] of order.entries()){
+    const a=links.find(a=>a.hash==='#'+id)
+    a.firstElementChild.textContent='0'+(i+1)
+    a.parentElement.append(a)
+    guideList.insertBefore($('#guide-'+id),$('#guide-website'))
+  }
+  select(order[0])
+}
+function openTool(id){
+  history.pushState(null,'','#'+id)
+  select(id,true)
+}
+for(const b of all('[data-path]'))b.addEventListener('click',()=>{
+  stage(b.dataset.path==='grow')
+  history.replaceState(null,'','#'+$('.tool:not([hidden])').id)
+})
+for(const a of links)a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  openTool(a.hash.slice(1))
+})
+addEventListener('hashchange',route)
+for(const form of all('.tool form'))form.addEventListener('submit',e=>e.preventDefault())
+
+const launch=$('#launch form')
+function buildTasks(){
+  const service=launch.elements.offer.selectedIndex===1
+  const tasks=[
+    ['Describe one customer and what they need','/start-a-business'],
+    [service?'Prepare a sample of your work':'Photograph your first product','#guide-ai'],
+    ['Set a price that covers your costs','#pricing-tool'],
+    [['Add ordering instructions to your profile','Choose a domain and plan your site','Make a sign with your opening hours'][launch.elements.channel.selectedIndex],['/services#digital','#domains','/services#address'][launch.elements.channel.selectedIndex]],
+    [service?'Write a quotation and agree on delivery':'Test an order, delivery and return','#'+(service?'invoice':'profit')]
+  ]
+  const list=launch.querySelector('.tasks')
+  list.replaceChildren()
+  tasks.forEach(([text,url],i)=>{
+    const label=document.createElement('label')
+    const input=document.createElement('input')
+    input.type='checkbox'
+    input.dataset.url=url
+    input.checked=completed.has(text)
+    input.addEventListener('change',()=>{
+      if(input.checked)completed.add(text)
+      else completed.delete(text)
+      progress()
+    })
+    label.append(input,text)
+    list.append(label)
+  })
+  progress()
+}
+const completed=new Set()
+function progress(){
+  const left=all('.tasks input:not(:checked)')
+  launch.querySelector('output').textContent=(5-left.length)+' of 5 ready'
+  const next=$('.hub-next')
+  next.replaceChildren()
+  const a=line('a',left.length?'Next · '+left[0].parentElement.textContent:'Plan your website',next)
+  a.href=left.length?left[0].dataset.url:'/tools'
+}
+launch.addEventListener('change',e=>{if(e.target.matches('select'))buildTasks()})
+buildTasks()
+
+const domain=$('#domains form')
+const {brand,extension,full}=domain.elements
+const copy=domain.querySelector('[data-copy]')
+function checkName(){
+  let label=brand.value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,'').normalize('NFC')
+  const options=[...extension.options].map(o=>o.value).sort((a,b)=>b.length-a.length)
+  const suffix=options.find(ext=>label.endsWith(ext))
+  if(suffix){
+    extension.value=suffix
+    label=label.slice(0,-suffix.length)
+    if(document.activeElement!==brand)brand.value=label
+  }
+  const local=extension.selectedIndex>1
+  const ok=extension.selectedIndex===4?/^[\u0980-\u09ff][\u0980-\u09ff0-9-]*$/u.test(label):/^[a-z0-9][a-z0-9-]*$/.test(label)
+  let valid=ok&&!label.endsWith('-')
+  if(valid){
+    try{valid=new URL('https://'+label+'.com').hostname.split('.')[0].length<=63}catch{valid=false}
+  }
+  full.value=valid?label+extension.value:''
+  copy.disabled=!valid
+  const destination=local?'BTCL':'ICANN'
+  domain.querySelector('output').textContent=label&&!valid?'Check the name. Use a single name without spaces or punctuation other than internal hyphens.':'Copy the name and paste it on '+destination+'.'
+  all('.portals a').forEach((a,i)=>a.className=(local?i===1:i===0)?'button':'link')
+}
+domain.addEventListener('input',checkName)
+brand.addEventListener('blur',checkName)
+copy.addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(full.value)
+    domain.querySelector('output').textContent='Copied. Paste it on the lookup page.'
+  }catch{
+    full.select()
+    domain.querySelector('output').textContent='Select Copy on your device.'
+  }
+})
+checkName()
+
+function calculate(id,render){
+  const form=$('#'+id+' form')
+  const update=()=>{
+    const output=form.querySelector('output')
+    output.replaceChildren()
+    const invalid=form.querySelector('input[type=number]:invalid')
+    if(invalid?.name==='rate'&&invalid.validity.valueMissing)output.textContent='Enter an item rate to see the total.'
+    else if(invalid)output.textContent=invalid.name==='margin'?'Enter a margin from 0 to 99.99%.':invalid.name==='qty'?'Enter a whole quantity from 1 to 9,999.':'Check the highlighted values. Use non-negative amounts with up to two decimals.'
+    else render(output,key=>Number(form.elements[key].value))
+  }
+  form.addEventListener('input',update)
+  update()
+  return update
+}
+function result(out,label,sum){
+  const row=line('span',label,out)
+  line('strong',bdt(sum),row)
+}
+const sale=value=>Math.ceil(value('cost')*10000/(100-value('margin'))-1e-7)/100
+calculate('pricing-tool',(out,value)=>{
+  const price=sale(value)
+  result(out,'Selling price',price)
+  result(out,'Left per unit',price-value('cost'))
+})
+const profitUpdate=calculate('profit',(out,value)=>{
+  const cost=value('pack')+value('delivery')
+  result(out,'Delivered',value('price')-cost-value('payment')-value('purchase'))
+  result(out,'Returned',-cost-value('back'))
+})
+$('[data-use-price]').addEventListener('click',()=>{
+  const f=$('#pricing-tool form')
+  if(!f.reportValidity())return
+  const fields=$('#profit form').elements
+  fields.price.value=sale(k=>Number(f.elements[k].value))
+  fields.purchase.value=f.elements.cost.value
+  fields.pack.value=0
+  profitUpdate()
+  openTool('profit')
+})
+
+const bill=$('#invoice form')
+const issue=bill.elements.issued
+const date=new Date()
+issue.defaultValue=new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,10)
+const lines=$('.lines')
+const template=lines.firstElementChild.cloneNode(true)
+function rows(){
+  return all('.bill-line').map(row=>{
+    const [item,qty,rate]=row.querySelectorAll('input')
+    return [item.value.trim(),qty.value,bdt(Number(rate.value)),round(Number(qty.value)*Number(rate.value))]
+  })
+}
+const total=items=>items.reduce((sum,row)=>sum+Math.round(row[3]*100),0)/100
+const updateBill=calculate('invoice',out=>result(out,'Total',total(rows())))
+function lineCount(){
+  const buttons=all('[data-remove]')
+  for(const b of buttons)b.disabled=buttons.length===1
+  $('[data-add]').disabled=buttons.length>=30
+  updateBill()
+}
+lineCount()
+$('[data-add]').addEventListener('click',()=>{
+  const row=template.cloneNode(true)
+  lines.append(row)
+  lineCount()
+  row.querySelector('input').focus()
+})
+lines.addEventListener('click',e=>{
+  if(!e.target.matches('[data-remove]'))return
+  e.target.closest('.bill-line').remove()
+  lineCount()
+})
+bill.addEventListener('reset',()=>{
+  lines.replaceChildren(template.cloneNode(true))
+  $('#paper').replaceChildren()
+  queueMicrotask(lineCount)
+})
+$('[data-print]').addEventListener('click',()=>{
+  for(const input of bill.querySelectorAll('input[required]:not([type])'))input.value=input.value.trim()
+  if(!bill.reportValidity())return
+  const fields=bill.elements, paper=$('#paper')
+  paper.replaceChildren()
+  line('h2',fields.doc.value+' #'+fields.number.value,paper)
+  line('h3',fields.business.value,paper)
+  line('p','Prepared for '+fields.customer.value+' · '+issue.value,paper)
+  const table=line('table','',paper)
+  const headers=table.createTHead().insertRow()
+  for(const label of ['Item','Qty','Rate','Amount'])line('th',label,headers)
+  const items=rows()
+  const tbody=table.createTBody()
+  for(const item of items){
+    const row=tbody.insertRow()
+    item.forEach((value,i)=>line('td',i===3?bdt(value):value,row))
+  }
+  line('h3','Total   '+bdt(total(items)),paper)
+  line('p',fields.note.value,paper)
+  document.body.classList.add('printing-bill')
+  paper.hidden=false
+  window.print()
+})
+addEventListener('afterprint',()=>{
+  document.body.classList.remove('printing-bill')
+  $('#paper').hidden=true
+  $('#paper').replaceChildren()
+})
+stage(['#profit','#invoice','#guide-profit','#guide-invoice'].includes(location.hash))
+route()
+
+// The second set is decorative for screen readers but clickable by pointer.
+const marks=$('.marks'),loop=$('.mark-loop'),toggle=$('.partners-strip button')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+function animateMarks(){
+  marks.querySelector('[aria-hidden]')?.remove()
+  toggle.hidden=reduce.matches
+  marks.classList.toggle('scrolling',!reduce.matches)
+  if(reduce.matches)return
+  const copy=loop.cloneNode(true)
+  copy.setAttribute('aria-hidden','true')
+  for(const a of copy.querySelectorAll('a'))a.tabIndex=-1
+  marks.append(copy)
+}
+toggle.addEventListener('click',()=>{
+  const stopped=marks.classList.toggle('stopped')
+  toggle.textContent=stopped?'Play logos':'Pause logos'
+})
+reduce.addEventListener('change',animateMarks)
+animateMarks()

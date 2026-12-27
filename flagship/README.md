@@ -1,5 +1,15 @@
 # Shafol development guide
 
+## Landing page on Windows
+
+Extract the whole ZIP, including the .preview folder. Double-click **Start Shafol.cmd** in this folder and open http://127.0.0.1:4173/. Keep the command window open while browsing. The gallery uses local images, so visiting the landing page does not contact portfolio sites. Opening a gallery link or a domain portal visits that site.
+
+**Refresh previews.cmd** opens the separate owner panel in Edge. Choose Refresh next to one site or Refresh all to visit the approved public homepages and replace the local gallery images. Reload the landing page after the panel finishes. The panel keeps the previous image after a failed capture. Inspect each new preview before publication, especially sites with rotating banners. The case study pictures in Selected work are separate curated images.
+
+The Windows x64 bundle includes the local browser and image-processing libraries. Microsoft Edge and Node are required. Run `node flagship/tests/landing.mjs` from the extracted root after building to exercise the interaction tests and a local capture fixture.
+
+The book and Biman Tech slots are for local review. Confirm approved wording, assets, rights and destinations or omit those slots before a public release. The tools do not store a saved account history. Print or save invoices before leaving the page.
+
 Run commands from the website checkout. Use Node 22.23.5 or a compatible release with built-in SQLite. The local server uses Node's experimental SQLite module. There are no package installation steps for the flagship. Existing React and Vite dependencies belong to the previous site.
 
 | Command | Purpose |
