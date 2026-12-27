@@ -16,6 +16,14 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import './index.css';
 
+// PWA: register the service worker in production only. The worker is
+// network-first for pages, so a new deploy is never masked by stale cache.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+  });
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LanguageProvider>

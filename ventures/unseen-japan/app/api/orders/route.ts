@@ -1,6 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { readStore, updateStore, type Order, type OrderItem } from "@/src/lib/store";
+import {
+  isAdminRequest,
+  persistenceStatus,
+  readStore,
+  updateStore,
+  type Order,
+  type OrderItem,
+} from "@/src/lib/store";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -11,7 +18,18 @@ function badRequest(message: string) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export async function GET() {
+/**
+ * Orders contain names/emails, so they are not publicly readable.
+ * GET only works for an admin request (UJ_ADMIN_TOKEN configured and
+ * sent as x-admin-token / Bearer); otherwise 405. POST stays public.
+ */
+export async function GET(request: Request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Orders are not publicly readable. Use POST to place an order." },
+      { status: 405, headers: { Allow: "POST" } },
+    );
+  }
   const store = await readStore();
   return NextResponse.json({ orders: store.orders });
 }
@@ -85,5 +103,6 @@ export async function POST(request: Request) {
     data.orders.push(order);
   });
 
-  return NextResponse.json({ ok: true, orderId: order.id, order }, { status: 201 });
+  const { durable } = await persistenceStatus();
+  return NextResponse.json({ ok: true, durable, orderId: order.id, order }, { status: 201 });
 }

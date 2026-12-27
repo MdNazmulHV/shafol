@@ -2,12 +2,16 @@
 import React, { useMemo, useState } from 'react';
 import { REGIONS } from '@/src/data/prefectures';
 import { PHOTOS } from '@/src/data/photos';
-import { postJson, SectionHead, Reveal, Modal, yen, type Lang, type Photo } from './shared';
+import { postJson, isApiOk, SectionHead, Reveal, Modal, yen, type Lang, type Photo } from './shared';
+import SiteImage from './SiteImage';
+import {
+  clientImageSlug, firstKeyImage, useHubImages, type ImageMap,
+} from './images-client';
 
 const REGION_LIST = REGIONS as unknown as string[];
 const PHOTO_LIST = PHOTOS as unknown as Photo[];
 
-interface Product { id: string; name: string; desc: string; priceYen: number; image: string; badge: string; }
+interface Product { id: string; name: string; desc: string; priceYen: number; image: string; badge: string; region?: string; }
 interface CartLine { product: Product; qty: number; }
 
 function buildProducts(): Product[] {
@@ -19,6 +23,7 @@ function buildProducts(): Product[] {
     priceYen: 2400 + i * 150,
     image: img(i),
     badge: r,
+    region: r,
   }));
   return [
     {
@@ -29,7 +34,7 @@ function buildProducts(): Product[] {
     ...regionMaps,
     {
       id: 'map-bundle-all', name: 'The Full Map Bundle',
-      desc: 'Complete Japan map plus every regional sheet, with a prefecture stamp checklist card.',
+      desc: `Complete Japan map plus regional sheets for ${regionMaps.length} of ${REGION_LIST.length} regions (${regionMaps.map((r) => r.region).join(', ')}), with a prefecture stamp checklist card.`,
       priceYen: 9800, image: img(7), badge: 'Bundle',
     },
   ].slice(0, 8);
@@ -38,12 +43,20 @@ function buildProducts(): Product[] {
 export default function Shop({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   const products = useMemo(buildProducts, []);
+  const images: ImageMap = useHubImages(true, ['hub:shop-', 'hub:region-', 'hub:hub-index-hero']);
+  const productImage = (p: Product) => firstKeyImage(images, [
+    `hub:shop-${clientImageSlug(p.id)}`,
+    ...(p.region ? [`hub:region-${clientImageSlug(p.region)}-hero`] : []),
+    'hub:hub-index-hero',
+  ]);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [drawer, setDrawer] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [form, setForm] = useState({ name: '', email: '' });
   const [done, setDone] = useState(false);
+  const [doneDurable, setDoneDurable] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
+  const [orderError, setOrderError] = useState('');
 
   const count = cart.reduce((s, l) => s + l.qty, 0);
   const total = cart.reduce((s, l) => s + l.qty * l.product.priceYen, 0);
@@ -56,12 +69,21 @@ export default function Shop({ lang }: { lang: Lang }) {
     setCart((c) => (qty <= 0 ? c.filter((l) => l.product.id !== id) : c.map((l) => (l.product.id === id ? { ...l, qty } : l))));
 
   const placeOrder = async (e: React.FormEvent) => {
-    e.preventDefault(); setBusy(true);
-    await postJson('/api/orders', {
-      items: cart.map((l) => ({ id: l.product.id, name: l.product.name, qty: l.qty, priceYen: l.product.priceYen })),
+    e.preventDefault(); setBusy(true); setOrderError('');
+    // API contract: items are { id, title, qty, priceYen }.
+    const res = await postJson<{ ok?: boolean; durable?: boolean }>('/api/orders', {
+      items: cart.map((l) => ({ id: l.product.id, title: l.product.name, qty: l.qty, priceYen: l.product.priceYen })),
       name: form.name, email: form.email, totalYen: total,
     });
-    setBusy(false); setDone(true); setCart([]);
+    setBusy(false);
+    if (isApiOk(res)) {
+      setDoneDurable(res?.durable ?? null); setDone(true); setCart([]);
+    } else {
+      // Keep the cart intact so the enquiry can be retried.
+      setOrderError(bn
+        ? 'জিজ্ঞাসা পাঠানো যায়নি — কার্ট অপরিবর্তিত আছে, আবার চেষ্টা করুন।'
+        : 'Could not send the enquiry — your cart is unchanged, please try again.');
+    }
   };
 
   return (
@@ -82,8 +104,14 @@ export default function Shop({ lang }: { lang: Lang }) {
           {products.map((p, i) => (
             <Reveal key={p.id} delay={(i % 4) * 50}>
               <article className="card">
-                {p.image && (/* eslint-disable-next-line @next/next/no-img-element */
-                  <img className="card-img" style={{ height: 160 }} src={p.image} alt={p.name} loading="lazy" />)}
+                <SiteImage
+                  image={productImage(p)}
+                  alt={p.name}
+                  lang={lang}
+                  ratio="4-3"
+                  fallbackLabel={p.name}
+                  fallbackMark="🗾"
+                />
                 <div className="card-body">
                   <span className="tag">🗾 {p.badge}</span>
                   <h3 style={{ margin: '9px 0 4px', fontSize: '1.12rem' }}>{p.name}</h3>
@@ -131,7 +159,7 @@ export default function Shop({ lang }: { lang: Lang }) {
                   <span>{bn ? 'মোট' : 'Total'}</span><b className="price">{yen(total)}</b>
                 </div>
                 <button type="button" className="btn" style={{ width: '100%', justifyContent: 'center' }}
-                  onClick={() => { setDrawer(false); setDone(false); setCheckout(true); }}>
+                  onClick={() => { setDrawer(false); setDone(false); setOrderError(''); setCheckout(true); }}>
                   {bn ? 'অর্ডারের জিজ্ঞাসা পাঠান' : 'Send order enquiry'}
                 </button>
                 <p className="small muted" style={{ marginTop: 12 }}>
@@ -149,8 +177,11 @@ export default function Shop({ lang }: { lang: Lang }) {
             <div style={{ textAlign: 'center', padding: '12px 0' }}>
               <p style={{ fontSize: '2.4rem' }}>✿</p>
               <h3 style={{ margin: '8px 0' }}>{bn ? 'ধন্যবাদ!' : 'Thank you!'}</h3>
-              <p className="muted">{bn ? 'আপনার জিজ্ঞাসা পাঠানো হয়েছে। বিস্তারিত নিয়ে আমরা ইমেইলে যোগাযোগ করব।'
-                                      : 'Your enquiry has been sent. We will reply by email with the details.'}</p>
+              <p className="muted">{doneDurable === false
+                ? (bn ? 'এখনকার মতো পাওয়া গেছে — সার্ভারে স্থায়ী সংরক্ষণ এখনো চালু হয়নি, তাই জিজ্ঞাসাটি পরে আমাদের কাছে নাও থাকতে পারে। নিজের কাছে একটি কপি রাখুন।'
+                      : 'Received for now — server storage is not configured yet, so this enquiry may not reach us later. Keep your own copy.')
+                : (bn ? 'আপনার জিজ্ঞাসা পাঠানো হয়েছে। বিস্তারিত নিয়ে আমরা ইমেইলে যোগাযোগ করব।'
+                      : 'Your enquiry has been sent. We will reply by email with the details.')}</p>
               <button type="button" className="btn" style={{ marginTop: 18 }} onClick={() => setCheckout(false)}>
                 {bn ? 'বন্ধ করুন' : 'Close'}
               </button>
@@ -170,6 +201,7 @@ export default function Shop({ lang }: { lang: Lang }) {
                 <input id="ord-email" className="field" type="email" required value={form.email} autoComplete="email"
                   onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </div>
+              {orderError && <p className="notice" role="alert">{orderError}</p>}
               <button className="btn" type="submit" disabled={busy || count === 0}>
                 {busy ? '…' : (bn ? 'জিজ্ঞাসা পাঠান' : 'Send enquiry')}
               </button>

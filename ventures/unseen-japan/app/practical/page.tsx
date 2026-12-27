@@ -5,6 +5,7 @@ import {
   BASE, breadcrumbJsonLd, hubUrl, itemListJsonLd, jsonLdScript,
   placesInRegion, type Crumb,
 } from '@/src/lib/hub';
+import { firstImage, ogImages } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import CollectionBody from '@/components/hub/CollectionBody';
@@ -20,10 +21,11 @@ export const metadata: Metadata = {
   alternates: { canonical: `${BASE}/practical` },
   openGraph: {
     title: 'Practical Japan | Unseen Japan',
-    description: 'Japan know-how guides from the 919-place knowledge base.',
+    description: 'Japan know-how guides from the 917-place knowledge base.',
     url: `${BASE}/practical`,
     type: 'website',
     siteName: 'Unseen Japan',
+    images: ogImages(firstImage(['hub:practical-hero', 'hub:region-nationwide-hero'])),
   },
 };
 
@@ -55,6 +57,8 @@ export default function PracticalPage() {
         sub={'Passes, etiquette, seasons, food know-how and crowd wisdom from the knowledge base. '
           + 'Prices, dates and rules change — treat figures as estimates and verify live before booking.'}
         crumbs={crumbs}
+        image={firstImage(['hub:practical-hero', 'hub:region-nationwide-hero'])}
+        imageAlt="Practical Japan"
       />
       <CollectionBody
         places={guides}

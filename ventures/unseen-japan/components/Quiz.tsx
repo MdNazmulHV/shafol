@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useMemo, useState } from 'react';
 import { QUIZ_QUESTIONS, QUIZ_GAMES } from '@/src/data/quiz';
-import { api, postJson, shuffle, SectionHead, Reveal, BASE, type Lang, type QuizGame, type QuizQuestion } from './shared';
+import { api, postJson, isApiOk, shuffle, SectionHead, Reveal, BASE, type Lang, type QuizGame, type QuizQuestion } from './shared';
 
 const QUESTIONS = QUIZ_QUESTIONS as unknown as QuizQuestion[];
 const GAMES = QUIZ_GAMES as unknown as QuizGame[];
@@ -20,7 +20,7 @@ interface KnowledgeSummaryLike {
 const KNOWLEDGE_GAME: QuizGame = {
   id: 'knowledge',
   name: 'Knowledge Quiz',
-  description: 'Generated live from the 919-place Knowledge Hub — prefectures, stations and why each place is famous.',
+  description: 'Generated live from the 917-place Knowledge Hub — prefectures, stations and why each place is famous.',
 };
 
 const shortText = (text: string, max = 110): string => {
@@ -112,6 +112,8 @@ export default function Quiz({ lang }: { lang: Lang }) {
   const [finished, setFinished] = useState(false);
   const [name, setName] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [submitDurable, setSubmitDurable] = useState<boolean | null>(null);
   const [board, setBoard] = useState<ScoreRow[]>([]);
 
   const loadBoard = () => {
@@ -139,7 +141,7 @@ export default function Quiz({ lang }: { lang: Lang }) {
     }
     setGame(KNOWLEDGE_GAME);
     setRound(questions);
-    setIdx(0); setPicked(null); setScore(0); setFinished(false); setSubmitted(false);
+    setIdx(0); setPicked(null); setScore(0); setFinished(false); setSubmitted(false); setSubmitError(''); setSubmitDurable(null);
   };
 
   const start = (g: QuizGame) => {
@@ -149,7 +151,7 @@ export default function Quiz({ lang }: { lang: Lang }) {
     const pool = matched.length >= 5 ? matched : QUESTIONS;
     setGame(g);
     setRound(shuffle(pool).slice(0, Math.min(ROUND, pool.length)));
-    setIdx(0); setPicked(null); setScore(0); setFinished(false); setSubmitted(false);
+    setIdx(0); setPicked(null); setScore(0); setFinished(false); setSubmitted(false); setSubmitError(''); setSubmitDurable(null);
   };
 
   const current: RoundQuestion | undefined = round[idx];
@@ -165,7 +167,16 @@ export default function Quiz({ lang }: { lang: Lang }) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!game) return;
-    await postJson('/api/quiz-scores', { name: name.trim() || 'Anonymous', score, total: round.length, game: game.id });
+    setSubmitError('');
+    const res = await postJson<{ ok?: boolean; durable?: boolean }>('/api/quiz-scores', { name: name.trim() || 'Anonymous', score, total: round.length, game: game.id });
+    if (!isApiOk(res)) {
+      // Honest failure: no submitted message, no local leaderboard entry.
+      setSubmitError(bn
+        ? 'স্কোর জমা দেওয়া যায়নি — সার্ভারে পৌঁছায়নি। আবার চেষ্টা করুন।'
+        : 'Your score could not be submitted — it did not reach the server. Please try again.');
+      return;
+    }
+    setSubmitDurable(res?.durable ?? null);
     setSubmitted(true);
     setBoard((b) => [{ name: name.trim() || 'Anonymous', score, total: round.length, game: game.id }, ...b]);
     loadBoard();
@@ -182,7 +193,7 @@ export default function Quiz({ lang }: { lang: Lang }) {
         <SectionHead no="07" eyebrow={bn ? 'জ্ঞান যাচাই' : 'Test yourself'}
           title={bn ? 'জাপান কুইজ' : 'Japan Quiz'}
           sub={bn ? `${GAMES.length}টি গেম মোড, ${QUESTIONS.length}+ প্রশ্ন। প্রতি রাউন্ডে ${ROUND}টি প্রশ্ন — স্কোর লিডারবোর্ডে তুলুন।`
-                  : `${GAMES.length + 1} game modes and ${QUESTIONS.length}+ questions, plus a Knowledge Quiz generated from 919 places. ${ROUND} questions a round — get your name on the leaderboard.`} />
+                  : `${GAMES.length + 1} game modes and ${QUESTIONS.length}+ questions, plus a Knowledge Quiz generated from 917 places. ${ROUND} questions a round — get your name on the leaderboard.`} />
 
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(330px,1fr))', alignItems: 'start' }}>
           <Reveal>
@@ -200,7 +211,7 @@ export default function Quiz({ lang }: { lang: Lang }) {
                       {knowledgeBusy
                         ? (bn ? 'প্রশ্ন তৈরি হচ্ছে…' : 'Generating questions…')
                         : (bn
-                          ? '৯১৯টি স্থানের জ্ঞানভাণ্ডার থেকে সরাসরি তৈরি প্রশ্ন — প্রিফেকচার, স্টেশন আর কেন বিখ্যাত।'
+                          ? '৯১৭টি স্থানের জ্ঞানভাণ্ডার থেকে সরাসরি তৈরি প্রশ্ন — প্রিফেকচার, স্টেশন আর কেন বিখ্যাত।'
                           : KNOWLEDGE_GAME.description)}
                     </p>
                   </div>
@@ -275,7 +286,11 @@ export default function Quiz({ lang }: { lang: Lang }) {
                         placeholder={bn ? 'লিডারবোর্ডের জন্য নাম' : 'Your name for the leaderboard'} aria-label="Your name" />
                       <button className="btn" type="submit">{bn ? 'স্কোর জমা দিন' : 'Submit score'}</button>
                     </form>
-                  ) : <p className="notice" style={{ marginTop: 18 }}>{bn ? 'স্কোর জমা হয়েছে ✓' : 'Score submitted ✓'}</p>}
+                  ) : <p className="notice" style={{ marginTop: 18 }}>{submitDurable === false
+                    ? (bn ? 'এখনকার মতো পাওয়া গেছে — সার্ভারে স্থায়ী সংরক্ষণ এখনো চালু হয়নি, তাই স্কোরটি পরে নাও থাকতে পারে। নিজের কাছে একটি কপি রাখুন।'
+                          : 'Received for now — server storage is not configured yet, so this score may not stay on the leaderboard. Keep your own copy.')
+                    : (bn ? 'স্কোর জমা হয়েছে ✓' : 'Score submitted ✓')}</p>}
+                  {submitError && <p className="notice" role="alert" style={{ marginTop: 14 }}>{submitError}</p>}
                   <button type="button" className="btn btn-ghost" style={{ marginTop: 18 }} onClick={() => start(game)}>
                     {bn ? 'আবার খেলুন' : 'Play again'}
                   </button>

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { readStore, updateStore, type QuizScore } from "@/src/lib/store";
+import { persistenceStatus, readStore, updateStore, type QuizScore } from "@/src/lib/store";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -63,5 +63,6 @@ export async function POST(request: Request) {
     data.quizScores.push(record);
   });
 
-  return NextResponse.json({ ok: true, score: record }, { status: 201 });
+  const { durable } = await persistenceStatus();
+  return NextResponse.json({ ok: true, durable, score: record }, { status: 201 });
 }

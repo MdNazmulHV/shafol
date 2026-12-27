@@ -7,6 +7,7 @@ import {
   regionSlug, regionUrl, topPlaces, truncate, type Crumb,
 } from '@/src/lib/hub';
 import { REGION_COPY } from '@/components/hub/copy';
+import { ogImages, regionHeroImage } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import CollectionBody from '@/components/hub/CollectionBody';
@@ -34,6 +35,7 @@ export function generateMetadata(
     openGraph: {
       title, description, url: regionUrl(region),
       type: 'website', siteName: 'Unseen Japan',
+      images: ogImages(regionHeroImage(region)),
     },
   };
 }
@@ -87,6 +89,8 @@ export default function RegionPage({ params }: { params: { region: string } }) {
         title={region}
         sub={REGION_COPY[region]}
         crumbs={crumbs}
+        image={regionHeroImage(region)}
+        imageAlt={region}
       >
         {prefectures.length > 0 ? (
           <div className="chip-row hub-hero-chips">

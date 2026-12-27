@@ -6,6 +6,7 @@ import {
   jsonLdScript, nearbyStationHubs, prefectureUrl, regionUrl, stationHubFromSlug,
   stationHubs, stationUrl, stationsUrl, truncate, type Crumb,
 } from '@/src/lib/hub';
+import { ogImages, stationHeroImage } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -34,6 +35,7 @@ export function generateMetadata(
     openGraph: {
       title, description, url: stationUrl(hub.name),
       type: 'website', siteName: 'Unseen Japan',
+      images: ogImages(stationHeroImage(hub.name)),
     },
   };
 }
@@ -92,6 +94,8 @@ export default function StationPage(
         title={hub.name}
         sub={`Sightseeing anchored to ${hub.name} in ${hub.prefectures.join(' and ')}, ${hub.regions.join(' · ')}. Arrive here, then walk, ride local lines, and eat well between stops.`}
         crumbs={crumbs}
+        image={stationHeroImage(hub.name)}
+        imageAlt={hub.name}
       >
         <div className="chip-row hub-hero-chips">
           {hub.prefectures.map((prefecture) => (

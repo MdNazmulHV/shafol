@@ -114,8 +114,8 @@ export default function Home() {
             {videoPaused ? <Play size={20} /> : <Pause size={20} />}
           </button>
         )}
-        <div className="relative mx-auto max-w-4xl px-3 text-center lg:px-8">
-          <p className="whitespace-pre-line bg-gradient-to-b from-white/80 via-white/55 to-cyan-200/75 bg-clip-text font-hero text-[3.25rem] font-extrabold leading-[1.25] text-transparent [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))] md:text-[6.5rem] md:leading-[1.15]">
+        <div className="relative mx-auto w-full max-w-4xl px-4 text-center lg:px-8">
+          <p className="whitespace-pre-line bg-gradient-to-b from-white/80 via-white/55 to-cyan-200/75 bg-clip-text font-hero text-[2.85rem] font-extrabold leading-[1.25] min-[400px]:text-[3.25rem] text-transparent [filter:drop-shadow(0_2px_18px_rgba(2,12,27,0.6))] md:text-[6.5rem] md:leading-[1.15]">
             {t('তুমি সফল হলে,\nসফল হবে বাংলাদেশ', 'If you succeed, Bangladesh will succeed')}
           </p>
           <h1 className="mt-8 font-hero text-[1.75rem] font-extrabold leading-[1.2] text-white [text-shadow:0_1px_16px_rgba(2,12,27,0.5),0_0_8px_rgba(2,12,27,0.45)] md:text-[2.75rem] md:leading-[1.2]">

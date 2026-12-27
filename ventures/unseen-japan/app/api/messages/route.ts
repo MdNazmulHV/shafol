@@ -1,6 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { readStore, updateStore, type Message } from "@/src/lib/store";
+import {
+  isAdminRequest,
+  persistenceStatus,
+  readStore,
+  updateStore,
+  type Message,
+} from "@/src/lib/store";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -11,7 +17,18 @@ function badRequest(message: string) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export async function GET() {
+/**
+ * Messages contain names/emails, so they are not publicly readable.
+ * GET only works for an admin request (UJ_ADMIN_TOKEN configured and
+ * sent as x-admin-token / Bearer); otherwise 405. POST stays public.
+ */
+export async function GET(request: Request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Messages are not publicly readable. Use POST to send one." },
+      { status: 405, headers: { Allow: "POST" } },
+    );
+  }
   const store = await readStore();
   return NextResponse.json({
     count: store.messages.length,
@@ -56,5 +73,6 @@ export async function POST(request: Request) {
     data.messages.push(record);
   });
 
-  return NextResponse.json({ ok: true, id: record.id }, { status: 201 });
+  const { durable } = await persistenceStatus();
+  return NextResponse.json({ ok: true, durable, id: record.id }, { status: 201 });
 }

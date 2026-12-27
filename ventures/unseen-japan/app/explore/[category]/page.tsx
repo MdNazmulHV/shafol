@@ -7,6 +7,7 @@ import {
   placesInCategory, prefectureUrl, regionUrl, topPlaces, truncate, type Crumb,
 } from '@/src/lib/hub';
 import { CATEGORY_COPY } from '@/components/hub/copy';
+import { categoryHeroImage, ogImages } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import HubSection from '@/components/hub/HubSection';
@@ -33,6 +34,7 @@ export function generateMetadata(
     openGraph: {
       title, description, url: categoryUrl(category),
       type: 'website', siteName: 'Unseen Japan',
+      images: ogImages(categoryHeroImage(category)),
     },
   };
 }
@@ -80,6 +82,8 @@ export default function CategoryPage(
         title={`${category} Japan`}
         sub={CATEGORY_COPY[category]}
         crumbs={crumbs}
+        image={categoryHeroImage(category)}
+        imageAlt={`${category} Japan`}
       >
         <div className="chip-row hub-hero-chips">
           {byRegion.map(({ key, count }) => (

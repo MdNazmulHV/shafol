@@ -26,8 +26,8 @@ const HOME_PLACE_KEYS = [
   'place:fujiyoshida-chureito-pagoda',
 ];
 
-let hubCache: ImageMap | null = null;
-let hubPromise: Promise<ImageMap> | null = null;
+const hubCache = new Map<string, ImageMap>();
+const hubPromises = new Map<string, Promise<ImageMap>>();
 
 async function fetchImages(query: string): Promise<ImageMap> {
   try {
@@ -40,29 +40,40 @@ async function fetchImages(query: string): Promise<ImageMap> {
   }
 }
 
-function loadHubImages(): Promise<ImageMap> {
-  if (hubCache) return Promise.resolve(hubCache);
-  if (!hubPromise) {
+function loadHubImages(prefixes?: string[]): Promise<ImageMap> {
+  // Scoped by prefix: the food page needs hub:food-* (~58 entries), not
+  // all 231 hub entries. Unscoped keeps the old behaviour for callers
+  // that genuinely need everything.
+  const cacheKey = prefixes?.join(',') ?? '*';
+  const cached = hubCache.get(cacheKey);
+  if (cached) return Promise.resolve(cached);
+  let promise = hubPromises.get(cacheKey);
+  if (!promise) {
     const keys = HOME_PLACE_KEYS.map(encodeURIComponent).join(',');
-    hubPromise = fetchImages(`prefix=${encodeURIComponent('hub:')}&keys=${keys}`)
-      .then((images) => {
-        hubCache = images;
-        return images;
-      });
+    const query = prefixes?.length
+      ? `prefixes=${prefixes.map(encodeURIComponent).join(',')}`
+      : `prefix=${encodeURIComponent('hub:')}&keys=${keys}`;
+    promise = fetchImages(query).then((images) => {
+      hubCache.set(cacheKey, images);
+      return images;
+    });
+    hubPromises.set(cacheKey, promise);
   }
-  return hubPromise;
+  return promise;
 }
 
 /** All hub:* manifest images (+ home-hero place candidates), once loaded. */
-export function useHubImages(): ImageMap {
-  const [images, setImages] = useState<ImageMap>(hubCache ?? {});
+export function useHubImages(enabled = true, prefixes?: string[]): ImageMap {
+  const cacheKey = prefixes?.join(',') ?? '*';
+  const [images, setImages] = useState<ImageMap>(() => hubCache.get(cacheKey) ?? {});
   useEffect(() => {
+    if (!enabled) return;
     let alive = true;
-    loadHubImages().then((loaded) => {
+    loadHubImages(prefixes).then((loaded) => {
       if (alive) setImages(loaded);
     });
     return () => { alive = false; };
-  }, []);
+  }, [enabled, cacheKey]);
   return images;
 }
 

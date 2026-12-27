@@ -55,7 +55,7 @@ export const homeUrl = (hash = ''): string => `${BASE}/${hash}`;
 export const hubUrl = (hash = ''): string => `${BASE}/hub${hash}`;
 export const knowledgeMapUrl = (): string => `${BASE}/knowledge-map`;
 export const searchUrl = (): string => `${BASE}/search`;
-export const plannerUrl = (): string => `${BASE}/#planner`;
+export const plannerUrl = (): string => `${BASE}/plan`;
 export const placeUrl = (place: KnowledgePlace | string): string =>
   `${BASE}/places/${typeof place === 'string' ? place : place.id}`;
 export const regionUrl = (region: string): string =>
@@ -459,6 +459,7 @@ export const itinerariesUrl = (): string => `${BASE}/itineraries`;
 export const itineraryUrl = (slug: string): string =>
   `${BASE}/itineraries/${slug}`;
 export const savedUrl = (): string => `${BASE}/saved`;
+export const creditsUrl = (): string => `${BASE}/credits`;
 
 export interface StationHub {
   name: string;
@@ -511,5 +512,3 @@ export const ALL_REGIONS = KNOWLEDGE_REGIONS;
 export const ALL_CATEGORIES = KNOWLEDGE_CATEGORIES;
 export const ALL_PREFECTURES = PREFECTURES_47;
 export const TOTAL_PLACES = KNOWLEDGE_PLACES.length;
-
-export const creditsUrl = (): string => `${BASE}/credits`;

@@ -174,11 +174,11 @@ const thematic: Itinerary[] = [
 ];
 
 const REGION_ROUTES: Array<[string, string]> = [
-  ['Hokkaido', 'Snow country, wide skies and northern food — three days '
-    + 'across Japan\u2019s great northern island.'],
-  ['Tohoku', 'Festival country and mountain shrines: the deep north in three days.'],
+  ['Hokkaido', 'Snow country, wide skies and northern food across '
+    + 'Japan\u2019s great northern island.'],
+  ['Tohoku', 'Festival country and mountain shrines: the deep north.'],
   ['Kanto', 'Tokyo and everything around it — the capital region beyond the obvious.'],
-  ['Chubu', 'Alps, castle towns and the old Nakasendo heartland in three days.'],
+  ['Chubu', 'Alps, castle towns and the old Nakasendo heartland.'],
   ['Kansai', 'Kyoto, Osaka, Nara and beyond: Japan\u2019s cultural heartland.'],
   ['Chugoku', 'Hiroshima, old castle towns and the Seto Inland Sea shore.'],
   ['Shikoku', 'Pilgrim island: gorges, castles and slow coastal towns.'],
@@ -192,8 +192,10 @@ const regionRoutes: Itinerary[] = REGION_ROUTES.map(([region, description]) => {
     excludeIds: new Set(top.map((p) => p.id)),
   });
   return build(
+    // Slug kept for URL stability; the title no longer promises 3 days,
+    // since pacing is computed from the stops' own time estimates.
     `${slugify(region)}-in-3-days`,
-    `${region} in 3 Days`,
+    `${region} Route`,
     'Regional route',
     description,
     [...top, ...hidden],

@@ -119,11 +119,15 @@ export function firstImage(keys: string[]): SiteImage | null {
 }
 
 /** Every manifest image, sorted by key (for the /credits page). */
+let allImagesCache: SiteImage[] | null = null;
 export function allImages(): SiteImage[] {
-  return Object.keys(ENTRIES)
-    .sort()
-    .map((key) => imageByKey(key))
-    .filter((image): image is SiteImage => image !== null);
+  if (!allImagesCache) {
+    allImagesCache = Object.keys(ENTRIES)
+      .sort()
+      .map((key) => imageByKey(key))
+      .filter((image): image is SiteImage => image !== null);
+  }
+  return allImagesCache;
 }
 
 export const imageCount = (): number => allImages().length;

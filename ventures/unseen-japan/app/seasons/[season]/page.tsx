@@ -7,6 +7,7 @@ import {
   seasonUrl, slugify, topPlaces, truncate, type Crumb,
 } from '@/src/lib/hub';
 import { SEASON_COPY } from '@/components/hub/copy';
+import { ogImages, seasonHeroImage } from '@/src/lib/images';
 import HubShell from '@/components/hub/HubShell';
 import HubHero from '@/components/hub/HubHero';
 import CollectionBody from '@/components/hub/CollectionBody';
@@ -31,6 +32,7 @@ export function generateMetadata(
     openGraph: {
       title, description, url: seasonUrl(season),
       type: 'website', siteName: 'Unseen Japan',
+      images: ogImages(seasonHeroImage(season)),
     },
   };
 }
@@ -75,6 +77,8 @@ export default function SeasonPage({ params }: { params: { season: string } }) {
         title={`Japan in ${label}`}
         sub={SEASON_COPY[season]}
         crumbs={crumbs}
+        image={seasonHeroImage(season)}
+        imageAlt={`Japan in ${label}`}
       >
         <div className="chip-row hub-hero-chips">
           {ALL_SEASONS.map((other) => (

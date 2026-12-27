@@ -26,7 +26,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(
           }
         });
       },
-      { threshold: options.threshold ?? 0.18, rootMargin: options.rootMargin ?? '0px' },
+      { threshold: options.threshold ?? 0.05, rootMargin: options.rootMargin ?? '0px 0px 60px 0px' },
     );
     obs.observe(el);
     return () => obs.disconnect();

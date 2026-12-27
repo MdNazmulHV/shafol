@@ -1,7 +1,9 @@
 'use client';
 import React, { useEffect, useMemo, useState } from 'react';
 import { FOODS } from '@/src/data/foods';
-import { api, postJson, SectionHead, Reveal, yen, strings, type Lang, type Food } from './shared';
+import { api, postJson, isApiOk, SectionHead, Reveal, yen, strings, type Lang, type Food } from './shared';
+import SiteImage from './SiteImage';
+import { clientImageSlug, firstKeyImage, useHubImages } from './images-client';
 
 const ALL = FOODS as unknown as Food[];
 
@@ -12,6 +14,8 @@ export default function Foods({ lang }: { lang: Lang }) {
   const [cat, setCat] = useState('All');
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [showSaved, setShowSaved] = useState(false);
+  const [saveError, setSaveError] = useState('');
+  const images = useHubImages(true, ['hub:food-']);
 
   useEffect(() => {
     api<{ foodIds?: string[] }>('/api/saved-foods').then((d) => { if (d?.foodIds) setSavedIds(d.foodIds); });
@@ -24,9 +28,18 @@ export default function Foods({ lang }: { lang: Lang }) {
   }), [q, cat, showSaved, savedIds]);
 
   const toggleSave = (id: string) => {
-    const next = savedIds.includes(id) ? savedIds.filter((x) => x !== id) : [...savedIds, id];
+    const prev = savedIds;
+    const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
     setSavedIds(next);
-    void postJson('/api/saved-foods', { foodIds: next });
+    setSaveError('');
+    void postJson('/api/saved-foods', { foodIds: next }).then((res) => {
+      if (isApiOk(res)) return;
+      // Roll back (unless a newer toggle replaced this state) and say so.
+      setSavedIds((cur) => (cur.length === next.length && cur.every((v, i) => v === next[i]) ? prev : cur));
+      setSaveError(bn
+        ? 'সেভ করা যায়নি — পরিবর্তনটি ফিরিয়ে নেওয়া হয়েছে। আবার চেষ্টা করুন।'
+        : 'Could not save — your change was undone. Please try again.');
+    });
   };
 
   return (
@@ -46,6 +59,7 @@ export default function Foods({ lang }: { lang: Lang }) {
           </button>
           <span className="muted small">{list.length} / {ALL.length}</span>
         </div>
+        {saveError && <p className="notice" role="alert" style={{ marginBottom: 18 }}>{saveError}</p>}
         <div className="chip-row" style={{ marginBottom: 28 }}>
           {['All', ...cats].map((c) => (
             <button key={c} type="button" className={`chip ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>
@@ -64,8 +78,17 @@ export default function Foods({ lang }: { lang: Lang }) {
               return (
                 <Reveal key={f.id} delay={(i % 4) * 50}>
                   <article className="card">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="card-img" style={{ height: 155 }} src={f.image} alt={f.name} loading="lazy" />
+                    <SiteImage
+                      image={firstKeyImage(images, [
+                        `hub:food-${clientImageSlug(f.id)}`,
+                        `hub:food-${clientImageSlug(f.name)}`,
+                      ])}
+                      alt={f.name}
+                      lang={lang}
+                      ratio="4-3"
+                      fallbackLabel={f.name}
+                      fallbackMark="🍜"
+                    />
                     <div className="card-body">
                       <span className="tag">{f.category}</span>{' '}
                       <span className="tag tag-indigo">{f.prefecture}</span>

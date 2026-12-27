@@ -1,11 +1,14 @@
 import React from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import type { Metadata } from 'next';
 import SearchBox from '@/components/SearchBox';
 import Footer from '@/components/Footer';
 import { CATEGORY_COLORS, knowledgeFacets, queryPlaces } from '@/src/data/knowledge';
+import { firstImage, ogImages, placeImage } from '@/src/lib/images';
+import SiteImage, { imageAltText, imageCreditText } from '@/components/SiteImage';
 
 /**
- * /search — server-rendered search over the 919-place knowledge base.
+ * /search — server-rendered search over the 917-place knowledge base.
  *
  * Reads ?q= (name / Japanese / prefecture / station / food) plus optional
  * region, prefecture, category and season filters via queryPlaces, so
@@ -15,7 +18,17 @@ import { CATEGORY_COLORS, knowledgeFacets, queryPlaces } from '@/src/data/knowle
  */
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-const PAGE_SIZE = 60;
+const PAGE_SIZE = 24;
+
+/** Same link set as the hub shell nav, so search is not a dead end. */
+const NAV_LINKS: Array<[string, string]> = [
+  ['/', 'Home'], ['/map', 'Travel Map'], ['/guide', 'Prefectures'],
+  ['/plan', 'Trip Planner'], ['/train', 'Trains'],
+  ['/knowledge-map', 'Knowledge Map'], ['/hub', 'Knowledge Hub'],
+  ['/food', 'Food'], ['/quiz', 'Quiz'], ['/map-bundles', 'Map Shop'],
+  ['/diary', 'Diary'], ['/blog', 'Blog'], ['/famous', 'Famous'],
+  ['/search', 'Search'], ['/saved', 'Saved'], ['/about', 'About'],
+];
 
 const POPULAR = [
   'Kyoto', 'onsen', 'ramen', 'Mt. Fuji', 'hidden island', 'anime',
@@ -36,7 +49,26 @@ export function generateMetadata({ searchParams }: { searchParams: SearchParams 
       ? `“${q}” — Search the Knowledge Hub | Unseen Japan`
       : 'Search the Knowledge Hub | Unseen Japan',
     description:
-      'Search 919 places across all 47 prefectures of Japan by name, Japanese name, prefecture, station or food — stories, hidden tips, nearest stations and what to eat nearby.',
+      'Search 917 places across all 47 prefectures of Japan by name, Japanese name, prefecture, station or food — stories, hidden tips, nearest stations and what to eat nearby.',
+    // Query/filter variants consolidate to the bare search page, and
+    // search-results pages stay out of the index.
+    alternates: { canonical: `${BASE}/search` },
+    robots: { index: false, follow: true },
+    openGraph: {
+      title: 'Search the Knowledge Hub | Unseen Japan',
+      description: 'Search 917 places across all 47 prefectures of Japan by name, prefecture, station or food.',
+      url: `${BASE}/search`,
+      type: 'website',
+      siteName: 'Unseen Japan',
+      images: ogImages(firstImage(['hub:search-hero', 'hub:hub-index-hero', 'hub:home-hero'])),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Search the Knowledge Hub | Unseen Japan',
+      description: 'Search 917 places across all 47 prefectures of Japan by name, prefecture, station or food.',
+      images: ogImages(firstImage(['hub:search-hero', 'hub:hub-index-hero', 'hub:home-hero']))
+        ?.map((image) => image.url),
+    },
   };
 }
 
@@ -53,6 +85,8 @@ function searchHref(current: Record<string, string>, patch: Record<string, strin
 
 export default function SearchPage({ searchParams }: { searchParams: SearchParams }) {
   const facets = knowledgeFacets();
+  const headerImage = firstImage(['hub:search-hero', 'hub:hub-index-hero', 'hub:home-hero']);
+  const headerCredit = headerImage ? imageCreditText(headerImage) : '';
 
   const q = one(searchParams, 'q').slice(0, 120);
   // Only accept filter values that exist in the dataset.
@@ -124,13 +158,35 @@ export default function SearchPage({ searchParams }: { searchParams: SearchParam
           </span>
         </a>
         <div className="nav-links" style={{ marginLeft: 'auto' }}>
-          <a href={`${BASE}/`}>← Home</a>
-          <a href={`${BASE}/hub`}>Knowledge Hub</a>
-          <a href={`${BASE}/knowledge-map`}>Knowledge Map</a>
+          {NAV_LINKS.map(([path, label]) => (
+            <a key={path} href={`${BASE}${path}`}>{label}</a>
+          ))}
         </div>
+        {/* Mobile menu (≤960px, where .nav-links is hidden). */}
+        <details className="nav-menu">
+          <summary aria-label="Open menu">
+            <span aria-hidden="true">☰</span> Menu
+          </summary>
+          <div className="nav-menu-panel">
+            {NAV_LINKS.map(([path, label]) => (
+              <a key={path} href={`${BASE}${path}`}>{label}</a>
+            ))}
+          </div>
+        </details>
       </nav>
 
-      <header className="km-page-head">
+      <header className={`km-page-head${headerImage ? ' has-img' : ''}`}>
+        {headerImage ? (
+          <OptimizedImage
+            className="hub-hero-img"
+            src={headerImage.src.startsWith('/') ? headerImage.src : headerImage.url}
+            alt={imageAltText(headerImage, 'en', 'Search Japan')}
+            sizes="100vw"
+            eager
+            width={headerImage.width}
+            height={headerImage.height}
+          />
+        ) : null}
         <div className="wrap">
           <p className="eyebrow" style={{ color: '#ffd9a0' }}>
             Knowledge Hub · {facets.total.toLocaleString('en-US')} places
@@ -142,6 +198,14 @@ export default function SearchPage({ searchParams }: { searchParams: SearchParam
           </p>
           <SearchBox initialQuery={q} autoFocus={!q} />
         </div>
+        {headerImage && headerCredit ? (
+          <p className="img-credit">
+            Photo:{' '}
+            {headerImage.sourceUrl ? (
+              <a href={headerImage.sourceUrl} target="_blank" rel="noreferrer">{headerCredit}</a>
+            ) : headerCredit}
+          </p>
+        ) : null}
       </header>
 
       <section className="section section-alt" style={{ paddingTop: 44 }}>
@@ -209,6 +273,11 @@ export default function SearchPage({ searchParams }: { searchParams: SearchParam
               <div className="grid grid-4">
                 {results.map((p) => (
                   <a key={p.id} className="card km-card" href={`${BASE}/places/${p.id}`}>
+                    <SiteImage
+                      image={placeImage(p.id)}
+                      alt={p.name}
+                      fallbackLabel={p.japanese || p.name}
+                    />
                     <span className="km-card-main" style={{ cursor: 'pointer' }}>
                       <span className="km-card-top">
                         <span

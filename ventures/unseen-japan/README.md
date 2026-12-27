@@ -448,3 +448,5 @@ the Godzilla Head; DiverCity exterior, not the Unicorn Gundam).
 ---
 
 *Unseen Japan — a Shafol Ventures project.*
+
+<!-- deploy trigger 2026-12-25 proper build -->
