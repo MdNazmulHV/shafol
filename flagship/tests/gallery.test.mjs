@@ -16,7 +16,8 @@ test('one gallery drives a paired device view before the tools, with the draft f
   assert.doesNotMatch(content,/Selected work|class="switches"|data-switcher/)
   assert.ok(content.indexOf('id="view-els"')>content.indexOf('class="demo-wall"'))
   assert.ok(content.indexOf('id="view-els"')<content.indexOf('id="tools"'))
-  assert.match(content,/href="\/work">Explore all work/)
+  assert.doesNotMatch(content,/reel-controls|view-nav|view-links/)
+  assert.match(content,/class="device-link"/)
   assert.equal((content.match(/class="story-step"/g)||[]).length,3)
   for(const {id,detail} of gallery){
     assert.ok(detail,id)

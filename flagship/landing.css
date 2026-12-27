@@ -26,7 +26,7 @@
 .orbit-thread{width:112%;left:-6%;mask-image:radial-gradient(ellipse 41% 63% at center,transparent 16%,#0004 41%,#000 92%)}
 .orbit-dot{position:absolute;top:50%;left:50%;width:min(2.1vw,12px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--aqua);opacity:0}
 .orbit-mark{position:absolute;top:50%;left:50%;width:clamp(92px,min(11.2vw,18svh),194px);opacity:0}
-.gallery-heading,.reel-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gallery-heading{margin:40px auto 28px}
 .demo-wall{display:flex;gap:22px;padding:14px var(--gutter) 82px;overflow-x:auto;scroll-snap-type:x proximity}
 .demo-wall a{display:block;flex:none;position:relative;scroll-snap-align:center;width:clamp(248px,min(32vw,58svh),580px);aspect-ratio:1.6;text-align:left;text-decoration:none;line-height:1.3;font-size:clamp(15px,1.25vw,20px);font-weight:750;letter-spacing:-.025em}
@@ -34,15 +34,8 @@
 .demo-wall span{position:absolute;top:100%;left:0;right:0;padding-top:15px}
 .demo-wall small{display:block;font-size:14px;letter-spacing:0;font-weight:500;color:var(--text);margin-top:4px}
 .demo-wall a:hover span{color:var(--blue)}
-.reel-controls,.view-nav{width:max-content;max-width:100%;justify-content:center;margin:12px auto;gap:8px}
-.reel-controls button,.partners-strip button,.view-nav button{border-radius:32px;background:white;border:1px solid #89a4b3;padding:10px 20px;font-size:14px;min-height:44px;font-weight:700}
-.reel-controls [data-play]{min-width:88px}
-.reel-controls button:hover,.partners-strip button:hover{background:var(--ink);color:white}
-.reel-controls [data-step],.view-nav [data-view]{width:44px;height:44px;display:grid;place-items:center;padding:0}
-[data-step]:before,[data-view]:before{content:"";width:9px;height:9px;border-top:2px solid;border-right:2px solid;transform:translateX(-2px) rotate(45deg)}
-[data-step="-1"]:before,[data-view="-1"]:before{transform:translateX(2px) rotate(-135deg)}
-.reel-controls .link{font-size:15px;margin-left:12px;white-space:nowrap}
-.reel-controls .link:after{content:"";height:8px;width:8px;border:solid;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);margin-left:11px}
+.partners-strip button{border-radius:32px;background:white;border:1px solid #89a4b3;padding:10px 20px;font-size:14px;min-height:44px;font-weight:700}
+.partners-strip button:hover{background:var(--ink);color:white}
 /* Reserve the scroll area before lazy images are measured. Expire it if the module never starts. */
 @media(scripting:enabled) and (min-height:561px) and (prefers-reduced-motion:no-preference){
  .home .hero:not(.interactive){animation:reserve-stage 2s step-end}
@@ -50,7 +43,7 @@
 }
 .home .interactive .stage{position:sticky;top:0;height:100svh}
 .interactive .exhibit{height:var(--length,160svh)}
-.enhanced .gallery-heading,.enhanced .reel-controls{position:absolute;left:50%;transform:translateX(-50%);z-index:4;margin:0}
+.enhanced .gallery-heading{position:absolute;left:50%;transform:translateX(-50%);z-index:4;margin:0}
 .enhanced [inert]{pointer-events:none}
 .enhanced .demo-wall{position:absolute;inset:0;z-index:1;display:block;overflow:visible;user-select:none;padding:0;touch-action:pan-y pinch-zoom;scroll-snap-type:none}
 .enhanced .demo-wall a{position:absolute;top:0;left:0;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-drag:none;outline-offset:4px;border-radius:12px}
@@ -85,20 +78,6 @@
 .home main .spotlight .show[id$="calendar"] h2{font-size:min(var(--project-size),13.1cqw)}
 .spotlight .show-text .kind{color:#9be9f6;margin:14px 0 12px}
 .spotlight .show-text p{font-size:clamp(16px,1.32vw,20px);max-width:36ch}
-.view-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:28px}
-.spotlight .view-links .button{margin:0}
-.spotlight .view-links .button:after{content:"↗";font:600 1.1em/1 var(--sans)}
-@container(max-width:338px){
- .spotlight .view-links{column-gap:16px}
- .spotlight .view-links .button{font-size:15px;min-height:50px;padding:11px 16px;gap:7px}
- .spotlight .view-links .link{font-size:14px}
-}
-.view-nav{display:flex;align-items:center;gap:18px;margin:clamp(24px,3vw,46px) 0 0}
-.spotlight .story-detail{min-height:4.8em}
-.view-nav span{min-width:7ch;text-align:center;font-weight:650;color:#c2d8eb;font-variant-numeric:tabular-nums}
-.view-nav button{background:transparent;color:white}
-.view-nav button:hover{background:#cdf8ff;color:var(--ink)}
-.view-nav button:focus-visible{outline-color:#80f5ff}
 .home .partners-strip{padding-block:clamp(54px,6.4vw,105px) 0}
 .home main .partners-strip h2{font-size:clamp(34px,4vw,64px)}
 
@@ -182,8 +161,6 @@
   .spotlight .show-text{display:grid;grid-template-columns:100%;justify-items:start;--project-size:clamp(39px,9.5vw,65px)}
   .spotlight .show-text p{max-width:44ch}
   .spotlight .show-text .kind{margin:11px 0 8px;font-size:15px}
-  .view-links{margin-top:22px}
-  .view-links .button{min-height:50px;padding:11px 19px}
   .device-thread{inset:0 0 auto;height:54%;mask-image:linear-gradient(#000,#0008 80%,transparent)}
   .home .before-talk>.link{grid-column:auto}
   .closing-thread{width:133%;left:-16.5%}
@@ -193,10 +170,6 @@
   .demo-wall a{width:min(74vw,440px);font-size:15px}
   .demo-wall span{padding-top:13px}
   .demo-wall small{font-size:13px}
-  .reel-controls{gap:6px}
-  .reel-controls .link{font-size:14px}
-  .reel-controls button{padding-inline:12px}
-  .reel-controls [data-play]{min-width:72px}
   .gallery-heading{align-items:start;flex-direction:column;gap:2px}
   .home main .gallery-heading h2{font-size:clamp(34px,9.5vw,48px)}
   .gallery-heading .link{font-size:15px}
@@ -208,10 +181,6 @@
   .story-step:last-child{padding-bottom:0}
   .home .shop-story{gap:24px}
   .shop-story .shop{grid-row:1}
-}
-@media(max-width:424px){
-  .reel-controls{flex-wrap:wrap;max-width:85%;column-gap:10px;row-gap:4px}
-  .reel-controls .link{margin:0;flex-basis:100%;white-space:nowrap}
 }
 @media(max-width:520px){
   .home .closing{padding:126px 10px 160px}
@@ -238,10 +207,9 @@
  .home .interactive .stage{position:relative;height:auto}
  .interactive .exhibit{height:0}
  .interactive .orbit-art{display:none}
- .enhanced .gallery-heading,.enhanced .reel-controls{position:static;transform:none;margin:32px auto 24px}
+ .enhanced .gallery-heading{position:static;transform:none;margin:32px auto 24px}
  .enhanced .demo-wall{position:relative;height:calc(clamp(248px,min(32vw,58svh),580px) * .625 + 84px)}
  .enhanced .demo-wall a{width:clamp(248px,min(32vw,58svh),580px)}
- .enhanced .reel-controls{margin:12px auto 36px}
  .home .hero-copy{padding-top:28px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -270,5 +238,4 @@
 }
 @media(forced-colors:active){
  .thread{display:none}
- .reel-controls [data-step],.view-nav button{border-color:ButtonText}
 }

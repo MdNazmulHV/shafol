@@ -77,20 +77,22 @@ async function motion(width,height,extra=false){
   const L=s=>p.locator(s)
   assert.equal(await L('.demo-wall a').count(),gallery.length*(extra?3:1))
   await p.waitForTimeout(860)
-  for(const f of [.13,.48,.83,.74,.87,.55,.28,.94,1,.52,0,1]){
-    await scroll(p,f,f===1?360:110)
+  for(const f of [0,.13,.48,.83,.74,.87,.55,.28,.94,1,.52,0,1]){
+    await scroll(p,f,400)
     const frame=await p.evaluate(()=>{
       const hit=a=>{
         const r=a.getBoundingClientRect()
         const x=r.left+r.width/2,y=r.top+r.height/2
         return Number(a.style.opacity)>.2&&document.elementFromPoint(x,y)?.closest('a')===a
       }
-      const controls=document.querySelector('.reel-controls').getBoundingClientRect()
+      const controls=document.querySelector('.demo-wall a[aria-current] span').getBoundingClientRect()
       return {links:[...document.querySelectorAll('.demo-wall a')].filter(hit).length,
         mark:Number(document.querySelector('.orbit-mark').style.opacity),
         bottom:controls.bottom,width:document.documentElement.scrollWidth}
     })
     assert.equal(frame.width,width)
+    if(!extra&&((f>=.28&&f<=.74)||(f===0&&width>=1024)))
+      assert.equal(frame.links,gallery.length,'Missing clickable previews at '+width+' / '+f)
     assert.ok(frame.links>=(f>.25&&f<.74?3:1),'Blank at '+width+' / '+f+JSON.stringify(frame))
     if(f===1)assert.ok(frame.bottom<=height-(width<=840?55:0),'Controls clipped '+width+JSON.stringify(frame))
     if(f>.3&&f<.71)assert.ok(frame.mark>.85,'Lost centre at '+f)
@@ -104,13 +106,13 @@ async function motion(width,height,extra=false){
     assert.equal(await movement(p,els),0,'Hover did not pause the row')
     assert.ok((await centre(els.locator('img')))[1]<(await centre(els))[1]-5,'No lift')
   }
-  await L('[data-play]').click()
   await p.mouse.move(4,4)
-  assert.equal(await movement(p,els),0,'Explicit pause lost')
   if(extra){
-    await L('[data-step="-1"]').click()
+    await L('.gallery-heading a').focus()
+    await p.keyboard.press('Tab')
+    await p.keyboard.press('ArrowLeft')
     await L('#view-b-japan').waitFor()
-    await L('[data-step="1"]').click()
+    await p.keyboard.press('ArrowRight')
     await L('#view-els').waitFor()
   }else if(width>500){
     await p.mouse.move(...await centre(els))
@@ -165,14 +167,14 @@ async function motion(width,height,extra=false){
     await p.keyboard.press('Tab')
     await L('#view-els').waitFor()
   }
-  const nav=L('[data-view="1"]')
-  await reveal(L('.spotlight'))
-  const [x,y]=await centre(nav)
+  assert.equal(await L('.view-links,.view-nav,.reel-controls').count(),0)
+  await L('.gallery-heading a').focus()
+  await p.keyboard.press('Tab')
   const ids=await L('.demo-wall a').evaluateAll(links=>links.map(a=>a.dataset.project))
   for(const id of [...ids.slice(1),ids[0]]){
-    await p.mouse.click(x,y)
-    await L('#view-'+id).waitFor()
-    assert.deepEqual(await centre(nav),[x,y],'The device control moved')
+    await p.keyboard.press('ArrowRight')
+    await L('#view-'+id+':not([aria-busy])').waitFor()
+    assert.equal(await L('.device-link').getAttribute('href'),await L('[data-project="'+id+'"]').getAttribute('href'))
   }
   console.log(width,extra?'27 local samples':'Nine projects','scroll reversals, controls, clicks and stable devices passed')
   await p.close()
@@ -264,20 +266,29 @@ async function resilience(){
     assert.equal(await p.locator('.device-link').getAttribute('href'),project.url)
   }
   await fallback(gallery[0])
-  const next=p.locator('[data-view="1"]')
-  await next.click()
-  await next.click()
+  await p.locator('.gallery-heading a').focus()
+  await p.keyboard.press('Tab')
+  const next=()=>p.keyboard.press('ArrowRight')
+  await next()
+  await next()
   await p.locator('#view-shilpo').waitFor()
   await p.waitForTimeout(760)
   assert.equal(await active(p),'view-shilpo')
   assert.ok(await p.locator('.phone-screen').isVisible())
-  await next.click()
+  await next()
   await fallback(gallery[3])
-  await next.click()
+  await next()
   await p.locator('#view-calendar .phone-screen').waitFor()
   await scroll(p,1)
-  await p.locator('[data-play]').click()
-  await p.locator('[data-play]').click()
+  await p.keyboard.press('Space')
+  await p.locator('.gallery-heading a').focus()
+  await p.waitForTimeout(400)
+  assert.equal(await movement(p,p.locator('[data-project="calendar"]')),0)
+  await p.keyboard.press('Tab')
+  for(let i=0;i<4;i++)await next()
+  await p.keyboard.press('Space')
+  await p.locator('.gallery-heading a').focus()
+  await p.waitForTimeout(400)
   assert.ok(await movement(p,p.locator('[data-project="calendar"]'))>1)
   await scroll(p,.38)
   await scroll(p,1)

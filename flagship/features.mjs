@@ -96,15 +96,6 @@ function spotlight(copy,selection){
             <h2>${label}</h2>
             <p class="kind">${kind}</p><p class="story-detail">${story||copy(id)}</p>
           </div>
-          <div class="view-links">
-            <a class="button light" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Visit website for ${name} in a new tab">Visit website</a>
-            ${link('/work','Explore all work')}
-          </div>
-          <div class="view-nav" hidden>
-            <button type="button" data-view="-1" aria-label="Previous project"></button>
-            <span></span>
-            <button type="button" data-view="1" aria-label="Next project"></button>
-          </div>
         </div>
         ${credit}
       </article>
@@ -131,12 +122,6 @@ export function home(copy,featured){
             <span>${name}<small>${kind}</small></span></a>`).join('')}
         </div>
         <p class="reel-hint" hidden>Drag to explore · Scroll to spin</p>
-        <div class="reel-controls" hidden>
-          <button type="button" data-step="-1" aria-label="Previous website"></button>
-          <button type="button" data-play>Pause</button>
-          <button type="button" data-step="1" aria-label="Next website"></button>
-          <a class="link" href="#selected-work">Inside ELS MBSTU</a>
-        </div>
       </div>
     </div>
     <div class="exhibit" aria-hidden="true"></div>

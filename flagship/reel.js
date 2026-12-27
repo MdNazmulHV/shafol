@@ -12,11 +12,7 @@ const stop=copy.querySelector('.stop')
 const thread=art.querySelector('.orbit-thread')
 const heading=reel.querySelector('.gallery-heading')
 const hint=reel.querySelector('.reel-hint')
-const controls=reel.querySelector('.reel-controls')
-const play=controls.querySelector('[data-play]')
-const inside=controls.querySelector('.link')
 const detail=document.querySelector('.spotlight .show')
-const nav=detail.querySelector('.view-nav')
 const screens=detail.querySelector('.devices')
 const [desktop,phone]=screens.querySelectorAll('img')
 const reduced=matchMedia('(prefers-reduced-motion: reduce), (max-height:560px)')
@@ -33,8 +29,6 @@ function indicate(){
     if(i===selected)card.setAttribute('aria-current','true')
     else card.removeAttribute('aria-current')
   }
-  inside.textContent='Inside '+cards[selected].dataset.short
-  nav.querySelector('span').textContent=(selected+1)+' / '+count
 }
 
 // If even one detail is missing, show the same site's homepage on its own.
@@ -82,10 +76,8 @@ async function present(i){
   detail.querySelector('h2').textContent=short
   detail.querySelector('.kind').textContent=card.querySelector('small').textContent
   detail.querySelector('.story-detail').textContent=story
-  const button=detail.querySelector('.button')
-  button.setAttribute('aria-label','Visit website for '+name+' in a new tab')
   detail.querySelector('.device-link').setAttribute('aria-label','Open '+name+' in a new tab')
-  for(const link of [button,detail.querySelector('.device-link')])link.href=card.href
+  detail.querySelector('.device-link').href=card.href
   detail.removeAttribute('aria-busy')
   if(!reduced.matches&&screens.animate){
     for(const [j,screen] of screens.querySelectorAll('.screen').entries()){
@@ -96,11 +88,10 @@ async function present(i){
   }
 }
 indicate()
-nav.hidden=false
 
 let box,frame=0,previous=0,progress=0,position=selected,target=null,drag,wheelTimer
 let userPause=false,hover=false,focused=false,visible=true,moved=false,resumeAt=0
-let phaseOrigin=null,flat=false
+let phaseOrigin=null,flat=false,velocity=0
 const started=performance.now()
 function request(layoutChanged=false){
   if(!frame&&(visible||layoutChanged===true)&&!document.hidden)frame=requestAnimationFrame(render)
@@ -117,24 +108,22 @@ function measure(){
   const step=width+(phone?16:26)
   const end=Math.max(1,hero.offsetHeight-h)
   const head=heading.offsetHeight
-  const bar=controls.offsetHeight
   const gap=phone?25:40
-  const space=usable-head-gap-height-84-bar
+  const space=usable-head-gap-height-84
   const rowY=reduced.matches?10:Math.max(18,space*.33)+head+gap
-  const peek=Math.max(0,Math.min(h*.29,h-rowY-height-84-bar-56))
+  const peek=Math.max(0,Math.min(h*.36,h-rowY-height-112))
   const room=usable-base
   const coverHeight=Math.min(room-40,Math.max(phone?113:134,room-77))
   const cover=Math.min(w*(phone?.73:.308),h*.54,Math.max(80,coverHeight)*1.6)
   const top=base+Math.max(phone?26:24,(usable-base-cover/1.6-34)*.42)
   const span=Math.min(w,usable*1.74)
   const cy=usable*.49
-  const slots=Math.min(count,phone?5:9)
+  const slots=Math.min(count,9)
   const dotX=stop.offsetLeft+stop.parentElement.offsetLeft+stop.offsetWidth*.62-w/2
   const dotY=copy.offsetTop+stop.parentElement.offsetTop+stop.offsetTop+stop.offsetHeight*.68-center
   box={w,h,width,height,phone,step,end,center,rowY,cover,top,span,cy,slots,usable,dotX,dotY}
   copy.style.transformOrigin='50% '+(center-copy.offsetTop)+'px'
   heading.style.top=(rowY-head-gap)+'px'
-  controls.style.top=(rowY+height+84)+'px'
   hero.style.setProperty('--peek',(reduced.matches?0:peek)+'px')
   art.style.top=cy+'px'
   const hintTop=top+cover/1.6+16
@@ -173,12 +162,13 @@ function place(p,intro){
   const {w,phone,width,height,rowY,cover,top,step,span,cy,usable,slots}=box
   const open=ease((p-.018)/.219),land=ease((p-.766)/.222)
   const spin=phase(p),tilt=Math.sin(p*2*Math.PI)*open*(1-land)
-  const radius=phone?w*.321:span*.401
-  const depth=phone?Math.min(usable*.303,w*.616):Math.min(usable*.316,span*.34)
+  const radius=phone?w*.337:span*.401
+  const depth=phone?Math.min(usable*.36,w*.75):Math.min(usable*.316,span*.34)
+  const wings=w>=1024&&w/box.h>=1.24
   const centerY=top+cover/3.2+intro*cover*.16
   for(let i=0;i<count;i++){
     const a=cards[i],s=wrap(i-position-spin),d=Math.abs(s)
-    const start=1-ease((d-(phone?1:2))/.83)
+    const start=wings?1-ease((d-4)/.5):1-ease((d-(phone?1:2))/.83)
     const ring=slots===count?1:1-ease((d-slots/2+.31)/.31)
     const beyond=d*step-(w+width)/2
     const row=land===1?Number(beyond<16):1-ease(beyond/width)
@@ -193,18 +183,20 @@ function place(p,intro){
     let x=s*step,y=rowY+height/2,size=width,rot=0,skew=0,z=1
     if(land<1){
       const arc=s*2*Math.PI/slots
-      const angle=phone?arc:arc+.20*Math.sin(arc)-.064*Math.sin(2*arc)
+      const angle=phone?arc+.095*Math.sin(2*arc):arc+.20*Math.sin(arc)-.064*Math.sin(2*arc)
       const near=Math.cos(angle),side=Math.sin(angle)
-      const startX=Math.sign(s)*cover*(.953*Math.min(1,d)+.797*Math.max(0,d-1))
-      const startY=centerY-cover*(.049*d+.036*d*d)
-      const startSize=cover*Math.max(.4,1-.18*d)
+      // Let the last two pairs climb the margins beside the headline.
+      const bend=Math.min(1.61,d*.414+.16*Math.sin(d*.78))
+      const startX=Math.sign(s)*(wings?w*.421*Math.sin(bend):cover*(.953*Math.min(1,d)+.797*Math.max(0,d-1)))
+      const startY=wings?centerY-Math.min(w*.218,usable*.37)*(1-Math.cos(d*.414)):centerY-cover*(.049*d+.036*d*d)
+      const startSize=wings?Math.min(cover,w*.248)*Math.max(.49,1-.145*d):cover*Math.max(.4,1-.18*d)
       const rx=radius*side*(1+.045*near)
       const ry=depth*near+rx*.048*tilt
-      const scale=phone?Math.min(w,usable*.72)*(.304+.016*near+(.172+.085*near)*near**12):span*(.137+.046*near+.072*near*near)
+      const scale=phone?Math.min(w,usable*.65)*(.255+.014*near**12):span*(.137+.046*near+.072*near*near)
       x=mix(mix(startX,rx,open),x,land)
       y=mix(mix(startY,cy+ry,open),y,land)
       size=mix(mix(startSize,scale,open),width,land)
-      rot=mix(-s*(4.6+1.65*d),-16*Math.sin(angle*2)+3*tilt,open)*(1-land)
+      rot=mix(-s*(wings?3.6:4.6+1.65*d),-16*Math.sin(angle*2)+3*tilt,open)*(1-land)
       skew=mix(-s*2.2,-side*near*10,open)*(1-land)
       z=Math.round(mix(32-d*5,32+near*15,open))
     }
@@ -216,12 +208,24 @@ function place(p,intro){
 
 function render(time){
   frame=0
-  const dt=Math.min(50,time-previous||16)
+  const elapsed=time-previous
+  const dt=elapsed>50?16.67:Math.max(1,elapsed)
   previous=time
   const raw=reduced.matches?1:clamp(window.scrollY/box.end)
   const change=raw-progress
-  progress=drag||reduced.matches||Math.abs(change)>.24||Math.abs(change)<.00025?raw:
-    progress+change*(1-Math.exp(-dt/49))
+  // Critically damp wheel steps without changing native page scrolling.
+  // Integrate in elapsed time so the same gesture works at 60 and 120 Hz.
+  if(drag||focused||reduced.matches||window.scrollY>box.end+box.h*.25||Math.abs(change)<.00008){
+    progress=raw
+    velocity=0
+  }else{
+    const rate=.035, decay=Math.exp(-rate*dt)
+    const slope=velocity-rate*change
+    const step=change+(slope*dt-change)*decay
+    velocity=(velocity-rate*slope*dt)*decay
+    progress=step*change>0&&Math.abs(step)>=Math.abs(change)?raw:clamp(progress+step)
+    if(progress===raw)velocity=0
+  }
   const p=progress
   const landed=p>=.995
   const intro=reduced.matches?0:1-ease((time-started)/860)
@@ -260,8 +264,6 @@ function render(time){
     reel.style.setProperty('--label',ease((p-.91)/.077))
     heading.style.opacity=ease((p-.826)/.093)
     heading.inert=p<.90
-    controls.inert=!landed
-    controls.style.opacity=ease((p-.938)/.057)
     reel.classList.toggle('landed',landed)
     flat=landed
   }
@@ -275,18 +277,6 @@ function choose(value){
   present(index(target))
   request()
 }
-for(const button of controls.querySelectorAll('[data-step]')){
-  button.addEventListener('click',()=>choose(Math.round(target??position)+Number(button.dataset.step)))
-}
-for(const button of nav.querySelectorAll('[data-view]')){
-  button.addEventListener('click',()=>choose(selected+Number(button.dataset.view)))
-}
-play.addEventListener('click',()=>{
-  userPause=!userPause
-  play.textContent=userPause?'Play':'Pause'
-  if(!userPause)resumeAt=0
-  request()
-})
 wall.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0)return
   moved=false
@@ -352,6 +342,11 @@ wall.addEventListener('focusin',e=>{
 })
 wall.addEventListener('focusout',()=>{focused=false;request()})
 wall.addEventListener('keydown',e=>{
+  if(e.key===' '){
+    e.preventDefault()
+    if(!e.repeat)userPause=!userPause
+    return
+  }
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault()
   cards[index(cards.indexOf(e.target)+(e.key==='ArrowRight'?1:-1))].focus({preventScroll:true})
@@ -362,8 +357,6 @@ copy.addEventListener('focusin',e=>{
 function setup(){
   reel.classList.add('enhanced')
   hero.classList.add('interactive')
-  controls.hidden=false
-  play.hidden=reduced.matches
   if(reduced.matches)screens.getAnimations({subtree:true}).forEach(a=>a.cancel())
   hero.style.setProperty('--length',(160+Math.max(0,count-9)*11)+'svh')
   flat=false
@@ -372,7 +365,7 @@ function setup(){
 setup()
 new IntersectionObserver(([item])=>{visible=item.isIntersecting;request()}).observe(stage)
 const observer=new ResizeObserver(measure)
-for(const el of [stage,copy,cards[0],controls,heading])observer.observe(el)
+for(const el of [stage,copy,cards[0],heading])observer.observe(el)
 addEventListener('resize',measure)
 addEventListener('scroll',request,{passive:true})
 addEventListener('pageshow',measure)

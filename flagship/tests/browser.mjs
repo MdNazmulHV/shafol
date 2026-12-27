@@ -378,8 +378,10 @@ try {
         return img.naturalWidth>0&&(story.classList.contains('scenes')?img.parentElement.classList.contains('current'):img.offsetWidth>0)
       })()`)
     }
+    await evaluate("document.querySelector('.gallery-heading a').focus()")
+    await key('Tab',9)
     for(const [direction,id] of [[-1,'japan'],[-1,'teaverse'],[1,'japan'],[1,'els']]){
-      await click('[data-view="'+direction+'"]')
+      await key(direction===1?'ArrowRight':'ArrowLeft',direction===1?39:37)
       await until(`!!document.querySelector('#view-${id}:not([aria-busy])')`)
       assert.equal(await evaluate('document.querySelector(".spotlight article").id'),'view-'+id)
     }
