@@ -130,9 +130,10 @@ try {
         await shot(name)
         if (w===1440 || w===390) {
           if(await evaluate('!!document.querySelector(".reel.enhanced")')){
-            const midpoint=await evaluate('Math.round(document.querySelector(".exhibit").getBoundingClientRect().top*.4)')
+            const midpoint=await evaluate('Math.round(document.querySelector(".exhibit").offsetHeight*.37)')
             await evaluate('scrollTo(0,'+midpoint+')')
-            await until('!!document.querySelector(".hero-copy.in-flight")')
+            await until('Number(getComputedStyle(document.querySelector(".hero-copy")).opacity)<.05')
+            await until('Number(getComputedStyle(document.querySelector(".orbit-mark")).opacity)>.95')
             const scene='getComputedStyle(document.querySelector(".hero-copy")).transform'
             const turn=await evaluate(scene)
             assert.notEqual(turn,'none')
@@ -144,7 +145,7 @@ try {
             await until('!document.querySelector(".reel").classList.contains("landed")')
             assert.equal(await evaluate(scene),turn)
             await evaluate('scrollTo(0,0)')
-            await until('!document.querySelector(".hero-copy.in-flight")')
+            await until('scrollY===0&&getComputedStyle(document.querySelector(".hero-copy")).transform==="none"&&getComputedStyle(document.querySelector(".hero-copy")).opacity==="1"')
           }
           await evaluate('(async()=>{for(const img of document.images)img.loading="eager"; for(let y=0;y<document.body.scrollHeight;y+=innerHeight*.77){scrollTo(0,y);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))} await Promise.all([...document.images].map(i=>i.decode()))})()')
           await until('[...document.images].every(im=>im.complete&&im.naturalWidth>0)')
@@ -369,13 +370,18 @@ try {
     }
     await visit('/')
     assert.equal(await evaluate('document.querySelectorAll("main>section").length'),10)
-    for(const id of ['catalogue','connect','address']){
-      await click('#show-'+id)
-      await until('document.getElementById("show-'+id+'").checked && getComputedStyle(document.querySelector(".models img[src=\\\"/media/'+id+'.webp\\\"]")).opacity==="1"')
+    for(const [i,id] of ['address','catalogue','connect'].entries()){
+      await evaluate(`document.querySelectorAll('.story-step')[${i}].scrollIntoView({block:'center',behavior:'instant'})`)
+      await until(`(() => {
+        const story=document.querySelector('.customer-story')
+        const img=story.querySelector('img[src="/media/${id}.webp"]')
+        return img.naturalWidth>0&&(story.classList.contains('scenes')?img.parentElement.classList.contains('current'):img.offsetWidth>0)
+      })()`)
     }
-    for(const id of ['japan','omni','els']){
-      await click('button[aria-controls="view-'+id+'"]')
-      assert.equal(await evaluate('document.querySelector(".showcase article:not([hidden])").id'),'view-'+id)
+    for(const [direction,id] of [[-1,'japan'],[-1,'teaverse'],[1,'japan'],[1,'els']]){
+      await click('[data-view="'+direction+'"]')
+      await until(`!!document.querySelector('#view-${id}:not([aria-busy])')`)
+      assert.equal(await evaluate('document.querySelector(".spotlight article").id'),'view-'+id)
     }
     for(const dest of ['/start-a-business','/pricing']){
       await click('.before-talk details:has(a[href="'+dest+'"]) summary')
@@ -402,7 +408,7 @@ try {
     await click('.closing a')
     await ready('/contact')
     assert.equal(await evaluate('document.querySelector("#meeting button").textContent'),'Send question')
-    console.log(w+' homepage choices, meeting topics, illustrations, work switcher, FAQ and question mode passed')
+    console.log(w+' homepage choices, meeting topics, pottery story, linked devices, FAQ and question mode passed')
     await visit('/ventures')
     for(const id of ['jazura','teaverse','shilpo','founders']){
       await click('main a[href="#'+id+'"]')
@@ -557,8 +563,10 @@ try {
   assert.equal(await evaluate('document.querySelector("#meeting").elements.intent.value'),'question')
   assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),'other')
   await visit('/')
-  assert.equal(await evaluate('document.querySelectorAll(".showcase article:not([hidden])").length'),3)
-  assert.ok(await evaluate('[...document.querySelectorAll(".choice p")].every(p=>p.offsetHeight>0)'))
+  assert.equal(await evaluate('document.querySelectorAll(".demo-wall a").length'),9)
+  assert.equal(await evaluate('document.querySelectorAll(".spotlight .show").length'),1)
+  assert.equal(await evaluate('document.querySelectorAll(".story-step p").length'),3)
+  assert.ok(await evaluate('[...document.querySelectorAll(".story-step p,.story-step figure")].every(p=>p.offsetHeight>0)'))
   await click('.before-talk summary')
   assert.ok(await evaluate('!!document.querySelector(".before-talk details[open]")'))
   await visit('/enquiry')

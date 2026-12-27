@@ -1,6 +1,6 @@
 /* Landing page workbench and reading room */
 .home main .toolkit{background:#ecf7f7;padding-block:var(--space);scroll-margin-top:-24px}
-.toolkit h2{max-width:18ch}
+.toolkit h2{max-width:22ch}
 .toolkit button:not(.button),.toolkit select,.toolkit input{font:inherit;min-width:0;border-radius:10px;background:white;border:1px solid #9cb7c1;padding:11px 14px;min-height:46px}
 .toolkit button:not(.button){font-size:15px;font-weight:750;color:#075767}
 .toolkit button:not(.button):disabled{opacity:.5;cursor:default}
@@ -8,9 +8,9 @@
 .toolkit .tool-paths{display:flex;margin:26px 0 clamp(28px,4vw,64px);gap:8px}
 .toolkit .tool-paths button{border-radius:32px;line-height:1.3;padding:13px 22px}
 .toolbench{display:grid;grid-template-columns:34fr 61fr;gap:5%;align-items:start}
-.tool-index{padding-top:28px}
+.tool-index{padding-top:0}
 .tool-index h3,.tool h3{margin-bottom:20px}
-.tool-index nav{margin:16px 0}
+.tool-index nav{margin:0 0 20px}
 .tool-index nav a{display:flex;align-items:center;gap:16px;padding:18px 2px;border-top:1px solid #adc9cc;text-decoration:none;font-size:clamp(16px,1.43vw,23px);letter-spacing:-.025em;font-weight:650;line-height:1.36}
 .tool-index nav a span{font:600 14px var(--sans);color:#486777;letter-spacing:0}
 .tool-index nav a:last-child{border-bottom:1px solid #adc9cc}
@@ -26,10 +26,16 @@
 .tool form :is(input,select){display:block;width:100%;min-width:0;font-size:16px;font-weight:570;color:var(--ink);max-width:100%}
 .tool form input:user-invalid{border-color:#a33218;background:#fff8f6}
 .tool form input:focus-visible,.tool form select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.tool form output{background:#e1f8f6;color:#054d58;font-weight:740;border-radius:12px;padding:16px 20px;line-height:1.4;overflow-wrap:anywhere}
+.tool form output{background:#0a2639;color:#eafaff;font-weight:710;border-radius:14px;padding:20px 24px;line-height:1.4;overflow-wrap:anywhere}
 .tool output span{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
-.tool output strong{font-size:clamp(18px,1.7vw,26px);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
-.tool output span+span{margin-top:10px;padding-top:10px;border-top:1px solid #afd7db}
+.tool output strong{color:#88eff7;font-size:clamp(22px,2vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.tool output span+span{margin-top:10px;padding-top:10px;border-top:1px solid #80b3c47a}
+#launch output{padding-bottom:28px}
+#launch progress{appearance:none;display:block;z-index:1;border:0;width:calc(100% - 48px);height:5px;background:#436074;color:#72e3f3;accent-color:#72e3f3;border-radius:4px;overflow:hidden;margin:-38px 24px 0}
+#launch progress::-webkit-progress-bar{background:#436074}
+#launch progress::-webkit-progress-value{background:#72e3f3}
+#launch progress::-moz-progress-bar{background:#72e3f3}
+@media(prefers-reduced-motion:no-preference){#launch progress::-webkit-progress-value{transition:width .35s var(--ease)}}
 .tool .tasks label{display:flex;align-items:center;gap:12px;cursor:pointer;border-top:1px solid #dae5e7;padding:12px 0}
 .tool .tasks input{width:20px;height:20px;min-height:20px;flex:none;margin:0}
 .tasks label:has(input:checked){text-decoration:line-through;color:#456671}
@@ -46,24 +52,35 @@
 .toolkit .bill-line button{padding-inline:8px;font-size:21px;line-height:1.2}
 .toolkit .tool [data-print]{background:var(--blue);color:white}
 .partners-strip{overflow:clip;padding-block:var(--space) 0}
-.partners-strip .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between}
-.partners-strip button{flex:none}
-.marks{display:flex;overflow:auto;margin-top:46px;border-block:1px solid var(--line);padding-block:22px}
-.mark-loop{display:flex;flex:none;min-width:100%;align-items:center;justify-content:space-around;gap:68px;padding-inline:34px}
-.mark-loop img{object-fit:contain;width:180px;height:100px}
-.mark-loop a{flex:none}
-.partner-slot{font-size:22px;font-weight:760;letter-spacing:-.045em;line-height:1.35}
-.partner-slot small{font-size:12px;display:block;letter-spacing:0;color:var(--text);font-weight:550}
-.marks.scrolling{overflow:clip}
-.scrolling .mark-loop{animation:brand-loop 42s linear infinite}
-.scrolling:is(:hover,.stopped,:focus-within) .mark-loop{animation-play-state:paused}
-.scrolling:has(:focus-visible){overflow:auto}
-.scrolling:has(:focus-visible) .mark-loop{animation:none}
-.scrolling:has(:focus-visible) .mark-loop[aria-hidden]{display:none}
-@keyframes brand-loop{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.partners-strip .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.logo-controls{display:flex;gap:8px;align-items:center}
+.logo-controls [data-logo-step]{width:44px;height:44px;display:grid;place-items:center;padding:0}
+.logo-controls [data-logo-step]:before{content:"";width:9px;height:9px;border-top:2px solid;border-right:2px solid;transform:translateX(-2px) rotate(45deg)}
+.logo-controls [data-logo-step="-1"]:before{transform:translateX(2px) rotate(-135deg)}
+.logo-controls [data-logo-play]{min-width:126px}
+.partners-strip .marks{display:block;overflow:auto;margin-top:clamp(22px,3.5vw,50px);border-block:1px solid var(--line);padding-block:22px}
+.mark-loop{display:flex;align-items:center}
+.mark-loop>*{flex:0 0 max(196px,22vw,100% / var(--slots,5));min-width:0}
+.mark-loop a{display:grid;place-items:center;grid-template-columns:1fr;padding:0;outline-offset:-2px}
+.mark-loop img{object-fit:contain;width:clamp(140px,14vw,245px);height:clamp(96px,8vw,148px);pointer-events:none}
+.mark-loop img[src*="/teaverse-logo"]{width:clamp(158px,16vw,276px)}
+.partner-slot{text-align:center;padding-inline:12px;font-size:clamp(18px,1.55vw,25px);font-weight:760;letter-spacing:-.045em;line-height:1.3}
+.partner-slot small{font-size:13px;display:block;margin-top:6px;letter-spacing:0;color:var(--text);font-weight:550}
+.partners-strip .marks.scrolling{overflow:clip;user-select:none;cursor:grab}
+.marks.scrolling,.marks.scrolling a{touch-action:pan-y pinch-zoom}
+.marks.dragging,.marks.dragging a{cursor:grabbing}
+@media(prefers-reduced-motion:no-preference){
+ .mark-loop img{transition:transform .38s cubic-bezier(.2,1.8,.35,1)}
+ .marks:not(.dragging) .mark-loop a:focus-visible img{transform:translateY(-7px) scale(1.07)}
+ @media(hover:hover){
+  .marks:not(.dragging) .mark-loop a:hover img{transform:translateY(-7px) scale(1.07)}
+ }
+}
 .library{display:grid;grid-template-columns:38fr 56fr;gap:6%;padding-block:var(--space);border-bottom:1px solid var(--line)}
 .library h2{margin-bottom:16px}
-.book-slot{margin-top:46px;display:flex;gap:16px;align-items:center;color:#075767}
+.book-slot{margin-top:14px;display:grid;gap:6px;color:#075767}
+.book-slot img{width:min(70%,290px);height:auto}
+.book-slot div{padding-left:6%}
 .book-slot h3{font-size:28px}
 .book-slot p{font-size:14px}
 .guide-list details{border-top:1px solid var(--line);padding-block:2px}
@@ -87,7 +104,9 @@
  .tool-index nav a[aria-current]{background:#00617c;color:white}
  .tool-index nav a span,.tool-index nav a[aria-current]:after{display:none}
  .tool-index .link{margin-top:8px}
- .book-slot{margin:24px 0 12px}
+ .book-slot{margin:14px 0 0;display:flex;align-items:center;gap:16px}
+ .book-slot img{width:min(32%,172px)}
+ .book-slot div{padding:0}
 }
 @media(max-width:600px){
  .toolkit .tool-paths button{flex:1;font-size:14px;padding:12px;border-radius:14px;text-wrap:balance}
@@ -99,10 +118,6 @@
  .tool .pair label{font-size:13px}
  .tool .copy-domain{display:grid}
  .toolkit .tool-index nav a{font-size:13px;padding-inline:10px}
- .partners-strip .wrap{flex-wrap:wrap}
- .marks{margin-top:20px}
- .mark-loop{gap:40px;padding-inline:20px}
- .mark-loop img{width:138px;height:84px}
  .tool output span{display:grid}
 }
 @media(scripting:none){

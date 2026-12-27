@@ -1,199 +1,338 @@
-// One set of real links runs along the opening arc, the orbit and the flat track.
+// One moving set of links. Only a visitor's deliberate selection changes the devices.
 const hero=document.querySelector('.hero')
 const stage=hero.querySelector('.stage')
 const reel=hero.querySelector('.reel')
 const wall=reel.querySelector('.demo-wall')
-const cards=[...wall.children]
-const count=cards.length
+const cards=[...wall.children],count=cards.length
 const copy=hero.querySelector('.hero-copy')
+const art=hero.querySelector('.orbit-art')
+const mark=art.querySelector('.orbit-mark')
+const dot=art.querySelector('.orbit-dot')
+const stop=copy.querySelector('.stop')
+const thread=art.querySelector('.orbit-thread')
 const heading=reel.querySelector('.gallery-heading')
 const hint=reel.querySelector('.reel-hint')
 const controls=reel.querySelector('.reel-controls')
 const play=controls.querySelector('[data-play]')
+const inside=controls.querySelector('.link')
+const detail=document.querySelector('.spotlight .show')
+const nav=detail.querySelector('.view-nav')
+const screens=detail.querySelector('.devices')
+const [desktop,phone]=screens.querySelectorAll('img')
 const reduced=matchMedia('(prefers-reduced-motion: reduce), (max-height:560px)')
 const clamp=x=>Math.min(1,Math.max(0,x))
 const ease=x=>clamp(x)**2*(3-2*clamp(x))
-const mix=(a,b,p)=>a+(b-a)*p
+const mix=(a,b,t)=>a+(b-a)*t
 const wrap=x=>x-count*Math.floor(x/count+.5)
-let dims,frame=0,offset=0,drag,coast=0,paused=false,hover=false,last=0,flat=false,visible=true
-let preventClick=false,goTo=null
-const started=performance.now()
+const index=x=>(Math.round(x)%count+count)%count
+let selected=Math.max(0,cards.findIndex(a=>'view-'+a.dataset.project===detail.id))
+let revision=0
 
-// A projective transform fits a link exactly to four points. The browser also
-// uses that geometry for touch, focus, context menus and opening a new tab.
-function project(card,[a,b,c,d],w,h){
-  const dx=b.x-c.x,dy=b.y-c.y,ex=d.x-c.x,ey=d.y-c.y
-  const ax=a.x-b.x+c.x-d.x,ay=a.y-b.y+c.y-d.y
-  const det=dx*ey-ex*dy
-  if(Math.abs(det)<1){card.style.opacity=0;card.style.pointerEvents='none';return}
-  const g=(ax*ey-ex*ay)/det,k=(dx*ay-ax*dy)/det
-  if(Math.min(1+g,1+k,1+g+k)<.08){card.style.opacity=0;card.style.pointerEvents='none';return}
-  const mat=[(b.x*(1+g)-a.x)/w,(b.y*(1+g)-a.y)/w,0,g/w,
-    (d.x*(1+k)-a.x)/h,(d.y*(1+k)-a.y)/h,0,k/h,0,0,1,0,a.x,a.y,0,1]
-  card.style.transform='matrix3d('+mat.join(',')+')'
+function indicate(){
+  for(const [i,card] of cards.entries()){
+    if(i===selected)card.setAttribute('aria-current','true')
+    else card.removeAttribute('aria-current')
+  }
+  inside.textContent='Inside '+cards[selected].dataset.short
+  nav.querySelector('span').textContent=(selected+1)+' / '+count
 }
+
+// If even one detail is missing, show the same site's homepage on its own.
+function homepage(card){
+  desktop.src=card.querySelector('img').getAttribute('src')
+  desktop.alt=card.querySelector('span').firstChild.textContent+' homepage'
+  phone.parentElement.hidden=true
+  phone.removeAttribute('src')
+}
+function missing(image){
+  const card=cards[selected]
+  if(detail.id==='view-'+card.dataset.project&&image.getAttribute('src')?.startsWith('/media/'+card.dataset.detail))
+    homepage(card)
+}
+for(const image of [desktop,phone]){
+  image.addEventListener('error',()=>missing(image))
+  if(image.complete&&!image.naturalWidth)missing(image)
+}
+
+// Decode both images before committing the pair. Never mix two different projects.
+async function present(i){
+  if(i===selected&&detail.id==='view-'+cards[i].dataset.project&&!detail.hasAttribute('aria-busy'))return
+  const token=++revision
+  selected=i
+  indicate()
+  const card=cards[i],{project,story,short,detail:stem}=card.dataset
+  const name=card.querySelector('span').firstChild.textContent
+  const buffers=['','-phone'].map(suffix=>{
+    const image=new Image()
+    if(stem)image.src='/media/'+stem+suffix+'.webp'
+    return image
+  })
+  detail.setAttribute('aria-busy','true')
+  let paired=!!stem
+  if(paired)try{await Promise.all(buffers.map(image=>image.decode()))}catch{paired=false}
+  if(token!==revision)return
+  if(paired){
+    desktop.src=buffers[0].getAttribute('src')
+    desktop.alt=name+' on a laptop'
+    phone.src=buffers[1].getAttribute('src')
+    phone.alt=name+' on a phone'
+    phone.parentElement.hidden=false
+  }else homepage(card)
+  detail.id='view-'+project
+  detail.querySelector('h2').textContent=short
+  detail.querySelector('.kind').textContent=card.querySelector('small').textContent
+  detail.querySelector('.story-detail').textContent=story
+  const button=detail.querySelector('.button')
+  button.setAttribute('aria-label','Visit website for '+name+' in a new tab')
+  detail.querySelector('.device-link').setAttribute('aria-label','Open '+name+' in a new tab')
+  for(const link of [button,detail.querySelector('.device-link')])link.href=card.href
+  detail.removeAttribute('aria-busy')
+  if(!reduced.matches&&screens.animate){
+    for(const [j,screen] of screens.querySelectorAll('.screen').entries()){
+      screen.getAnimations().forEach(a=>a.cancel())
+      screen.animate([{opacity:.38,transform:'translateY('+(j?20:10)+'px)'},{opacity:1,transform:'none'}],
+        {duration:360,delay:j*55,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'})
+    }
+  }
+}
+indicate()
+nav.hidden=false
+
+let box,frame=0,previous=0,progress=0,position=selected,target=null,drag,wheelTimer
+let userPause=false,hover=false,focused=false,visible=true,moved=false,resumeAt=0
+let phaseOrigin=null,flat=false
+const started=performance.now()
+function request(layoutChanged=false){
+  if(!frame&&(visible||layoutChanged===true)&&!document.hidden)frame=requestAnimationFrame(render)
+}
+
 function measure(){
-  const w=stage.clientWidth,h=stage.clientHeight
-  const phone=w<761
+  const w=stage.clientWidth,h=stage.clientHeight,phone=w<761&&w/h<.91
   const width=cards[0].offsetWidth,height=cards[0].offsetHeight
-  const end=hero.offsetHeight-h
   const title=copy.querySelector('h1')
   const center=copy.offsetTop+title.offsetTop+title.offsetHeight/2
+  const base=copy.offsetTop+copy.offsetHeight
+  const bottom=w<=840?62:0
+  const usable=h-bottom
+  const step=width+(phone?16:26)
+  const end=Math.max(1,hero.offsetHeight-h)
+  const head=heading.offsetHeight
+  const bar=controls.offsetHeight
+  const gap=phone?25:40
+  const space=usable-head-gap-height-84-bar
+  const rowY=reduced.matches?10:Math.max(18,space*.33)+head+gap
+  const peek=Math.max(0,Math.min(h*.29,h-rowY-height-84-bar-56))
+  const room=usable-base
+  const coverHeight=Math.min(room-40,Math.max(phone?113:134,room-77))
+  const cover=Math.min(w*(phone?.73:.308),h*.54,Math.max(80,coverHeight)*1.6)
+  const top=base+Math.max(phone?26:24,(usable-base-cover/1.6-34)*.42)
+  const span=Math.min(w,usable*1.74)
+  const cy=usable*.49
+  const slots=Math.min(count,phone?5:9)
+  const dotX=stop.offsetLeft+stop.parentElement.offsetLeft+stop.offsetWidth*.62-w/2
+  const dotY=copy.offsetTop+stop.parentElement.offsetTop+stop.offsetTop+stop.offsetHeight*.68-center
+  box={w,h,width,height,phone,step,end,center,rowY,cover,top,span,cy,slots,usable,dotX,dotY}
   copy.style.transformOrigin='50% '+(center-copy.offsetTop)+'px'
-  const header=heading.offsetHeight|| (phone?88:80)
-  const rowY=reduced.matches?8:Math.max(header+32,(h-height-120+header)*.39)
+  heading.style.top=(rowY-head-gap)+'px'
   controls.style.top=(rowY+height+84)+'px'
-  heading.style.top=(rowY-header-26)+'px'
-  dims={w,h,width,height,phone,end,center,rowY,step:width+(phone?14:24),base:copy.offsetTop+copy.offsetHeight}
-  request()
-}
-function request(){
-  if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(render)
-}
-function render(now){
-  frame=0
-  const {w,h,phone,width,height,end,center,rowY,step,base}=dims
-  const dt=Math.min(48,now-last||16)
-  last=now
-  const p=reduced.matches?1:clamp(scrollY/end)
-  const open=ease(p/.26),land=ease((p-.71)/.28)
-  const turn=2*Math.PI*ease((p-.12)/.66)
-  const bank=-.23*Math.sin(turn)
-  const intro=reduced.matches?0:1-ease((now-started)/850)
-  const showing=p>=.99
-  const focus=wall.matches(':has(:focus-visible)')
-  const running=showing&&!paused&&!hover&&!focus&&!reduced.matches&&!drag&&goTo===null
-  if(goTo!==null){
-    offset+=wrap(goTo-offset)*(reduced.matches?1:1-Math.exp(-dt/62))
-    if(Math.abs(wrap(goTo-offset))<.002){offset=goTo;goTo=null}
-  }else if(Math.abs(coast)>.00003){
-    offset+=coast*dt
-    coast*=Math.exp(-dt/148)
-  }else if(running)offset+=dt/12000
-  if(!drag)offset=wrap(offset)
-  if(!flat||!showing){
-    const retreat=ease(p/.205),exit=ease((p-.54)/.18)
-    copy.classList.toggle('in-flight',p>0&&!reduced.matches)
-    copy.style.transform=reduced.matches?'':`translateY(${(h*.475-center)*retreat}px) scale(${1-.52*retreat-.26*exit}) rotate(${bank*.77}rad)`
-    copy.style.opacity=reduced.matches?1:1-exit
-    copy.style.setProperty('--detail',reduced.matches?1:1-ease(p/.105))
-    copy.classList.toggle('receded',!reduced.matches&&p>.1)
-    reel.style.setProperty('--label',ease((p-.92)/.07))
-    heading.style.opacity=ease((p-.82)/.15)
-    controls.hidden=!showing
-    heading.hidden=p<.8
-    reel.classList.toggle('landed',showing)
-    flat=showing
-  }
-  // Front half of the ribbon at rest. The outer cards return behind the title.
-  const cover=phone?Math.min(w*.72,414):Math.min(w*.315,h*.51)
-  const top=base+Math.max(phone?32:26,(h-base-cover/1.6)*.36)
-  if(!showing||!hint.hidden){
-    const hintTop=top+cover/1.6+15
-    hint.hidden=p>.09||hintTop+30+(phone?66:0)>h
-    if(!hint.hidden){
-      hint.style.top=hintTop+'px'
-      hint.style.opacity=(1-ease(p/.09))*(1-intro)
-    }
-  }
-  const radius=Math.min(w*(phone?.51:.448),h*.89)
-  const depth=Math.min(h*.296,w*(phone?.57:.28))
-  const cardH=Math.min(h*.21,w*(phone?.31:.19))
-  const cs=Math.cos(bank),sn=Math.sin(bank)
-  const xs=[0,cover*.5,phone?w*.97:w*.395,phone?w*1.26:w*.493,w*.6,w*.72]
-  const ys=phone?[0,0,-.18,-.36,-.48,-.58]:[0,0,-.20,-.62,-1.04,-1.33]
-  const scales=[1,1,.80,.49,.35,.26]
-  for(let i=0;i<count;i++){
-    const card=cards[i],slot=wrap(i+offset)
-    if(land===1){
-      card.style.pointerEvents=''
-      card.style.transform=`translate3d(${(w-width)*.5+slot*step}px,${rowY}px,0)`
-      card.style.opacity=1
-      card.style.zIndex='1'
-      continue
-    }
-    const angle=turn+slot*Math.PI*2/count
-    const near=Math.cos(angle)
-    const visibleEnd=1-ease((Math.abs(slot)-3.92)/.57)
-    const front=near>.18?1:-1
-    const initial=1-ease((Math.abs(slot)-(phone?1.1:2.1))/(phone?.65:.82))
-    card.style.zIndex=String(Math.round(50+mix(-Math.abs(slot)*9,near*30,open)))
-    const faded=mix(mix(initial,1,ease((open-.54)/.46)),visibleEnd,land)
-    card.style.opacity=faded
-    card.style.pointerEvents=faded<.06?'none':''
-    if(!faded)continue
-    const quad=[]
-    for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]){
-      const side=u-.5,t=slot+side*.975
-      const distance=Math.abs(t),sign=Math.sign(t)
-      const seg=Math.min(4,Math.floor(distance+.5))
-      const fraction=seg?distance-seg+.5:distance*2
-      const sample=arr=>mix(arr[seg],arr[seg+1],fraction)
-      const size=cover/1.6
-      const edge=sample(scales)
-      const x=w/2+sign*sample(xs)*(1+(v-.5)*.085*Math.min(1,distance))
-      const y=top+size*(sample(ys)+(v-.5)*edge+.5)+intro*size*.42
-      const phi=angle+side*front*6.09/count
-      const z=Math.cos(phi),lens=1-.18*z
-      const rx=radius*Math.sin(phi)*(1+.09*(v-.5))/lens
-      const ry=(depth*(z-.18)+cardH*(v-.5))/lens
-      const ringX=w*.5+rx*cs-ry*sn,ringY=h*.475+ry*cs+rx*sn
-      quad.push({x:mix(mix(x,ringX,open),w*.5+slot*step+side*width,land),
-        y:mix(mix(y,ringY,open),rowY+height*v,land)})
-    }
-    project(card,quad,width,height)
-  }
-  if(running||intro>0||Math.abs(coast)>.00003||goTo!==null)request()
+  hero.style.setProperty('--peek',(reduced.matches?0:peek)+'px')
+  art.style.top=cy+'px'
+  const hintTop=top+cover/1.6+16
+  hint.style.top=hintTop+'px'
+  hint.hidden=reduced.matches||hintTop+26>usable
+  request(true)
 }
 
-function choose(delta){
-  coast=0
-  goTo=Math.round(goTo??offset)+delta
+// At the ends of a full turn the order is identical. If the user drags halfway
+// through, make that point the new front, easing back onto the path at both ends.
+// A short ease at either end keeps the middle at a predictable speed.
+function turns(p){
+  const x=clamp((p-.195)/.59),ramp=.19
+  const distance=x<ramp?x*x/(2*ramp):x>1-ramp?1-ramp-(1-x)**2/(2*ramp):x-ramp/2
+  return count*distance/(1-ramp)
+}
+function phase(p){
+  if(!phaseOrigin)return turns(p)
+  const {at,value}=phaseOrigin
+  const strength=p<at?ease(p/at):ease((1-p)/(1-at))
+  return turns(p)-value*strength
+}
+function takeOver(){
+  if(progress>0&&progress<1){
+    position=wrap(position+phase(progress))
+    phaseOrigin={at:progress,value:wrap(turns(progress))}
+  }
+  target=null
+  clearTimeout(wheelTimer)
+  resumeAt=Infinity
+}
+
+// Cards keep their aspect ratio, including at the two sides of the ellipse.
+// Their screen centres, widths and inclinations are interpolated separately.
+function place(p,intro){
+  const {w,phone,width,height,rowY,cover,top,step,span,cy,usable,slots}=box
+  const open=ease((p-.018)/.219),land=ease((p-.766)/.222)
+  const spin=phase(p),tilt=Math.sin(p*2*Math.PI)*open*(1-land)
+  const radius=phone?w*.321:span*.401
+  const depth=phone?Math.min(usable*.303,w*.616):Math.min(usable*.316,span*.34)
+  const centerY=top+cover/3.2+intro*cover*.16
+  for(let i=0;i<count;i++){
+    const a=cards[i],s=wrap(i-position-spin),d=Math.abs(s)
+    const start=1-ease((d-(phone?1:2))/.83)
+    const ring=slots===count?1:1-ease((d-slots/2+.31)/.31)
+    const beyond=d*step-(w+width)/2
+    const row=land===1?Number(beyond<16):1-ease(beyond/width)
+    const flight=mix(start,ring,start===0?ease((open-.37)/.63):open)
+    const opacity=mix(flight,row,row===0?ease(land*1.85):land)
+    if(opacity<.001){
+      if(a.style.opacity!=='0'){a.style.opacity='0';a.style.pointerEvents='none'}
+      continue
+    }
+    a.style.opacity=opacity>.999?'1':opacity.toFixed(3)
+    a.style.pointerEvents=opacity<.12?'none':''
+    let x=s*step,y=rowY+height/2,size=width,rot=0,skew=0,z=1
+    if(land<1){
+      const arc=s*2*Math.PI/slots
+      const angle=phone?arc:arc+.20*Math.sin(arc)-.064*Math.sin(2*arc)
+      const near=Math.cos(angle),side=Math.sin(angle)
+      const startX=Math.sign(s)*cover*(.953*Math.min(1,d)+.797*Math.max(0,d-1))
+      const startY=centerY-cover*(.049*d+.036*d*d)
+      const startSize=cover*Math.max(.4,1-.18*d)
+      const rx=radius*side*(1+.045*near)
+      const ry=depth*near+rx*.048*tilt
+      const scale=phone?Math.min(w,usable*.72)*(.304+.016*near+(.172+.085*near)*near**12):span*(.137+.046*near+.072*near*near)
+      x=mix(mix(startX,rx,open),x,land)
+      y=mix(mix(startY,cy+ry,open),y,land)
+      size=mix(mix(startSize,scale,open),width,land)
+      rot=mix(-s*(4.6+1.65*d),-16*Math.sin(angle*2)+3*tilt,open)*(1-land)
+      skew=mix(-s*2.2,-side*near*10,open)*(1-land)
+      z=Math.round(mix(32-d*5,32+near*15,open))
+    }
+    a.style.zIndex=String(z)
+    const move=`translate3d(${(w-width)/2+x}px,${y-height/2}px,0)`
+    a.style.transform=land===1?move:move+` rotate(${rot}deg) skewX(${skew}deg) scale(${size/width})`
+  }
+}
+
+function render(time){
+  frame=0
+  const dt=Math.min(50,time-previous||16)
+  previous=time
+  const raw=reduced.matches?1:clamp(window.scrollY/box.end)
+  const change=raw-progress
+  progress=drag||reduced.matches||Math.abs(change)>.24||Math.abs(change)<.00025?raw:
+    progress+change*(1-Math.exp(-dt/49))
+  const p=progress
+  const landed=p>=.995
+  const intro=reduced.matches?0:1-ease((time-started)/860)
+  if(target!==null){
+    const delta=wrap(target-position)
+    if(reduced.matches||Math.abs(delta)<.002){position=wrap(target);target=null}
+    else position=wrap(position+delta*(1-Math.exp(-dt/52)))
+  }
+  const auto=landed&&!userPause&&!hover&&!focused&&!reduced.matches&&!drag&&target===null
+  if(auto&&time>resumeAt)position=wrap(position-dt/12000)
+  if(!flat||!landed){
+    const retreat=ease(p/.208),exit=ease((p-.11)/.064)
+    const reveal=ease((p-.144)/.056)*(1-ease((p-.791)/.09))
+    const touch=p>0&&!reduced.matches
+    copy.classList.toggle('receded',touch&&p>.095)
+    const lift=(box.cy-box.center)*retreat-(1-ease((p-.18)/.055))*retreat*box.h*.095
+    const shrink=1-.71*retreat
+    copy.style.transform=touch?`translateY(${lift}px) scale(${shrink})`:''
+    copy.style.opacity=reduced.matches?1:1-exit
+    copy.style.setProperty('--detail',reduced.matches?1:1-ease(p/.10))
+    // Carry the headline's full stop down to the centre of the curve.
+    const travel=ease((p-.101)/.074)
+    const depart=ease((p-.10)/.013)
+    stop.style.opacity=reduced.matches?1:1-depart
+    dot.style.opacity=depart*(1-ease((p-.155)/.029))
+    if(travel>0&&travel<1){
+      const x=box.dotX*shrink*(1-travel)
+      const y=(box.center+lift-box.cy+box.dotY*shrink)*(1-travel)+Math.sin(Math.PI*travel)*box.h*.066
+      dot.style.transform=`translate3d(${x}px,${y}px,0) scale(${.72+travel*1.4})`
+    }
+    mark.style.transform=`translate(-50%,-50%) scale(${.68+.32*reveal})`
+    mark.style.opacity=reveal
+    thread.style.opacity=(.52+.48*reveal)*(1-ease((p-.765)/.157))
+    thread.style.transform=`translate3d(${-4*Math.sin(2*Math.PI*p)}%,${.31*(1-retreat)*100}%,0) rotate(${-7*Math.sin(2*Math.PI*p)}deg)`
+    hint.style.opacity=(1-ease(p/.085))*(1-intro)
+    reel.style.setProperty('--label',ease((p-.91)/.077))
+    heading.style.opacity=ease((p-.826)/.093)
+    heading.inert=p<.90
+    controls.inert=!landed
+    controls.style.opacity=ease((p-.938)/.057)
+    reel.classList.toggle('landed',landed)
+    flat=landed
+  }
+  place(p,intro)
+  if(auto||intro>0||progress!==raw||target!==null)request()
+}
+
+function choose(value){
+  target=wrap(Math.round(value))
+  resumeAt=performance.now()+3500
+  present(index(target))
   request()
 }
-function pause(value){
-  paused=value
-  play.textContent=value?'Play':'Pause'
-  request()
+for(const button of controls.querySelectorAll('[data-step]')){
+  button.addEventListener('click',()=>choose(Math.round(target??position)+Number(button.dataset.step)))
 }
-controls.querySelectorAll('[data-step]').forEach(el=>el.addEventListener('click',()=>choose(-Number(el.dataset.step))))
-play.addEventListener('click',()=>pause(!paused))
+for(const button of nav.querySelectorAll('[data-view]')){
+  button.addEventListener('click',()=>choose(selected+Number(button.dataset.view)))
+}
+play.addEventListener('click',()=>{
+  userPause=!userPause
+  play.textContent=userPause?'Play':'Pause'
+  if(!userPause)resumeAt=0
+  request()
+})
 wall.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0)return
-  coast=0;goTo=null;preventClick=false
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,start:offset,speed:0}
+  moved=false
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,speed:0}
 })
 wall.addEventListener('pointermove',e=>{
-  if(!drag||drag.id!==e.pointerId)return
+  if(e.pointerId!==drag?.id)return
   const dx=e.clientX-drag.x
-  if(!preventClick){
+  if(!moved){
     if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
-    preventClick=true
+    takeOver()
+    moved=true
     wall.setPointerCapture(e.pointerId)
     wall.classList.add('dragging')
   }
-  const next=drag.start+dx/dims.step
-  drag.speed=(next-offset)/Math.max(12,e.timeStamp-drag.time)
+  const unit=flat?box.step:box.cover*.94
+  const delta=-dx/unit
+  position=wrap(position+delta)
+  drag.speed=delta/Math.max(12,e.timeStamp-drag.time)
   drag.time=e.timeStamp
-  offset=next
+  drag.x=e.clientX
   request()
 })
 function release(e){
-  if(!drag||drag.id!==e.pointerId)return
-  if(preventClick&&e.type==='pointerup'&&!reduced.matches&&e.timeStamp-drag.time<75)
-    coast=Math.max(-.006,Math.min(.006,drag.speed))
+  if(e.pointerId!==drag?.id)return
+  if(moved){
+    const speed=!reduced.matches&&e.type==='pointerup'&&e.timeStamp-drag.time<75?drag.speed:0
+    choose(position+Math.max(-.8,Math.min(.8,speed*88)))
+  }
   drag=null
   wall.classList.remove('dragging')
   request()
 }
 addEventListener('pointerup',release)
 addEventListener('pointercancel',release)
-wall.addEventListener('click',e=>{if(e.detail&&preventClick)e.preventDefault()},true)
+wall.addEventListener('click',e=>{
+  if(e.detail&&moved){e.preventDefault();return}
+  const card=e.target.closest('a')
+  if(card)choose(cards.indexOf(card))
+},true)
 wall.addEventListener('wheel',e=>{
   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||e.ctrlKey)return
   e.preventDefault()
-  offset-=e.deltaX/dims.step
-  coast=0;goTo=null
+  takeOver()
+  position=wrap(position+e.deltaX*(e.deltaMode===1?17:1)/box.step)
+  wheelTimer=setTimeout(()=>choose(position),115)
   request()
 },{passive:false})
 wall.addEventListener('pointerover',e=>{
@@ -204,16 +343,18 @@ wall.addEventListener('pointerout',e=>{
 })
 wall.addEventListener('focusin',e=>{
   if(!e.target.matches(':focus-visible'))return
-  coast=0;goTo=null
-  offset=-cards.indexOf(e.target)
-  if(!reduced.matches)scrollTo({top:dims.end,behavior:'instant'})
+  focused=true
+  target=null
+  position=cards.indexOf(e.target)
+  if(!reduced.matches)scrollTo({top:box.end,behavior:'instant'})
+  present(position)
   request()
 })
-wall.addEventListener('focusout',request)
+wall.addEventListener('focusout',()=>{focused=false;request()})
 wall.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault()
-  cards[(cards.indexOf(e.target)+(e.key==='ArrowRight'?1:-1)+count)%count].focus({preventScroll:true})
+  cards[index(cards.indexOf(e.target)+(e.key==='ArrowRight'?1:-1))].focus({preventScroll:true})
 })
 copy.addEventListener('focusin',e=>{
   if(e.target.matches(':focus-visible')&&!reduced.matches)scrollTo({top:0,behavior:'instant'})
@@ -221,18 +362,66 @@ copy.addEventListener('focusin',e=>{
 function setup(){
   reel.classList.add('enhanced')
   hero.classList.add('interactive')
+  controls.hidden=false
   play.hidden=reduced.matches
+  if(reduced.matches)screens.getAnimations({subtree:true}).forEach(a=>a.cancel())
+  hero.style.setProperty('--length',(160+Math.max(0,count-9)*11)+'svh')
   flat=false
   measure()
 }
 setup()
 new IntersectionObserver(([item])=>{visible=item.isIntersecting;request()}).observe(stage)
 const observer=new ResizeObserver(measure)
-observer.observe(stage)
-observer.observe(copy)
-observer.observe(cards[0])
+for(const el of [stage,copy,cards[0],controls,heading])observer.observe(el)
 addEventListener('resize',measure)
 addEventListener('scroll',request,{passive:true})
 addEventListener('pageshow',measure)
 document.addEventListener('visibilitychange',request)
-reduced.addEventListener('change',setup)
+reduced.addEventListener('change',()=>{
+  setup()
+  const focused=document.activeElement
+  if(focused.matches(':focus-visible'))requestAnimationFrame(()=>focused.scrollIntoView({block:'nearest',behavior:'instant'}))
+})
+
+// Only the generous two-column layout shares an illustration across the story.
+// The same three figures remain in reading order on phones and in calm mode.
+const story=document.querySelector('.customer-story')
+const steps=[...story.querySelectorAll('.story-step')]
+const figures=steps.map(step=>step.querySelector('figure'))
+const pinned=matchMedia('(min-width:841px) and (min-height:600px) and (prefers-reduced-motion:no-preference)')
+function setScene(active){
+  steps.forEach((step,i)=>{
+    step.classList.toggle('current',i===active)
+    figures[i].classList.toggle('current',i===active)
+  })
+}
+const storyView=document.createElement('div')
+storyView.className='story-stage'
+const sceneObserver=new IntersectionObserver(entries=>{
+  if(!pinned.matches)return
+  const current=entries.find(entry=>entry.isIntersecting)
+  if(current)setScene(steps.indexOf(current.target))
+},{rootMargin:'-48% 0px -48% 0px'})
+function displayStory(){
+  story.classList.toggle('scenes',pinned.matches)
+  if(pinned.matches){
+    storyView.append(...figures)
+    story.append(storyView)
+    setScene(0)
+    steps.forEach(step=>sceneObserver.observe(step))
+  }else{
+    sceneObserver.disconnect()
+    steps.forEach((step,i)=>step.append(figures[i]))
+    storyView.remove()
+  }
+}
+displayStory()
+pinned.addEventListener('change',displayStory)
+
+const arrivals=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.intersectionRatio>=.28){
+    entry.target.classList.add('arrival')
+    arrivals.unobserve(entry.target)
+  }
+},{threshold:.28})
+for(const section of document.querySelectorAll('.closing,.spotlight,.shop-story,.story-step'))arrivals.observe(section)

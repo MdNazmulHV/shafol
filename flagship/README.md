@@ -4,9 +4,13 @@
 
 Extract the whole ZIP, including the .preview folder. Double-click **Start Shafol.cmd** in this folder and open http://127.0.0.1:4173/. Keep the command window open while browsing. The gallery uses local images, so visiting the landing page does not contact portfolio sites. Opening a gallery link or a domain portal visits that site.
 
-**Refresh previews.cmd** opens the separate owner panel in Edge. Choose Refresh next to one site or Refresh all to visit the approved public homepages and replace the local gallery images. Reload the landing page after the panel finishes. The panel keeps the previous image after a failed capture. Inspect each new preview before publication, especially sites with rotating banners. The case study pictures in Selected work are separate curated images.
+**Refresh previews.cmd** opens the separate owner panel in Edge. Choose Refresh next to one site or Refresh all to visit the approved public homepages and replace the local gallery images. Reload the landing page after the panel finishes. The panel keeps the previous image after a failed capture. Inspect each new preview before publication, especially sites with rotating banners. The laptop and phone use separate, curated screenshots. Refreshing a homepage leaves those two views intact.
 
-The Windows x64 bundle includes the local browser and image-processing libraries. Microsoft Edge and Node are required. Run `node flagship/tests/landing.mjs` from the extracted root after building to exercise the interaction tests and a local capture fixture.
+The page starts with English Language Society of MBSTU. Drag horizontally while scrolling, or use the arrows once the previews line up. The laptop and phone follow your choice. Automatic motion and hovering leave it alone. Each website or venture link opens its own destination in a new tab. The two rows have separate pause buttons. With reduced motion enabled, both rows wait for input.
+
+For an approved addition, add one entry in `flagship/gallery.mjs` and provide its real 960 by 600 homepage under `flagship/media/gallery/<id>.webp`. A story uses the matching wide and portrait views at `flagship/media/<id>-detail.webp` and `flagship/media/<id>-detail-phone.webp`. The original ELS pair uses `els-events`. A site without a story can start with its homepage alone. Check the launch list in the tests before increasing the public count. Rebuild after changing the list.
+
+The Windows x64 bundle includes the local browser and image-processing libraries. Microsoft Edge and Node are required. From the extracted root after building, run `node flagship/tests/landing.mjs` to exercise the business tools and a local capture fixture. Run `node flagship/tests/motion.mjs` for both interactive rows, device changes, failed images, touch gestures and the 27-entry sample. These checks stay local.
 
 The book and Biman Tech slots are for local review. Confirm approved wording, assets, rights and destinations or omit those slots before a public release. The tools do not store a saved account history. Print or save invoices before leaving the page.
 

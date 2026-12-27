@@ -1,20 +1,5 @@
 const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
-const tour=$('.els-tour')
-if(tour){
-  tour.hidden=false
-  let events=false
-  tour.addEventListener('click',()=>{
-    events=!events
-    const [desktop,phone]=all('#view-els .devices img')
-    const path=events?'/media/els-events':'/media/els'
-    desktop.src=path+'.webp'
-    phone.src=path+'-phone.webp'
-    desktop.alt=events?'ELS events and daily English practice':'English Language Society of MBSTU homepage'
-    tour.textContent=events?'Preview homepage':'Preview events and practice'
-    if(desktop.getBoundingClientRect().bottom<60)desktop.scrollIntoView({block:'center'})
-  })
-}
 const panels=all('.tool')
 const links=all('.tool-index nav a')
 const money=new Intl.NumberFormat('en-BD',{style:'currency',currency:'BDT',currencyDisplay:'code'})
@@ -114,6 +99,7 @@ const completed=new Set()
 function progress(){
   const left=all('.tasks input:not(:checked)')
   launch.querySelector('output').textContent=(5-left.length)+' of 5 ready'
+  launch.querySelector('progress').value=5-left.length
   const next=$('.hub-next')
   next.replaceChildren()
   const a=line('a',left.length?'Next · '+left[0].parentElement.textContent:'Plan your website',next)
@@ -267,22 +253,115 @@ addEventListener('afterprint',()=>{
 stage(['#profit','#invoice','#guide-profit','#guide-invoice'].includes(location.hash))
 route()
 
-// The second set is decorative for screen readers but clickable by pointer.
-const marks=$('.marks'),loop=$('.mark-loop'),toggle=$('.partners-strip button')
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-function animateMarks(){
-  marks.querySelector('[aria-hidden]')?.remove()
-  toggle.hidden=reduce.matches
-  marks.classList.toggle('scrolling',!reduce.matches)
-  if(reduce.matches)return
-  const copy=loop.cloneNode(true)
-  copy.setAttribute('aria-hidden','true')
-  for(const a of copy.querySelectorAll('a'))a.tabIndex=-1
-  marks.append(copy)
+function logoStrip(){
+  const marks=$('.partners-strip .marks'),items=all('.mark-loop>*'),count=items.length
+  if(!marks||count<2)return
+  const links=all('.mark-loop a'),play=$('[data-logo-play]')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let offset=0,remaining=0,frame=0,last=0,drag,dragged=false,paused=false,hover=false,focus=false,visible=false
+  // Keep one spare slot beyond the edge. Each link wraps out of sight without clones.
+  marks.style.setProperty('--slots',count-1)
+  marks.classList.add('scrolling')
+  $('.logo-controls').hidden=false
+  function draw(){
+    offset=(offset%count+count)%count
+    items.forEach((item,i)=>{
+      item.style.transform='translate3d('+100*(i+offset>=count-1?offset-count:offset)+'%,0,0)'
+    })
+  }
+  function running(){
+    return !paused&&!hover&&!focus&&!drag&&!reduced.matches
+  }
+  function request(){
+    if(visible&&!frame&&!document.hidden&&(remaining||running()))frame=requestAnimationFrame(tick)
+  }
+  function tick(now){
+    frame=0
+    const dt=Math.min(40,now-last)
+    last=now
+    if(remaining){
+      const shift=Math.abs(remaining)<.001?remaining:remaining*(1-Math.exp(-dt/105))
+      offset+=shift
+      remaining-=shift
+    }else if(running())offset+=dt/11000
+    draw()
+    request()
+  }
+  function move(steps){
+    if(reduced.matches){offset+=steps;draw()}
+    else{remaining+=steps;request()}
+  }
+  for(const button of all('[data-logo-step]'))button.addEventListener('click',()=>move(-Number(button.dataset.logoStep)))
+  play.addEventListener('click',()=>{
+    paused=!paused
+    play.textContent=paused?'Play logos':'Pause logos'
+    remaining=0
+    request()
+  })
+  const width=()=>items[0].getBoundingClientRect().width
+  marks.addEventListener('focusin',e=>{
+    if(!e.target.matches(':focus-visible'))return
+    focus=true
+    remaining=0
+    offset=(marks.clientWidth/width()-1)/2-items.indexOf(e.target)
+    draw()
+  })
+  marks.addEventListener('focusout',()=>{focus=false;request()})
+  marks.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault()
+    const delta=e.key==='ArrowLeft'?-1:1
+    links[(links.indexOf(e.target)+delta+links.length)%links.length].focus({preventScroll:true})
+  })
+  marks.addEventListener('pointerenter',e=>{hover=e.pointerType==='mouse'})
+  marks.addEventListener('pointerleave',()=>{hover=false;request()})
+  marks.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return
+    remaining=0
+    dragged=false
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,w:width(),time:e.timeStamp,speed:0}
+  })
+  marks.addEventListener('pointermove',e=>{
+    if(e.pointerId!==drag?.id)return
+    const dx=e.clientX-drag.x
+    if(!dragged){
+      if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
+      dragged=true
+      marks.setPointerCapture(e.pointerId)
+      marks.classList.add('dragging')
+    }
+    offset+=dx/drag.w
+    drag.speed=dx/drag.w/Math.max(10,e.timeStamp-drag.time)
+    drag.time=e.timeStamp
+    drag.x=e.clientX
+    draw()
+  })
+  function release(e){
+    if(e.pointerId!==drag?.id)return
+    if(!reduced.matches&&dragged&&e.type==='pointerup'&&e.timeStamp-drag.time<75)move(Math.max(-1.5,Math.min(1.5,drag.speed*105)))
+    marks.classList.remove('dragging')
+    drag=null
+    request()
+  }
+  addEventListener('pointerup',release)
+  addEventListener('pointercancel',release)
+  marks.addEventListener('click',e=>{if(dragged&&e.detail)e.preventDefault()},true)
+  marks.addEventListener('wheel',e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return
+    e.preventDefault()
+    remaining=0
+    offset-=e.deltaX/width()
+    draw()
+  },{passive:false})
+  function motion(){
+    play.hidden=reduced.matches
+    remaining=0
+    request()
+  }
+  draw()
+  motion()
+  reduced.addEventListener('change',motion)
+  document.addEventListener('visibilitychange',request)
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;request()}).observe(marks)
 }
-toggle.addEventListener('click',()=>{
-  const stopped=marks.classList.toggle('stopped')
-  toggle.textContent=stopped?'Play logos':'Pause logos'
-})
-reduce.addEventListener('change',animateMarks)
-animateMarks()
+logoStrip()

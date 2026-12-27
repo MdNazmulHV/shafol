@@ -73,3 +73,18 @@ test('all 15 fields preview escaped copy, only real projects can lead and drafts
   assert.equal(await readFile('dist/index.html','utf8'),original)
   assert.doesNotMatch(original,/Private item|Test &lt;label|\/editor/)
 })
+
+test('the script-free landing preview can load its styles and approved local artwork',async t=>{
+  const {root,post,login}=await setup(t)
+  await login()
+  const {html}=await (await post('preview',{path:'/',copy:{},featured:'japan'})).json()
+  const files=new Set([...html.matchAll(/(?:href|src|srcset)="(\/[^"]+)"/g)].map(match=>match[1]))
+  assert.ok(files.has('/landing.css')&&files.has('/hub.css')&&files.has('/media/gallery/japan.webp'))
+  for(const path of files){
+    const asset=await fetch(root+path)
+    assert.equal(asset.status,200,path)
+    await asset.arrayBuffer()
+  }
+  for(const path of ['/hub.js','/reel.js','/media/gallery/japan.js','/media/gallery/nested/els.webp'])
+    assert.equal((await fetch(root+path)).status,404)
+})

@@ -43,42 +43,75 @@ export const firstQuestions=[
 ]
 
 function path(){
-  return `<section class="wrap section journey">
-    <div class="journey-copy"><h2>How customers find you</h2>
-      <div class="choices" role="radiogroup" aria-label="Follow a pottery shop customer">
-      ${journeys.map(({id,label,example},i)=>`<div class="choice">
-        <input id="show-${id}" type="radio" name="step" value="${id}" aria-describedby="explain-${id}"${i===0?' checked':''}>
-        <label for="show-${id}">${icon(id)}${label}</label>
-        <p id="explain-${id}">${example}</p>
-      </div>`).join('')}
-      </div>
-      ${go('/services','Explore services')}
-    </div>
-    <div class="models" aria-hidden="true">${journeys.map(j=>model(j.id)).join('')}</div>
-  </section>`
-}
-function spotlight(copy,selection){
-  const ordered=[...projects].sort((a,b)=>Number(b.id===selection)-Number(a.id===selection))
-  return `<section class="spotlight" aria-labelledby="selected-work">
-    <div class="wrap section">
-      <div class="section-head"><h2 id="selected-work">Selected work</h2>${link('/work','Explore all work')}</div>
-      <div class="showcase" data-switcher>
-        <div class="switches" hidden role="group" aria-label="Choose a project">
-          ${ordered.map((project,i)=>`<button type="button" aria-pressed="${i===0}" aria-controls="view-${project.id}">${project.name}</button>`).join('')}
-        </div>
-        ${ordered.map(project=>`<article class="show" id="view-${project.id}">
-          ${devices(project)}
-          <div class="show-text"><h3>${project.title||project.name}</h3>
-            <p class="kind">${project.kind}</p><p>${copy(project.id)}</p>
-            ${go(project.url,project.action,'light')}
-            ${project.id==='els'?'<button type="button" class="els-tour" hidden>Preview events and practice</button>':''}
-            ${project.id==='japan'?credit:''}
+  const scenes=[
+    ['address','Find the shop','A customer searches for handmade pottery in Tangail and finds your shop on Google.','Handmade pottery in Tangail'],
+    ['catalogue','Choose a vase','They compare colours and check the height of a blue vase on your website.','Blue vase'],
+    ['connect','Ask about pickup','The product page opens a WhatsApp draft. Your customer can check it before sending.','Can I pick up the blue vase on Friday?']
+  ]
+  return `<section class="pottery" aria-labelledby="story-title">
+    <div class="wrap">
+      <h2 id="story-title">How customers find you</h2>
+      <div class="customer-story">
+        <ol>${scenes.map(([id,label,text,note],i)=>`<li class="story-step">
+          <div><h3>${label}</h3><p>${text}</p>
+            ${i===2?go('/services','Explore services'):''}
           </div>
-        </article>`).join('')}
+          <figure>${model(id)}<figcaption>${note}</figcaption></figure>
+        </li>`).join('')}</ol>
       </div>
     </div>
   </section>`
 }
+
+// Three variations of one thread, from the full stop to the invitation.
+function thread(place){
+  const closing=place==='closing'
+  const lines=Array.from({length:closing?43:20},(_,i)=>{
+    const path=closing
+      ? `M-80 ${8+i*5.4} C224 ${44+i*2} 57 ${492+i} 572 ${388+i*2.5} S935 ${48+i*6} 1280 ${56-i*3}`
+      : `M-76 ${138+6*i} C190 ${373+6*i} 320 ${337+3*i} 490 ${269+2*i} S926 ${85+i*8} 1280 ${287+i*3}`
+    return `<path d="${path}"${closing&&i===0?' pathLength="1"':''} opacity="${(i===0?.94:.64-i*(closing?.012:.025)).toFixed(3)}"/>`
+  })
+  return `<svg class="thread ${place}-thread" viewBox="0 0 1200 430" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">${lines.join('')}</svg>`
+}
+
+function spotlight(copy,selection){
+  // The draft editor can still show an older featured project outside the public nine.
+  const project=gallery.find(p=>p.id===selection)||projects.find(p=>p.id===selection)||gallery[0]
+  const {name,id,url,detail,kind,short,story}=project
+  const label=short||name
+  const stem=detail||id
+  return `<section class="spotlight" id="selected-work" tabindex="-1" aria-label="A closer look">
+    ${thread('device')}
+    <div class="wrap">
+      <article class="show" id="view-${id}">
+        <a class="device-link" tabindex="-1" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} in a new tab">
+          <figure class="devices">
+            <div class="screen desktop-screen"><img src="/media/${stem}.webp" width="1280" height="800" loading="lazy" alt="${name} on a laptop"></div>
+            <div class="screen phone-screen"><img src="/media/${stem}-phone.webp" width="390" height="844" loading="lazy" alt="${name} on a phone"></div>
+          </figure>
+        </a>
+        <div class="show-text">
+          <div aria-live="polite" aria-atomic="true">
+            <h2>${label}</h2>
+            <p class="kind">${kind}</p><p class="story-detail">${story||copy(id)}</p>
+          </div>
+          <div class="view-links">
+            <a class="button light" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Visit website for ${name} in a new tab">Visit website</a>
+            ${link('/work','Explore all work')}
+          </div>
+          <div class="view-nav" hidden>
+            <button type="button" data-view="-1" aria-label="Previous project"></button>
+            <span></span>
+            <button type="button" data-view="1" aria-label="Next project"></button>
+          </div>
+        </div>
+        ${credit}
+      </article>
+    </div>
+  </section>`
+}
+
 export function home(copy,featured){
   return `<section class="hero">
     <div class="stage">
@@ -88,31 +121,34 @@ export function home(copy,featured){
         <p class="lead">${copy('intro')}</p>
         <div class="hero-actions">${button()}<a class="free-tools" href="#tools">Free tools</a></div>
       </div>
+      <div class="orbit-art" aria-hidden="true">${thread('orbit')}<span class="orbit-dot"></span><img class="orbit-mark" src="/logo-mark.png" alt="" width="144" height="134"></div>
       <div class="reel" role="region" aria-label="Selected websites" aria-roledescription="carousel">
         <div class="gallery-heading wrap"><h2>Explore our work</h2>${link('/demos','See more examples')}</div>
         <div class="demo-wall">
-          ${gallery.map(({id,name,kind,url},i)=>`<a href="${url}" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="${name}, ${kind} (opens in a new tab)">
-            <img src="/media/gallery/${id}.webp" width="960" height="600" alt="" draggable="false" decoding="async" fetchpriority="${i===0?'high':i>2&&i<7?'low':'auto'}">
+          ${gallery.map(({id,name,kind,url,short,detail,story},i)=>`<a href="${url}" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="${name}, ${kind} (opens in a new tab)"
+            data-project="${id}" data-short="${short}" data-detail="${detail}" data-story="${story||''}">
+            <img src="/media/gallery/${id}.webp" width="960" height="600" alt="" draggable="false" decoding="async" fetchpriority="${i===0?'high':i>2&&i<gallery.length-2?'low':'auto'}">
             <span>${name}<small>${kind}</small></span></a>`).join('')}
         </div>
         <p class="reel-hint" hidden>Drag to explore · Scroll to spin</p>
         <div class="reel-controls" hidden>
-          <button type="button" data-step="-1">Previous</button>
+          <button type="button" data-step="-1" aria-label="Previous website"></button>
           <button type="button" data-play>Pause</button>
-          <button type="button" data-step="1">Next</button>
+          <button type="button" data-step="1" aria-label="Next website"></button>
+          <a class="link" href="#selected-work">Inside ELS MBSTU</a>
         </div>
       </div>
     </div>
     <div class="exhibit" aria-hidden="true"></div>
   </section>
-  ${hub()}
   ${spotlight(copy,featured)}
   ${brands()}
+  ${path()}
+  ${hub()}
   ${learning()}
   <section class="wrap shop-story">
     <div class="story-copy">
-      <h2>From a Facebook post to an order</h2>
-      <p>A customer sees a sari on Facebook. They check the colours on your website, then ask about delivery on WhatsApp.</p>
+      <h2>What a website costs</h2>
       <div class="offer-summary"><a href="/pricing">${priceSummary.split(' · ').map(item=>'<span>'+item+'</span>').join('')}</a>
         <p>${payment}</p><p>${costs}</p>
       </div>
@@ -124,19 +160,22 @@ export function home(copy,featured){
       <figcaption>Generated illustration of a fictional business.</figcaption>
     </figure>
   </section>
-  <section class="wrap section support">
-    <h2>What do you need help with?</h2>
-    ${ownerChoices()}
+  <section class="wrap section support next-actions">
+    <h2>Where can we help?</h2>
+    <div class="owner-choices">
+      <a href="/start-a-business"><span>Test a business idea</span></a>
+      <a href="/business-consulting"><span>Find out why orders stall</span></a>
+      <a href="/services#digital"><span>Connect my digital channels</span></a>
+    </div>
   </section>
-  ${path()}
   <section class="wrap section support before-talk">
     <h2>Before we talk</h2>
     ${questions([...firstQuestions,['What happens after we agree?',review]])}
     ${link('/faq','All questions')}
   </section>
   <section class="closing">
-    <div class="closing-curve" aria-hidden="true"></div>
-    <div class="wrap"><h2>What are you building?</h2>${button()}</div>
+    ${thread('closing')}
+    <div class="wrap"><h2><strong>What are you</strong> building<span>?</span></h2>${button()}</div>
   </section>`
 }
 export function display(project,copy,{eager=false,nested=false}={}){

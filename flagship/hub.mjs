@@ -14,7 +14,7 @@ const checklist=`
   <div class="pair"><label>What do you sell?<select name="offer">${options(['Products','Services'])}</select></label>
   <label>Where do you sell?<select name="channel">${options(['Social media','Website','In person'])}</select></label></div>
   <div class="tasks"></div>
-  <output></output><div class="hub-next"></div>`
+  <output></output><progress aria-label="Launch checklist completed" max="5" value="0"></progress><div class="hub-next"></div>`
 const domains=`
   <div class="pair domain-name">${text('brand','Your domain name','yourbrand','autocomplete="off"')}
   <label>Extension<select name="extension">${options(['.com','.net','.bd','.com.bd','.বাংলা'])}</select></label></div>
@@ -49,14 +49,14 @@ const panels=[checklist,domains,pricing,profit,invoice]
 export function hub(){
   return `<section class="toolkit" id="tools" aria-labelledby="hub-title">
     <div class="wrap">
-      <h2 id="hub-title">Where are you in business?</h2>
+      <h2 id="hub-title">Free business tools</h2>
       <noscript>Enable JavaScript to use the calculators and document maker. All guides are available below.</noscript>
       <div class="tool-paths" role="group" aria-label="Business stage">
         <button type="button" data-path="start" aria-pressed="true">I’m starting a business</button>
         <button type="button" data-path="grow" aria-pressed="false">I’m growing my business</button>
       </div>
       <div class="toolbench">
-        <div class="tool-index"><h3>Free business tools</h3><nav aria-label="Choose a free tool">
+        <div class="tool-index"><nav aria-label="Choose a free tool">
           ${tools.map(([id,label],i)=>`<a href="#${id}"><span>0${i+1}</span>${label}</a>`).join('')}
         </nav><a class="link" data-help href="/start-a-business">Get help starting out</a></div>
         <div class="tool-content">${tools.map(([id,label,title],i)=>`<article id="${id}" class="tool" aria-label="${label}">
@@ -81,13 +81,20 @@ const guides=[
 export function learning(){
   return `<section class="wrap library" id="guides"><div><h2>Learn as you build</h2>
     <p>Short guides for the decisions behind your next sale.</p>
-    <div class="book-slot" data-preview-only><svg width="56" height="68" viewBox="0 0 56 68" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M49 56H12a5 5 0 0 0 0 10h37M7 61V8q0-6 6-6h36v54m-4 0v10M15 2v54M23 15h18m-18 6h12"/></svg><div><h3>Shafol books</h3><p>Local preview · Cover and reading link pending</p></div></div>
+    <div class="book-slot" data-preview-only><img src="/media/reading.webp" width="320" height="269" loading="lazy" alt=""><div><h3>Shafol books</h3><p>Local preview · Cover and reading link pending</p></div></div>
     </div><div class="guide-list">${guides.map(([id,title,a,b],i)=>`<details id="guide-${id}"><summary>${title}</summary><p>${a}</p><p>${b}</p>${i<5?`<a class="link" href="#${id}">Open ${tools[i][1].toLowerCase()}</a>`:i===5?'<a class="link" href="/tools">Try the project planner</a>':''}</details>`).join('')}</div></section>`
 }
 export function brands(){
-  return `<section class="partners-strip"><div class="wrap"><h2>Ventures &amp; collaborations</h2><button type="button" hidden>Pause logos</button></div>
-  <div class="marks"><div class="mark-loop">${['jazura','teaverse','shilpo','wovriko'].map(id=>{
-    const p=gallery.find(p=>p.id===id)
-    return `<a href="${p.url}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/media/${id}-logo.${id==='wovriko'?'webp':'png'}" alt="${p.name}" width="172" height="88"></a>`
+  return `<section class="partners-strip" aria-labelledby="partners-title">
+  <div class="wrap"><h2 id="partners-title">Ventures &amp; collaborations</h2>
+    <div class="logo-controls" hidden>
+      <button type="button" data-logo-step="-1" aria-label="Previous logo"></button>
+      <button type="button" data-logo-play>Pause logos</button>
+      <button type="button" data-logo-step="1" aria-label="Next logo"></button>
+    </div>
+  </div>
+  <div class="marks"><div class="mark-loop">${gallery.filter(p=>p.logoOrder).sort((a,b)=>a.logoOrder-b.logoOrder).map(p=>{
+    const {id}=p
+    return `<a href="${p.url}" target="_blank" rel="noopener noreferrer" draggable="false"><img loading="lazy" src="/media/${id}-logo.${id==='wovriko'?'webp':'png'}" alt="${p.name}" width="172" height="88"></a>`
   }).join('')}<div class="partner-slot" data-preview-only>Biman Tech Limited<small>Local preview · Logo and agreement pending</small></div></div></div></section>`
 }
