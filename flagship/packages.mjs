@@ -1,8 +1,8 @@
 // Shared with the local service sheet. Prices are in taka.
 export const packages = [
-  ['Essential', 'Tk 9,999', 'Introduce your business', 'A website with your story, services and contact details. Customers can see what you do and reach you.'],
-  ['Professional', 'Tk 14,999', 'Help people find you', 'Everything in Essential plus Facebook Page and Google Business Profile setup. Customers can find the same details across channels.'],
-  ['Custom', 'Tk 24,999', 'Handle a specific task', 'A website with features agreed for your business. Choose a task such as browsing a catalogue, placing an order or requesting a booking.']
+  ['Essential', 'Tk 9,999', 'Introduce your business', 'Choose up to 5 pages to show your work, explain your services and help people contact you.'],
+  ['Professional', 'Tk 14,999', 'Help people find you', 'All Essential features, up to 7 pages and setup of your Facebook Page and Google Business Profile.'],
+  ['Custom', 'Tk 24,999', 'Handle a specific task', 'Everything in Professional plus one task, such as taking orders or booking requests. For a catalogue, we add up to 50 products at launch.']
 ]
 export const costs='You pay for the domain and hosting separately in your own name. Setup help is included.'
 export const payment='Pay 50% before work starts and 50% after you review and approve the completed work, before publication and handover.'

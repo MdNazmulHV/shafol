@@ -105,6 +105,7 @@ export function layout(slug,{title,description,content,schema}){
   <link rel="preload" as="font" href="/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/fonts/manrope.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
+  ${slug==='services'?'<link rel="stylesheet" href="/services.css"><script defer src="/services.js"></script>':''}
   ${home?'<link rel="stylesheet" href="/landing.css"><link rel="stylesheet" href="/hub.css">':''}
   <link rel="stylesheet" href="/motion.css" media="(prefers-reduced-motion: no-preference)">
   <script defer src="/site.js"></script>

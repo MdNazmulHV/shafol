@@ -1,5 +1,6 @@
 import {link,button,intro,rows,questions,closing,preview,escapeText,siteGroups,whatsapp} from './components.mjs'
-import {home,display,model,icon,opener,go,servicePage,venturePage,firstQuestions} from './features.mjs'
+import {home,display,model,icon,opener,go,venturePage,firstQuestions} from './features.mjs'
+import {servicePage} from './services.mjs'
 import {projects,editable} from './directory.mjs'
 import {collections} from './portfolio.mjs'
 import {comparison,priceSummary,costs,payment,scope,review} from './packages.mjs'
@@ -216,7 +217,7 @@ function pricing(copy){
     <div class="wrap">${rows([
       ['Your materials','Tell us which photos, descriptions and brand files are ready. When we talk, let us know who approves changes.','/tools','Try the website planner'],
       ['Domain and hosting','Register both in your name and pay the providers directly. These costs are separate from building your website.'],
-      ['After launch','Need help updating products or changing photos? We agree on ongoing support and its cost separately.']
+      ['After launch','Choose individual updates or monthly support.'+link('/services#care','Compare website care')]
     ])}</div>`+closing('What goes in writing?','',`
       <p>${review}</p>
       ${quote}<div class="jump">${link('/terms','Terms')+link('/faq','FAQ')}</div>`)
@@ -431,7 +432,7 @@ export function pagesFor({copy:changes={},featured='els'}={}){
   const copy=key=>escapeText(changes[key]??editable[key].text)
   return {
     index:page('Your Digital Business Solution','Start a business, solve problems with orders and enquiries, or connect your website, business profiles and WhatsApp with Shafol.',home(copy,featured)),
-    services:page('Business solutions','Explore founder training, business consulting and digital setup, including websites, business profiles and WhatsApp.',servicePage(copy)),
+    services:page('Services','Compare Shafol websites, branding, business profiles, online ordering and website care. See examples and estimate your setup cost.',servicePage(copy)),
     'start-a-business':page('Start a business','Learn to test a business idea, plan your first offer and practise fulfilling an order with Shafol.',start),
     'business-consulting':page('Business consulting','Trace missed enquiries, delayed replies and delivery problems with Shafol. Choose one change and check what improves.',consulting),
     work:page('Our work','Explore the ELS MBSTU community website, Unseen Japan travel project, OmniMorph image converter and website demos.',work(copy)),

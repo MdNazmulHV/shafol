@@ -53,7 +53,7 @@ export function editor({db,approve,privateEntries=[],now=Date.now}){
     if(req.method==='GET'){
       const asset=path==='/'?'/index.html':path
       const source=['/index.html','/editor.css','/editor.js'].includes(asset)?'flagship/editor':
-        /^\/(?:(?:site|landing|hub)\.css|logo-mark\.png|media\/gallery\/[\w-]+\.webp|(?:media\/|fonts\/|demo-)[\w-]+\.(?:webp|woff2|png|jpg))$/.test(asset)?'dist':null
+        /^\/(?:(?:site|landing|hub|services)\.css|logo-mark\.png|media\/gallery\/[\w-]+\.webp|(?:media\/|fonts\/|demo-)[\w-]+\.(?:webp|woff2|png|jpg))$/.test(asset)?'dist':null
       if(!source)return error(404,'Unavailable.')
       try{
         const file=await readFile(source+asset)

@@ -6,6 +6,7 @@ import {validate} from '../intake.mjs'
 import {payment,costs} from '../packages.mjs'
 const read=path=>readFile('dist'+(path==='/'?'/index':path)+'.html','utf8')
 const prices=['Tk 9,999','Tk 14,999','Tk 24,999']
+const servicePrices=[...prices,'Tk 799','Tk 1,500','Tk 1,999','Tk 2,000','Tk 2,001','Tk 2,999','Tk 3,500','Tk 4,999','Tk 5,499','Tk 7,999']
 const plain=s=>s.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()
 
 test('English pages, original domain, sharing images and approved terms',async()=>{
@@ -25,7 +26,9 @@ test('English pages, original domain, sharing images and approved terms',async()
     assert.ok(body.includes('property="og:image" content="'+origin+'/media/share.jpg"'))
     // The labelled blue vase examples use their own amounts, separate from service fees.
     const publishedFees=path==='/'?body.replace(/<section class="(?:pottery|toolkit|wrap library)"[\s\S]*?<\/section>/g,''):body
-    for(const price of publishedFees.match(/Tk [\d,]+/g)||[])assert.ok(prices.includes(price))
+    const shown=new Set(publishedFees.match(/Tk [\d,]+/g)||[])
+    if(path==='/services')assert.deepEqual(shown,new Set(servicePrices))
+    else for(const price of shown)assert.ok(prices.includes(price),path+' '+price)
     if(['/','/pricing','/terms'].includes(path)){
       for(const term of [...prices,payment,costs])assert.ok(body.includes(term),path+' '+term)
     }

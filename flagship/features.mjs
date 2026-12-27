@@ -1,8 +1,8 @@
 import {gallery} from './gallery.mjs'
 import {hub,learning,brands} from './hub.mjs'
-import {button,closing,link,questions,tagline,whatsapp} from './components.mjs'
-import {packages,priceSummary,priceLine,costs,payment,scope,review} from './packages.mjs'
-import {journeys,projects,ventures} from './directory.mjs'
+import {button,closing,link,questions,tagline} from './components.mjs'
+import {packages,priceLine,costs,payment,scope,review} from './packages.mjs'
+import {projects,ventures} from './directory.mjs'
 
 const symbols={
   idea:'<path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4M12 17v-6l-2-2m2 2 2-2"/>',
@@ -31,11 +31,6 @@ export function devices(project,eager=false){
 
 export const credit=`<p class="photo-credit">Mount Fuji photograph in the preview by <a href="https://commons.wikimedia.org/wiki/File:Chuurei-tou_Fujiyoshida_17025277650_c59733d6ba_o.jpg">reggiepen</a> via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>`
 
-const ownerChoices=(onSolutions=false)=>`<div class="owner-choices">
-  <a href="/start-a-business"><span>I want to start a business</span><p>Test your idea and learn how to take your first order.</p></a>
-  <a href="/business-consulting"><span>My business is stuck</span><p>Find where enquiries, orders or deliveries break down.</p></a>
-  <a href="${onSolutions?'#digital':'/services#digital'}"><span>${onSolutions?'Set up my digital channels':'I need a digital setup'}</span><p>Connect your website, profiles and WhatsApp to the way you work.</p></a>
-</div>`
 
 export const firstQuestions=[
   ['Can I start with just an idea?','Yes. Tell us what you want to offer and who you think would buy it. We’ll help you test the idea and practise taking an order. <a href="/start-a-business">See how to start a business</a>.'],
@@ -260,61 +255,4 @@ export function venturePage(copy){
     </div>
   </section>
   ${closing('Tell us about your venture','venture',button('venture'))}`
-}
-
-export function servicePage(copy){
-  const serviceHeading=id=>`<h2>${icon(id)}${journeys.find(j=>j.id===id).title}</h2>`
-  const example=`A customer spots a blue vase in your <a href="#address">Facebook post</a> and opens the <a href="#catalogue">product page</a>. On <a href="#connect">WhatsApp</a> they ask, “Do you have a smaller one?” Your team checks the shelf and replies with the sizes available.`
-  const topics={
-    address:`<p>We can set up your pages with a short description, approved photos and a website link. Keep your name, hours and contact details consistent.</p>
-      <p>Plan posts around customer questions. Show both vase sizes side by side and link directly to the item.</p>
-      ${link('/contact?topic=profiles','Discuss your profiles')}`,
-    connect:`<p>With automation, a size enquiry could trigger a reply you approve in advance.</p>
-      <blockquote>“Thanks for asking. We’ll check which sizes we have and reply here.”</blockquote>
-      <p>Your shop assistant checks stock and answers in the same chat. If automation fails, the assistant handles the enquiry manually.</p>
-      <p>Before recommending automation, we check platform access, what’s possible and any provider fees with you.</p>
-      <div class="jump">${link('/contact?topic=digital','Discuss WhatsApp automation')}${whatsapp('Try WhatsApp')}</div>`
-  }
-  return `<section class="wrap section support solutions">
-    <div><h1>Services</h1><p class="lead">From branding to your website, Facebook Page and Google Business Profile, we help customers find you and get in touch.</p>
-    <div class="jump">${link('/work#demo','Explore examples')}${link('/pricing','Compare packages')}</div></div>
-    ${ownerChoices(true)}
-  </section>
-  <div id="digital" class="tint" tabindex="-1">${opener('Your digital setup',example,model('catalogue'),button('digital','Discuss your digital setup')+link('/tools','Plan your website'),'h2')}</div>
-  <div class="wrap service-list">
-    <section id="catalogue" tabindex="-1">
-      <div>${serviceHeading('catalogue')}<p>${copy('catalogue')}</p></div>
-      <div>
-        <dl>
-          <dt>Landing page</dt><dd>Present one offer and give visitors one clear way to respond.</dd>
-          <dt>Portfolio</dt><dd>Show past work so people can judge whether your style fits their project.</dd>
-          <dt>Service website</dt><dd>Help people compare services, see what each includes and request a quote.</dd>
-          <dt>Product catalogue</dt><dd>Let a buyer browse pottery, choose a vase and ask about that item directly from its page.</dd>
-        </dl>
-        ${link('/demos#local','See business demos')}
-      </div>
-    </section>
-    ${Object.entries(topics).map(([id,detail])=>`<section id="${id}" tabindex="-1">
-      <div>${serviceHeading(id)}${model(id)}</div>
-      <div><p>${copy(id)}</p>${detail}</div>
-    </section>`).join('')}
-  </div>
-  <section class="tint section"><div class="wrap improvement">
-    <h2>Already have a website?</h2>
-    <div><p>Share a public page and tell us what a customer tried to do and where they got stuck. We can review the writing, navigation, loading speed and enquiry forms.</p>
-    ${link('/contact?topic=existing','Discuss an existing website')}</div>
-  </div></section>
-  <section class="wrap section founders training">
-    <h2>Run it yourself</h2>
-    <div><p>Decide who maintains each account, publishes posts and answers customers. Then practise with a sample order.</p>
-    <ol>
-      <li>Change an item’s size or availability and check the page on your phone.</li>
-      <li>Send a test enquiry and find it in the right inbox.</li>
-      <li>Assign the reply to a teammate and check that the customer gets an answer.</li>
-    </ol>
-    <p>Unsure whether you need a website? <a href="/contact?topic=digital&amp;intent=question">Ask for advice</a> and describe your channels in one message.</p>
-    <div class="jump">${link('/work','See our work')}${link('/pricing','Website pricing')}${link('/tools','Project planner')}</div></div>
-  </section>
-  <section class="wrap section support"><h2>Planning your budget</h2><p>${priceSummary}</p><p>${costs} ${payment}</p>${link('/pricing','See what each package includes')}</section>
-  ${closing('Discuss your digital setup','digital')}`
 }
