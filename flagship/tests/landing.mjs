@@ -10,6 +10,71 @@ const runtime=createRequire(new URL('../../.preview/package.json',import.meta.ur
 const {chromium}=runtime('playwright-core')
 const sharp=runtime('sharp')
 
+async function checkOwnerPath(p,width){
+  const L=s=>p.locator(s)
+  for(const [i,part] of ['4,999.50','7,499.50','12,499.50'].entries()){
+    await L('.price-sheet label').nth(i).click()
+    assert.equal(await L('.payment-split strong').innerText(),'Tk '+part+' each')
+  }
+  const option=value=>L('.story-step:not([hidden]) [data-answer="'+value+'"]')
+  // Try every mix of yes and not yet. The first gap gets the main action.
+  for(let mask=0;mask<8;mask++){
+    const answers=[1,2,4].map(bit=>mask&bit?'no':'yes')
+    for(const answer of answers)await option(answer).click()
+    const link=await L('.check-result a').first().getAttribute('href')
+    assert.equal(link,mask&1?'/services#digital':mask&2?'#pricing-tool':'#test-order')
+    assert.equal(await L('.check-result a:visible').count(),1)
+    if(mask===7){
+      await L('[data-check="1"]').click()
+      assert.equal(await option('no').getAttribute('aria-pressed'),'true')
+      assert.equal(await option('yes').getAttribute('aria-pressed'),'false')
+      await option('yes').click()
+      assert.equal(await L('.check-result .fix').count(),2)
+    }
+    await L('.check-result button').click()
+  }
+  await option('yes').click()
+  await L('.quantity button').last().click()
+  await option('yes').click()
+  assert.match(await L('.message-preview').innerText(),/2 blue vases for Tk 2,000/)
+  await option('no').click()
+  await L('.check-result a').click()
+  await L('.practice[open]').waitFor()
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'test-order')
+  assert.match(await L('.practice blockquote').innerText(),/2 blue vases for Tk 2,000/)
+  await L('.practice summary').click()
+  await L('.check-result a').click()
+  await L('.practice[open]').waitFor()
+  assert.match(await L('.invite p').innerText(),/taking orders/)
+  assert.doesNotMatch(await L('.invite p').innerText(),/2,000|vase/)
+  if(width===390){
+    assert.equal(await L('.footer-group[open]').count(),0)
+    await L('.footer-group summary').first().click()
+    assert.equal(await L('.footer-group[open]').count(),1)
+  }
+}
+
+async function checkLargeText(p){
+  await p.setViewportSize({width:320,height:568})
+  await p.goto(new URL('/',p.url()).href)
+  await p.evaluate(async()=>{
+    await document.fonts.ready
+    const sheet=new CSSStyleSheet()
+    sheet.replaceSync('*:not(svg,svg *){line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}')
+    document.adoptedStyleSheets=[sheet]
+  })
+  await p.locator('.hero.still').waitFor()
+  await p.locator('.hero-copy .button').focus()
+  for(const selector of ['.hero-copy .button','.free-tools']){
+    const focused=p.locator(selector+':focus')
+    await focused.waitFor()
+    const rect=await focused.boundingBox()
+    assert.ok(rect.y>=0&&rect.y+rect.height<=(await p.locator('.dock').boundingBox()).y,'Focus behind dock')
+    await p.keyboard.press('Tab')
+  }
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320)
+}
+
 // Exercise the production capture checks without visiting any external project.
 async function checkCapture(browser){
   const image=await readFile('flagship/media/gallery/els.webp')
@@ -124,13 +189,24 @@ await checkCapture(b)
     assert.match(await L('#profit output').innerText(),/-BDT\s*150.00/)
     await L('#profit input[name=price]').fill('1200')
     assert.match(await L('#profit output').innerText(),/480.00/)
+    await L('#profit input[name=pack]').fill('45')
+    await L('#profit input[name=delivery]').fill('75')
+    assert.match(await L('#profit output').innerText(),/-BDT\s*160.00/)
     await click('.tool-index a[href="#pricing-tool"]')
     assert.match(await L('#pricing-tool output').innerText(),/1,000.00/)
     await L('#pricing-tool input[name=margin]').fill('100')
     assert.equal(await L('#pricing-tool input:invalid').count(),1)
-    await L('#pricing-tool input[name=margin]').fill('20')
+    assert.match(await L('#pricing-tool .field-error').innerText(),/99.99/)
+    await L('#pricing-tool input[name=margin]').fill('99.99')
+    assert.match(await L('#pricing-tool output').innerText(),/99\.99% left/)
+    await L('#pricing-tool input[name=margin]').fill('40')
     await click('[data-use-price]')
     assert.equal(await L('#profit input[name=price]').inputValue(),'1000')
+    assert.equal(await L('#profit input[name=pack]').inputValue(),'45')
+    assert.match(await L('#profit output').innerText(),/-BDT\s*160.00/)
+    await click('[data-undo]')
+    assert.equal(await L('#profit input[name=price]').inputValue(),'1200')
+    assert.equal(await L('#profit input[name=delivery]').inputValue(),'75')
     await click('.tool-index a[href="#domains"]')
     await L('#domains input[name=brand]').pressSequentially('sample.com.bd')
     await L('#domains input[name=brand]').blur()
@@ -138,8 +214,11 @@ await checkCapture(b)
     await L('#domains input[name=brand]').fill('sample')
     for(const suffix of ['.bd','.com.bd','.com','.net','.বাংলা']){
      const bangla=suffix==='.বাংলা'
-     if(bangla)await L('#domains input[name=brand]').fill('নাম')
      await L('#domains select').selectOption({label:suffix})
+     if(bangla){
+       assert.match(await L('#domain-status').innerText(),/Bangla letters/)
+       await L('#domains input[name=brand]').fill('নাম')
+     }
      assert.equal(await L('#domains input[name=full]').inputValue(),(bangla?'নাম':'sample')+suffix)
      assert.equal(await L('.portals a.button').getAttribute('href'),['.com','.net'].includes(suffix)?'https://lookup.icann.org/en':'https://bdia.btcl.com.bd/')
      await dimensions('domain')
@@ -166,8 +245,14 @@ await checkCapture(b)
     if(width===1440)await p.pdf({path:output+'sample.pdf',format:'A4'})
     await p.emulateMedia({media:'screen'})
     await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
-    await click('.bill-actions button[type=reset]')
+    await click('[data-clear]')
+    await click('[data-cancel]')
+    assert.equal(await L('.bill-line').count(),2)
+    assert.equal(await L('#invoice input[name=business]').inputValue(),'Sample')
+    await click('[data-clear]')
+    await click('.bill-clear button[type=reset]')
     assert.equal(await L('.bill-line').count(),1)
+    assert.equal(await L('#invoice input[name=business]').inputValue(),'')
     await click('[data-path="start"]')
     assert.match(await L('#launch output').textContent(),/1 of 5/)
     await L('.gallery-heading a').focus()
@@ -177,6 +262,8 @@ await checkCapture(b)
     await L('#view-els .devices img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())))
     await click('[data-logo-play]')
     assert.equal(await L('[data-logo-play]').textContent(),'Play logos')
+    if(width===1440||width===390)await checkOwnerPath(p,width)
+    if(width===320)await checkLargeText(p)
     await dimensions('end')
     await p.emulateMedia({reducedMotion:'reduce'})
     await y(0)

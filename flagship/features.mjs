@@ -1,7 +1,7 @@
 import {gallery} from './gallery.mjs'
 import {hub,learning,brands} from './hub.mjs'
 import {button,closing,link,questions,tagline,whatsapp} from './components.mjs'
-import {priceSummary,priceLine,costs,payment,scope,review} from './packages.mjs'
+import {packages,priceSummary,priceLine,costs,payment,scope,review} from './packages.mjs'
 import {journeys,projects,ventures} from './directory.mjs'
 
 const symbols={
@@ -44,25 +44,63 @@ export const firstQuestions=[
 
 function path(){
   const checks=[
-    ['address','Find you','Can a new customer find you by name?','Search for your business and area in a private browser window. Check the hours, location and phone number.','Use the same name, service area and phone number on your website and social profiles.','Connect your profiles','/services#digital'],
-    ['catalogue','Choose','Can they tell what they’ll pay?','Open your most popular offer. Look for the price, what’s included and any delivery fees.','Show one real example with a price, delivery fee and what the customer gets.','Set a selling price','#pricing-tool'],
-    ['connect','Order','Can they order from a phone?','Try the order button on your phone. Can you choose an item and reach the seller without searching for a number?','Put an order link beside the price. Test it on a phone with the item name and quantity filled in.','Plan a test order','#launch']
+    ['address','Find you','Can customers find you by name?',
+      'Search for your business and area. Check that your hours, address and phone number match.',
+      'Use the same business name and phone number on your website, Google and Facebook.','Connect your profiles','/services#digital'],
+    ['catalogue','Price','Is the full price clear?',
+      'Open one product on your phone. Can you see what it costs, including delivery?',
+      'Show what the customer pays, including delivery. Start by checking the price of one item.','Set a selling price','#pricing-tool'],
+    ['connect','Order','Can they order from a phone?',
+      'Try the order link. Check the item, quantity, total and where you can reply.',
+      'Put an order link beside the price. Try it on a phone with a sample message.','Plan a test order','#test-order']
   ]
-  return `<section class="pottery" aria-labelledby="story-title">
+  const examples=[
+    `<div class="lookup"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Blue vase in Tangail</div>`,
+    `<div class="sample-total"><strong>Blue vase</strong> <span>Delivery included</span><b aria-live="polite">Tk 1,000</b>
+      <div class="quantity" role="group" aria-label="Example quantity" hidden>
+        <button type="button" aria-label="Remove a vase" disabled>−</button><output aria-label="Quantity">1</output><button type="button" aria-label="Add a vase">+</button>
+      </div></div>`,
+    `<div class="message-preview">I’d like one blue vase for <b>Tk 1,000</b> including delivery. Can you confirm the date here on WhatsApp?</div>`
+  ]
+  return `<section class="pottery" id="check" aria-labelledby="story-title">
     <div class="wrap">
       <h2 id="story-title">How easy is it to buy from you?</h2>
       <div class="customer-story">
-        <nav aria-label="Customer journey" hidden>${checks.map(([id,title],i)=>`<button type="button" data-check="${i}">${icon(id)}${title}</button>`).join('')}</nav>
+        <nav aria-label="Customer journey" hidden>${checks.map(([,title],i)=>`<button type="button" data-check="${i}"><span>${i+1}</span>${title}<small></small></button>`).join('')}</nav>
         <ol>${checks.map(([id,title,question,test,tip,action,url],i)=>`<li class="story-step">
-          <figure>${model(id)}</figure>
-          <div><h3 tabindex="-1">${question}</h3><p>${test}</p>
+          <figure>${model(id)}<figcaption>${examples[i]}<span>Example order</span></figcaption></figure>
+          <div class="diagnosis"><h3 tabindex="-1">${question}</h3><p>${test}</p>
             <div class="answers" hidden><button type="button" data-answer="yes">Yes</button><button type="button" data-answer="no">Not yet</button></div>
-            <div class="fix">${tip} ${link(url,action)}</div>
+            <div class="fix"><p>${tip}</p>${link(url,action)}</div>
           </div>
         </li>`).join('')}</ol>
         <div class="check-result" hidden><h3 tabindex="-1"></h3><div></div><button type="button">Start again</button></div>
       </div>
     </div>
+  </section>`
+}
+
+function offer(){
+  const jobs=[
+    'Introduce your services and give customers a way to contact you.',
+    'Add Facebook Page and Google Business Profile setup to Essential.',
+    'Build a specific feature, such as a product catalogue or booking request.'
+  ]
+  return `<section class="wrap shop-story" id="packages">
+    <div class="story-copy"><h2>What a website costs</h2>${link('/pricing','Compare packages')}</div>
+    <div class="price-sheet">
+      <dl aria-label="Website packages">${packages.map(([name,price],i)=>`<div>
+        <dt><label><input hidden type="radio" name="package" value="${name}" data-fee="${Number(price.replace(/\D/g,''))}" aria-describedby="package-${i}"${i===1?' checked':''}>${name}</label></dt>
+        <dd>${price}</dd><dd id="package-${i}">${jobs[i]}</dd>
+      </div>`).join('')}</dl>
+    </div>
+    <div class="payment-split" hidden>
+      <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke-width="12" stroke-linecap="round">
+        <path d="M39 10a41.5 41.5 0 0 0 0 80" stroke="currentColor"/><path d="M61 90a41.5 41.5 0 0 0 0-80" stroke="var(--aqua)"/>
+      </svg>
+      <output aria-live="polite"><strong></strong><span></span></output>
+    </div>
+    <div class="payment-terms"><p>${payment}</p><p>${costs}</p></div>
   </section>`
 }
 
@@ -88,7 +126,7 @@ function spotlight(copy,selection){
     ${thread('device')}
     <div class="wrap">
       <article class="show" id="view-${id}">
-        <a class="device-link" tabindex="-1" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} in a new tab">
+        <a class="device-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} in a new tab">
           <figure class="devices">
             <div class="screen desktop-screen"><img src="/media/${stem}.webp" width="1280" height="800" loading="lazy" alt="${name} on a laptop"></div>
             <div class="screen phone-screen"><img src="/media/${stem}-phone.webp" width="390" height="844" loading="lazy" alt="${name} on a phone"></div>
@@ -99,6 +137,10 @@ function spotlight(copy,selection){
             <h2>${label}</h2>
             <p class="kind">${kind}</p><p class="story-detail">${story||copy(id)}</p>
           </div>
+          <button type="button" class="find-action" hidden aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 22 22" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 6 6M6 9h6M9 6v6"/></svg>
+            <span>Show the detail</span>
+          </button>
         </div>
         ${credit}
       </article>
@@ -110,60 +152,53 @@ export function home(copy,featured){
   return `<section class="hero">
     <div class="stage">
       <div class="hero-copy">
-        <h1><span>Your Digital</span> <span>Business Solution<span class="stop">.</span></span></h1>
+        <h1><span>Websites for</span> <span>small businesses<span class="stop">.</span></span></h1>
         ${tagline}
         <p class="lead">${copy('intro')}</p>
         <div class="hero-actions">${button()}<a class="free-tools" href="#tools">Free tools</a></div>
       </div>
-      <div class="orbit-art" aria-hidden="true">${thread('orbit')}<span class="orbit-dot"></span><img class="orbit-mark" src="/logo-mark.png" alt="" width="144" height="134"></div>
+      <div class="orbit-art" aria-hidden="true">
+        ${thread('orbit')}<span class="orbit-dot"></span>
+        <div class="orbit-mark"><img src="/logo-mark.png" alt="" width="144" height="134"><span></span></div>
+      </div>
       <div class="reel" role="region" aria-label="Selected websites" aria-roledescription="carousel">
-        <div class="gallery-heading wrap"><h2>Explore our work</h2>${link('/demos','See more examples')}</div>
+        <div class="gallery-heading wrap" id="work">
+          <h2>Explore our work</h2>
+          <div class="preview-tools" hidden>
+            <label><select data-picker aria-label="Choose a website to preview">${gallery.map(({id,short})=>`<option value="${id}">${short}</option>`).join('')}</select></label>
+            <button type="button" data-play aria-label="Pause gallery" title="Pause gallery"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/><path d="M5 2 18 10 5 18Z"/></svg></button>
+          </div>
+          <p class="instructions" hidden>Drag to preview. Tap to visit.</p>
+          ${link('/demos','See more examples')}
+        </div>
         <div class="demo-wall">
-          ${gallery.map(({id,name,kind,url,short,detail,story},i)=>`<a href="${url}" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="${name}, ${kind} (opens in a new tab)"
-            data-project="${id}" data-short="${short}" data-detail="${detail}" data-story="${story||''}">
+          ${gallery.map(({id,name,kind,url,short,detail,story,focusLabel,insight,desktop,phone},i)=>`<a href="${url}" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="${name}, ${kind} (opens in a new tab)"
+            data-project="${id}" data-short="${short}" data-detail="${detail}" data-story="${story||''}"
+            data-label="${focusLabel||''}" data-insight="${insight||''}" data-desktop="${desktop||''}" data-phone="${phone||''}">
             <img src="/media/gallery/${id}.webp" width="960" height="600" alt="" draggable="false" decoding="async" fetchpriority="${i===0?'high':i>2&&i<gallery.length-2?'low':'auto'}">
             <span>${name}<small>${kind}</small></span></a>`).join('')}
         </div>
-        <p class="reel-hint" hidden>Drag to explore · Scroll to spin</p>
+        <p class="reel-hint" hidden>Drag to preview · Scroll to spin</p>
       </div>
     </div>
     <div class="exhibit" aria-hidden="true"></div>
   </section>
   ${spotlight(copy,featured)}
   ${brands()}
+  ${offer()}
   ${path()}
   ${hub()}
   ${learning()}
-  <section class="wrap shop-story">
-    <div class="story-copy">
-      <h2>What a website costs</h2>
-      <div class="offer-summary"><a href="/pricing">${priceSummary.split(' · ').map(item=>'<span>'+item+'</span>').join('')}</a>
-        <p>${payment}</p><p>${costs}</p>
-      </div>
-      ${link('/pricing','Compare packages')}
-    </div>
-    <figure class="shop">
-      <picture><source media="(max-width: 680px)" srcset="/media/shop-phone.webp">
-        <img src="/media/shop.webp" width="2172" height="724" alt="A textile seller checks a phone order while packing a sari." loading="lazy"></picture>
-      <figcaption>Generated illustration of a fictional business.</figcaption>
-    </figure>
-  </section>
-  <section class="wrap section support next-actions">
-    <h2>Where can we help?</h2>
-    <div class="owner-choices">
-      <a href="/start-a-business"><span>Test a business idea</span></a>
-      <a href="/business-consulting"><span>Find out why orders stall</span></a>
-      <a href="/services#digital"><span>Connect my digital channels</span></a>
-    </div>
-  </section>
   <section class="wrap section support before-talk">
     <h2>Before we talk</h2>
-    ${questions([...firstQuestions,['What happens after we agree?',review]])}
+    ${questions([firstQuestions[0],['How do you prepare a quote?',scope+' <a href="/pricing">Compare website packages</a>.'],['What happens after we agree?',review]])}
     ${link('/faq','All questions')}
   </section>
   <section class="closing">
     ${thread('closing')}
-    <div class="wrap"><h2><strong>What are you</strong> building<span>?</span></h2>${button()}</div>
+    <div class="wrap"><h2><strong>What are you</strong> building<span>?</span></h2>
+      <div class="invite">${button()}<p>Request a meeting. We’ll confirm a time with you.</p></div>
+    </div>
   </section>`
 }
 export function display(project,copy,{eager=false,nested=false}={}){

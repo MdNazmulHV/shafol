@@ -20,6 +20,10 @@ const links=(current,items)=>Object.entries(items).map(([slug,label])=>
   `<a href="/${slug}"${slug===current?' aria-current="page"':''}>${label}</a>`).join('')
 
 function header(slug){
+  const mobile=slug==='index'
+    ? `${links(slug,{services:nav.services,work:nav.work,pricing:nav.pricing})}<a href="#tools">Free tools</a>${links(slug,{about:nav.about,contact:nav.contact})}
+       <details class="more-pages"><summary>More from Shafol</summary>${links(slug,{ventures:nav.ventures,...connections})}</details>`
+    : links(slug,nav)+links(slug,connections)
   return `<a class="skip" href="#main">Skip to content</a>
   <header class="wrap header">
     ${wordmark()}
@@ -27,7 +31,7 @@ function header(slug){
     ${whatsapp()}
     <details class="menu">
       <summary aria-label="Menu"><span></span><span></span></summary>
-      <nav aria-label="Mobile">${links(slug,nav)}${links(slug,connections)}</nav>
+      <nav aria-label="Mobile">${mobile}</nav>
     </details>
   </header>`
 }
@@ -43,7 +47,9 @@ const footer=slug=>`<footer>
   <div class="wrap">
     <div class="footer-main">
       <div>${wordmark()}<p>Tangail, Bangladesh</p>${whatsapp('Chat on WhatsApp')}</div>
-      ${Object.entries(siteGroups).map(([name,items])=>`<nav aria-label="${name}"><h2>${name}</h2>${links(slug,items)}</nav>`).join('')}
+      ${Object.entries(siteGroups).map(([name,items])=>slug==='index'
+        ? `<details class="footer-group"><summary>${name}</summary><nav aria-label="${name}">${links(slug,items)}</nav></details>`
+        : `<nav aria-label="${name}"><h2>${name}</h2>${links(slug,items)}</nav>`).join('')}
     </div>
     <div class="footer-base"><span>© Shafol</span><a href="#top">Back to top</a></div>
   </div>
@@ -109,7 +115,7 @@ export function layout(slug,{title,description,content,schema}){
   ${header(slug)}
   <main id="main" tabindex="-1">${content}</main>
   ${footer(slug)}
-  <nav class="dock" aria-label="Quick links">${links(slug,{index:'Home',work:'Work',pricing:'Pricing',enquiry:'Enquiry'}).replace('href="/index"','href="/"')}</nav>
+  <nav class="dock" aria-label="Quick links">${home?'<a href="#top" aria-current="page">Home</a><a href="#work">Work</a><a href="#tools">Tools</a><a href="#packages">Pricing</a><a href="/enquiry">Enquiry</a>':links(slug,{index:'Home',work:'Work',pricing:'Pricing',enquiry:'Enquiry'}).replace('href="/index"','href="/"')}</nav>
 </body>
 </html>`
 }

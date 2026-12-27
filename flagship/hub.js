@@ -11,6 +11,24 @@ const line=(tag,text,root)=>{
   root.append(el)
   return el
 }
+const guides=all('.guide-list details')
+const browse=$('[data-browse]')
+let featured=guides[0]
+function feature(guide,expanded=false){
+  featured=guide
+  for(const item of guides){
+    item.hidden=!expanded&&item!==guide
+    item.open=item===guide
+  }
+  browse.hidden=false
+  browse.setAttribute('aria-expanded',String(expanded))
+  browse.textContent=expanded?'Show current guide':'Browse all guides'
+}
+browse.addEventListener('click',()=>{
+  const expanded=browse.getAttribute('aria-expanded')==='false'
+  feature(featured,expanded)
+  if(expanded&&innerWidth<=900)$('#guide-list').scrollIntoView({block:'nearest'})
+})
 function select(id,focus=false){
   const tool=panels.find(t=>t.id===id)
   if(!tool)return
@@ -19,36 +37,36 @@ function select(id,focus=false){
     if(a.hash==='#'+id)a.setAttribute('aria-current','true')
     else a.removeAttribute('aria-current')
   }
+  feature($('#guide-'+id))
   if(focus){
     tool.querySelector('h3').focus({preventScroll:true})
     const rect=tool.getBoundingClientRect()
-    if(rect.top<0||rect.top>innerHeight*.45)tool.scrollIntoView({block:'start'})
+    if(rect.top<0||rect.top>innerHeight*.48)tool.scrollIntoView({block:'start'})
   }
 }
 function route(){
   const id=location.hash.slice(1)
-  const panel=panels.find(p=>p.id===id)
-  const guide=all('.guide-list details').find(g=>g.id===id)
-  if(panel)select(id,true)
+  if(id==='test-order'){
+    stage(false)
+    $('.practice').open=true
+    const task=$('#test-order')
+    task.focus({preventScroll:true})
+    task.scrollIntoView({block:'center'})
+    return
+  }
+  const guide=guides.find(g=>g.id===id)
   if(guide){
-    guide.open=true
+    feature(guide)
     guide.scrollIntoView({block:'start'})
     guide.querySelector('summary').focus({preventScroll:true})
-  }
+  }else select(id,true)
 }
 function stage(grow){
   for(const b of all('[data-path]'))b.setAttribute('aria-pressed',String((b.dataset.path==='grow')===grow))
-  const help=$('[data-help]')
+  const help=$('.tool-help')
   help.href=grow?'/business-consulting':'/start-a-business'
-  help.textContent=grow?'Get business support':'Get help starting out'
-  const order=grow?['profit','invoice','pricing-tool','domains','launch']:panels.map(p=>p.id)
-  const guideList=$('.guide-list')
-  for(const id of order){
-    const a=links.find(a=>a.hash==='#'+id)
-    a.parentElement.append(a)
-    guideList.insertBefore($('#guide-'+id),$('#guide-website'))
-  }
-  select(order[0])
+  help.textContent=grow?'Find out why orders stall':'Get help starting out'
+  select(grow?'profit':'launch')
 }
 function openTool(id){
   history.pushState(null,'','#'+id)
@@ -64,6 +82,15 @@ for(const a of links)a.addEventListener('click',e=>{
   openTool(a.hash.slice(1))
 })
 addEventListener('hashchange',route)
+document.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return
+  const href=e.target.closest('a')?.getAttribute('href')
+  if(href!==location.hash||!href?.startsWith('#'))return
+  if(href==='#test-order'||href.startsWith('#guide-')||panels.some(t=>'#'+t.id===href)){
+    e.preventDefault()
+    route()
+  }
+})
 for(const form of all('.tool form'))form.addEventListener('submit',e=>e.preventDefault())
 
 const launch=$('#launch form')
@@ -74,14 +101,15 @@ function buildTasks(){
     [service?'Prepare a work sample':'Take a product photo','#guide-ai','Plan your product page'],
     ['Price your offer','#pricing-tool','Calculate a price'],
     [['Explain how to order','Pick a domain name','Post your opening hours'][launch.elements.channel.selectedIndex],['/services#digital','#domains','/services#address'][launch.elements.channel.selectedIndex],['Connect your channels','Check a domain','Set up your listing'][launch.elements.channel.selectedIndex]],
-    [service?'Send a quote with a delivery date':'Test an order and a return','#'+(service?'invoice':'profit'),service?'Prepare a quote':'Check your profit']
+    ['Test the order and reply path','#test-order','Practise an order']
   ]
   const list=launch.querySelector('.tasks')
   list.replaceChildren()
-  tasks.forEach(([text,url,action])=>{
+  tasks.forEach(([text,url,action],i)=>{
     const label=document.createElement('label')
     const input=document.createElement('input')
     input.type='checkbox'
+    if(i===4)input.id='test-order'
     input.dataset.url=url
     input.dataset.action=action
     input.checked=completed.has(text)
@@ -98,11 +126,11 @@ function buildTasks(){
 const completed=new Set()
 function progress(){
   const left=all('.tasks input:not(:checked)')
-  $('#launch output').textContent=(5-left.length)+' of 5 ready'
-  $('#launch .task-ring circle').style.strokeDashoffset=left.length
-  const next=$('.hub-next')
-  next.replaceChildren()
-  const a=line('a',left.length?left[0].dataset.action:'Plan your website',next)
+  $('#launch output').textContent=(5-left.length)+' of 5'
+  $('#launch .task-ring circle:last-child').style.strokeDashoffset=left.length
+  $('.hub-next strong').textContent=left.length?left[0].parentElement.textContent:'Ready for your first sale'
+  const a=$('.hub-next a')
+  a.textContent=left.length?left[0].dataset.action:'Plan your website'
   a.href=left.length?left[0].dataset.url:'/tools'
 }
 launch.addEventListener('change',e=>{if(e.target.matches('select'))buildTasks()})
@@ -121,15 +149,23 @@ function checkName(){
     if(document.activeElement!==brand)brand.value=label
   }
   const local=extension.selectedIndex>1
-  const ok=extension.selectedIndex===4?/^[\u0980-\u09ff][\u0980-\u09ff0-9-]*$/u.test(label):/^[a-z0-9][a-z0-9-]*$/.test(label)
-  let valid=ok&&!label.endsWith('-')
-  if(valid){
-    try{valid=new URL('https://'+label+'.com').hostname.split('.')[0].length<=63}catch{valid=false}
-  }
-  full.value=valid?label+extension.value:''
-  copy.disabled=!valid
+  const bangla=extension.value==='.বাংলা'
   const destination=local?'BTCL':'ICANN'
-  domain.querySelector('output').textContent=label&&!valid?'Check the name. Use a single name without spaces or punctuation other than internal hyphens.':'Copy the name and paste it on '+destination+'.'
+  const script=bangla?'Bangla letters for .বাংলা':'English letters for '+extension.value
+  $('#domain-hint').textContent='Use '+script+'.'
+  let problem=''
+  if(label){
+    if(bangla&&/[a-z]/i.test(label)||!bangla&&/[\u0980-\u09ff]/.test(label))problem='Use '+script+'.'
+    else if(label.startsWith('-')||label.endsWith('-'))problem='Keep hyphens between letters or digits.'
+    else if(!(bangla?/^[\u0980-\u09ff][\u0980-\u09ff0-9-]*$/u:/^[a-z0-9-]+$/).test(label))problem='Use one name without spaces, slashes or dots.'
+    else try{
+      if(new URL('https://'+label+'.com').hostname.split('.')[0].length>63)problem='Shorten the name. Each part can use up to 63 encoded characters.'
+    }catch{problem='Check the spelling and use '+script+'.'}
+  }
+  brand.setAttribute('aria-invalid',String(!!problem))
+  full.value=label&&!problem?label+extension.value:''
+  copy.disabled=!full.value
+  domain.querySelector('output').textContent=problem||'Copy your name and paste it on '+destination+'.'
   all('.portals a').forEach((a,i)=>a.className=(local?i===1:i===0)?'button':'link')
 }
 domain.addEventListener('input',checkName)
@@ -145,15 +181,42 @@ copy.addEventListener('click',async()=>{
 })
 checkName()
 
+let hintNumber=0
+function fieldError(input,message){
+  let hint=input.parentElement.querySelector('.field-error')
+  if(!message&&!hint)return
+  if(!hint){
+    hint=line('small','',input.parentElement)
+    hint.className='field-error'
+    hint.id='tool-hint-'+(++hintNumber)
+    input.setAttribute('aria-describedby',hint.id)
+  }
+  input.setAttribute('aria-invalid',String(!!message))
+  hint.textContent=message
+  hint.hidden=!message
+}
+function numberError(input){
+  const v=input.validity
+  const label=input.parentElement.firstChild.textContent
+  if(v.valid)return ''
+  if(v.badInput||v.valueMissing)return 'Enter a number for '+label+'.'
+  if(v.rangeOverflow||v.rangeUnderflow)return label+' must be between '+input.min+' and '+input.max+'.'
+  return label+(input.step==='1'?' must be a whole number.':' allows up to two decimal places.')
+}
 function calculate(id,render){
   const form=$('#'+id+' form')
-  const update=()=>{
+  const update=event=>{
     const output=form.querySelector('output')
     output.replaceChildren()
-    const invalid=form.querySelector('input[type=number]:invalid')
-    if(invalid?.name==='rate'&&invalid.validity.valueMissing)output.textContent='Enter an item rate to see the total.'
-    else if(invalid)output.textContent=invalid.name==='margin'?'Enter a margin from 0 to 99.99%.':invalid.name==='qty'?'Enter a whole quantity from 1 to 9,999.':'Check the highlighted values. Use non-negative amounts with up to two decimals.'
+    const inputs=[...form.querySelectorAll('input[type=number]')]
+    for(const input of inputs){
+      if(input===event?.target||input.hasAttribute('aria-invalid'))fieldError(input,numberError(input))
+    }
+    const invalid=inputs.find(input=>!input.validity.valid)
+    if(invalid)output.textContent=numberError(invalid)
     else render(output,key=>Number(form.elements[key].value))
+    const example=form.querySelector('.tool-example')
+    if(example)example.textContent=inputs.every(i=>i.value===i.defaultValue)?'Blue vase example · Tk 1,000 including delivery':'Your figures · All amounts in Tk'
   }
   form.addEventListener('input',update)
   update()
@@ -163,7 +226,7 @@ function result(out,label,sum){
   const row=line('span',label,out)
   line('strong',bdt(sum),row)
 }
-const sale=value=>Math.ceil(value('cost')*10000/(100-value('margin'))-1e-7)/100
+const sale=value=>Math.ceil(Math.round(value('cost')*100)*10000/(10000-Math.round(value('margin')*100)))/100
 function split(out,price,cost){
   if(!price&&!cost)return
   const rest=price-cost
@@ -171,12 +234,13 @@ function split(out,price,cost){
   bar.className='cost-split'
   bar.style.setProperty('--cost',100*cost/Math.max(cost,price)+'%')
   line('b','Cost '+bdt(cost),bar)
-  line('b',rest<0?'Loss':price?Math.round(100*rest/price)+'% left':'No sale',bar)
+  const percent=price?100*rest/price:0
+  line('b',rest<0?'Loss':price?(cost>0&&percent>99.9900001?'>99.99':Number(percent.toFixed(2)))+'% left':'No sale',bar)
 }
 calculate('pricing-tool',(out,value)=>{
   const price=sale(value)
   result(out,'Selling price',price)
-  result(out,'Left per unit',price-value('cost'))
+  result(out,'Gross profit',price-value('cost'))
   split(out,price,value('cost'))
 })
 const profitUpdate=calculate('profit',(out,value)=>{
@@ -185,15 +249,31 @@ const profitUpdate=calculate('profit',(out,value)=>{
   result(out,'Returned',-cost-value('back'))
   split(out,value('price'),cost+value('payment')+value('purchase'))
 })
+const transfer=$('.transfer')
+const fields=$('#profit form').elements
+let previousPrice
 $('[data-use-price]').addEventListener('click',()=>{
   const f=$('#pricing-tool form')
   if(!f.reportValidity())return
-  const fields=$('#profit form').elements
-  fields.price.value=sale(k=>Number(f.elements[k].value))
-  fields.purchase.value=f.elements.cost.value
-  fields.pack.value=0
+  const amount=sale(k=>Number(f.elements[k].value))
+  if(fields.price.value!==String(amount)||fields.purchase.value!==f.elements.cost.value){
+    previousPrice=[fields.price.value,fields.purchase.value]
+    fields.price.value=amount
+    fields.purchase.value=f.elements.cost.value
+    transfer.hidden=false
+  }
   profitUpdate()
   openTool('profit')
+})
+$('[data-undo]').addEventListener('click',()=>{
+  if(!previousPrice)return
+  ;[fields.price.value,fields.purchase.value]=previousPrice
+  transfer.hidden=true
+  profitUpdate()
+  fields.price.focus()
+})
+$('#profit form').addEventListener('input',e=>{
+  if(e.target===fields.price||e.target===fields.purchase)transfer.hidden=true
 })
 
 const bill=$('#invoice form')
@@ -228,7 +308,29 @@ lines.addEventListener('click',e=>{
   e.target.closest('.bill-line').remove()
   lineCount()
 })
+const clear=$('[data-clear]')
+const confirmClear=clear.nextElementSibling
+function confirmDraft(show){
+  clear.hidden=show
+  confirmClear.hidden=!show
+  ;(show?$('[data-cancel]'):clear).focus()
+}
+clear.addEventListener('click',()=>confirmDraft(true))
+$('[data-cancel]').addEventListener('click',()=>confirmDraft(false))
+bill.addEventListener('input',e=>{
+  if(!confirmClear.hidden){
+    clear.hidden=false
+    confirmClear.hidden=true
+  }
+  if(e.target.type!=='number'&&e.target.hasAttribute('aria-invalid'))fieldError(e.target,'')
+})
+bill.addEventListener('invalid',e=>{
+  const input=e.target
+  fieldError(input,input.type==='number'?numberError(input):'Enter '+input.parentElement.firstChild.textContent.toLowerCase()+'.')
+},true)
 bill.addEventListener('reset',()=>{
+  confirmDraft(false)
+  for(const input of bill.querySelectorAll('input[aria-invalid]'))fieldError(input,'')
   lines.replaceChildren(template.cloneNode(true))
   $('#paper').replaceChildren()
   queueMicrotask(lineCount)
@@ -306,6 +408,8 @@ function logoStrip(){
   play.addEventListener('click',()=>{
     paused=!paused
     play.textContent=paused?'Play logos':'Pause logos'
+    play.setAttribute('title',play.textContent)
+    play.classList.toggle('paused',paused)
     remaining=0
     request()
   })

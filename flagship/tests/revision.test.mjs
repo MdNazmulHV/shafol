@@ -23,7 +23,9 @@ test('English pages, original domain, sharing images and approved terms',async()
       assert.ok(val.length>10 && body.includes('property="og:'+key+'" content="'+val+'"'))
     }
     assert.ok(body.includes('property="og:image" content="'+origin+'/media/share.jpg"'))
-    for(const price of body.match(/Tk [\d,]+/g)||[])assert.ok(prices.includes(price))
+    // The labelled blue vase examples use their own amounts, separate from service fees.
+    const publishedFees=path==='/'?body.replace(/<section class="(?:pottery|toolkit|wrap library)"[\s\S]*?<\/section>/g,''):body
+    for(const price of publishedFees.match(/Tk [\d,]+/g)||[])assert.ok(prices.includes(price))
     if(['/','/pricing','/terms'].includes(path)){
       for(const term of [...prices,payment,costs])assert.ok(body.includes(term),path+' '+term)
     }

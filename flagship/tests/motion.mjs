@@ -176,6 +176,26 @@ async function motion(width,height,extra=false){
     await L('#view-'+id+':not([aria-busy])').waitFor()
     assert.equal(await L('.device-link').getAttribute('href'),await L('[data-project="'+id+'"]').getAttribute('href'))
   }
+  if(!extra){
+    for(const project of gallery){
+      await scroll(p,1,90)
+      await L('[data-picker]').selectOption(project.id)
+      await L('#view-'+project.id+':not([aria-busy])').waitFor()
+      assert.equal(await L('.device-link').getAttribute('href'),project.url)
+      const action=L('.find-action')
+      assert.equal(await action.getAttribute('aria-pressed'),'false')
+      await reveal(L('.spotlight'))
+      await action.click()
+      assert.equal(await L('.show .story-detail').textContent(),project.insight)
+      for(const [i,box] of [project.desktop,project.phone].entries()){
+        const [x,y]=await L('.inspecting .pin').nth(i).evaluate(el=>['left','top'].map((side,j)=>
+          parseFloat(el.style[side])+parseFloat(el.style[j?'height':'width'])/2))
+        assert.ok(Math.abs(x-box[0])<.01&&Math.abs(y-box[1])<.01,project.id)
+      }
+      await action.click()
+      assert.equal(await L('.show .story-detail').textContent(),project.story)
+    }
+  }
   console.log(width,extra?'27 local samples':'Nine projects','scroll reversals, controls, clicks and stable devices passed')
   await p.close()
 }
@@ -185,6 +205,7 @@ async function logos(width,height){
   const L=s=>p.locator(s),marks=L('.marks'),links=L('.mark-loop a'),first=links.first()
   await reveal(marks)
   await p.waitForTimeout(160)
+  const initialY=(await centre(first.locator('img')))[1]
   assert.ok(await movement(p,first)>1,'logos should move to the right')
   if(width>500){
     await p.mouse.move(...await centre(first))
@@ -201,7 +222,7 @@ async function logos(width,height){
   }else{
     await p.mouse.move(x,y)
     await p.waitForTimeout(475)
-    assert.ok((await centre(first.locator('img')))[1]<y-4,'Logo did not lift')
+    assert.ok((await centre(first.locator('img')))[1]<initialY-4,'Logo did not lift')
     await p.mouse.down()
     await p.mouse.move(x+200,y,{steps:10})
     await p.waitForTimeout(100)

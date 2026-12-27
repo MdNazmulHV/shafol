@@ -87,10 +87,10 @@ try {
     await until('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && !!document.querySelector("h1")')
     // A cross-document transition can be pending until the first rendered frame.
     if(scriptsEnabled)await evaluate('document.fonts.ready.then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))')
-    // An immediate reload or navigation can otherwise freeze an unfinished transition in the back/forward cache.
+    // Edge can report no active transition before the first incoming paint.
+    // Let the 320 ms entrance run before a subsequent CDP navigation.
+    if(scriptsEnabled&&fromClick)await delay(385)
     await transitionDone()
-    // Give the new document a settled frame before the harness replaces it via CDP.
-    if(scriptsEnabled&&fromClick)await delay(120)
   }
   const visit=async path=>{
     await transitionDone()
@@ -363,7 +363,11 @@ try {
     assert.ok(await evaluate('document.querySelector("#meeting").checkValidity()===false'))
     for (const [url,topic] of [['/start-a-business','start'],['/business-consulting','consulting'],['/services#digital','digital']]){
       await visit('/')
-      await click('.owner-choices a[href="'+url+'"]')
+      if(topic==='consulting')await click('[data-path="grow"]')
+      if(topic==='digital'){
+        for(const answer of ['no','yes','yes'])await click('.story-step:not([hidden]) [data-answer="'+answer+'"]')
+        await click('.check-result a[href="'+url+'"]')
+      }else await click('.tool-help[href="'+url+'"]')
       await ready(url.split('#')[0])
       assert.equal(await evaluate('location.pathname+location.hash'),url)
       await click('main a[href="/enquiry?topic='+topic+'"]')
@@ -371,7 +375,7 @@ try {
       assert.equal(await evaluate('document.querySelector("#need option:checked").dataset.topic'),topic)
     }
     await visit('/')
-    assert.equal(await evaluate('document.querySelectorAll("main>section").length'),10)
+    assert.equal(await evaluate('document.querySelectorAll("main>section").length'),9)
     for(const [i,id] of ['address','catalogue','connect'].entries()){
       await until(`document.querySelector('.story-step:not([hidden]) img[src="/media/${id}.webp"]')!==null`)
       await evaluate('Promise.all(document.querySelector(".customer-story").getAnimations({subtree:true}).map(a=>a.finished))')
@@ -479,6 +483,8 @@ try {
     await evaluate('document.querySelector(".community summary").scrollIntoView({block:"end"});document.querySelector(".community summary").focus()')
     await key('Enter',13)
     await until('document.querySelector(".community details").open && document.querySelector(".community details p").getBoundingClientRect().bottom<=innerHeight && document.querySelector(".community details p").offsetHeight>0')
+    // Wait for the disclosure's own scroll before moving to the page ending.
+    await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))')
     assert.equal(await evaluate('document.querySelector(".opener .button").getAttribute("href")'),'/enquiry?topic=community')
     await click('.closing a')
     await ready('/enquiry')
@@ -569,7 +575,8 @@ try {
   await visit('/')
   assert.equal(await evaluate('document.querySelectorAll(".demo-wall a").length'),9)
   assert.equal(await evaluate('document.querySelectorAll(".spotlight .show").length'),1)
-  assert.equal(await evaluate('document.querySelectorAll(".story-step p").length'),3)
+  assert.equal(await evaluate('document.querySelectorAll(".story-step .diagnosis>p").length'),3)
+  assert.equal(await evaluate('document.querySelectorAll(".story-step .fix a").length'),3)
   assert.ok(await evaluate('[...document.querySelectorAll(".story-step p,.story-step figure")].every(p=>p.offsetHeight>0)'))
   await click('.before-talk summary')
   assert.ok(await evaluate('!!document.querySelector(".before-talk details[open]")'))
